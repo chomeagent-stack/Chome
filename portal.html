@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Portal — Target Journal List &amp; Gene Therapy Landscape · CHOMEDICINE</title>
+<title>Team Portal — Target Journals · SLC Therapeutics · Gene Therapy Landscape · CHOMEDICINE</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journal list for every active programme.">
+<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape, and approved / clinical gene therapies.">
 <meta name="theme-color" content="#0B1F33">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,6 +123,26 @@
   .badge--p2 { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
   .badge--p1 { border-color: #E7E1D6; background: #FAF7F1; color: #6B5A3A; }
   .badge--stop { border-color: #F4C7BE; background: #FDF1EE; color: #9A3412; }
+
+
+  /* ---------- research workspaces strip ---------- */
+  .ws-strip { margin: 0 0 22px; }
+  .ws-title { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 8px; }
+  .ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+  .ws { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .ws:hover { border-color: var(--teal); transform: translateY(-1px); box-shadow: 0 10px 26px -18px rgba(11,31,51,.5); }
+  .ws .ico { width: 30px; height: 30px; border-radius: 6px; background: var(--teal-tint); color: var(--teal-deep); display: grid; place-items: center; flex: 0 0 auto; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .02em; }
+  .ws .ws-t { display: block; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .ws .ws-s { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .ws .arrow { margin-left: auto; color: var(--muted-2); font-size: 12px; }
+
+  /* ---------- SLC therapeutics ---------- */
+  table.jt.slc tbody td { padding: 12px; }
+  td.slc-gene { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+  td.slc-gene small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 400; }
+  td.slc-ind { font-size: 12.8px; color: var(--body); }
+  .slc-cta { font-family: var(--font-mono); font-size: 10px; color: var(--muted-2); white-space: nowrap; text-align: right; }
+  table.jt.slc tbody tr.row:hover .slc-cta { color: var(--teal-deep); }
 
   /* detail drawer */
   .gt-modal { position: fixed; inset: 0; z-index: 150; }
@@ -267,8 +287,30 @@
 
     <div class="portal-body">
 
+    <section class="ws-strip" aria-label="Research workspaces">
+      <div class="ws-title">Research workspaces</div>
+      <div class="ws-grid">
+        <a class="ws" href="https://workbench.researchallofus.org/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">AoU</span>
+          <span><span class="ws-t">All of Us Researcher Workbench</span><span class="ws-s">chomedicine@researchallofus.org · DURA active</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="ws" href="https://databrowser.researchallofus.org/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">DB</span>
+          <span><span class="ws-t">All of Us Data Browser</span><span class="ws-s">Public participant counts · no sign-in</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="ws" href="https://www.dropbox.com/home/5.%ED%94%BC%ED%81%B4" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">5</span>
+          <span><span class="ws-t">Dropbox · 5.피클</span><span class="ws-s">Analysis outputs and paper files</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
     <div class="portal-tabs" role="tablist" aria-label="Portal sections">
       <button type="button" role="tab" id="tabJournals" aria-selected="true" aria-controls="paneJournals">Target Journal List<span class="count" id="tabCountJ">—</span></button>
+      <button type="button" role="tab" id="tabSlc" aria-selected="false" aria-controls="paneSlc">SLC Therapeutics<span class="count" id="tabCountS">—</span></button>
       <button type="button" role="tab" id="tabGenes" aria-selected="false" aria-controls="paneGenes">Gene Therapy Landscape<span class="count" id="tabCountG">—</span></button>
     </div>
 
@@ -343,6 +385,70 @@
       <p class="portal-foot-note">Figures are as verified on 2026-12-11 (JIF: 2025 JCR release; annual volume: OpenAlex 2024; APC and turnaround: publisher pages). “$0 route” means a hybrid journal where the subscription (non-OA) copyright option carries no APC. Unverified cells are left blank rather than estimated.</p>
 
       </div><!-- /paneJournals -->
+
+      <div id="paneSlc" role="tabpanel" aria-labelledby="tabSlc" hidden>
+        <div class="portal-head">
+          <div>
+            <p class="eyebrow"><span class="idx">02</span> <span id="slcHeadCount">—</span> agents · <span id="slcHeadTargets">—</span> SLC targets</p>
+            <h1>SLC Therapeutics</h1>
+            <p>Marketed and clinical-stage therapeutics whose primary pharmacological target is a solute carrier (SLC) transporter — a different question from gene therapy, so a separate dataset. Tap any row for the trial, approval, mechanism and identifier detail.</p>
+          </div>
+        </div>
+
+        <div class="gt-summary" id="slcSummary" role="group" aria-label="Filter by stage">
+          <button class="gt-chip" type="button" data-stage="Approved" aria-pressed="false"><b id="slcSumAppr">—</b> Marketed</button>
+          <button class="gt-chip" type="button" data-stage="Phase 3" aria-pressed="false"><b id="slcSumP3">—</b> Phase 3</button>
+          <button class="gt-chip" type="button" data-stage="Phase 2" aria-pressed="false"><b id="slcSumP2">—</b> Phase 2</button>
+          <button class="gt-chip" type="button" data-stage="Phase 1" aria-pressed="false"><b id="slcSumP1">—</b> Phase 1</button>
+        </div>
+
+        <div class="controls gt-controls">
+          <label><span class="k">Search</span>
+            <input id="sq" type="search" placeholder="Drug, SLC target, indication…" autocomplete="off">
+          </label>
+          <label><span class="k">SLC family</span>
+            <select id="sfFam"><option value="">All families</option></select>
+          </label>
+          <label><span class="k">Target</span>
+            <select id="sfTarget"><option value="">All targets</option></select>
+          </label>
+          <label><span class="k">Sort</span>
+            <select id="sfSort">
+              <option value="stage">Stage (marketed first)</option>
+              <option value="family">SLC family</option>
+              <option value="target">SLC target</option>
+              <option value="name">Drug name A→Z</option>
+              <option value="trials">Most trials</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="results-meta">
+          <span><span class="mono" id="slcShown">—</span> of <span class="mono" id="slcTotal">—</span> agents</span>
+          <span class="meta-actions">
+            <button type="button" id="slcCsvBtn">Export this list (CSV)</button>
+            <button type="button" id="slcResetBtn">Reset filters</button>
+          </span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="jt slc" id="slcTable">
+            <thead>
+              <tr>
+                <th>Drug</th>
+                <th style="width:150px">SLC target</th>
+                <th style="width:120px">Stage</th>
+                <th class="hide-sm">Indication</th>
+                <th style="width:64px"></th>
+              </tr>
+            </thead>
+            <tbody id="slcBody"></tbody>
+          </table>
+          <div class="empty" id="slcEmpty" hidden>No agent matches those filters.</div>
+        </div>
+
+        <p class="portal-foot-note">Verified 2026-12-11 against ChEMBL (mechanism, bioactivity), ClinicalTrials.gov API v2, openFDA drugsfda and EMA/PMDA/MFDS public approvals. Included: small molecules and antibody–drug conjugates whose primary pharmacological target is an SLC transporter. Excluded: drugs that only interact with SLC transporters in disposition (OATP/OCT/MATE) and drugs that are transporter substrates. Counts are agents, not trials.</p>
+      </div>
 
       <div id="paneGenes" role="tabpanel" aria-labelledby="tabGenes" hidden>
         <div class="portal-head">
@@ -461,6 +567,32 @@
   </div>
 </footer>
 
+<div class="gt-modal" id="slcModal" hidden>
+  <div class="gt-modal-bg" data-close="1"></div>
+  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="slcModalTitle">
+    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
+    <p class="eyebrow" id="slcModalKind">—</p>
+    <h2 id="slcModalTitle">—</h2>
+    <p class="d-sub" id="slcModalSub"></p>
+    <div class="d-badges" id="slcModalBadges"></div>
+    <dl class="gt-kv" id="slcModalKv"></dl>
+    <div class="gt-flag" id="slcModalFlag" hidden></div>
+  </aside>
+</div>
+
+<div class="gt-modal" id="gtModal" hidden>
+  <div class="gt-modal-bg" data-close="1"></div>
+  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="gtModalTitle">
+    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
+    <p class="eyebrow" id="gtModalKind">—</p>
+    <h2 id="gtModalTitle">—</h2>
+    <p class="d-sub" id="gtModalSub"></p>
+    <div class="d-badges" id="gtModalBadges"></div>
+    <dl class="gt-kv" id="gtModalKv"></dl>
+    <div class="gt-flag" id="gtModalFlag" hidden></div>
+  </aside>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function () {
@@ -508,6 +640,8 @@
     $("appView").hidden = false;
     $("whoEmail").textContent = user && user.email ? user.email : "—";
     loadRows();
+    var h = window.location.hash || "";
+    if (h === "#slc" || h === "#genes") showTab(h.slice(1));
   }
   function showSetPassword(session) {
     $("authView").hidden = false;
@@ -972,15 +1106,210 @@
     gtRender();
   });
 
+
+  // =====================================================
+  //  SLC THERAPEUTICS
+  // =====================================================
+  var slc = { rows: [], loaded: false, q: "", fam: "", target: "", stage: "", sort: "stage" };
+  var SLC_STAGE_ORDER = { "Approved": 0, "Phase 3": 1, "Phase 2": 2, "Phase 1/2": 3, "Phase 2/3": 3, "Phase 1": 4, "Early Phase 1": 5 };
+
+  function slcStageBadge(stage) {
+    var cls = stage === "Approved" ? "badge--mkt" : (stage === "Phase 3" ? "badge--p3" : (stage === "Phase 2" ? "badge--p2" : "badge--p1"));
+    return '<span class="badge ' + cls + '">' + esc(stage || "—") + "</span>";
+  }
+
+  function slcLoad() {
+    if (slc.loaded) return;
+    slc.loaded = true;
+    sb.from("slc_therapeutics").select("*").order("sort_order", { ascending: true }).then(function (res) {
+      if (res.error) {
+        slc.loaded = false;
+        $("slcBody").innerHTML = "";
+        $("slcEmpty").hidden = false;
+        $("slcEmpty").textContent = "Could not load the list: " + res.error.message;
+        return;
+      }
+      slc.rows = res.data || [];
+      var t = {};
+      slc.rows.forEach(function (r) { t[r.target] = 1; });
+      $("slcHeadCount").textContent = String(slc.rows.length);
+      $("slcHeadTargets").textContent = String(Object.keys(t).length);
+      $("tabCountS").textContent = String(slc.rows.length);
+      $("slcTotal").textContent = String(slc.rows.length);
+      function n(s) { return slc.rows.filter(function (r) { return r.stage === s; }).length; }
+      $("slcSumAppr").textContent = String(n("Approved"));
+      $("slcSumP3").textContent = String(n("Phase 3"));
+      $("slcSumP2").textContent = String(n("Phase 2"));
+      $("slcSumP1").textContent = String(n("Phase 1") + n("Phase 1/2") + n("Phase 2/3") + n("Early Phase 1"));
+      slcFillFilters();
+      slcRender();
+    });
+  }
+
+  function slcFill(key, sel, label) {
+    var el = $(sel), cur = el.value, seen = {};
+    el.innerHTML = '<option value="">' + label + "</option>";
+    slc.rows.forEach(function (r) { if (r[key]) seen[r[key]] = 1; });
+    Object.keys(seen).sort(function (a, b) {
+      return String(a).replace(/\D+/g, "").localeCompare(String(b).replace(/\D+/g, "")) || String(a).localeCompare(String(b));
+    }).forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; el.appendChild(o);
+    });
+    el.value = cur;
+  }
+  function slcFillFilters() {
+    slcFill("family", "sfFam", "All families");
+    slcFill("target", "sfTarget", "All targets");
+  }
+
+  function slcMatch(r) {
+    if (slc.stage) {
+      if (slc.stage === "Phase 1") {
+        if (["Phase 1", "Phase 1/2", "Phase 2/3", "Early Phase 1"].indexOf(r.stage) === -1) return false;
+      } else if (r.stage !== slc.stage) return false;
+    }
+    if (slc.fam && r.family !== slc.fam) return false;
+    if (slc.target && r.target !== slc.target) return false;
+    if (!slc.q) return true;
+    var q = slc.q.toLowerCase();
+    return [r.name, r.target, r.family, r.protein, r.indication, r.moa, r.brand, r.sponsor, r.approval]
+      .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
+  }
+
+  function slcRender() {
+    var out = slc.rows.filter(slcMatch);
+    out.sort(function (a, b) {
+      switch (slc.sort) {
+        case "family":
+          return String(a.family).localeCompare(String(b.family)) || String(a.name).localeCompare(String(b.name));
+        case "target":
+          return String(a.target).localeCompare(String(b.target)) || String(a.name).localeCompare(String(b.name));
+        case "name":
+          return String(a.name).localeCompare(String(b.name));
+        case "trials":
+          return (b.n_trials || 0) - (a.n_trials || 0);
+        default:
+          var x = SLC_STAGE_ORDER[a.stage], y = SLC_STAGE_ORDER[b.stage];
+          return (x == null ? 9 : x) - (y == null ? 9 : y) ||
+            String(a.family).localeCompare(String(b.family)) || String(a.name).localeCompare(String(b.name));
+      }
+    });
+    $("slcShown").textContent = String(out.length);
+    $("slcEmpty").hidden = out.length > 0;
+    $("slcBody").innerHTML = out.map(function (r) {
+      var sub = [r.brand, r.approval].filter(Boolean).join(" · ");
+      var ind = r.indication ? String(r.indication).split("; ")[0] : "—";
+      var prot = r.protein ? String(r.protein).replace(/\s*\(.*$/, "") : "";
+      return '<tr class="row" data-id="' + r.id + '">' +
+        '<td class="gname">' + esc(r.name) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</td>" +
+        '<td class="slc-gene">' + esc(r.target) + (prot ? "<small>" + esc(prot) + "</small>" : "") + "</td>" +
+        "<td>" + slcStageBadge(r.stage) + "</td>" +
+        '<td class="hide-sm slc-ind">' + esc(ind) + "</td>" +
+        '<td class="slc-cta">detail ›</td>' +
+        "</tr>";
+    }).join("");
+  }
+
+  function slcOpen(r) {
+    if (!r) return;
+    $("slcModalKind").textContent = r.stage === "Approved" ? "Marketed SLC-targeted therapeutic" : "Clinical-stage SLC candidate";
+    $("slcModalTitle").textContent = r.name || "—";
+    $("slcModalSub").textContent = [r.target + (r.protein ? " · " + r.protein : ""), r.stage].filter(Boolean).join("  ·  ");
+    $("slcModalBadges").innerHTML = slcStageBadge(r.stage) +
+      (r.family ? '<span class="badge">' + esc(r.family) + "</span>" : "") +
+      (r.action ? '<span class="badge">' + esc(r.action) + "</span>" : "");
+    var kv = [];
+    function add(k, v) { if (v != null && String(v).trim() !== "" && String(v) !== "—") kv.push("<dt>" + k + "</dt><dd>" + v + "</dd>"); }
+    add("Indication", esc(r.indication));
+    add("Mechanism", esc(r.moa));
+    add("SLC family", esc(r.family));
+    add("Target protein", esc(r.protein));
+    add("Approval / first launch", esc(r.approval));
+    add("Brand", esc(r.brand));
+    add("ATC", esc(r.atc));
+    if (r.nct) {
+      add("Lead trial", '<a class="auth-link" href="https://clinicaltrials.gov/study/' + encodeURIComponent(r.nct) + '" target="_blank" rel="noopener">' + esc(r.nct) + " ↗</a>");
+      add("Trial phase", esc(r.trial_phase));
+      add("Trial status", esc(String(r.trial_status || "").replace(/_/g, " ").toLowerCase()));
+      add("Sponsor", esc(r.sponsor));
+      add("Enrolment", r.enrollment ? String(r.enrollment) : "");
+      add("Start", esc(r.start_date));
+      add("Trial title", esc(r.trial_title));
+    }
+    add("Trials on record", r.n_trials ? String(r.n_trials) : "");
+    add("Other NCTs", (r.ncts || []).slice(0, 6).map(function (n) {
+      return '<a class="auth-link" href="https://clinicaltrials.gov/study/' + encodeURIComponent(n) + '" target="_blank" rel="noopener">' + esc(n) + "</a>";
+    }).join(" "));
+    if (r.chembl_id) add("ChEMBL", '<a class="auth-link" href="https://www.ebi.ac.uk/chembl/explore/compound/' + encodeURIComponent(r.chembl_id) + '" target="_blank" rel="noopener">' + esc(r.chembl_id) + " ↗</a>");
+    if (r.drugbank_id) add("DrugBank", '<a class="auth-link" href="https://go.drugbank.com/drugs/' + encodeURIComponent(r.drugbank_id) + '" target="_blank" rel="noopener">' + esc(r.drugbank_id) + " ↗</a>");
+    add("Target evidence", esc(r.evidence));
+    $("slcModalKv").innerHTML = kv.join("");
+    var flag = $("slcModalFlag");
+    if (r.note) { flag.textContent = r.note; flag.hidden = false; } else { flag.hidden = true; }
+    $("slcModal").hidden = false;
+    $("slcModal").querySelector(".d-close").focus();
+  }
+
+  $("slcBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    var id = Number(tr.getAttribute("data-id"));
+    slcOpen(slc.rows.filter(function (x) { return Number(x.id) === id; })[0]);
+  });
+  $("sq").addEventListener("input", function () { slc.q = this.value.trim(); slcRender(); });
+  $("sfFam").addEventListener("change", function () { slc.fam = this.value; slcRender(); });
+  $("sfTarget").addEventListener("change", function () { slc.target = this.value; slcRender(); });
+  $("sfSort").addEventListener("change", function () { slc.sort = this.value; slcRender(); });
+  $("slcResetBtn").addEventListener("click", function () {
+    slc.q = ""; slc.fam = ""; slc.target = ""; slc.stage = ""; slc.sort = "stage";
+    $("sq").value = ""; $("sfFam").value = ""; $("sfTarget").value = ""; $("sfSort").value = "stage";
+    document.querySelectorAll("#slcSummary .gt-chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    slcRender();
+  });
+  document.querySelectorAll("#slcSummary .gt-chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var st = b.getAttribute("data-stage");
+      slc.stage = slc.stage === st ? "" : st;
+      document.querySelectorAll("#slcSummary .gt-chip").forEach(function (o) {
+        o.setAttribute("aria-pressed", o.getAttribute("data-stage") === slc.stage ? "true" : "false");
+      });
+      slcRender();
+    });
+  });
+  $("slcCsvBtn").addEventListener("click", function () {
+    var out = slc.rows.filter(slcMatch);
+    var cols = ["name", "target", "family", "protein", "stage", "approval", "brand", "moa", "action", "indication", "nct", "trial_phase", "trial_status", "sponsor", "n_trials", "chembl_id", "drugbank_id", "atc", "evidence", "note"];
+    var lines = [cols.join(",")];
+    out.forEach(function (r) {
+      lines.push(cols.map(function (c) { var v = r[c] == null ? "" : String(r[c]); return '"' + v.replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chomedicine_slc_therapeutics.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  $("slcModal").addEventListener("click", function (e) {
+    if (e.target.getAttribute && e.target.getAttribute("data-close")) $("slcModal").hidden = true;
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("slcModal").hidden) $("slcModal").hidden = true; });
+
   function showTab(which) {
-    var genes = which === "genes";
+    var genes = which === "genes", slcTab = which === "slc";
     $("paneGenes").hidden = !genes;
-    $("paneJournals").hidden = genes;
+    $("paneSlc").hidden = !slcTab;
+    $("paneJournals").hidden = genes || slcTab;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", genes ? "false" : "true");
+    $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab) ? "false" : "true");
     if (genes) gtLoad();
+    if (slcTab) slcLoad();
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : window.location.pathname));
+    }
   }
   $("tabGenes").addEventListener("click", function () { showTab("genes"); });
+  $("tabSlc").addEventListener("click", function () { showTab("slc"); });
   $("tabJournals").addEventListener("click", function () { showTab("journals"); });
 
   $("gCsvBtn").addEventListener("click", function () {
@@ -999,6 +1328,8 @@
 
   // ---------- CSV ----------
   $("csvBtn").addEventListener("click", function () {
+    if (!$("paneSlc").hidden) { $("slcCsvBtn").click(); return; }
+    if (!$("paneGenes").hidden) { $("gCsvBtn").click(); return; }
     var cols = ["track", "cancer_type", "tier", "journal_name", "publisher", "impact_factor", "annual_volume", "apc_status", "apc_amount", "first_decision", "total_turnaround", "fit_rationale", "portal_url"];
     var lines = [cols.join(",")];
     rows.forEach(function (r) {
@@ -1016,18 +1347,5 @@
 })();
 </script>
 <script src="assets/site.js?v=5"></script>
-<div class="gt-modal" id="gtModal" hidden>
-  <div class="gt-modal-bg" data-close="1"></div>
-  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="gtModalTitle">
-    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
-    <p class="eyebrow" id="gtModalKind">—</p>
-    <h2 id="gtModalTitle">—</h2>
-    <p class="d-sub" id="gtModalSub"></p>
-    <div class="d-badges" id="gtModalBadges"></div>
-    <dl class="gt-kv" id="gtModalKv"></dl>
-    <div class="gt-flag" id="gtModalFlag" hidden></div>
-  </aside>
-</div>
-
 </body>
 </html>
