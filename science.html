@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Science — CHOMEDICINE Research Factory</title>
-<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, intrathecal mRNA-LNP assembly, a 464-gene SLC atlas read across 33 TCGA tumour types, 54 GTEx tissues and 747,000 All of Us participants, and a quantum-classical hybrid chemistry track aimed at the non-viral vector's membrane-delivery bottleneck.">
+<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, mRNA-LNP assembly for intrathecal, intramuscular and intra-articular dosing, a 464-gene SLC atlas read across 33 TCGA tumour types, 54 GTEx tissues and 747,000 All of Us participants, and a quantum-classical hybrid chemistry track aimed at the non-viral vector's membrane-delivery bottleneck.">
 <meta name="theme-color" content="#0B1F33">
 <meta property="og:title" content="Our Science — CHOMEDICINE">
 <meta property="og:description" content="The Research Factory: screening, mechanism engineering, non-viral assembly, therapeutic output.">
@@ -110,6 +110,12 @@
             factors that set transport capacity, and the transporters that deliver it.
           </p>
           <p>
+            Rehabilitation adds the tissue problem this same framework speaks to. Muscle atrophies when protein
+            turnover and mitochondrial capacity outrun supply, and it loses its nerve connection at the neuromuscular
+            junction; cartilage and tendon live on a slow anabolic turnover that fails quietly with age and injury.
+            Those are local supply problems, so they are addressed locally — the same particle, a local route.
+          </p>
+          <p>
             Delivery is non-viral by design. mRNA carried in ionizable lipid nanoparticles expresses the programme
             transiently, avoids vector immunity and can be re-dosed — properties that matter in a disease where the
             therapeutic window is the patient's whole life.
@@ -172,10 +178,11 @@
           <div class="process-main">
             <h3>Non-Viral Assembly</h3>
             <p>An mRNA payload is written as a replaceable cassette and packaged in an ionizable lipid nanoparticle
-              for intrathecal CNS dosing. Headgroup pKa and endosomal escape are screened as a hybrid problem — DFT for
-              protonation and local interaction energies, MD for membrane and fusion behaviour, VQE on truncated models
-              where it can be compared against DFT. The shell stays; the cassette changes with the programme. No viral
-              vector, no genome integration.</p>
+              for intrathecal CNS dosing, and for local intramuscular and intra-articular dosing where the target
+              tissue is muscle, tendon or joint. Headgroup pKa and endosomal escape are screened as a hybrid
+              problem — DFT for protonation and local interaction energies, MD for membrane and fusion behaviour, VQE on
+              truncated models where it can be compared against DFT. The shell stays; the cassette changes with the
+              programme. No viral vector, no genome integration.</p>
           </div>
           <div class="process-side">
             <div class="kv"><b>Input</b><span>A validated mechanism and its effector sequence</span></div>
@@ -228,6 +235,7 @@
             <li><span>Cancer</span><span>59 malignant phenotypes × 464 SLC genes · germline burden, multi-ancestry</span></li>
             <li><span>HSP</span><span>179-gene panel · 83 core SPG/KEGG + 96 clinical differential</span></li>
             <li><span>Rehab</span><span>Stroke, spinal cord injury and spasticity surrogate cohorts with EHR outcomes</span></li>
+            <li><span>Muscle/Joint</span><span>Osteoarthritis 172,760 · low back pain 142,900 · sarcopenia 340 · frailty 60 in the same EHR</span></li>
             <li><span>Kidney</span><span>50,740-participant CKD cohort, stage-stratified</span></li>
           </ul>
         </article>
@@ -359,10 +367,17 @@
             downstream of all three. Headgroup design is where computation earns its place — and where our quantum
             screens are pointed.
           </p>
+          <p>
+            Where the tissue is local, the particle is dosed locally: intramuscular for muscle preservation, atrophy
+            and neuromuscular recovery, intra-articular for cartilage and joint homeostasis and for tendon repair.
+            The chemistry is shared — only the route, the dose and the cassette change, which is what lets a spinal
+            cord programme and a knee programme sit on one discovery line.
+          </p>
           <ul class="spec-list">
             <li><span>Shell</span><span>Ionizable lipid nanoparticle</span></li>
             <li><span>Payload</span><span>mRNA cassette, replaceable per programme</span></li>
-            <li><span>Route</span><span>Intrathecal · CSF dosing for CNS targets</span></li>
+            <li><span>Route · CNS</span><span>Intrathecal · CSF dosing</span></li>
+            <li><span>Route · local</span><span>Intramuscular and intra-articular — muscle, tendon, joint</span></li>
             <li><span>Screen</span><span>Headgroup pKa and endosomal escape · DFT + MD + hybrid VQE</span></li>
             <li><span>Properties</span><span>Transient expression · re-dosable · no integrase</span></li>
           </ul>
@@ -636,7 +651,7 @@
         <h4>Programmes</h4>
         <ul>
           <li><a href="pipeline.html">CM-101 · HSP</a></li>
-          <li><a href="pipeline.html">CM-102 · Neurorehabilitation</a></li>
+          <li><a href="pipeline.html">CM-102 · Neuromuscular &amp; joint</a></li>
           <li><a href="pipeline.html">CM-201 · Pan-cancer SLC</a></li>
           <li><a href="pipeline.html">CM-301 · Metabolic</a></li>
         </ul>
