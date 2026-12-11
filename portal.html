@@ -345,6 +345,11 @@
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2eWJrbmNwaGhpa29kbmd5YXh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODI3MTYsImV4cCI6MjExMjU1ODcxNn0.f1ewZqT8TXq9_YtoKqXbYokvbWwpEuPR2wm-nT68ZyY";
   var REDIRECT = "https://www.chomedicine.com/portal.html";
 
+  // Read the hash before the client strips it: an invitation or recovery link
+  // must take the visitor to "set your password", not straight to the table.
+  var HASH0 = window.location.hash || "";
+  var LINK_SETUP = /[#&]type=(recovery|invite|signup)/.test(HASH0) && /access_token=/.test(HASH0);
+
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
@@ -378,20 +383,18 @@
     $("setPassEmail").textContent = (session && session.user && session.user.email) || "your account";
   }
 
-  // Recovery / invite links land here with tokens in the URL hash.
-  function hasRecoveryHash() {
-    var h = window.location.hash || "";
-    return /(^#|&)(type=(recovery|invite|signup|magiclink))/.test(h) && /access_token=/.test(h);
-  }
+  // Recovery / invite links land here with tokens in the URL hash (captured above).
+  function hasRecoveryHash() { return LINK_SETUP; }
 
   sb.auth.onAuthStateChange(function (event, session) {
-    if (event === "PASSWORD_RECOVERY") { showSetPassword(session); return; }
+    if (event === "PASSWORD_RECOVERY") { LINK_SETUP = true; showSetPassword(session); return; }
+    if (LINK_SETUP && session) { showSetPassword(session); return; }
     if (session) { showApp(session.user); } else { showAuth(); }
   });
 
   sb.auth.getSession().then(function (res) {
     var session = res.data ? res.data.session : null;
-    if (hasRecoveryHash()) { showSetPassword(session); return; }
+    if (session && (LINK_SETUP || hasRecoveryHash())) { showSetPassword(session); return; }
     if (session) { showApp(session.user); } else { showAuth(); }
   });
 
@@ -451,6 +454,7 @@
     if (p1 !== p2) { msg(msgEl, "The two passwords do not match.", "err"); return; }
     sb.auth.updateUser({ password: p1 }).then(function (res) {
       if (res.error) { msg(msgEl, res.error.message, "err"); return; }
+      LINK_SETUP = false;
       msg(msgEl, "Password saved. Opening the portal…", "ok");
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, "", window.location.pathname);
