@@ -1,0 +1,101 @@
+<!-- CHOMEDICINE R&D Pipeline dashboard — paste-ready HTML for a Wix Classic
+     "Embed > HTML code" element (width 980, height 720 recommended).
+     Public information only: no candidate gene names, no compound names,
+     no unpublished analyses, no AoU/GTEx internal figures. -->
+<div id="cm-pipeline">
+  <style>
+    #cm-pipeline{--navy:#0F2942;--teal:#0D9488;--ink:#0F1B2D;--body:#334155;--muted:#64748B;--line:#E3E8EF;--soft:#F7F9FC;
+      font-family:Inter,Helvetica,Arial,sans-serif;color:var(--body);background:#fff;max-width:980px;margin:0 auto;padding:8px 0 24px}
+    #cm-pipeline *{box-sizing:border-box}
+    #cm-pipeline .cm-head{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin:0 0 10px}
+    #cm-pipeline .cm-sub{font-size:15px;line-height:1.7;color:var(--muted);max-width:640px;margin:0 0 28px}
+    #cm-pipeline .cm-card{border:1px solid var(--line);border-radius:4px;background:#fff;padding:22px 24px;margin-bottom:12px;transition:border-color .18s ease,box-shadow .18s ease}
+    #cm-pipeline .cm-card:hover{border-color:var(--teal);box-shadow:0 6px 22px rgba(15,41,66,.07)}
+    #cm-pipeline .cm-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+    #cm-pipeline .cm-id{font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--navy);border-radius:3px;padding:4px 9px}
+    #cm-pipeline .cm-card.lead .cm-id{background:var(--teal)}
+    #cm-pipeline .cm-name{font-size:19px;font-weight:600;color:var(--ink)}
+    #cm-pipeline .cm-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid #CFE9E4;background:#E6F4F1;border-radius:999px;padding:3px 10px}
+    #cm-pipeline .cm-ind{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+    #cm-pipeline .cm-modal{font-size:13px;color:var(--navy);margin:6px 0 16px}
+    #cm-pipeline .cm-stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    #cm-pipeline .cm-stage{font-size:10.5px;letter-spacing:.04em;color:#94A3B8;text-align:center}
+    #cm-pipeline .cm-bar{height:6px;border-radius:3px;background:#EEF2F7;margin-bottom:8px;overflow:hidden}
+    #cm-pipeline .cm-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#0F2942,#0D9488)}
+    #cm-pipeline .cm-stage.on{color:var(--navy);font-weight:600}
+    #cm-pipeline .cm-note{font-size:12px;color:var(--muted);margin-top:26px;line-height:1.7}
+  </style>
+
+  <p class="cm-head">Pipeline · status</p>
+  <p class="cm-sub">Four programmes on one framework: restore the substrate supply a cell can no longer sustain. Stages and modalities only — candidate genes, unpublished results and partner identities are not disclosed.</p>
+
+  <div class="cm-card lead">
+    <div class="cm-row">
+      <span class="cm-id">CM-101</span>
+      <span class="cm-name">Hereditary spastic paraplegia (HSP)</span>
+      <span class="cm-tag">Lead program</span>
+    </div>
+    <p class="cm-ind">Axon regrowth stalls when substrate supply fails — the flagship indication of our rehabilitation-linked neuroregeneration platform.</p>
+    <p class="cm-modal">Non-viral mRNA-LNP · upstream transcription factors × SLC substrate supply</p>
+    <div class="cm-stages">
+      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
+      <div><div class="cm-bar"><span style="width:55%"></span></div><div class="cm-stage on">Validation</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
+    </div>
+  </div>
+
+  <div class="cm-card">
+    <div class="cm-row">
+      <span class="cm-id">CM-102</span>
+      <span class="cm-name">Neurorehabilitation &amp; neural regeneration</span>
+      <span class="cm-tag">Active</span>
+    </div>
+    <p class="cm-ind">Stroke, spinal cord injury, neurodegeneration, peripheral neuropathy.</p>
+    <p class="cm-modal">Non-viral gene therapy + molecular priming</p>
+    <div class="cm-stages">
+      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Validation</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
+    </div>
+  </div>
+
+  <div class="cm-card">
+    <div class="cm-row">
+      <span class="cm-id">CM-201</span>
+      <span class="cm-name">Pan-cancer SLC programme</span>
+      <span class="cm-tag">Discovery</span>
+    </div>
+    <p class="cm-ind">Solid and haematologic tumours across the 464-gene human SLC superfamily.</p>
+    <p class="cm-modal">Precision oncology · SLC target discovery</p>
+    <div class="cm-stages">
+      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Validation</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
+    </div>
+  </div>
+
+  <div class="cm-card">
+    <div class="cm-row">
+      <span class="cm-id">CM-301</span>
+      <span class="cm-name">Chronic kidney &amp; metabolic transporter disorders</span>
+      <span class="cm-tag">Exploratory</span>
+    </div>
+    <p class="cm-ind">Transporter biology across chronic kidney disease and metabolic phenotypes.</p>
+    <p class="cm-modal">Multi-omics transporter discovery</p>
+    <div class="cm-stages">
+      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Validation</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
+      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
+    </div>
+  </div>
+
+  <p class="cm-note">Stage bars show internal planning, not published data. Target genes, compound identities and unpublished analyses are not disclosed. Figures on this site come from published work.</p>
+</div>

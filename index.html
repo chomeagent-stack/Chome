@@ -1,101 +1,419 @@
-<!-- CHOMEDICINE R&D Pipeline dashboard — paste-ready HTML for a Wix Classic
-     "Embed > HTML code" element (width 980, height 720 recommended).
-     Public information only: no candidate gene names, no compound names,
-     no unpublished analyses, no AoU/GTEx internal figures. -->
-<div id="cm-pipeline">
-  <style>
-    #cm-pipeline{--navy:#0F2942;--teal:#0D9488;--ink:#0F1B2D;--body:#334155;--muted:#64748B;--line:#E3E8EF;--soft:#F7F9FC;
-      font-family:Inter,Helvetica,Arial,sans-serif;color:var(--body);background:#fff;max-width:980px;margin:0 auto;padding:8px 0 24px}
-    #cm-pipeline *{box-sizing:border-box}
-    #cm-pipeline .cm-head{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin:0 0 10px}
-    #cm-pipeline .cm-sub{font-size:15px;line-height:1.7;color:var(--muted);max-width:640px;margin:0 0 28px}
-    #cm-pipeline .cm-card{border:1px solid var(--line);border-radius:4px;background:#fff;padding:22px 24px;margin-bottom:12px;transition:border-color .18s ease,box-shadow .18s ease}
-    #cm-pipeline .cm-card:hover{border-color:var(--teal);box-shadow:0 6px 22px rgba(15,41,66,.07)}
-    #cm-pipeline .cm-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-    #cm-pipeline .cm-id{font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--navy);border-radius:3px;padding:4px 9px}
-    #cm-pipeline .cm-card.lead .cm-id{background:var(--teal)}
-    #cm-pipeline .cm-name{font-size:19px;font-weight:600;color:var(--ink)}
-    #cm-pipeline .cm-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid #CFE9E4;background:#E6F4F1;border-radius:999px;padding:3px 10px}
-    #cm-pipeline .cm-ind{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.6}
-    #cm-pipeline .cm-modal{font-size:13px;color:var(--navy);margin:6px 0 16px}
-    #cm-pipeline .cm-stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-    #cm-pipeline .cm-stage{font-size:10.5px;letter-spacing:.04em;color:#94A3B8;text-align:center}
-    #cm-pipeline .cm-bar{height:6px;border-radius:3px;background:#EEF2F7;margin-bottom:8px;overflow:hidden}
-    #cm-pipeline .cm-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#0F2942,#0D9488)}
-    #cm-pipeline .cm-stage.on{color:var(--navy);font-weight:600}
-    #cm-pipeline .cm-note{font-size:12px;color:var(--muted);margin-top:26px;line-height:1.7}
-  </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHOMEDICINE — Non-Viral Gene Therapy for Neural Regeneration &amp; Precision Medicine</title>
+<meta name="description" content="CHOMEDICINE is a research factory for non-viral gene therapy: multi-omics screening, TF–SLC mechanism engineering and mRNA-LNP assembly, led by hereditary spastic paraplegia (CM-101).">
+<meta name="theme-color" content="#0B1F33">
+<meta property="og:title" content="CHOMEDICINE · Research Factory">
+<meta property="og:description" content="Non-viral gene therapy for neural regeneration and precision medicine. Four programmes, one production line.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero-slc.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <p class="cm-head">Pipeline · status</p>
-  <p class="cm-sub">Four programmes on one framework: restore the substrate supply a cell can no longer sustain. Stages and modalities only — candidate genes, unpublished results and partner identities are not disclosed.</p>
-
-  <div class="cm-card lead">
-    <div class="cm-row">
-      <span class="cm-id">CM-101</span>
-      <span class="cm-name">Hereditary spastic paraplegia (HSP)</span>
-      <span class="cm-tag">Lead program</span>
-    </div>
-    <p class="cm-ind">Axon regrowth stalls when substrate supply fails — the flagship indication of our rehabilitation-linked neuroregeneration platform.</p>
-    <p class="cm-modal">Non-viral mRNA-LNP · upstream transcription factors × SLC substrate supply</p>
-    <div class="cm-stages">
-      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
-      <div><div class="cm-bar"><span style="width:55%"></span></div><div class="cm-stage on">Validation</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="CHOMEDICINE — home">
+      <img src="assets/chomedicine-logo.png" alt="CHOMEDICINE" width="151" height="25">
+      <span class="brand-tag">RESEARCH<br>FACTORY</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="science.html">Our Science</a>
+      <a href="pipeline.html">Pipeline</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--sm" href="contact.html">Partner with us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu">
+        <span></span>
+      </button>
     </div>
   </div>
-
-  <div class="cm-card">
-    <div class="cm-row">
-      <span class="cm-id">CM-102</span>
-      <span class="cm-name">Neurorehabilitation &amp; neural regeneration</span>
-      <span class="cm-tag">Active</span>
-    </div>
-    <p class="cm-ind">Stroke, spinal cord injury, neurodegeneration, peripheral neuropathy.</p>
-    <p class="cm-modal">Non-viral gene therapy + molecular priming</p>
-    <div class="cm-stages">
-      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Validation</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
-    </div>
-  </div>
-
-  <div class="cm-card">
-    <div class="cm-row">
-      <span class="cm-id">CM-201</span>
-      <span class="cm-name">Pan-cancer SLC programme</span>
-      <span class="cm-tag">Discovery</span>
-    </div>
-    <p class="cm-ind">Solid and haematologic tumours across the 464-gene human SLC superfamily.</p>
-    <p class="cm-modal">Precision oncology · SLC target discovery</p>
-    <div class="cm-stages">
-      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Validation</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
-    </div>
-  </div>
-
-  <div class="cm-card">
-    <div class="cm-row">
-      <span class="cm-id">CM-301</span>
-      <span class="cm-name">Chronic kidney &amp; metabolic transporter disorders</span>
-      <span class="cm-tag">Exploratory</span>
-    </div>
-    <p class="cm-ind">Transporter biology across chronic kidney disease and metabolic phenotypes.</p>
-    <p class="cm-modal">Multi-omics transporter discovery</p>
-    <div class="cm-stages">
-      <div><div class="cm-bar"><span style="width:100%"></span></div><div class="cm-stage on">Target discovery</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Validation</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Preclinical</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">IND-enabling</div></div>
-      <div><div class="cm-bar"><span style="width:0"></span></div><div class="cm-stage">Clinical</div></div>
-    </div>
-  </div>
-
-  <p class="cm-note">Stage bars show internal planning, not published data. Target genes, compound identities and unpublished analyses are not disclosed. Figures on this site come from published work.</p>
+</header>
+<div class="mobile-panel" id="mobile-panel">
+  <a href="index.html" aria-current="page">Home <span class="mono">01</span></a>
+  <a href="science.html">Our Science <span class="mono">02</span></a>
+  <a href="pipeline.html">Pipeline <span class="mono">03</span></a>
+  <a href="news.html">News <span class="mono">04</span></a>
+  <a href="contact.html">Contact <span class="mono">05</span></a>
+  <a class="btn" href="contact.html">Partner with us</a>
 </div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-live"><span class="dot" aria-hidden="true"></span>CHOMEDICINE · RESEARCH FACTORY</p>
+        <h1>Non-Viral Gene Therapy for <span class="accent">Neural Regeneration</span> &amp; Precision Medicine</h1>
+        <p class="hero-lede">
+          Leading with neural regeneration — hereditary spastic paraplegia, stroke, spinal cord injury,
+          neurodegeneration and peripheral neuropathy — we engineer <strong>non-viral mRNA-LNP</strong> and
+          <strong>TF–SLC</strong> therapeutics, and extend the same platform across musculoskeletal, joint,
+          chronic metabolic and oncologic disease.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="science.html">Explore Science
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="pipeline.html">View Pipeline
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <picture>
+          <source srcset="assets/hero-slc.webp" type="image/webp">
+          <img src="assets/hero-slc.jpg" alt="Lipid nanoparticles carrying mRNA beside a myelinated axon studded with SLC transporters" width="1920" height="1080" fetchpriority="high">
+        </picture>
+        <span class="hero-media-tag">SLC transporter · lipid nanoparticle</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="statstrip" aria-label="Platform at a glance">
+    <div class="wrap">
+      <div class="statstrip-grid">
+        <div class="stat"><b>04</b><span>Programmes in the pipeline</span></div>
+        <div class="stat"><b>464</b><span>Human SLC genes mapped</span></div>
+        <div class="stat"><b>33</b><span>Tumour types · TCGA</span></div>
+        <div class="stat"><b>54</b><span>GTEx reference tissues</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH FACTORY ============ -->
+  <section class="section factory" id="factory">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div class="reveal">
+          <p class="eyebrow"><span class="idx">01</span> Research Factory</p>
+          <h2 class="h2">One production line. Four stages. Every programme.</h2>
+        </div>
+        <p class="lede reveal" style="--i:1">
+          We treat discovery as manufacturing. Unresolved biology enters at one end of a defined line and a
+          development candidate leaves at the other — with an owner, an input and a measurable output at every stage.
+        </p>
+      </div>
+
+      <div class="factory-track" role="tablist" aria-label="Research Factory stages">
+        <article class="factory-card is-active" role="tab" tabindex="0" aria-selected="true">
+          <p class="fnum">STAGE 01</p>
+          <div class="factory-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.4"/><circle cx="17.5" cy="17.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>Multi-Omics Screening</h3>
+          <p>Public and in-house multi-omics are read against the human SLC superfamily and its upstream transcriptional regulators.</p>
+          <div class="factory-io"><em>OUT →</em> Ranked target set</div>
+        </article>
+
+        <article class="factory-card" role="tab" tabindex="0" aria-selected="false">
+          <p class="fnum">STAGE 02</p>
+          <div class="factory-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.5" cy="12" r="2.4"/><circle cx="18.5" cy="5.5" r="2.4"/><circle cx="18.5" cy="18.5" r="2.4"/><path d="M7.9 12h3.6a3 3 0 0 0 3-3V8.4M11.5 12a3 3 0 0 1 3 3v.6"/></svg>
+          </div>
+          <h3>Mechanism Engineering</h3>
+          <p>Upstream transcription factors are paired with SLC substrate supply — restoring transport capacity a cell can no longer sustain.</p>
+          <div class="factory-io"><em>OUT →</em> Validated mechanism</div>
+        </article>
+
+        <article class="factory-card" role="tab" tabindex="0" aria-selected="false">
+          <p class="fnum">STAGE 03</p>
+          <div class="factory-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.2" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>Non-Viral Assembly</h3>
+          <p>mRNA payloads are packaged in ionizable lipid nanoparticles — no viral vector, no genome integration, re-dosable by design.</p>
+          <div class="factory-io"><em>OUT →</em> Candidate formulation</div>
+        </article>
+
+        <article class="factory-card" role="tab" tabindex="0" aria-selected="false">
+          <p class="fnum">STAGE 04</p>
+          <div class="factory-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6"/></svg>
+          </div>
+          <h3>Therapeutic Output</h3>
+          <p>A programme-ready asset moves into preclinical and IND-enabling studies under the same line discipline.</p>
+          <div class="factory-io"><em>OUT →</em> Development candidate</div>
+        </article>
+      </div>
+
+      <div class="factory-foot">
+        <p class="factory-note"><span class="tick" aria-hidden="true"></span>Line status · running · 4 programmes in production</p>
+        <a class="link-arrow" href="science.html">How the factory works
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUR FOCUS ============ -->
+  <section class="section" id="focus">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-sticky reveal">
+          <p class="eyebrow"><span class="idx">02</span> Our Focus</p>
+          <h2 class="h2">Where the platform is pointed.</h2>
+          <p class="lede">
+            Neural regeneration comes first. The same mechanism-led approach then carries into every disease where
+            transporter biology runs out of supply — orthopaedic, metabolic and oncologic.
+          </p>
+          <a class="link-arrow" href="science.html">Read the science
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="focus-list">
+          <article class="focus-item reveal" style="--i:0">
+            <span class="focus-num">01</span>
+            <div class="focus-body">
+              <h3>HSP Lead Program <span class="focus-prog">CM-101</span></h3>
+              <p>Hereditary spastic paraplegia is our flagship: axon regrowth stalls when substrate supply fails, and the failure is correctable.</p>
+            </div>
+            <span class="focus-tag">Lead</span>
+          </article>
+          <article class="focus-item reveal" style="--i:1">
+            <span class="focus-num">02</span>
+            <div class="focus-body">
+              <h3>Rehabilitation &amp; Neural Regeneration <span class="focus-prog">CM-102</span></h3>
+              <p>Stroke, spinal cord injury, neurodegeneration and peripheral neuropathy — the conditions rehabilitation medicine meets first.</p>
+            </div>
+            <span class="focus-tag">Platform</span>
+          </article>
+          <article class="focus-item reveal" style="--i:2">
+            <span class="focus-num">03</span>
+            <div class="focus-body">
+              <h3>TF–SLC Substrate Supply</h3>
+              <p>Upstream transcriptional control paired with solute-carrier transport: the shared mechanism layer under every programme.</p>
+            </div>
+            <span class="focus-tag">Mechanism</span>
+          </article>
+          <article class="focus-item reveal" style="--i:3">
+            <span class="focus-num">04</span>
+            <div class="focus-body">
+              <h3>Pan-Cancer 464-SLC Atlas <span class="focus-prog">CM-201</span></h3>
+              <p>The full human SLC superfamily mapped across 33 tumour types and 54 GTEx tissues as a target-discovery atlas.</p>
+            </div>
+            <span class="focus-tag">Atlas</span>
+          </article>
+          <article class="focus-item reveal" style="--i:4">
+            <span class="focus-num">05</span>
+            <div class="focus-body">
+              <h3>Multi-Omics &amp; AI Engine</h3>
+              <p>Screening, prioritisation and candidate ranking run as one computational line, not as scattered analyses.</p>
+            </div>
+            <span class="focus-tag">Engine</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PIPELINE SNAPSHOT ============ -->
+  <section class="section section--soft" id="pipeline">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div class="reveal">
+          <p class="eyebrow"><span class="idx">03</span> Pipeline</p>
+          <h2 class="h2">Four programmes, one framework.</h2>
+        </div>
+        <p class="lede reveal" style="--i:1">
+          From a single-gene disease to the whole transporter superfamily, every programme is built on the same
+          mechanism: restore the substrate supply the cell can no longer sustain.
+        </p>
+      </div>
+
+      <div class="prog-list reveal">
+        <a class="prog lead" href="pipeline.html">
+          <span class="prog-id">CM-101</span>
+          <div class="prog-title">
+            <h3>Hereditary spastic paraplegia</h3>
+            <p>Lead program · rehabilitation-linked neuroregeneration</p>
+          </div>
+          <div class="prog-modal"><span class="plabel">Modality</span>Non-viral mRNA-LNP · TF × SLC substrate supply</div>
+          <div class="prog-stage">
+            <div class="pbar" aria-hidden="true"><i class="on"></i><i class="half"></i><i></i><i></i><i></i></div>
+            <span class="plabel">Validation</span>
+          </div>
+        </a>
+        <a class="prog" href="pipeline.html">
+          <span class="prog-id">CM-102</span>
+          <div class="prog-title">
+            <h3>Neurorehabilitation &amp; neural regeneration</h3>
+            <p>Stroke · spinal cord injury · neurodegeneration · peripheral neuropathy</p>
+          </div>
+          <div class="prog-modal"><span class="plabel">Modality</span>Non-viral gene therapy · molecular priming</div>
+          <div class="prog-stage">
+            <div class="pbar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <span class="plabel">Target discovery</span>
+          </div>
+        </a>
+        <a class="prog" href="pipeline.html">
+          <span class="prog-id">CM-201</span>
+          <div class="prog-title">
+            <h3>Pan-cancer SLC programme</h3>
+            <p>Solid and haematologic tumours across the 464-gene SLC superfamily</p>
+          </div>
+          <div class="prog-modal"><span class="plabel">Modality</span>Precision oncology · SLC target discovery</div>
+          <div class="prog-stage">
+            <div class="pbar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <span class="plabel">Target discovery</span>
+          </div>
+        </a>
+        <a class="prog" href="pipeline.html">
+          <span class="prog-id">CM-301</span>
+          <div class="prog-title">
+            <h3>Chronic kidney &amp; metabolic transporter disorders</h3>
+            <p>Transporter biology across CKD and metabolic phenotypes</p>
+          </div>
+          <div class="prog-modal"><span class="plabel">Modality</span>Multi-omics transporter discovery</div>
+          <div class="prog-stage">
+            <div class="pbar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <span class="plabel">Target discovery</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="btn-row" style="margin-top:30px">
+        <a class="btn btn--ghost" href="pipeline.html">View full pipeline
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="small" style="margin-left:4px">Stage bars show internal planning, not published data.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH CHANNEL ============ -->
+  <section class="section" id="channel">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow"><span class="idx">04</span> Research Channel</p>
+        <h2 class="h2">The work, shown rather than claimed.</h2>
+      </div>
+      <div class="media-split">
+        <div class="reveal">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/-Iv2fecPy3I?rel=0" title="EAAT3 (SLC1A1) molecular dynamics — CHOMEDICINE" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="video-caption">
+            <span>EAAT3 (SLC1A1) · molecular dynamics</span>
+            <span>Open research asset · CC BY</span>
+          </div>
+        </div>
+        <div class="reveal" style="--i:1">
+          <div class="updates">
+            <a class="update" href="news.html">
+              <span class="udate">December 2026</span>
+              <h3>EAAT3 (SLC1A1) molecular dynamics film released as an open asset</h3>
+            </a>
+            <a class="update" href="news.html">
+              <span class="udate">December 2026</span>
+              <h3>The CHOMEDICINE research channel opens on YouTube</h3>
+            </a>
+            <a class="update" href="news.html">
+              <span class="udate">11 December 2026</span>
+              <h3>Research Factory site goes live — four programmes on one line</h3>
+            </a>
+          </div>
+          <a class="channel-card" href="https://www.youtube.com/@chomedicine" target="_blank" rel="noopener">
+            <span class="cc-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></svg>
+            </span>
+            <span>
+              <b>@chomedicine</b>
+              <span>YouTube · research channel</span>
+            </span>
+            <svg style="margin-left:auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="link-arrow" style="margin-top:22px" href="news.html">All news &amp; media
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-inner">
+        <div class="reveal">
+          <p class="eyebrow">Collaborate</p>
+          <h2 class="h2">Bring a target, a cohort or a capability.</h2>
+          <p>We build programmes with clinical centres, academic laboratories and industry partners. Early conversations are confidential.</p>
+        </div>
+        <div class="btn-row reveal" style="--i:1">
+          <a class="btn" href="contact.html">Start a conversation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/chomedicine-logo.png" alt="CHOMEDICINE" width="151" height="22">
+        <p>A research factory for non-viral gene therapy — neural regeneration first, then every disease where transporter biology runs out of supply.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="pipeline.html">CM-101 · HSP</a></li>
+          <li><a href="pipeline.html">CM-102 · Neurorehabilitation</a></li>
+          <li><a href="pipeline.html">CM-201 · Pan-cancer SLC</a></li>
+          <li><a href="pipeline.html">CM-301 · Metabolic</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="science.html">Our Science</a></li>
+          <li><a href="news.html">News &amp; Media</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://www.youtube.com/@chomedicine" target="_blank" rel="noopener">YouTube ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Office</h4>
+        <address>
+          Chomedicine Inc.<br>
+          Suite 408, Daejeon TIPS Town<br>
+          99 Daehak-ro, Yuseong-gu<br>
+          Daejeon 34134, Republic of Korea
+        </address>
+        <ul style="margin-top:12px">
+          <li><a href="mailto:info@chomedicine.com">info@chomedicine.com</a></li>
+          <li><a href="tel:+82427160960">+82-42-716-0960</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CHOMEDICINE Inc. All rights reserved.</span>
+      <span>Business Registration 876-88-02024</span>
+      <span>Research-stage information — not medical advice</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
