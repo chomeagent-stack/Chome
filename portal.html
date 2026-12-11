@@ -1838,7 +1838,8 @@
     add("Drugs", [
       r.drug_approved_n ? r.drug_approved_n + " marketed" + (r.drug_names ? ": " + esc2(r.drug_names) : "") : "",
       r.drug_clinical_n ? r.drug_clinical_n + " clinical-stage" : "",
-      r.ot_drug_n ? "Open Targets: " + r.ot_drug_n + " known drug" + (r.ot_drug_n > 1 ? "s" : "") + (r.ot_max_phase ? " (max " + esc(String(r.ot_max_phase).replace(/_/g, " ").toLowerCase()) + ")" : "") : ""
+      r.ot_drug_n ? "Open Targets: " + r.ot_drug_n + " known drug" + (r.ot_drug_n > 1 ? "s" : "") + (r.ot_max_phase ? " (max " + esc(String(r.ot_max_phase).replace(/_/g, " ").toLowerCase()) + ")" : "") : "",
+      (r.drug_approved_n || r.drug_clinical_n) ? '<a href="#" data-slc-target="' + esc(r.slc_name) + '" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--teal-tint)">Open in SLC Therapeutics ↗</a>' : ""
     ].filter(Boolean).join("<br>"));
     add("Chemical matter", [
       r.chemical_probes ? "Probes: " + esc2(r.chemical_probes) + (r.probe_high_quality_n ? " (" + r.probe_high_quality_n + " high-quality)" : "") : "",
@@ -1914,6 +1915,25 @@
     a.href = URL.createObjectURL(blob);
     a.download = "chomedicine_slc_master_db.csv";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  $("sldbKv").addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-slc-target]") : null;
+    if (!a) return;
+    e.preventDefault();
+    var t = a.getAttribute("data-slc-target");
+    $("sldbModal").hidden = true;
+    showTab("slc");
+    var tries = 0;
+    var wait = setInterval(function () {
+      tries++;
+      if (slc.loaded && slc.rows.length) {
+        clearInterval(wait);
+        if ($("sfTarget").querySelector('option[value="' + t + '"]')) { slc.target = t; $("sfTarget").value = t; }
+        slc.stage = ""; slc.q = $("sq").value = "";
+        document.querySelectorAll("#slcSummary .gt-chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        slcRender();
+      } else if (tries > 40) clearInterval(wait);
+    }, 150);
   });
   $("sldbModal").addEventListener("click", function (e) {
     if (e.target.getAttribute && e.target.getAttribute("data-close")) $("sldbModal").hidden = true;
