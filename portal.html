@@ -151,6 +151,7 @@
   table.jt.slcdb tbody td { padding: 12px; }
   td.d-gene { font-family: var(--font-mono); font-size: 12.8px; color: var(--ink); white-space: nowrap; }
   td.d-gene small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 400; white-space: normal; }
+  td.d-gene small.d-al { font-family: var(--font-mono); font-size: 10.6px; color: #5A6B7F; letter-spacing: .01em; }
   td.d-sub { font-size: 12.6px; color: var(--body); line-height: 1.45; }
   td.d-loc { font-size: 12px; color: var(--muted); line-height: 1.5; }
   .d-stack { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -159,6 +160,111 @@
   .badge--drug { border-color: #C9D8EA; background: #EEF4FC; color: #1E4C7A; }
   .badge--orphan { border-color: #E4E4E4; background: #F7F7F7; color: #666; }
   table.jt.slcdb tbody tr.row:hover td.d-gene { color: var(--teal-deep); }
+
+  /* ---------- SLC structural dendrogram + split view ---------- */
+  .sdb-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
+  .sdb-layout.split { grid-template-columns: minmax(0, 1fr) minmax(316px, 404px); }
+  .sdb-dock { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 26px; box-shadow: 0 30px 70px -56px rgba(11,31,51,.7); }
+  .sdb-dock[hidden] { display: none; }
+  .sdb-dock .dock-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 17px; line-height: 1; cursor: pointer; }
+  .sdb-dock .dock-close:hover { color: var(--ink); border-color: #B9C6D6; }
+  .sdb-dock .eyebrow { margin-bottom: 8px; padding-right: 34px; }
+  .sdb-dock h2 { font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.25; padding-right: 30px; }
+  .sdb-dock .d-sub { font-size: 12.5px; color: var(--muted); margin: 5px 0 12px; line-height: 1.5; }
+  .sdb-dock .d-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+  .sdb-dock .sv-canvas { height: 248px; }
+  .sdb-dock .gt-kv { grid-template-columns: 92px 1fr; gap: 9px 14px; font-size: 12.6px; }
+  .sdb-dock .gt-kv dt { font-size: 9px; letter-spacing: .08em; }
+  /* small-molecule (PubChem) viewer inside the dock */
+  .mol-block { border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; margin: 0 0 12px; background: #FBFCFD; }
+  .mb-row { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; }
+  .mb-k { font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); flex: 0 0 56px; padding-top: 7px; }
+  .mb-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mol-chip { font: inherit; font-size: 11px; line-height: 1.2; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-align: left; }
+  .mol-chip:hover { border-color: var(--teal); background: var(--teal-tint); }
+  .mol-chip i { font-style: normal; font-family: var(--font-mono); font-size: 8px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-deep); background: #EAF6F3; border-radius: 3px; padding: 2px 4px; }
+  .mol-view { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 14px; background: #fff; }
+  .mol-view[hidden] { display: none; }
+  .mv-head { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+  .mv-head b { font-size: 12px; color: var(--ink); }
+  .mv-head span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-2); }
+  .mv-head button { margin-left: auto; border: 0; background: none; font-size: 17px; line-height: 1; color: var(--muted); cursor: pointer; }
+  .mol-canvas { position: relative; width: 100%; height: 218px; }
+  .mv-meta { font-size: 11px; color: var(--muted); padding: 7px 10px; border-top: 1px solid var(--line); line-height: 1.5; }
+  .sv-btn--lig { border-color: #C9D8EA; background: #EEF4FC; color: #1E4C7A; }
+  .sv-btn--lig:disabled { background: #fff; border-color: var(--line); color: var(--muted-2); }
+  .sv-toolbar--lig { padding: 6px 8px; background: #F7FAFD; }
+  .sv-toolbar--lig[hidden] { display: none; }
+
+  .dock-nb { margin: 0 0 16px; }
+  .dock-nb .nbt { font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 7px; }
+  .dock-nb .nbs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dock-nb button { font-family: var(--font-mono); font-size: 10.5px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--teal-deep); cursor: pointer; }
+  .dock-nb button:hover { border-color: var(--teal); background: var(--teal-tint); }
+  @media (max-width: 1120px) {
+    .sdb-layout.split { grid-template-columns: minmax(0, 1fr); }
+    .sdb-dock { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); max-height: none; border-radius: 0; z-index: 150; box-shadow: -30px 0 70px -50px rgba(11,31,51,.8); }
+  }
+
+  .dtree { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin: 0 0 22px; }
+  .dtree-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 15px 16px 10px; }
+  .dtree-top .eyebrow { margin-bottom: 6px; }
+  .dtree-top h2 { font-size: 1.04rem; letter-spacing: -.015em; }
+  .dtree-sub { font-size: 12px; color: var(--muted); margin-top: 4px; max-width: 66ch; line-height: 1.5; }
+  .dtree-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg-2); }
+  .seg button { font: inherit; font-size: 11.6px; padding: 5px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .seg button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(11,31,51,.14); }
+  .seg button:hover { color: var(--ink); }
+  .dtree-crumb { display: flex; align-items: center; gap: 6px; padding: 0 16px 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .05em; color: var(--muted); }
+  .dtree-crumb button { font: inherit; color: var(--teal-deep); border: 0; background: none; padding: 0; cursor: pointer; border-bottom: 1px solid var(--teal-tint); }
+  .dtree-crumb b { color: var(--ink); font-weight: 500; }
+  .dtree-body { position: relative; overflow-x: auto; overflow-y: hidden; padding: 0 8px; }
+  .dtree-svg { display: block; }
+  .dtree-svg .lnk { fill: none; stroke: #C7D3E1; stroke-width: 1; }
+  .dtree-svg .lnk.sel { stroke: #0E8A80; stroke-width: 1.8; }
+  .dtree-svg .leafstub { stroke: #C7D3E1; stroke-width: 1; }
+  .dtree-svg .tk { transition: opacity .12s; }
+  .dtree-svg.has-sel .tk { opacity: .5; }
+  .dtree-svg.has-sel .tk.sel { opacity: 1; }
+  .dtree-svg text.gl { font-family: var(--font-mono); font-size: 9px; letter-spacing: .02em; fill: var(--muted); cursor: pointer; }
+  .dtree-svg text.gl:hover { fill: var(--ink); }
+  .dtree-svg text.ll { font-family: var(--font-mono); font-size: 9.4px; fill: #44566B; }
+  .dtree-svg text.ll.sel { fill: var(--teal-deep); font-weight: 500; }
+  .dtree-svg .lead { stroke: #D5DEE9; stroke-width: .8; fill: none; }
+  .dtree-svg .selband { fill: rgba(14,138,128,.09); }
+  .dtree-svg .foldbar { rx: 2; }
+  .dtree-tip { position: fixed; z-index: 200; pointer-events: none; background: #0B1F33; color: #fff; border-radius: 6px; padding: 7px 10px; font-size: 11.6px; line-height: 1.45; max-width: 260px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
+  .dtree-tip b { font-family: var(--font-mono); font-weight: 500; }
+  .dtree-tip .muted { color: rgba(255,255,255,.62); }
+  .dtree-tip[hidden] { display: none; }
+  .dtree-note { font-size: 11.4px; color: var(--muted-2); line-height: 1.55; padding: 8px 16px 14px; border-top: 1px solid var(--line); margin-top: 6px; }
+  .dtree-note b { color: var(--muted); font-weight: 500; }
+  .foldband { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 16px 14px; }
+  .foldband button { display: inline-flex; align-items: baseline; gap: 6px; font: inherit; font-size: 11.4px; padding: 5px 10px 5px 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); cursor: pointer; }
+  .foldband button:hover { border-color: var(--teal); background: var(--teal-tint); }
+  .foldband .fb-dot { width: 7px; height: 7px; border-radius: 2px; display: inline-block; margin-right: 1px; }
+  .foldband .fb-n { font-family: var(--font-mono); font-size: 9.6px; color: var(--muted-2); }
+
+  /* ---------- family-grouped view ---------- */
+  .vtoggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg-2); margin-right: 10px; }
+  .vtoggle button { font: inherit; font-size: 11.4px; padding: 4px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+  .vtoggle button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(11,31,51,.14); }
+  .fgroup { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: #fff; }
+  .fg-head { display: grid; grid-template-columns: 4px 58px minmax(0, 1fr) auto 14px; gap: 11px; align-items: center; width: 100%; padding: 11px 14px 11px 0; border: 0; background: #fff; font: inherit; text-align: left; cursor: pointer; }
+  .fg-head:hover { background: #F8FAFC; }
+  .fg-bar { width: 4px; height: 34px; border-radius: 0 3px 3px 0; }
+  .fg-id { font-family: var(--font-mono); font-size: 12.6px; color: var(--ink); }
+  .fg-name { font-size: 12.2px; color: var(--muted); line-height: 1.4; }
+  .fg-meta { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-2); white-space: nowrap; }
+  .fg-meta b { color: var(--body); font-weight: 500; }
+  .fg-chev { font-size: 11px; color: var(--muted-2); }
+  .fg-body[hidden] { display: none; }
+  .fgroup table.jt { border-top: 1px solid var(--line); }
+  @media (max-width: 700px) {
+    .fg-head { grid-template-columns: 4px 52px minmax(0, 1fr) 14px; }
+    .fg-meta { display: none; }
+  }
 
   /* 3D structure viewer inside the drawer */
   .sv-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 18px; background: #fff; }
@@ -486,6 +592,8 @@
       </div>
 
       <div id="paneSldb" role="tabpanel" aria-labelledby="tabSldb" hidden>
+        <div class="sdb-layout" id="sdbLayout">
+        <div class="sdb-main">
         <div class="portal-head">
           <div>
             <p class="eyebrow"><span class="idx">03</span> <span id="dHeadGenes">—</span> human SLC genes · <span id="dHeadFams">—</span> families</p>
@@ -498,6 +606,29 @@
             <div class="kpi"><b id="dKpiDrug">—</b><span>Marketed drug</span></div>
           </div>
         </div>
+
+        <section class="dtree" id="dtree" aria-label="Structural similarity dendrogram">
+          <div class="dtree-top">
+            <div>
+              <p class="eyebrow">Structural similarity</p>
+              <h2>464 SLCs, clustered by structure</h2>
+              <p class="dtree-sub" id="dtreeSub">Every human SLC placed in its structural fold, then ordered by pairwise sequence identity inside that fold. Click a fold to open its clade, a branch tip to open that SLC.</p>
+            </div>
+            <div class="dtree-tools">
+              <div class="seg" role="tablist" aria-label="Dendrogram scale" id="dtreeModes">
+                <button type="button" role="tab" data-m="all" aria-selected="true">All 464</button>
+                <button type="button" role="tab" data-m="folds" aria-selected="false">Fold clades</button>
+              </div>
+            </div>
+          </div>
+          <div class="dtree-crumb" id="dtreeCrumb"></div>
+          <div class="foldband" id="dtreeFoldBand" hidden></div>
+          <div class="dtree-body" id="dtreeBody">
+            <svg class="dtree-svg" id="dtreeSvg" role="img" aria-label="Dendrogram of the 464 human SLCs by structural fold"></svg>
+          </div>
+          <div class="dtree-tip" id="dtreeTip" hidden></div>
+          <p class="dtree-note" id="dtreeNote">Distance between two SLCs is 1 − the fraction of identical residues in a local alignment of their UniProt sequences, clustered within each structural fold (average linkage). Distinct folds share no detectable sequence or domain architecture, so folds are drawn side by side rather than joined above the fold level.</p>
+        </section>
 
         <div class="gt-summary" id="dSummary" role="group" aria-label="Quick filters">
           <button class="gt-chip" type="button" data-f="pdb" aria-pressed="false"><b id="dSumPdb">—</b> Human PDB structure</button>
@@ -530,12 +661,16 @@
         <div class="results-meta">
           <span><span class="mono" id="dShown">—</span> of <span class="mono" id="dTotal">—</span> SLCs</span>
           <span class="meta-actions">
+            <span class="vtoggle" role="tablist" aria-label="Layout">
+              <button type="button" role="tab" id="dViewTable" data-view="table" aria-selected="true">Table</button>
+              <button type="button" role="tab" id="dViewFam" data-view="family" aria-selected="false">By family</button>
+            </span>
             <button type="button" id="dCsvBtn">Export this list (CSV)</button>
             <button type="button" id="dResetBtn">Reset filters</button>
           </span>
         </div>
 
-        <div class="tbl-wrap">
+        <div class="tbl-wrap" id="dTableWrap">
           <table class="jt slcdb" id="dTable">
             <thead>
               <tr>
@@ -551,7 +686,48 @@
           <div class="empty" id="dEmpty" hidden>No SLC matches those filters.</div>
         </div>
 
+        <div id="dGrouped" hidden></div>
+
         <p class="portal-foot-note">Integrated 2026-12-12 from the RESOLUTE knowledgebase, SLC Tables (Bioparadigms), Human Protein Atlas, UniProt, RCSB PDB, AlphaFold DB, ChEMBL and Open Targets, on top of the in-house 464-SLC master set and SLC therapeutics landscape. Structure counts count <b>human</b> experimental entries only — structures of orthologues are excluded, so an SLC can be well studied in another species and still show none here. Where no human structure exists the AlphaFold model is shown. RMSD is the Cα deviation between the best human structure and the AlphaFold model after superposition: a measure of agreement between the two, not of biological flexibility.</p>
+        </div>
+
+        <aside class="sdb-dock" id="sdbDock" hidden aria-label="Selected SLC">
+          <button class="dock-close" type="button" id="dockClose" aria-label="Close the SLC panel">×</button>
+          <p class="eyebrow" id="sldbKind">—</p>
+          <h2 id="sldbTitle">—</h2>
+          <p class="d-sub" id="sldbSub"></p>
+          <div class="d-badges" id="sldbBadges"></div>
+          <div class="mol-block" id="molBlock" hidden>
+            <div class="mb-row" id="mbSubRow" hidden><span class="mb-k">Substrates</span><span class="mb-list" id="mbSubs"></span></div>
+            <div class="mb-row" id="mbDrugRow" hidden><span class="mb-k">Drugs</span><span class="mb-list" id="mbDrugs"></span></div>
+          </div>
+          <div class="mol-view" id="molView" hidden>
+            <div class="mv-head"><b id="molName">—</b><span id="molSrc"></span><button type="button" id="molClose" aria-label="Close the molecule viewer">×</button></div>
+            <div class="mol-canvas" id="molCanvas"></div>
+            <p class="mv-meta" id="molMeta">—</p>
+          </div>
+          <div class="dock-nb" id="dockNb" hidden>
+            <p class="nbt">Nearest by structure</p>
+            <div class="nbs" id="dockNbList"></div>
+          </div>
+          <div class="sv-wrap">
+            <div class="sv-toolbar">
+              <button class="sv-btn" type="button" id="svBtnPdb" aria-pressed="false">Human PDB</button>
+              <button class="sv-btn" type="button" id="svBtnAf" aria-pressed="false">Human AlphaFold</button>
+              <button class="sv-btn" type="button" id="svBtnCmp" aria-pressed="false">Compare</button>
+              <button class="sv-btn sv-btn--ghost" type="button" id="svBtnColor" aria-pressed="true">pLDDT colour</button>
+              <a class="sv-link" id="svLink" target="_blank" rel="noopener" hidden>Open ↗</a>
+            </div>
+            <div class="sv-toolbar sv-toolbar--lig" id="svLigRow" hidden>
+              <button class="sv-btn sv-btn--lig" type="button" id="svBtnLig" aria-pressed="false" disabled>Highlight bound ligand</button>
+            </div>
+            <div class="sv-canvas" id="svCanvas"></div>
+            <div class="sv-meta" id="svMeta">—</div>
+          </div>
+          <dl class="gt-kv" id="sldbKv"></dl>
+          <div class="gt-flag" id="sldbFlag" hidden></div>
+        </aside>
+        </div>
       </div>
 
       <div id="paneGenes" role="tabpanel" aria-labelledby="tabGenes" hidden>
@@ -739,30 +915,6 @@
     <div class="d-badges" id="slcModalBadges"></div>
     <dl class="gt-kv" id="slcModalKv"></dl>
     <div class="gt-flag" id="slcModalFlag" hidden></div>
-  </aside>
-</div>
-
-<div class="gt-modal" id="sldbModal" hidden>
-  <div class="gt-modal-bg" data-close="1"></div>
-  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="sldbTitle">
-    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
-    <p class="eyebrow" id="sldbKind">—</p>
-    <h2 id="sldbTitle">—</h2>
-    <p class="d-sub" id="sldbSub"></p>
-    <div class="d-badges" id="sldbBadges"></div>
-    <div class="sv-wrap">
-      <div class="sv-toolbar">
-        <button class="sv-btn" type="button" id="svBtnPdb" aria-pressed="false">Human PDB</button>
-        <button class="sv-btn" type="button" id="svBtnAf" aria-pressed="false">Human AlphaFold</button>
-        <button class="sv-btn" type="button" id="svBtnCmp" aria-pressed="false">Compare</button>
-        <button class="sv-btn sv-btn--ghost" type="button" id="svBtnColor" aria-pressed="true">pLDDT colour</button>
-        <a class="sv-link" id="svLink" target="_blank" rel="noopener" hidden>Open ↗</a>
-      </div>
-      <div class="sv-canvas" id="svCanvas"></div>
-      <div class="sv-meta" id="svMeta">—</div>
-    </div>
-    <dl class="gt-kv" id="sldbKv"></dl>
-    <div class="gt-flag" id="sldbFlag" hidden></div>
   </aside>
 </div>
 
@@ -1505,7 +1657,7 @@
   // =====================================================
   //  SLC MASTER DATABASE
   // =====================================================
-  var db = { rows: [], loaded: false, loading: false, q: "", fam: "", loc: "", flag: "", sort: "family" };
+  var db = { rows: [], loaded: false, loading: false, q: "", fam: "", loc: "", flag: "", sort: "family", view: "table", col: {} };
   var D_LOC = [
     ["Plasma membrane", ["plasma membrane", "cell membrane", "cell surface"]],
     ["Mitochondria", ["mitochondri"]],
@@ -1598,6 +1750,8 @@
           return x - y || String(a).localeCompare(String(b));
         }).forEach(function (f) { var o = document.createElement("option"); o.value = f; o.textContent = f; el.appendChild(o); });
         dRender();
+        aliasLoad(function () { dRender(); if (TREE.sel) { var cur = db.rows.filter(function (x) { return x.slc_name === TREE.sel; })[0]; if (cur) { $("sldbKv").innerHTML = ""; dOpen(cur); } } });
+        treeLoad();
       });
     })(0);
   }
@@ -1611,10 +1765,106 @@
     if (db.fam && r.family !== db.fam) return false;
     if (db.loc && dLocSet(r).indexOf(db.loc) === -1) return false;
     if (!db.q) return true;
-    var q = db.q.toLowerCase();
-    return [r.slc_name, r.hgnc_symbol, r.gene_name, r.family, r.family_name, r.substrates_slctables, r.substrates_resolute,
-      r.disease_resolute, r.disease_ot, r.disease_hpa, r.drug_names, r.chemical_probes, r.loc_resolute, r.loc_hpa, r.uniprot_id, r.transport_type]
+    var q = db.q.toLowerCase(), qn = aliasNorm(db.q);
+    if (qn.length >= 2 && r._anorm && r._anorm.indexOf(qn) !== -1) return true;
+    return [r.slc_name, r.hgnc_symbol, r.gene_name, r.previous_symbol, r.family, r.family_name, r.substrates_slctables, r.substrates_resolute,
+      r.disease_resolute, r.disease_ot, r.disease_hpa, r.drug_names, r.chemical_probes, r.loc_resolute, r.loc_hpa, r.uniprot_id, r.transport_type,
+      r._altext, (r._alf || []).join(" ")]
       .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
+  }
+
+  // ---------- aliases (HGNC + UniProt + SLC Tables) ----------
+  var ALIAS = { d: null, loading: false };
+
+  function aliasNorm(s) { return String(s || "").toLowerCase().replace(/[\s\-_\/.,()'’]/g, ""); }
+
+  function aliasLoad(cb) {
+    if (ALIAS.d) { aliasApply(); if (cb) cb(); return; }
+    if (ALIAS.loading) { if (cb) setTimeout(cb, 400); return; }
+    ALIAS.loading = true;
+    fetch("slc-alias.json?v=1").then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+      ALIAS.d = a || { a: {}, f: {} };
+      ALIAS.loading = false;
+      aliasApply();
+      if (cb) cb();
+    }).catch(function () { ALIAS.loading = false; if (cb) cb(); });
+  }
+
+  function aliasApply() {
+    if (!ALIAS.d || !db.rows.length) return;
+    db.rows.forEach(function (r) {
+      var a = ALIAS.d.a[r.slc_name] || [], f = ALIAS.d.f[r.slc_name] || [];
+      r._al = a; r._alf = f;
+      r._altext = a.slice(0, 6).join(", ");
+      r._anorm = a.concat(f).map(aliasNorm).join("|") + "|" + aliasNorm(r.slc_name);
+    });
+  }
+
+  function dAliasLine(r) {
+    var a = (r._al || []).filter(function (x) {
+      return x && !/\s/.test(x) && x.length <= 12 && !/[0-9]{4,}/.test(x);
+    }).slice(0, 3);
+    if (a.length) return '<small class="d-al">' + esc(a.join(" · ")) + "</small>";
+    return r.gene_name ? "<small>" + esc(r.gene_name) + "</small>" : "";
+  }
+
+  function dRow(r) {
+    var alias = (r.hgnc_symbol && r.hgnc_symbol !== r.slc_name) ? " · " + esc(r.hgnc_symbol) : "";
+    var subs = dSubstrates(r);
+    var tt = r.transport_type ? String(r.transport_type).replace(/ \(.*\)$/, "") : "";
+    return '<tr class="row" data-g="' + esc(r.slc_name) + '" tabindex="0" role="button">' +
+      '<td class="d-gene">' + esc(r.slc_name) + alias + dAliasLine(r) + "</td>" +
+      '<td class="d-loc">' + esc(r.family || "") + "</td>" +
+      '<td class="d-sub">' + (subs ? esc(subs) : '<span style="color:var(--muted-2)">No curated substrate</span>') +
+        (tt || r.coupling_ion ? '<small style="display:block;margin-top:3px;color:var(--muted);font-size:11px">' + esc([tt, r.coupling_ion].filter(Boolean).join(" · ")) + "</small>" : "") + "</td>" +
+      '<td class="d-loc hide-sm">' + esc(dShortLoc(r)) + "</td>" +
+      "<td>" + dStructBadges(r) + "</td>" +
+      "</tr>";
+  }
+
+  function dFamFold(list) {
+    var c = {};
+    list.forEach(function (r) { if (r.fold) c[r.fold] = (c[r.fold] || 0) + 1; });
+    var best = "";
+    Object.keys(c).forEach(function (k) { if (!best || c[k] > c[best]) best = k; });
+    return best;
+  }
+
+  function dFamRender(out) {
+    var box = $("dGrouped");
+    if (!out.length) { box.innerHTML = '<p class="empty" style="padding:24px">No SLC matches those filters.</p>'; return; }
+    var all = {}, fams = [];
+    db.rows.forEach(function (r) {
+      if (!all[r.family]) { all[r.family] = []; fams.push(r.family); }
+      all[r.family].push(r);
+    });
+    fams.sort(function (a, b) { return dFamNum({ family: a }) - dFamNum({ family: b }) || String(a).localeCompare(String(b)); });
+    var hits = {};
+    out.forEach(function (r) { (hits[r.family] = hits[r.family] || []).push(r); });
+    var html = [];
+    fams.forEach(function (f) {
+      var ms = hits[f];
+      if (!ms || !ms.length) return;
+      var full = all[f], fold = dFamFold(full);
+      var pdb = full.filter(function (r) { return r.pdb_count; }).length;
+      var drug = full.filter(function (r) { return r.drug_approved_n; }).length;
+      var open = !db.col[f];
+      ms.sort(function (a, b) { return String(a.slc_name).localeCompare(String(b.slc_name), undefined, { numeric: true }); });
+      html.push('<section class="fgroup">' +
+        '<button type="button" class="fg-head" data-fam="' + esc(f) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+          '<span class="fg-bar" style="background:' + foldColor(fold || f) + '"></span>' +
+          '<span class="fg-id">' + esc(f) + '</span>' +
+          '<span class="fg-name">' + esc(full[0].family_name || "") + '</span>' +
+          '<span class="fg-meta"><b>' + full.length + '</b> SLCs' +
+            (ms.length !== full.length ? ' · <b>' + ms.length + ' shown</b>' : '') +
+            (fold ? ' · <b>' + esc(fold) + '</b> fold' : '') +
+            ' · <b>' + pdb + '</b> PDB · <b>' + drug + '</b> drug' + '</span>' +
+          '<span class="fg-chev">' + (open ? "▾" : "▸") + '</span>' +
+        '</button>' +
+        '<div class="fg-body"' + (open ? "" : " hidden") + '><table class="jt slcdb"><tbody>' + ms.map(dRow).join("") + '</tbody></table></div>' +
+        '</section>');
+    });
+    box.innerHTML = html.join("");
   }
 
   function dRender() {
@@ -1628,24 +1878,54 @@
       }
     });
     $("dShown").textContent = String(out.length);
-    $("dEmpty").hidden = out.length > 0;
-    $("dBody").innerHTML = out.map(function (r) {
-      var alias = (r.hgnc_symbol && r.hgnc_symbol !== r.slc_name) ? " · " + esc(r.hgnc_symbol) : "";
-      var subs = dSubstrates(r);
-      var tt = r.transport_type ? String(r.transport_type).replace(/ \(.*\)$/, "") : "";
-      return '<tr class="row" data-g="' + esc(r.slc_name) + '" tabindex="0" role="button">' +
-        '<td class="d-gene">' + esc(r.slc_name) + alias + (r.gene_name ? "<small>" + esc(r.gene_name) + "</small>" : "") + "</td>" +
-        '<td class="d-loc">' + esc(r.family || "") + "</td>" +
-        '<td class="d-sub">' + (subs ? esc(subs) : '<span style="color:var(--muted-2)">No curated substrate</span>') +
-          (tt || r.coupling_ion ? '<small style="display:block;margin-top:3px;color:var(--muted);font-size:11px">' + esc([tt, r.coupling_ion].filter(Boolean).join(" · ")) + "</small>" : "") + "</td>" +
-        '<td class="d-loc hide-sm">' + esc(dShortLoc(r)) + "</td>" +
-        "<td>" + dStructBadges(r) + "</td>" +
-        "</tr>";
-    }).join("");
+    if (db.view === "family") {
+      $("dTableWrap").hidden = true;
+      $("dGrouped").hidden = false;
+      dFamRender(out);
+    } else {
+      $("dGrouped").hidden = true;
+      $("dTableWrap").hidden = false;
+      $("dEmpty").hidden = out.length > 0;
+      $("dBody").innerHTML = out.map(dRow).join("");
+    }
   }
 
   // ---------- 3D structure viewer ----------
-  var SV = { viewer: null, row: null, mode: "", token: 0, plddt: true, cache: {} };
+  var SV = { viewer: null, row: null, mode: "", token: 0, plddt: true, cache: {}, ligs: [], lig: null, ligOn: false };
+  var ION_RES = /^(HOH|WAT|DOD|NA|CL|K|MG|CA|ZN|MN|FE|FE2|CU|CO|NI|CD|HG|SO4|PO4|ACT|GOL|EDO|PEG|PG4|DMS|MPD|TRS|FMT|NH4|NO3|CO3|BME|CIT|TLA|MES|EPE|IMD|1PE|2PE|P6G|SDS|LDA|MOH|H4B|PLP|UNX|UNL|CL-|BR|IOD)$/;
+
+  // non-water, non-ion heteroatoms in a PDB / mmCIF file, biggest residue first
+  function svLigands(txt, cif) {
+    var map = {}, order = [];
+    txt.split("\n").forEach(function (ln) {
+      if (ln.indexOf("HETATM") !== 0) return;
+      var resn = "";
+      if (cif) {
+        var p = ln.replace(/^HETATM\s+/, "").split(/\s+/);
+        resn = p[4] || "";
+      } else {
+        resn = ln.substr(17, 3);
+      }
+      resn = String(resn).replace(/["']/g, "").trim();
+      if (!resn || resn.length > 3) return;
+      if (ION_RES.test(resn.toUpperCase())) return;
+      if (!map[resn]) { map[resn] = { resn: resn, n: 0 }; order.push(resn); }
+      map[resn].n++;
+    });
+    return order.map(function (k) { return map[k]; })
+      .filter(function (x) { return x.n >= 6; })
+      .sort(function (a, b) { return b.n - a.n; });
+  }
+
+  function svLigBtn() {
+    var row = $("svLigRow"), b = $("svBtnLig");
+    if (!row || !b) return;
+    var ok = !!(SV.lig && SV.mode === "pdb");
+    row.hidden = !SV.lig;
+    b.disabled = !ok;
+    b.setAttribute("aria-pressed", SV.ligOn && ok ? "true" : "false");
+    b.textContent = SV.lig ? "Highlight bound " + SV.lig.resn + (SV.ligOn ? " · on" : "") : "Highlight bound ligand";
+  }
 
   function svSet(html) { var e = $("svMeta"); if (e) e.innerHTML = html; }
 
@@ -1726,12 +2006,24 @@
         if (tok !== SV.token) return;
         v = svViewer(); if (!v) return; v.clear();
         v.addModel(txt, svFmt(r));
-        v.setStyle({ model: 0 }, { cartoon: { color: "#0f9d9d" } });
-        v.setStyle({ model: 0, hetflag: true }, { stick: { radius: 0.14, colorscheme: "grayCarbon" } });
-        v.zoomTo(); v.zoom(1.22); v.resize(); v.render();
+        SV.ligs = svLigands(txt, r.pdb_file === "cif");
+        SV.lig = SV.ligs[0] || null;
+        svLigBtn();
+        if (SV.ligOn && SV.lig) {
+          v.setStyle({ model: 0 }, { cartoon: { color: "#C6D1DD", opacity: 0.32 } });
+          v.setStyle({ model: 0, hetflag: true }, { stick: { radius: 0.09, colorscheme: "grayCarbon", opacity: 0.45 } });
+          v.setStyle({ resn: SV.lig.resn }, { stick: { radius: 0.22, colorscheme: "greenCarbon" }, sphere: { scale: 0.26, colorscheme: "greenCarbon" } });
+          v.zoomTo({ resn: SV.lig.resn }); v.zoom(0.72);
+        } else {
+          v.setStyle({ model: 0 }, { cartoon: { color: "#0f9d9d" } });
+          v.setStyle({ model: 0, hetflag: true }, { stick: { radius: 0.14, colorscheme: "grayCarbon" } });
+          v.zoomTo(); v.zoom(1.22);
+        }
+        v.resize(); v.render();
         svSet("<b>" + esc(r.pdb_best_id) + "</b> · " + esc(r.pdb_best_method || "experimental") +
           (r.pdb_best_resolution ? " · " + r.pdb_best_resolution + " Å" : "") +
           " · " + r.pdb_count + " human structure" + (r.pdb_count > 1 ? "s" : "") + " on record" +
+          (SV.ligOn && SV.lig ? "<br>Bound ligand <b>" + esc(SV.lig.resn) + "</b> in bright sticks, protein drawn faint behind it" : "") +
           (r.pdb_best_title ? "<br>" + esc(r.pdb_best_title) : ""));
       }).catch(function (e) { if (tok === SV.token) svSet("Could not load " + esc(r.pdb_best_id) + " (" + esc(e.message) + "). The AlphaFold model may still load."); });
     } else if (SV.mode === "af" && afUrl) {
@@ -1776,6 +2068,7 @@
     $("svBtnPdb").setAttribute("aria-pressed", mode === "pdb" ? "true" : "false");
     $("svBtnAf").setAttribute("aria-pressed", mode === "af" ? "true" : "false");
     $("svBtnCmp").setAttribute("aria-pressed", mode === "cmp" ? "true" : "false");
+    svLigBtn();
     var link = $("svLink");
     if (mode === "pdb" && r.pdb_best_id) { link.href = "https://www.rcsb.org/structure/" + r.pdb_best_id; link.textContent = "RCSB ↗"; link.hidden = false; }
     else if (mode === "af" && r.af_url) { link.href = "https://alphafold.ebi.ac.uk/entry/" + r.af_id; link.textContent = "AlphaFold ↗"; link.hidden = false; }
@@ -1798,6 +2091,378 @@
     });
   }
 
+  // ---------- structural dendrogram ----------
+  var TREE = { d: null, loading: false, mode: "all", scope: null, sel: null, selNode: -1, lay: null };
+  var FOLD_C = {
+    MFS: "#2F6FBA", LeuT: "#0E8A80", MitC: "#C07A1B", DMT: "#7A5BB5", UraA: "#2E9E4F",
+    NhaA: "#C2413B", ZIP: "#3E7C8C", YiiP: "#9A6B3F", NCX: "#6B7F2B", Glt: "#B5476B",
+    AmtB: "#4A6FA5", IT: "#8C5AA8", MtN3: "#2F8F9D", MATE: "#B36B2E", NPC1: "#A0503F",
+    CNT1: "#5B7FA6", CNT2: "#6E8FBF", SLC41: "#6C8E8A", SLC44: "#8E7A3F", SLC51: "#7C6BA8",
+    SLC56: "#4F8A6A", SLC3: "#8C8F9E", SLC27: "#9C7B5E", SLC31: "#B08A5A"
+  };
+  var FOLD_C2 = ["#8A94A6", "#A08A6B", "#6B8A9A", "#9A7B8A", "#7A8A5B", "#8A7CA0"];
+
+  function foldColor(f) {
+    if (FOLD_C[f]) return FOLD_C[f];
+    var h = 0;
+    for (var i = 0; i < String(f).length; i++) h = (h * 31 + String(f).charCodeAt(i)) % 997;
+    return FOLD_C2[h % FOLD_C2.length];
+  }
+
+  function treeLoad() {
+    if (TREE.d || TREE.loading) return;
+    TREE.loading = true;
+    fetch("slc-tree.json?v=1", { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (d) {
+      TREE.d = d; TREE.loading = false;
+      treeChips();
+      treeCrumb();
+      treeRender();
+    }).catch(function () {
+      TREE.loading = false;
+      $("dtreeBody").innerHTML = '<p style="padding:22px 10px;color:var(--muted);font-size:12.5px;line-height:1.6">The structural tree could not be loaded. The table, the family view and the structure viewer work as usual.</p>';
+      $("dtreeNote").hidden = true;
+    });
+  }
+
+  // node indices of the leaves under a node, in tree order
+  function treeLeaves(ri) {
+    var nodes = TREE.d.nodes, out = [], st = [ri];
+    while (st.length) {
+      var i = st.pop(), nd = nodes[i];
+      if (nd.s) out.push(i);
+      else for (var k = nd.c.length - 1; k >= 0; k--) st.push(nd.c[k]);
+    }
+    return out;
+  }
+
+  function treeChips() {
+    var d = TREE.d, box = $("dtreeFoldBand");
+    box.innerHTML = d.foldOrder.map(function (f) {
+      var F = d.folds[f];
+      var tip = f + " fold · " + F.n + " SLCs · " + F.pdb + " with a human PDB · " + F.drug + " with a marketed drug";
+      return '<button type="button" data-fold="' + esc(f) + '" title="' + esc(tip) + '">' +
+        '<span class="fb-dot" style="background:' + foldColor(f) + '"></span>' + esc(f) +
+        ' <span class="fb-n">' + F.n + "</span></button>";
+    }).join("");
+  }
+
+  function treeCrumb() {
+    var d = TREE.d, c = $("dtreeCrumb");
+    if (!d) return;
+    var hit = TREE.hitN ? ' <span class="dtree-hitcount">· ' + TREE.hitN + " matching the filters</span>" : "";
+    if (TREE.mode === "folds") {
+      c.innerHTML = "<span>" + d.foldOrder.length + " fold clades · " + d.order.length + " SLCs — pick a fold to open its tree</span>" + hit;
+    } else if (!TREE.scope) {
+      c.innerHTML = "<span>All folds · " + d.order.length + " SLCs — click a fold name to open its clade, a branch tip to open that SLC</span>" + hit;
+    } else {
+      c.innerHTML = '<button type="button" id="dtreeBack">All folds</button><span>›</span><b>' + esc(TREE.scope) + " · " + d.folds[TREE.scope].n + " SLCs</b>" + hit;
+    }
+  }
+
+  function treeZoom(fold) {
+    TREE.scope = fold || null;
+    if (fold) {
+      TREE.mode = "all";
+      document.querySelectorAll("#dtreeModes button").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-m") === "all" ? "true" : "false"); });
+      $("dtreeFoldBand").hidden = true;
+      $("dtreeBody").hidden = false;
+    }
+    treeCrumb();
+    treeRender();
+  }
+
+  function treeMode(m) {
+    TREE.mode = m;
+    document.querySelectorAll("#dtreeModes button").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-m") === m ? "true" : "false");
+    });
+    $("dtreeFoldBand").hidden = m !== "folds";
+    $("dtreeBody").hidden = m === "folds";
+    if (m === "folds") { TREE.scope = null; treeCrumb(); }
+    else treeRender();
+  }
+
+  function treePick(name) {
+    if (!name || !db.rows.length) return;
+    var row = db.rows.filter(function (x) { return x.slc_name === name; })[0];
+    if (row) dOpen(row);
+  }
+
+  function treeNeighbors(name, k) {
+    var d = TREE.d;
+    if (!d) return [];
+    var nodes = d.nodes, li = -1;
+    for (var i = 0; i < nodes.length; i++) if (nodes[i].s === name) { li = i; break; }
+    if (li < 0) return [];
+    var out = [], cur = li, guard = 0;
+    while (cur != null && out.length < k && guard++ < 80) {
+      var p = nodes[cur].p;
+      if (p == null) break;
+      for (var j = 0; j < nodes[p].c.length; j++) {
+        var sib = nodes[p].c[j];
+        if (sib === cur) continue;
+        var lv = treeLeaves(sib);
+        for (var q = 0; q < lv.length && out.length < k; q++) {
+          var nm = nodes[lv[q]].s;
+          if (nm && nm !== name && out.indexOf(nm) === -1) out.push(nm);
+        }
+      }
+      cur = p;
+    }
+    return out;
+  }
+
+  function tipHide() { var t = $("dtreeTip"); if (t) t.hidden = true; }
+  function tipShow(ev, html) {
+    var t = $("dtreeTip"); if (!t) return;
+    t.innerHTML = html; t.hidden = false;
+    var w = t.offsetWidth, h = t.offsetHeight;
+    var x = ev.clientX + 12, y = ev.clientY - h - 10;
+    if (x + w > window.innerWidth - 8) x = ev.clientX - w - 12;
+    if (y < 8) y = ev.clientY + 16;
+    t.style.left = x + "px"; t.style.top = y + "px";
+  }
+
+  function treeRender() {
+    var d = TREE.d;
+    var svg = $("dtreeSvg"), body = $("dtreeBody");
+    if (!d || !svg || !body || $("paneSldb").hidden) return;
+    var nodes = d.nodes;
+    var ri = TREE.scope ? d.clades[TREE.scope] : d.root;
+    var leaves = treeLeaves(ri);
+    var zoomed = !!TREE.scope;
+    var Wc = Math.max(body.clientWidth || 900, 280);
+    var slot = (Wc - 22) / leaves.length;
+    if (slot < (zoomed ? 5.4 : 1.9)) slot = zoomed ? 5.4 : 1.9;
+    var W = Math.round(leaves.length * slot + 22);
+    var plotL = 11, barY = 58, treeTop = barY + 8, treeH = zoomed ? 246 : 224;
+    var treeBot = treeTop + treeH, labBand = zoomed ? 68 : 0, H = treeBot + labBand + 8;
+
+    var hd = 0.02;
+    (function scan(i) {
+      var nd = nodes[i];
+      if (i !== ri && (nd.h || 0) > hd) hd = nd.h;
+      if (!nd.s) for (var k = 0; k < nd.c.length; k++) scan(nd.c[k]);
+    })(ri);
+
+    var xs = new Array(nodes.length), ys = new Array(nodes.length);
+    var first = {}, last = {}, slotOf = {};
+    leaves.forEach(function (n, i) { xs[n] = plotL + slot * (i + 0.5); ys[n] = treeBot; slotOf[n] = i; first[n] = last[n] = i; });
+    function walk(i) {
+      var nd = nodes[i];
+      if (nd.s) return;
+      var a = null, b = null;
+      for (var k = 0; k < nd.c.length; k++) {
+        walk(nd.c[k]);
+        if (a === null) a = first[nd.c[k]];
+        b = last[nd.c[k]];
+      }
+      first[i] = a; last[i] = b;
+      xs[i] = plotL + slot * ((a + b) / 2 + 0.5);
+      ys[i] = (i === ri) ? treeTop : treeTop + (1 - Math.min(1, (nd.h || 0) / hd)) * treeH;
+    }
+    walk(ri);
+
+    // selection path
+    var selPath = {}, si = -1;
+    if (TREE.sel) for (var q = 0; q < nodes.length; q++) if (nodes[q].s === TREE.sel) { si = q; break; }
+    TREE.selNode = si;
+    if (si >= 0) {
+      var cur = si;
+      while (cur != null) { selPath[cur] = 1; cur = nodes[cur].p; }
+    }
+
+    // leaves that match the current filters / search
+    var hits = null, hitN = 0;
+    if ((db.q || db.flag || db.fam || db.loc) && db.rows.length) {
+      hits = {};
+      db.rows.forEach(function (r) { if (dMatch(r)) { hits[r.slc_name] = 1; hitN++; } });
+    }
+    if (hitN !== TREE.hitN) { TREE.hitN = hitN; treeCrumb(); }
+
+    var o = [], i, k;
+    // colour bar per fold (all mode) or per family run (zoomed)
+    var groups = [];
+    if (!zoomed) {
+      d.foldOrder.forEach(function (f) {
+        var ni = d.clades[f];
+        groups.push({ key: f, a: first[ni], b: last[ni], text: f + " · " + d.folds[f].n, color: foldColor(f), fold: f });
+      });
+    } else {
+      var runs = [];
+      leaves.forEach(function (n, idx) {
+        var m = d.meta[nodes[n].s], fm = m && m.fm ? m.fm : "—";
+        var lr = runs[runs.length - 1];
+        if (lr && lr.key === fm) lr.b = idx; else runs.push({ key: fm, a: idx, b: idx });
+      });
+      runs.forEach(function (r) { groups.push({ key: r.key, a: r.a, b: r.b, text: r.key + " · " + (r.b - r.a + 1), color: foldColor(TREE.scope), fam: r.key }); });
+    }
+    groups.forEach(function (g) {
+      var x0 = plotL + slot * g.a, x1 = plotL + slot * (g.b + 1);
+      o.push('<rect class="foldbar" x="' + x0 + '" y="' + barY + '" width="' + Math.max(1, x1 - x0 - 0.6) + '" height="5" fill="' + g.color + '" opacity="' + (zoomed ? ".85" : ".9") + '"/>');
+      g.x = (x0 + x1) / 2;
+    });
+
+    // group labels, nudged apart with leader lines
+    groups.sort(function (a, b) { return a.x - b.x; });
+    var minGap = 10.6, lastx = -1e9;
+    groups.forEach(function (g) { g.lx = Math.max(g.x, lastx + minGap); lastx = g.lx; });
+    for (i = groups.length - 1; i >= 0; i--) groups[i].lx = Math.min(groups[i].lx, W - 12 - (groups.length - 1 - i) * minGap);
+    groups.forEach(function (g) {
+      if (Math.abs(g.lx - g.x) > 1.4) o.push('<path class="lead" d="M' + g.x + ',' + (barY - 1) + 'L' + g.lx + ',' + (barY - 6) + '"/>');
+      o.push('<text class="gl" x="' + g.lx + '" y="' + (barY - 7) + '" text-anchor="start" transform="rotate(-90 ' + g.lx + ' ' + (barY - 7) + ')"' +
+        (g.fam ? ' data-fam="' + esc(g.fam) + '"' : ' data-fold="' + esc(g.fold) + '"') + '>' + esc(g.text) + '</text>');
+    });
+
+    // branches
+    if (si >= 0) {
+      var sx = xs[si];
+      o.push('<rect class="selband" x="' + (sx - Math.max(1.6, slot / 2)) + '" y="' + (treeTop - 3) + '" width="' + Math.max(2.4, slot) + '" height="' + (treeH + 4) + '"/>');
+    }
+    o.push('<g class="' + (si >= 0 ? "has-sel" : "") + '">');
+    function draw(i) {
+      var nd = nodes[i];
+      if (nd.s) {
+        o.push('<path class="tk leafstub" d="M' + xs[i] + ',' + treeBot + 'V' + (treeBot - 4) + '"/>');
+        return;
+      }
+      var c = nd.c, y0 = ys[c[0]], y1 = ys[c[c.length - 1]];
+      o.push('<path class="tk lnk' + (selPath[i] ? " sel" : "") + '" d="M' + xs[i] + ',' + y0 + 'V' + y1 + '"/>');
+      for (var j = 0; j < c.length; j++) {
+        o.push('<path class="tk lnk' + (selPath[c[j]] ? " sel" : "") + '" d="M' + xs[i] + ',' + ys[c[j]] + 'H' + xs[c[j]] + '"/>');
+        draw(c[j]);
+      }
+    }
+    draw(ri);
+    o.push('</g>');
+
+    // leaf colour ticks over the leaf line
+    leaves.forEach(function (n) {
+      var isHit = hits && hits[nodes[n].s] && TREE.sel !== nodes[n].s;
+      o.push('<rect x="' + (xs[n] - Math.max(0.7, slot / 2)) + '" y="' + (isHit ? treeBot - 6.5 : treeBot - 1.4) + '" width="' + Math.max(1.3, slot - 0.3) + '" height="' + (isHit ? 7.5 : 3.2) + '" fill="' + (isHit ? "#0B1F33" : foldColor((d.meta[nodes[n].s] || {}).f || TREE.scope || "")) + '"/>');
+    });
+
+    // leaf names when there is room
+    if (zoomed && slot >= 6) {
+      var fs = slot >= 9.5 ? 9.4 : 8.4;
+      leaves.forEach(function (n) {
+        var nm = nodes[n].s;
+        o.push('<text class="ll' + (nm === TREE.sel ? " sel" : "") + '" x="' + xs[n] + '" y="' + (treeBot + 8) + '" font-size="' + fs + '" text-anchor="start" transform="rotate(-90 ' + xs[n] + ' ' + (treeBot + 8) + ')">' + esc(nm) + '</text>');
+      });
+    }
+
+    o.push('</svg>');
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.style.width = W + "px";
+    svg.style.height = H + "px";
+    svg.innerHTML = o.join("").replace("</svg>", "");
+    TREE.lay = { leaves: leaves, slot: slot, plotL: plotL, treeBot: treeBot, barY: barY, xs: xs };
+  }
+
+  function dNeighbors(name) {
+    var box = $("dockNb"), list = $("dockNbList");
+    var nb = treeNeighbors(name, 6);
+    if (!nb.length) { box.hidden = true; return; }
+    box.hidden = false;
+    list.innerHTML = nb.map(function (x) {
+      var m = TREE.d && TREE.d.meta[x];
+      return '<button type="button" data-pick="' + esc(x) + '" title="' + esc((m ? m.fm + " · " : "") + (m && m.p ? m.p + " human PDB" : "AlphaFold only")) + '">' + esc(x) + '</button>';
+    }).join("");
+  }
+
+  // ---------- small-molecule 3D viewer (PubChem REST) ----------
+  var MOL = { viewer: null, token: 0, cache: {}, name: "" };
+  var MOL_ION = /^(hydron|water|proton|sodium|potassium|calcium|chloride|magnesium|zinc|ammonium|bicarbonate|sulfate|phosphate|iron|cobalt|nickel|copper|manganese|iodide|fluoride|cadmium|lead|mercury|selenium|silver|strontium|rubidium|cesium|lithium|hydroxide|nitrate|carbonate|oxygen|carbon dioxide)$/i;
+
+  function molFetch(name) {
+    if (MOL.cache[name]) return Promise.resolve(MOL.cache[name]);
+    var tries = [name];
+    var clean = name.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
+    if (clean && clean !== name) tries.push(clean);
+    if (name.indexOf(",") > 0) tries.push(name.split(",")[0].trim());
+    function one(nm, kind) {
+      var u = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/" + encodeURIComponent(nm) + "/SDF?record_type=" + kind;
+      return fetch(u).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      }).then(function (t) {
+        if (!t || (t.indexOf("V2000") === -1 && t.indexOf("V3000") === -1)) throw new Error("no structure");
+        var cid = (t.match(/PUBCHEM_COMPOUND_CID\]?[\s\S]{0,40}?(\d{1,9})/) || [])[1] || "";
+        return { sdf: t, kind: kind, cid: cid, q: nm };
+      });
+    }
+    function attempt(i) {
+      if (i >= tries.length) return Promise.reject(new Error("not found in PubChem"));
+      return one(tries[i], "3d").catch(function () { return one(tries[i], "2d"); })
+        .catch(function () { return attempt(i + 1); });
+    }
+    return attempt(0).then(function (res) { MOL.cache[name] = res; return res; });
+  }
+
+  function openMol(name) {
+    if (!name) return;
+    MOL.name = name;
+    $("molView").hidden = false;
+    $("molName").textContent = name;
+    $("molSrc").textContent = "PubChem";
+    $("molMeta").textContent = "Loading the 3D conformer from PubChem…";
+    var tok = ++MOL.token;
+    svScript(function () {
+      molFetch(name).then(function (res) {
+        if (tok !== MOL.token) return;
+        if (!MOL.viewer) MOL.viewer = window.$3Dmol.createViewer($("molCanvas"), { backgroundColor: "white" });
+        var v = MOL.viewer;
+        v.clear();
+        v.addModel(res.sdf, "sdf");
+        v.setStyle({}, { stick: { radius: 0.15, colorscheme: "Jmol" }, sphere: { scale: 0.25, colorscheme: "Jmol" } });
+        v.zoomTo(); v.zoom(1.05);
+        v.resize(); v.render();
+        $("molMeta").innerHTML = (res.kind === "3d"
+          ? "PubChem 3D conformer"
+          : "PubChem 2D structure (no 3D conformer is published for this compound)") +
+          (res.cid ? " · CID " + esc(res.cid) : "") +
+          '<br><a href="https://pubchem.ncbi.nlm.nih.gov/compound/' + encodeURIComponent(res.cid || name) + '" target="_blank" rel="noopener">Open on PubChem ↗</a>' +
+          " · drag to rotate, scroll to zoom";
+      }).catch(function (e) {
+        if (tok !== MOL.token) return;
+        $("molMeta").innerHTML = "PubChem has no structure for <b>" + esc(name) + "</b> under that name (" + esc(e.message) + ").";
+      });
+    });
+  }
+
+  function dMolChips(r) {
+    function clean(str, max) {
+      var out = [];
+      String(str || "").split(/;|,\s*/).forEach(function (x) {
+        x = x.trim().replace(/\[\w+:\d+\]/g, "").replace(/\s*\(\d?[+-]\)\s*/g, " ").replace(/\s+/g, " ").trim();
+        if (!x || x.length < 3) return;
+        if (MOL_ION.test(x)) return;
+        if (/^[A-Z][a-z]?$/.test(x)) return;
+        if (out.indexOf(x) === -1) out.push(x);
+      });
+      return out.slice(0, max);
+    }
+    var subs = clean(r.substrates_resolute, 5);
+    var drugs = clean(r.drug_names, 6);
+    function chips(list) {
+      return list.map(function (n) {
+        return '<button type="button" class="mol-chip" data-mol="' + esc(n) + '" title="Show the 3D structure of ' + esc(n) + ' (PubChem)">' + esc(n) + " <i>3D</i></button>";
+      }).join("");
+    }
+    $("mbSubs").innerHTML = chips(subs);
+    $("mbDrugs").innerHTML = chips(drugs);
+    $("mbSubRow").hidden = !subs.length;
+    $("mbDrugRow").hidden = !drugs.length;
+    $("molBlock").hidden = !(subs.length || drugs.length);
+    $("molView").hidden = true;
+    MOL.token++;
+  }
+
   // ---------- drawer ----------
   function dOpen(r) {
     if (!r) return;
@@ -1811,12 +2476,20 @@
       (r.drug_clinical_n ? '<span class="badge badge--drug">' + r.drug_clinical_n + " clinical</span>" : "") +
       (r.chemical_probes ? '<span class="badge">Chemical probe</span>' : "");
 
+    dMolChips(r);
+    SV.ligs = []; SV.lig = null; SV.ligOn = false;
+    svLigBtn();
+
     var kv = [];
     function add(k, v) { if (v != null && String(v).trim() !== "" && String(v) !== "—") kv.push("<dt>" + k + "</dt><dd>" + v + "</dd>"); }
     function link(u, t) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + " ↗</a>" : ""; }
     function esc2(v) { return esc(String(v || "")); }
 
     add("Gene", esc2(r.hgnc_symbol) + (r.previous_symbol ? " <span style=\"color:var(--muted)\">(was " + esc(r.previous_symbol) + ")</span>" : ""));
+    add("Also known as", [
+      (r._al || []).length ? esc((r._al || []).slice(0, 10).join(" · ")) : "",
+      (r._alf || []).length ? '<span style="color:var(--muted);font-size:11.5px">' + esc((r._alf || []).slice(0, 3).join(" · ")) + "</span>" : ""
+    ].filter(Boolean).join("<br>"));
     add("Locus", [r.chromosome ? "chr" + r.chromosome : "", r.band].filter(Boolean).join(" · "));
     add("Identifiers", [link(r.link_uniprot, r.uniprot_id), r.ensembl_gene, r.entrez ? "Entrez " + esc(r.entrez) : "", r.omim ? "OMIM " + esc(r.omim) : "", esc(r.hgnc_id)].filter(Boolean).join(" · "));
     add("Substrates", esc2(r.substrates_resolute) || "—");
@@ -1862,9 +2535,23 @@
       flag.textContent = "No human experimental structure is on record for this SLC — the viewer opens the human AlphaFold model directly.";
     } else { flag.hidden = true; }
 
-    $("sldbModal").hidden = false;
-    $("sldbModal").querySelector(".d-close").focus();
+    $("sdbLayout").classList.add("split");
+    var dock = $("sdbDock");
+    dock.hidden = false;
+    dock.scrollTop = 0;
+    TREE.sel = r.slc_name;
+    if (TREE.d && TREE.d.meta[r.slc_name] && TREE.scope && TREE.d.meta[r.slc_name].f !== TREE.scope) { TREE.scope = null; treeCrumb(); }
+    if (TREE.mode !== "all") treeMode("all");
+    dNeighbors(r.slc_name);
+    treeRender();
     svSetup(r);
+  }
+
+  function dockClose() {
+    $("sdbDock").hidden = true;
+    $("sdbLayout").classList.remove("split");
+    TREE.sel = null;
+    treeRender();
   }
 
   $("dBody").addEventListener("click", function (e) {
@@ -1907,6 +2594,16 @@
     this.setAttribute("aria-pressed", SV.plddt ? "true" : "false");
     if (SV.mode === "af") svGo("af");
   });
+  $("svBtnLig").addEventListener("click", function () {
+    SV.ligOn = !SV.ligOn;
+    svLigBtn();
+    if (SV.mode === "pdb") svGo("pdb");
+  });
+  $("molBlock").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mol]");
+    if (b) openMol(b.getAttribute("data-mol"));
+  });
+  $("molClose").addEventListener("click", function () { $("molView").hidden = true; MOL.token++; });
   $("dCsvBtn").addEventListener("click", function () {
     var out = db.rows.filter(dMatch);
     var cols = ["slc_name", "hgnc_symbol", "gene_name", "family", "family_name", "substrates_resolute", "substrates_slctables", "transport_type", "coupling_ion", "orphan_status", "loc_resolute", "loc_hpa", "loc_uniprot", "uniprot_id", "ensembl_gene", "disease_resolute", "disease_ot", "pdb_count", "pdb_best_id", "pdb_best_resolution", "pdb_best_method", "rmsd_ca", "align_coverage", "af_id", "drug_approved_n", "drug_clinical_n", "drug_names", "chemical_probes", "cm_program"];
@@ -1925,7 +2622,7 @@
     if (!a) return;
     e.preventDefault();
     var t = a.getAttribute("data-slc-target");
-    $("sldbModal").hidden = true;
+    dockClose();
     showTab("slc");
     var tries = 0;
     var wait = setInterval(function () {
@@ -1939,13 +2636,114 @@
       } else if (tries > 40) clearInterval(wait);
     }, 150);
   });
-  $("sldbModal").addEventListener("click", function (e) {
-    if (e.target.getAttribute && e.target.getAttribute("data-close")) $("sldbModal").hidden = true;
+  // ---------- dock + dendrogram + family view events ----------
+  $("dockClose").addEventListener("click", dockClose);
+  $("dockNbList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pick]");
+    if (b) treePick(b.getAttribute("data-pick"));
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !$("sldbModal").hidden) $("sldbModal").hidden = true;
+    if (e.key === "Escape" && $("sdbDock") && !$("sdbDock").hidden) dockClose();
   });
-  window.addEventListener("resize", function () { if (SV.viewer) SV.viewer.resize(); });
+
+  document.querySelectorAll("#dtreeModes button").forEach(function (b) {
+    b.addEventListener("click", function () { treeMode(b.getAttribute("data-m")); });
+  });
+  $("dtreeFoldBand").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-fold]");
+    if (b) treeZoom(b.getAttribute("data-fold"));
+  });
+  $("dtreeCrumb").addEventListener("click", function (e) {
+    if (e.target && e.target.id === "dtreeBack") treeZoom(null);
+  });
+
+  (function () {
+    var svg = $("dtreeSvg");
+    if (!svg) return;
+    function pickAt(ev) {
+      var L = TREE.lay;
+      if (!L) return null;
+      var r = svg.getBoundingClientRect();
+      var x = ev.clientX - r.left, y = ev.clientY - r.top;
+      var i = Math.floor((x - L.plotL) / L.slot);
+      if (i < 0) i = 0;
+      if (i >= L.leaves.length) i = L.leaves.length - 1;
+      return { node: L.leaves[i], y: y, x: x };
+    }
+    svg.addEventListener("click", function (ev) {
+      var t = ev.target;
+      var fold = t.getAttribute && t.getAttribute("data-fold");
+      var fam = t.getAttribute && t.getAttribute("data-fam");
+      if (fam) {
+        var sel = $("dfFam");
+        if (sel && sel.querySelector('option[value="' + fam + '"]')) { db.fam = fam; sel.value = fam; dRender(); }
+        return;
+      }
+      if (fold) { treeZoom(fold); return; }
+      var L = TREE.lay;
+      if (!L) return;
+      var h = pickAt(ev);
+      if (!h || h.y < L.barY + 6) return;
+      var nd = TREE.d.nodes[h.node];
+      if (nd.s) treePick(nd.s);
+    });
+    svg.addEventListener("mousemove", function (ev) {
+      var L = TREE.lay;
+      if (!L) return;
+      var h = pickAt(ev);
+      if (!h || h.y < L.barY - 2 || h.y > L.treeBot + 6) { tipHide(); return; }
+      var nd = TREE.d.nodes[h.node];
+      if (!nd.s) { tipHide(); return; }
+      var m = TREE.d.meta[nd.s] || {};
+      tipShow(ev, '<b>' + esc(nd.s) + '</b>' + (m.g ? ' <span class="muted">' + esc(m.g) + '</span>' : '') +
+        '<br>' + esc(m.fm || '') + (m.f ? ' · ' + esc(m.f) + ' fold' : '') +
+        '<br><span class="muted">' + (m.p ? m.p + ' human PDB' : 'AlphaFold only') + (m.d ? ' · ' + m.d + ' marketed drug' + (m.d > 1 ? 's' : '') : '') + '</span>');
+    });
+    svg.addEventListener("mouseleave", tipHide);
+  })();
+
+  var treeRz;
+  window.addEventListener("resize", function () {
+    clearTimeout(treeRz);
+    treeRz = setTimeout(function () {
+      if (SV.viewer) SV.viewer.resize();
+      if (MOL.viewer) MOL.viewer.resize();
+      treeRender();
+    }, 160);
+  });
+
+  // family-grouped view
+  $("dGrouped").addEventListener("click", function (e) {
+    var head = e.target.closest(".fg-head");
+    if (head) {
+      var f = head.getAttribute("data-fam");
+      db.col[f] = !db.col[f];
+      var body = head.nextElementSibling;
+      if (body) body.hidden = !!db.col[f];
+      head.setAttribute("aria-expanded", db.col[f] ? "false" : "true");
+      var ch = head.querySelector(".fg-chev");
+      if (ch) ch.textContent = db.col[f] ? "▸" : "▾";
+      return;
+    }
+    var tr = e.target.closest("tr.row");
+    if (tr) dOpen(db.rows.filter(function (x) { return x.slc_name === tr.getAttribute("data-g"); })[0]);
+  });
+  $("dGrouped").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    e.preventDefault();
+    dOpen(db.rows.filter(function (x) { return x.slc_name === tr.getAttribute("data-g"); })[0]);
+  });
+  document.querySelectorAll(".vtoggle button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      db.view = b.getAttribute("data-view");
+      document.querySelectorAll(".vtoggle button").forEach(function (x) {
+        x.setAttribute("aria-selected", x.getAttribute("data-view") === db.view ? "true" : "false");
+      });
+      dRender();
+    });
+  });
 
   // =====================================================
   //  REGENERATION & TF TRIALS
