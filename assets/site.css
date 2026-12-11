@@ -1720,9 +1720,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--muted-2);
 }
 
-/* Wide schematics stay legible on phones: scroll, do not shrink */
-.sci-fig--scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* Wide schematics stay legible on phones: the canvas scrolls, the caption does not */
+.sci-fig__canvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 620px) {
-  .sci-fig--scroll svg { min-width: 520px; }
-  .sci-fig--scroll { padding-left: 12px; padding-right: 12px; }
+  .sci-fig__canvas svg { min-width: 520px; }
 }
