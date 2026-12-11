@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Science — CHOMEDICINE Research Factory</title>
-<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, intrathecal mRNA-LNP assembly, a 464-gene SLC atlas, and a quantum-classical hybrid chemistry track aimed at the non-viral vector's membrane-delivery bottleneck.">
+<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, intrathecal mRNA-LNP assembly, a 464-gene SLC atlas read across 33 TCGA tumour types, 54 GTEx tissues and 747,000 All of Us participants, and a quantum-classical hybrid chemistry track aimed at the non-viral vector's membrane-delivery bottleneck.">
 <meta name="theme-color" content="#0B1F33">
 <meta property="og:title" content="Our Science — CHOMEDICINE">
 <meta property="og:description" content="The Research Factory: screening, mechanism engineering, non-viral assembly, therapeutic output.">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -62,8 +62,8 @@
       <div class="meta-row">
         <span class="chip"><span class="d"></span>4 stages · one line</span>
         <span class="chip"><span class="d"></span>Non-viral · mRNA-LNP</span>
-        <span class="chip"><span class="d"></span>464 human SLC genes</span>
-        <span class="chip"><span class="d"></span>33 TCGA · 54 GTEx</span>
+        <span class="chip"><span class="d"></span>464 SLC · 33 TCGA · 54 GTEx</span>
+        <span class="chip"><span class="d"></span>747K All of Us participants · 535K WGS</span>
         <span class="chip"><span class="d"></span>Quantum-classical · exploratory</span>
       </div>
     </div>
@@ -137,14 +137,16 @@
           <span class="process-num">STAGE 01</span>
           <div class="process-main">
             <h3>Multi-Omics Screening</h3>
-            <p>Public reference atlases and controlled-access cohorts are read together against the 464-gene human SLC
-              superfamily, its mitochondrial carriers and its upstream transcriptional regulators — across 33 TCGA
-              tumour types and 54 GTEx tissues. Feature selection runs classical first; QUBO and quantum-kernel
-              variants are benchmarked on the same split. Targets are ranked by disease relevance, tissue specificity
-              and tractability, not by novelty alone.</p>
+            <p>Three public atlases and one consented national cohort are read together against the 464-gene human SLC
+              superfamily, its mitochondrial carriers and its upstream transcriptional regulators: 33 TCGA tumour
+              types, 54 GTEx tissues, and 747,040 All of Us participants of whom 535,680 carry whole-genome sequences.
+              Expression says what a cell uses; germline burden and EHR phenotypes say whether it matters in people.
+              Feature selection runs classical first; QUBO and quantum-kernel variants are benchmarked on the same
+              split. Targets are ranked by disease relevance, tissue specificity and tractability, not by novelty
+              alone.</p>
           </div>
           <div class="process-side">
-            <div class="kv"><b>Input</b><span>Expression, eQTL and phenotype layers across disease-relevant tissues</span></div>
+            <div class="kv"><b>Input</b><span>Expression, eQTL, germline burden and EHR phenotype layers across disease-relevant tissues</span></div>
             <div class="kv"><b>Output</b><span>A ranked target set with a stated rationale per candidate</span></div>
           </div>
         </article>
@@ -198,11 +200,82 @@
     </div>
   </section>
 
+  <!-- Data foundation -->
+  <section class="section section--rule" id="data">
+    <div class="wrap">
+      <div class="sec-head sec-head--row reveal">
+        <div>
+          <p class="eyebrow"><span class="idx">03</span> Data foundation</p>
+          <h2 class="h2">Three public atlases. Three different questions.</h2>
+        </div>
+        <p class="lede">
+          An expression difference is not a target. Each atlas answers a question the others cannot, and a transporter
+          has to survive all three before the line spends anything on it.
+        </p>
+      </div>
+
+      <div class="card-grid card-grid--3 reveal">
+        <article class="card card--flat">
+          <span class="mono">All of Us · CDR v10 · All by All v8</span>
+          <h3>Does the variant track with the disease in people?</h3>
+          <p>
+            747,040 participants, 535,680 with whole-genome sequences, 436,280 with longitudinal EHR, across ancestries
+            and under one consented protocol. This is the layer the tumour atlases cannot supply: whether rare-variant
+            burden in a transporter — or in the regulator above it — tracks with the phenotype in the general
+            population. It is what separates a candidate that drives disease from one the disease simply produces.
+          </p>
+          <ul class="spec-list">
+            <li><span>Cancer</span><span>59 malignant phenotypes × 464 SLC genes · germline burden, multi-ancestry</span></li>
+            <li><span>HSP</span><span>179-gene panel · 83 core SPG/KEGG + 96 clinical differential</span></li>
+            <li><span>Rehab</span><span>Stroke, spinal cord injury and spasticity surrogate cohorts with EHR outcomes</span></li>
+            <li><span>Kidney</span><span>50,740-participant CKD cohort, stage-stratified</span></li>
+          </ul>
+        </article>
+
+        <article class="card card--flat">
+          <span class="mono">TCGA · 33 tumour types</span>
+          <h3>Is the transporter doing something in the tumour?</h3>
+          <p>
+            33 tumour cohorts with matched normal tissue. Tumour-versus-normal expression, subtype structure and
+            survival association: the evidence that a transporter is used by the tumour and worth something to its
+            growth. Strong on activity and outcome, blind to inherited risk — which is the gap All of Us fills.
+          </p>
+          <ul class="spec-list">
+            <li><span>Reads</span><span>Tumour vs normal · molecular subtype · overall and progression-free survival</span></li>
+            <li><span>Answers</span><span>Which transporter the tumour depends on</span></li>
+            <li><span>Cannot</span><span>Separate cause from consequence in a tumour that is already there</span></li>
+          </ul>
+        </article>
+
+        <article class="card card--flat">
+          <span class="mono">GTEx · 54 tissues</span>
+          <h3>Can the tissue we must spare survive the target?</h3>
+          <p>
+            54 donor tissues, spinal cord, cortex and peripheral nerve among them. Tissue-specific expression,
+            co-expression and eQTL set the safety window: a target that is also the main carrier in liver or kidney is
+            a different programme from one that is quiet outside the CNS. This is where the spinal cord the therapy
+            has to protect is actually visible.
+          </p>
+          <ul class="spec-list">
+            <li><span>Reads</span><span>Tissue-specific expression · co-expression · eQTL</span></li>
+            <li><span>Answers</span><span>Which tissues a target would put at risk</span></li>
+            <li><span>Limit</span><span>Donor tissue, not disease tissue — no phenotype attached</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="small" style="margin-top:20px;max-width:80ch">
+        All of Us figures shown here are public aggregate counts and summary-level statistics from the Data Browser and
+        All by All. No participant-level record is displayed.
+      </p>
+    </div>
+  </section>
+
   <!-- Mechanisms -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow"><span class="idx">03</span> Mechanisms</p>
+        <p class="eyebrow"><span class="idx">04</span> Mechanisms</p>
         <h2 class="h2">Three parts of the same machine.</h2>
       </div>
 
@@ -218,7 +291,9 @@
             For HSP the relevant network is mitochondrial. PGC-1α sets a biogenesis and quality-control programme,
             and SLC carriers move the substrates that programme runs on. Acting on the network rather than on the
             mutated gene is what makes one modifier candidate testable across genotypes — and what puts the
-            vulnerable long axon, not the gene list, at the centre of the programme.
+            vulnerable long axon, not the gene list, at the centre of the programme. All of Us is where that claim
+            stops being a cell-culture argument: the same modifier set is read as germline variant burden against HSP,
+            paraplegia and spasticity phenotypes in 747,040 consented participants, across ancestries.
           </p>
           <ul class="spec-list">
             <li><span>Control layer</span><span>Transcription factors and co-activators, PGC-1α among them</span></li>
@@ -331,11 +406,17 @@
 
       <div class="sci-block reveal">
         <div class="sci-copy">
-          <h3 class="h3">The atlas: 464 SLCs across 33 tumour types and 54 tissues</h3>
+          <h3 class="h3">The atlas: 464 SLCs across 33 tumour types, 54 tissues and 59 cancer phenotypes</h3>
           <p>
             The human SLC superfamily is the largest family of transporters and one of the least developed as a
             therapeutic class. We read it as a single atlas — expression, regulation and dependency together — so that
             a target chosen in one disease is evaluated against every other tissue it touches.
+          </p>
+          <p>
+            The germline layer comes from All of Us. The same 464 genes are tested for rare-variant burden across
+            59 malignant phenotypes in 535,680 sequenced participants, so a transporter that is merely overexpressed
+            in a tumour is separated from one whose inherited loss of function moves cancer risk in the same direction
+            — the reverse-causation check an expression atlas cannot do.
           </p>
           <p>
             The same atlas carries patient stratification. A reduced SLC signature is scored classically and, on an
@@ -345,6 +426,8 @@
           <ul class="spec-list">
             <li><span>Scope</span><span>464 human SLC genes</span></li>
             <li><span>Context</span><span>33 TCGA tumour types · 54 GTEx reference tissues</span></li>
+            <li><span>Germline layer</span><span>All of Us · 59 malignant phenotypes × 464 SLCs · 535,680 WGS</span></li>
+            <li><span>Safety layer</span><span>54 GTEx tissues, spinal cord and cortex included</span></li>
             <li><span>Stratification</span><span>Classical reference · quantum kernel / QUBO benchmark</span></li>
             <li><span>Question</span><span>Which transporter is both causal and reachable</span></li>
           </ul>
@@ -362,7 +445,7 @@
     <div class="wrap">
       <div class="sec-head sec-head--row reveal">
         <div>
-          <p class="eyebrow"><span class="idx">04</span> Quantum-classical track</p>
+          <p class="eyebrow"><span class="idx">05</span> Quantum-classical track</p>
           <h2 class="h2">Quantum-classical chemistry for the non-viral vector.</h2>
         </div>
         <p class="lede">
@@ -480,7 +563,9 @@
       <div class="note-box">
         <b>Data governance.</b> Restricted individual-level cohort data never leave their secure environment for an
         external QPU or cloud. Quantum-classical benchmarks run on open data or de-identified summary structures: a
-        processor receives feature vectors and small molecular models — never a participant record.
+        processor receives feature vectors and small molecular models — never a participant record. The same rule
+        covers All of Us: only public aggregate counts and summary-level statistics appear on this site, and no
+        restricted record is sent to any external processor.
       </div>
     </div>
   </section>
@@ -490,7 +575,7 @@
     <div class="wrap">
       <div class="split">
         <div class="reveal">
-          <p class="eyebrow"><span class="idx">05</span> Disclosure</p>
+          <p class="eyebrow"><span class="idx">06</span> Disclosure</p>
           <h2 class="h2">What we publish, and what we keep.</h2>
           <p class="lede">A public site should be honest about its own boundary. This is ours.</p>
         </div>
@@ -508,6 +593,11 @@
             Datasets are used under their own terms, including controlled-access cohorts. Nothing on this site is a
             claim of clinical efficacy.
           </p>
+          <div class="note-box" style="margin-top:18px">
+            <b>All of Us Research Program.</b> CHOMEDICINE uses All of Us data under an executed Data Use and
+            Registration Agreement. Figures shown are public aggregate counts and summary-level statistics only — no
+            participant-level records, no small-cell counts, and no restricted data passed to an external processor.
+          </div>
           <a class="link-arrow" style="margin-top:10px" href="pipeline.html">See where each programme stands
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>

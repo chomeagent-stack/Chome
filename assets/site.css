@@ -523,6 +523,30 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .stat:first-child, .stat:nth-child(2) { border-top: 0; }
 }
 
+/* Five pillars: All of Us joins SLC · TCGA · GTEx in the data strip */
+.statstrip-grid--5 { grid-template-columns: repeat(5, 1fr); }
+.statstrip-grid--5 .stat { padding-top: 24px; padding-bottom: 24px; }
+@media (max-width: 1040px) {
+  .statstrip-grid--5 { grid-template-columns: repeat(3, 1fr); }
+  .statstrip-grid--5 .stat {
+    border-left: 1px solid var(--line-soft);
+    border-top: 1px solid var(--line-soft);
+    padding: 20px 0 20px clamp(14px, 2.2vw, 26px);
+  }
+  .statstrip-grid--5 .stat:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .statstrip-grid--5 .stat:nth-child(-n+3) { border-top: 0; }
+}
+@media (max-width: 700px) {
+  .statstrip-grid--5 { grid-template-columns: repeat(2, 1fr); }
+  .statstrip-grid--5 .stat {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+    padding: 18px 0;
+  }
+  .statstrip-grid--5 .stat:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 18px; }
+  .statstrip-grid--5 .stat:nth-child(-n+2) { border-top: 0; }
+}
+
 /* ---------- Research factory (dark band) ---------- */
 .factory {
   position: relative;
@@ -1473,6 +1497,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--muted-2);
 }
 .pmeta .v { font-size: 13px; color: var(--ink); }
+.pcard-meta .pmeta--wide { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); padding-top: 14px; }
+.pcard-meta .pmeta--wide .v { max-width: 100ch; }
 
 /* Stage bar (shared) */
 .stages { margin-top: 20px; }
