@@ -914,6 +914,14 @@
     <h2 id="slcModalTitle">—</h2>
     <p class="d-sub" id="slcModalSub"></p>
     <div class="d-badges" id="slcModalBadges"></div>
+    <div class="mol-block" id="slcMolBlock">
+      <div class="mb-row" id="slcMolRow" hidden><span class="mb-k">Structure</span><span class="mb-list" id="slcMolChips"></span></div>
+    </div>
+    <div class="mol-view" id="slcMolView" hidden>
+      <div class="mv-head"><b id="slcMolName">—</b><span id="slcMolSrc"></span><button type="button" id="slcMolClose" aria-label="Close the molecule viewer">×</button></div>
+      <div class="mol-canvas" id="slcMolCanvas"></div>
+      <p class="mv-meta" id="slcMolMeta">—</p>
+    </div>
     <dl class="gt-kv" id="slcModalKv"></dl>
     <div class="gt-flag" id="slcModalFlag" hidden></div>
   </aside>
@@ -1604,6 +1612,14 @@
     if (r.drugbank_id) add("DrugBank", '<a class="auth-link" href="https://go.drugbank.com/drugs/' + encodeURIComponent(r.drugbank_id) + '" target="_blank" rel="noopener">' + esc(r.drugbank_id) + " ↗</a>");
     add("Target evidence", esc(r.evidence));
     $("slcModalKv").innerHTML = kv.join("");
+    var molName = r.name || "";
+    $("slcMolBlock").hidden = !molName;
+    $("slcMolRow").hidden = !molName;
+    $("slcMolChips").innerHTML = molName
+      ? '<button type="button" class="mol-chip" data-mol="' + esc(molName) + '" title="Show the 3D structure of ' + esc(molName) + ' (PubChem)">' + esc(molName) + " <i>3D</i></button>"
+      : "";
+    $("slcMolView").hidden = true;
+    MOL.tok.slc = (MOL.tok.slc || 0) + 1;
     var flag = $("slcModalFlag");
     if (r.note) { flag.textContent = r.note; flag.hidden = false; } else { flag.hidden = true; }
     $("slcModal").hidden = false;
@@ -2450,7 +2466,7 @@
   }
 
   // ---------- small-molecule 3D viewer (PubChem REST) ----------
-  var MOL = { viewer: null, token: 0, cache: {}, name: "" };
+  var MOL = { views: {}, tok: {}, cache: {}, name: "" };
   var MOL_ION = /^(hydron|water|proton|sodium|potassium|calcium|chloride|magnesium|zinc|ammonium|bicarbonate|sulfate|phosphate|iron|cobalt|nickel|copper|manganese|iodide|fluoride|cadmium|lead|mercury|selenium|silver|strontium|rubidium|cesium|lithium|hydroxide|nitrate|carbonate|oxygen|carbon dioxide)$/i;
 
   function molFetch(name) {
@@ -2478,33 +2494,45 @@
     return attempt(0).then(function (res) { MOL.cache[name] = res; return res; });
   }
 
-  function openMol(name) {
+  function molViewer(key, el) {
+    if (!MOL.views[key]) MOL.views[key] = window.$3Dmol.createViewer(el, { backgroundColor: "white" });
+    return MOL.views[key];
+  }
+
+  var MOL_IDS_DB = { view: "molView", canvas: "molCanvas", name: "molName", src: "molSrc", meta: "molMeta" };
+
+  function openMol(name, key, ids) {
     if (!name) return;
+    key = key || "db";
+    ids = ids || MOL_IDS_DB;
+    var view = $(ids.view), el = $(ids.canvas);
+    if (!view || !el) return;
     MOL.name = name;
-    $("molView").hidden = false;
-    $("molName").textContent = name;
-    $("molSrc").textContent = "PubChem";
-    $("molMeta").textContent = "Loading the 3D conformer from PubChem…";
-    var tok = ++MOL.token;
+    view.hidden = false;
+    if ($(ids.name)) $(ids.name).textContent = name;
+    if ($(ids.src)) $(ids.src).textContent = "PubChem";
+    if ($(ids.meta)) $(ids.meta).textContent = "Loading the 3D conformer from PubChem…";
+    var tok = (MOL.tok[key] = (MOL.tok[key] || 0) + 1);
     svScript(function () {
       molFetch(name).then(function (res) {
-        if (tok !== MOL.token) return;
-        if (!MOL.viewer) MOL.viewer = window.$3Dmol.createViewer($("molCanvas"), { backgroundColor: "white" });
-        var v = MOL.viewer;
+        if (tok !== MOL.tok[key]) return;
+        var v = molViewer(key, el);
         v.clear();
         v.addModel(res.sdf, "sdf");
         v.setStyle({}, { stick: { radius: 0.15, colorscheme: "Jmol" }, sphere: { scale: 0.25, colorscheme: "Jmol" } });
         v.zoomTo(); v.zoom(1.05);
         v.resize(); v.render();
-        $("molMeta").innerHTML = (res.kind === "3d"
-          ? "PubChem 3D conformer"
-          : "PubChem 2D structure (no 3D conformer is published for this compound)") +
-          (res.cid ? " · CID " + esc(res.cid) : "") +
-          '<br><a href="https://pubchem.ncbi.nlm.nih.gov/compound/' + encodeURIComponent(res.cid || name) + '" target="_blank" rel="noopener">Open on PubChem ↗</a>' +
-          " · drag to rotate, scroll to zoom";
+        if ($(ids.meta)) {
+          $(ids.meta).innerHTML = (res.kind === "3d"
+            ? "PubChem 3D conformer"
+            : "PubChem 2D structure (no 3D conformer is published for this compound)") +
+            (res.cid ? " · CID " + esc(res.cid) : "") +
+            '<br><a href="https://pubchem.ncbi.nlm.nih.gov/compound/' + encodeURIComponent(res.cid || name) + '" target="_blank" rel="noopener">Open on PubChem ↗</a>' +
+            " · drag to rotate, scroll to zoom";
+        }
       }).catch(function (e) {
-        if (tok !== MOL.token) return;
-        $("molMeta").innerHTML = "PubChem has no structure for <b>" + esc(name) + "</b> under that name (" + esc(e.message) + ").";
+        if (tok !== MOL.tok[key]) return;
+        if ($(ids.meta)) $(ids.meta).innerHTML = "PubChem has no structure for <b>" + esc(name) + "</b> under that name (" + esc(e.message) + ").";
       });
     });
   }
@@ -2534,7 +2562,7 @@
     $("mbDrugRow").hidden = !drugs.length;
     $("molBlock").hidden = !(subs.length || drugs.length);
     $("molView").hidden = true;
-    MOL.token++;
+    MOL.tok.db = (MOL.tok.db || 0) + 1;
   }
 
   // ---------- drawer ----------
@@ -2677,7 +2705,12 @@
     var b = e.target.closest("[data-mol]");
     if (b) openMol(b.getAttribute("data-mol"));
   });
-  $("molClose").addEventListener("click", function () { $("molView").hidden = true; MOL.token++; });
+  $("slcMolChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mol]");
+    if (b) openMol(b.getAttribute("data-mol"), "slc", { view: "slcMolView", canvas: "slcMolCanvas", name: "slcMolName", src: "slcMolSrc", meta: "slcMolMeta" });
+  });
+  $("slcMolClose").addEventListener("click", function () { $("slcMolView").hidden = true; MOL.tok.slc = (MOL.tok.slc || 0) + 1; });
+  $("molClose").addEventListener("click", function () { $("molView").hidden = true; MOL.tok.db = (MOL.tok.db || 0) + 1; });
   $("dCsvBtn").addEventListener("click", function () {
     var out = db.rows.filter(dMatch);
     var cols = ["slc_name", "hgnc_symbol", "gene_name", "family", "family_name", "substrates_resolute", "substrates_slctables", "transport_type", "coupling_ion", "orphan_status", "loc_resolute", "loc_hpa", "loc_uniprot", "uniprot_id", "ensembl_gene", "disease_resolute", "disease_ot", "pdb_count", "pdb_best_id", "pdb_best_resolution", "pdb_best_method", "rmsd_ca", "align_coverage", "af_id", "drug_approved_n", "drug_clinical_n", "drug_names", "chemical_probes", "cm_program"];
@@ -2788,7 +2821,7 @@
     clearTimeout(treeRz);
     treeRz = setTimeout(function () {
       if (SV.viewer) SV.viewer.resize();
-      if (MOL.viewer) MOL.viewer.resize();
+      Object.keys(MOL.views).forEach(function (k) { if (MOL.views[k]) MOL.views[k].resize(); });
       treeRender();
     }, 160);
   });
