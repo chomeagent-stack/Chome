@@ -2340,8 +2340,9 @@
     walk(ri);
 
     // selection path
-    var selPath = {}, si = -1;
-    if (TREE.sel) for (var q = 0; q < nodes.length; q++) if (nodes[q].s === TREE.sel) { si = q; break; }
+    var selPath = {}, si = -1, inScope = {};
+    leaves.forEach(function (n) { inScope[n] = 1; });
+    if (TREE.sel) for (var q = 0; q < nodes.length; q++) if (nodes[q].s === TREE.sel && inScope[q]) { si = q; break; }
     TREE.selNode = si;
     if (si >= 0) {
       var cur = si;
