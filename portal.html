@@ -241,6 +241,7 @@
   .dtree-note { font-size: 11.4px; color: var(--muted-2); line-height: 1.55; padding: 8px 16px 14px; border-top: 1px solid var(--line); margin-top: 6px; }
   .dtree-note b { color: var(--muted); font-weight: 500; }
   .foldband { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 16px 14px; }
+  .foldband[hidden] { display: none; }
   .foldband button { display: inline-flex; align-items: baseline; gap: 6px; font: inherit; font-size: 11.4px; padding: 5px 10px 5px 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); cursor: pointer; }
   .foldband button:hover { border-color: var(--teal); background: var(--teal-tint); }
   .foldband .fb-dot { width: 7px; height: 7px; border-radius: 2px; display: inline-block; margin-right: 1px; }
@@ -616,8 +617,8 @@
             </div>
             <div class="dtree-tools">
               <div class="seg" role="tablist" aria-label="Dendrogram scale" id="dtreeModes">
-                <button type="button" role="tab" data-m="all" aria-selected="true">All 464</button>
-                <button type="button" role="tab" data-m="folds" aria-selected="false">Fold clades</button>
+                <button type="button" role="tab" data-m="folds" aria-selected="true">Fold clades</button>
+                <button type="button" role="tab" data-m="all" aria-selected="false">All 464</button>
               </div>
             </div>
           </div>
@@ -1801,8 +1802,11 @@
   }
 
   function dAliasLine(r) {
+    var skip = {};
+    if (r.slc_name) skip[String(r.slc_name).toLowerCase()] = 1;
+    if (r.hgnc_symbol) skip[String(r.hgnc_symbol).toLowerCase()] = 1;
     var a = (r._al || []).filter(function (x) {
-      return x && !/\s/.test(x) && x.length <= 12 && !/[0-9]{4,}/.test(x);
+      return x && !/\s/.test(x) && x.length <= 12 && !/[0-9]{4,}/.test(x) && !skip[String(x).toLowerCase()];
     }).slice(0, 3);
     if (a.length) return '<small class="d-al">' + esc(a.join(" · ")) + "</small>";
     return r.gene_name ? "<small>" + esc(r.gene_name) + "</small>" : "";
@@ -2092,7 +2096,7 @@
   }
 
   // ---------- structural dendrogram ----------
-  var TREE = { d: null, loading: false, mode: "all", scope: null, sel: null, selNode: -1, lay: null };
+  var TREE = { d: null, loading: false, mode: "folds", scope: null, sel: null, selNode: -1, lay: null, hitN: 0 };
   var FOLD_C = {
     MFS: "#2F6FBA", LeuT: "#0E8A80", MitC: "#C07A1B", DMT: "#7A5BB5", UraA: "#2E9E4F",
     NhaA: "#C2413B", ZIP: "#3E7C8C", YiiP: "#9A6B3F", NCX: "#6B7F2B", Glt: "#B5476B",
@@ -2179,10 +2183,70 @@
     document.querySelectorAll("#dtreeModes button").forEach(function (b) {
       b.setAttribute("aria-selected", b.getAttribute("data-m") === m ? "true" : "false");
     });
-    $("dtreeFoldBand").hidden = m !== "folds";
-    $("dtreeBody").hidden = m === "folds";
-    if (m === "folds") { TREE.scope = null; treeCrumb(); }
-    else treeRender();
+    $("dtreeFoldBand").hidden = true;
+    $("dtreeBody").hidden = false;
+    if (m === "folds") TREE.scope = null;
+    treeCrumb();
+    treeRender();
+  }
+
+  // Fold-clade view: one collapsed clade per fold, width proportional to its member count
+  function treeRenderFolds(d, svg, body) {
+    var Wc = Math.max(body.clientWidth || 900, 300);
+    var folds = d.foldOrder;
+    var S = Wc - 24, total = d.order.length;
+    var minW = 26, k = S / total, i;
+    var widths = folds.map(function (f) { return Math.max(minW, d.folds[f].n * k); });
+    var sum = widths.reduce(function (a, b) { return a + b; }, 0);
+    var sc = S / sum;
+    widths = widths.map(function (w) { return w * sc; });
+    var W = Math.round(Wc);
+    var barY = 58, treeTop = barY + 8, treeH = 168, leafY = treeTop + treeH, H = leafY + 10;
+    var hd = 0.02;
+    folds.forEach(function (f) { var h = d.nodes[d.clades[f]].h || 0; if (h > hd) hd = h; });
+    var hits = null;
+    if ((db.q || db.flag || db.fam || db.loc) && db.rows.length) {
+      hits = {};
+      db.rows.forEach(function (r) { if (dMatch(r)) hits[r.slc_name] = 1; });
+    }
+    var o = [], x = 12;
+    var items = [];
+    folds.forEach(function (f, idx) {
+      var w = widths[idx], x0 = x, x1 = x + w - 1.2, xc = (x0 + x1) / 2;
+      var cl = d.clades[f], h = d.nodes[cl].h || 0;
+      var apex = treeTop + (1 - Math.min(1, h / hd)) * treeH;
+      var col = foldColor(f);
+      var n = d.folds[f].n, hitN = 0;
+      if (hits) {
+        var lv = treeLeaves(cl);
+        for (var q = 0; q < lv.length; q++) if (hits[d.nodes[lv[q]].s]) hitN++;
+      }
+      var dim = hits && !hitN;
+      if (leafY - apex < 5) {
+        o.push('<rect x="' + x0 + '" y="' + (leafY - 4) + '" width="' + (x1 - x0) + '" height="4" fill="' + col + '" opacity="' + (dim ? ".25" : ".95") + '" data-fold="' + esc(f) + '"/>');
+      } else {
+        o.push('<path d="M' + x0 + ',' + leafY + 'L' + xc + ',' + apex + 'L' + x1 + ',' + leafY + 'Z" fill="' + col + '" fill-opacity="' + (dim ? ".06" : ".16") +
+          '" stroke="' + col + '" stroke-opacity="' + (dim ? ".3" : ".75") + '" stroke-width="1" data-fold="' + esc(f) + '"/>');
+      }
+      o.push('<rect x="' + x0 + '" y="' + (leafY - 1) + '" width="' + (x1 - x0) + '" height="2.4" fill="' + col + '" data-fold="' + esc(f) + '"/>');
+      items.push({ x: xc, text: f + " · " + n + (hits && hitN ? " · " + hitN + " match" : ""), fold: f, color: col, dim: dim });
+      x += w;
+    });
+    items.sort(function (a, b) { return a.x - b.x; });
+    var minGap = 10.6, lastx = -1e9;
+    items.forEach(function (g) { g.lx = Math.max(g.x, lastx + minGap); lastx = g.lx; });
+    for (i = items.length - 1; i >= 0; i--) items[i].lx = Math.min(items[i].lx, W - 12 - (items.length - 1 - i) * minGap);
+    items.forEach(function (g) {
+      if (Math.abs(g.lx - g.x) > 1.4) o.push('<path class="lead" d="M' + g.x + ',' + (barY - 1) + 'L' + g.lx + ',' + (barY - 6) + '"/>');
+      o.push('<text class="gl" x="' + g.lx + '" y="' + (barY - 7) + '" text-anchor="start" transform="rotate(-90 ' + g.lx + ' ' + (barY - 7) + ')" fill="' + (g.dim ? "#B6C0CC" : g.color) + '" data-fold="' + esc(g.fold) + '">' + esc(g.text) + '</text>');
+    });
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.style.width = W + "px";
+    svg.style.height = H + "px";
+    svg.innerHTML = o.join("");
+    TREE.lay = { leaves: [], slot: 0, plotL: 12, treeBot: leafY, barY: barY, xs: [] };
   }
 
   function treePick(name) {
@@ -2230,6 +2294,7 @@
     var d = TREE.d;
     var svg = $("dtreeSvg"), body = $("dtreeBody");
     if (!d || !svg || !body || $("paneSldb").hidden) return;
+    if (TREE.mode === "folds" && !TREE.scope) { treeRenderFolds(d, svg, body); return; }
     var nodes = d.nodes;
     var ri = TREE.scope ? d.clades[TREE.scope] : d.root;
     var leaves = treeLeaves(ri);
@@ -2688,6 +2753,13 @@
       if (nd.s) treePick(nd.s);
     });
     svg.addEventListener("mousemove", function (ev) {
+      var t = ev.target;
+      var fd = t.getAttribute && t.getAttribute("data-fold");
+      if (fd && TREE.d) {
+        var F = TREE.d.folds[fd];
+        tipShow(ev, "<b>" + esc(fd) + "</b> fold<br><span class=\"muted\">" + F.n + " SLCs · " + F.pdb + " with a human PDB · " + F.drug + " with a marketed drug</span><br><span class=\"muted\">" + esc(F.fams.slice(0, 6).join(" · ")) + "</span>");
+        return;
+      }
       var L = TREE.lay;
       if (!L) return;
       var h = pickAt(ev);
