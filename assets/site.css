@@ -1005,19 +1005,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .yt-card__art {
   position: absolute; z-index: 0;
-  top: 50%; right: -6%;
-  width: min(72%, 520px); height: auto;
+  top: 50%; right: -8%;
+  width: min(80%, 560px); height: auto;
   transform: translateY(-50%);
-  opacity: .78;
+  opacity: .95;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(66% 68% at 52% 50%, #000 40%, transparent 80%);
-  mask-image: radial-gradient(66% 68% at 52% 50%, #000 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(64% 70% at 50% 50%, #000 52%, transparent 90%);
+  mask-image: radial-gradient(64% 70% at 50% 50%, #000 52%, transparent 90%);
 }
 .yt-card__inner {
   position: relative; z-index: 1;
   display: flex; flex-direction: column; justify-content: space-between;
   gap: clamp(28px, 3.4vw, 44px);
-  min-height: clamp(400px, 40vw, 520px);
+  min-height: clamp(390px, 33vw, 470px);
   padding: clamp(26px, 3.2vw, 42px);
 }
 .yt-card__top { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
