@@ -147,6 +147,36 @@
   .slc-cta { font-family: var(--font-mono); font-size: 10px; color: var(--muted-2); white-space: nowrap; text-align: right; }
   table.jt.slc tbody tr.row:hover .slc-cta { color: var(--teal-deep); }
 
+  /* ---------- SLC Master DB ---------- */
+  table.jt.slcdb tbody td { padding: 12px; }
+  td.d-gene { font-family: var(--font-mono); font-size: 12.8px; color: var(--ink); white-space: nowrap; }
+  td.d-gene small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 400; white-space: normal; }
+  td.d-sub { font-size: 12.6px; color: var(--body); line-height: 1.45; }
+  td.d-loc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .d-stack { display: flex; flex-wrap: wrap; gap: 4px; }
+  .badge--pdb { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .badge--af { border-color: #E7D8BC; background: #FBF6EC; color: #7A5B1E; }
+  .badge--drug { border-color: #C9D8EA; background: #EEF4FC; color: #1E4C7A; }
+  .badge--orphan { border-color: #E4E4E4; background: #F7F7F7; color: #666; }
+  table.jt.slcdb tbody tr.row:hover td.d-gene { color: var(--teal-deep); }
+
+  /* 3D structure viewer inside the drawer */
+  .sv-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0 0 18px; background: #fff; }
+  .sv-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .sv-btn { font: inherit; font-size: 12px; line-height: 1; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); cursor: pointer; }
+  .sv-btn:hover { border-color: #B9C6D6; }
+  .sv-btn[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); color: var(--teal-deep); }
+  .sv-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .sv-btn--ghost { margin-left: auto; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .sv-link { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-deep); border-bottom: 1px solid var(--teal-tint); }
+  .sv-canvas { position: relative; width: 100%; height: 300px; }
+  .sv-canvas canvas { outline: none; }
+  .sv-meta { padding: 9px 11px; border-top: 1px solid var(--line); font-size: 11.8px; line-height: 1.5; color: var(--muted); }
+  .sv-meta b { color: var(--ink); font-weight: 600; }
+  .sv-legend { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
+  .sv-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .sv-key { margin: 0 0 14px; }
+
   /* detail drawer */
   .gt-modal { position: fixed; inset: 0; z-index: 150; }
   .gt-modal[hidden] { display: none; }
@@ -314,6 +344,7 @@
     <div class="portal-tabs" role="tablist" aria-label="Portal sections">
       <button type="button" role="tab" id="tabJournals" aria-selected="true" aria-controls="paneJournals">Target Journal List<span class="count" id="tabCountJ">—</span></button>
       <button type="button" role="tab" id="tabSlc" aria-selected="false" aria-controls="paneSlc">SLC Therapeutics<span class="count" id="tabCountS">—</span></button>
+      <button type="button" role="tab" id="tabSldb" aria-selected="false" aria-controls="paneSldb">SLC DB<span class="count" id="tabCountD">—</span></button>
       <button type="button" role="tab" id="tabGenes" aria-selected="false" aria-controls="paneGenes">Gene Therapy Landscape<span class="count" id="tabCountG">—</span></button>
       <button type="button" role="tab" id="tabRegen" aria-selected="false" aria-controls="paneRegen">Regen &amp; TF Trials<span class="count" id="tabCountR">—</span></button>
     </div>
@@ -454,10 +485,79 @@
         <p class="portal-foot-note">Verified 2026-12-11 against ChEMBL (mechanism, bioactivity), ClinicalTrials.gov API v2, openFDA drugsfda and EMA/PMDA/MFDS public approvals. Included: small molecules and antibody–drug conjugates whose primary pharmacological target is an SLC transporter. Excluded: drugs that only interact with SLC transporters in disposition (OATP/OCT/MATE) and drugs that are transporter substrates. Counts are agents, not trials.</p>
       </div>
 
+      <div id="paneSldb" role="tabpanel" aria-labelledby="tabSldb" hidden>
+        <div class="portal-head">
+          <div>
+            <p class="eyebrow"><span class="idx">03</span> <span id="dHeadGenes">—</span> human SLC genes · <span id="dHeadFams">—</span> families</p>
+            <h1>SLC Master Database</h1>
+            <p>Every human solute carrier in one table: curated substrates and transport mode, subcellular localization, disease associations, experimental and predicted structures, and the drugs and chemical probes that reach them. Open any SLC to rotate its structure — the human PDB model, the AlphaFold model, or both superposed.</p>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b id="dKpiSub">—</b><span>With curated substrate</span></div>
+            <div class="kpi"><b id="dKpiPdb">—</b><span>Human PDB</span></div>
+            <div class="kpi"><b id="dKpiDrug">—</b><span>Marketed drug</span></div>
+          </div>
+        </div>
+
+        <div class="gt-summary" id="dSummary" role="group" aria-label="Quick filters">
+          <button class="gt-chip" type="button" data-f="pdb" aria-pressed="false"><b id="dSumPdb">—</b> Human PDB structure</button>
+          <button class="gt-chip" type="button" data-f="af" aria-pressed="false"><b id="dSumAf">—</b> AlphaFold only</button>
+          <button class="gt-chip" type="button" data-f="drug" aria-pressed="false"><b id="dSumDrug">—</b> Marketed drug</button>
+          <button class="gt-chip" type="button" data-f="probe" aria-pressed="false"><b id="dSumProbe">—</b> Chemical probe</button>
+          <button class="gt-chip" type="button" data-f="orphan" aria-pressed="false"><b id="dSumOrphan">—</b> Orphan</button>
+        </div>
+
+        <div class="controls">
+          <label><span class="k">Search</span>
+            <input id="dq" type="search" placeholder="Gene, substrate, disease, drug…" autocomplete="off">
+          </label>
+          <label><span class="k">Family</span>
+            <select id="dfFam"><option value="">All families</option></select>
+          </label>
+          <label><span class="k">Localization</span>
+            <select id="dfLoc"><option value="">All locations</option></select>
+          </label>
+          <label><span class="k">Sort</span>
+            <select id="dfSort">
+              <option value="family">Family (SLC number)</option>
+              <option value="name">SLC name A→Z</option>
+              <option value="pdb">Human PDB first</option>
+              <option value="drugs">Marketed drugs first</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="results-meta">
+          <span><span class="mono" id="dShown">—</span> of <span class="mono" id="dTotal">—</span> SLCs</span>
+          <span class="meta-actions">
+            <button type="button" id="dCsvBtn">Export this list (CSV)</button>
+            <button type="button" id="dResetBtn">Reset filters</button>
+          </span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="jt slcdb" id="dTable">
+            <thead>
+              <tr>
+                <th>SLC</th>
+                <th style="width:86px">Family</th>
+                <th>Key substrates · transport</th>
+                <th class="hide-sm" style="width:184px">Localization</th>
+                <th style="width:152px">Structure · drugs</th>
+              </tr>
+            </thead>
+            <tbody id="dBody"></tbody>
+          </table>
+          <div class="empty" id="dEmpty" hidden>No SLC matches those filters.</div>
+        </div>
+
+        <p class="portal-foot-note">Integrated 2026-12-12 from the RESOLUTE knowledgebase, SLC Tables (Bioparadigms), Human Protein Atlas, UniProt, RCSB PDB, AlphaFold DB, ChEMBL and Open Targets, on top of the in-house 464-SLC master set and SLC therapeutics landscape. Structure counts count <b>human</b> experimental entries only — structures of orthologues are excluded, so an SLC can be well studied in another species and still show none here. Where no human structure exists the AlphaFold model is shown. RMSD is the Cα deviation between the best human structure and the AlphaFold model after superposition: a measure of agreement between the two, not of biological flexibility.</p>
+      </div>
+
       <div id="paneGenes" role="tabpanel" aria-labelledby="tabGenes" hidden>
         <div class="portal-head">
           <div>
-            <p class="eyebrow"><span class="idx">03</span> Gene therapy landscape</p>
+            <p class="eyebrow"><span class="idx">04</span> Gene therapy landscape</p>
             <h1>Marketed &amp; Clinical Gene Therapies</h1>
             <p>Every approved gene therapy in the US, EU, Japan and Korea, plus 2,269 gene-therapy trials registered on ClinicalTrials.gov. Tap any row for the full record.</p>
           </div>
@@ -642,6 +742,30 @@
   </aside>
 </div>
 
+<div class="gt-modal" id="sldbModal" hidden>
+  <div class="gt-modal-bg" data-close="1"></div>
+  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="sldbTitle">
+    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
+    <p class="eyebrow" id="sldbKind">—</p>
+    <h2 id="sldbTitle">—</h2>
+    <p class="d-sub" id="sldbSub"></p>
+    <div class="d-badges" id="sldbBadges"></div>
+    <div class="sv-wrap">
+      <div class="sv-toolbar">
+        <button class="sv-btn" type="button" id="svBtnPdb" aria-pressed="false">Human PDB</button>
+        <button class="sv-btn" type="button" id="svBtnAf" aria-pressed="false">Human AlphaFold</button>
+        <button class="sv-btn" type="button" id="svBtnCmp" aria-pressed="false">Compare</button>
+        <button class="sv-btn sv-btn--ghost" type="button" id="svBtnColor" aria-pressed="true">pLDDT colour</button>
+        <a class="sv-link" id="svLink" target="_blank" rel="noopener" hidden>Open ↗</a>
+      </div>
+      <div class="sv-canvas" id="svCanvas"></div>
+      <div class="sv-meta" id="svMeta">—</div>
+    </div>
+    <dl class="gt-kv" id="sldbKv"></dl>
+    <div class="gt-flag" id="sldbFlag" hidden></div>
+  </aside>
+</div>
+
 <div class="gt-modal" id="rgModal" hidden>
   <div class="gt-modal-bg" data-close="1"></div>
   <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="rgModalTitle">
@@ -716,7 +840,7 @@
     $("whoEmail").textContent = user && user.email ? user.email : "—";
     loadRows();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb") showTab(h.slice(1));
   }
   function showSetPassword(session) {
     $("authView").hidden = false;
@@ -1377,6 +1501,425 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("slcModal").hidden) $("slcModal").hidden = true; });
 
+
+  // =====================================================
+  //  SLC MASTER DATABASE
+  // =====================================================
+  var db = { rows: [], loaded: false, loading: false, q: "", fam: "", loc: "", flag: "", sort: "family" };
+  var D_LOC = [
+    ["Plasma membrane", ["plasma membrane", "cell membrane", "cell surface"]],
+    ["Mitochondria", ["mitochondri"]],
+    ["Endoplasmic reticulum", ["endoplasmic reticulum"]],
+    ["Golgi", ["golgi"]],
+    ["Lysosome", ["lysosom"]],
+    ["Endosome", ["endosom"]],
+    ["Nucleus", ["nucleus", "nuclear"]],
+    ["Cytosol", ["cytosol"]],
+    ["Cell projection", ["cell projection", "cilium", "flagell", "microvill", "synapse", "dendrit", "axon"]],
+    ["Cytoskeleton", ["cytoskelet", "microtubul", "actin"]],
+    ["Vesicles", ["vesicle", "endocytic"]],
+    ["Peroxisome", ["peroxisom"]]
+  ];
+
+  function dLocSet(r) {
+    var t = [r.loc_resolute, r.loc_hpa, r.loc_hpa_add, r.loc_uniprot].filter(Boolean).join(" ; ").toLowerCase();
+    var out = [];
+    D_LOC.forEach(function (p) { for (var i = 0; i < p[1].length; i++) { if (t.indexOf(p[1][i]) !== -1) { out.push(p[0]); return; } } });
+    return out;
+  }
+
+  function dShortLoc(r) {
+    var parts = String(r.loc_resolute || r.loc_hpa || "").split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x && x !== "Multi-pass membrane protein"; });
+    return parts.slice(0, 2).join(" · ") || "—";
+  }
+
+  function dSubstrates(r) {
+    if (r.substrates_slctables) return String(r.substrates_slctables).replace(/\s*\[PMID[^\]]*\]/g, "").split(",").slice(0, 4).join(", ");
+    if (r.substrates_resolute) return String(r.substrates_resolute).split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x && x !== "hydron"; }).slice(0, 4).join(", ");
+    return "";
+  }
+
+  function dFamNum(r) {
+    var m = String(r.family || "").match(/(\d+)/);
+    return m ? Number(m[1]) : 999;
+  }
+
+  function dStructBadges(r) {
+    var out = "";
+    if (r.pdb_count) out += '<span class="badge badge--pdb">PDB ' + r.pdb_count + "</span>";
+    else out += '<span class="badge badge--af">AlphaFold</span>';
+    if (r.drug_approved_n) out += '<span class="badge badge--drug">' + r.drug_approved_n + " drug" + (r.drug_approved_n > 1 ? "s" : "") + "</span>";
+    else if (r.drug_clinical_n) out += '<span class="badge badge--drug">' + r.drug_clinical_n + " clinical</span>";
+    if (r.chemical_probes && !r.drug_approved_n && !r.drug_clinical_n) out += '<span class="badge">probe</span>';
+    return '<div class="d-stack">' + out + "</div>";
+  }
+
+  function dMsg(t) {
+    $("dBody").innerHTML = "";
+    var e = $("dEmpty"); e.hidden = false; e.textContent = t;
+  }
+
+  function dLoad() {
+    if (db.loaded || db.loading) return;
+    db.loading = true;
+    dMsg("Loading the SLC database…");
+    var all = [];
+    (function page(from) {
+      sb.from("slc_master_db").select("*").order("slc_name", { ascending: true }).range(from, from + 499).then(function (res) {
+        if (res.error) { db.loading = false; dMsg("Could not load the database: " + res.error.message); return; }
+        var chunk = res.data || [];
+        all = all.concat(chunk);
+        if (chunk.length === 500) { page(from + 500); return; }
+        db.rows = all; db.loaded = true; db.loading = false;
+        var fams = {}; var sub = 0, pdb = 0, drug = 0, probe = 0, orph = 0, afOnly = 0;
+        all.forEach(function (r) {
+          fams[r.family] = 1;
+          if (r.substrate_count) sub++;
+          if (r.pdb_count) pdb++; else afOnly++;
+          if (r.drug_approved_n) drug++;
+          if (r.chemical_probes) probe++;
+          if (String(r.orphan_status || "").indexOf("Orphan") === 0) orph++;
+        });
+        $("dHeadGenes").textContent = String(all.length);
+        $("dHeadFams").textContent = String(Object.keys(fams).length);
+        $("tabCountD").textContent = String(all.length);
+        $("dTotal").textContent = String(all.length);
+        $("dKpiSub").textContent = String(sub);
+        $("dKpiPdb").textContent = String(pdb);
+        $("dKpiDrug").textContent = String(drug);
+        $("dSumPdb").textContent = String(pdb);
+        $("dSumAf").textContent = String(afOnly);
+        $("dSumDrug").textContent = String(drug);
+        $("dSumProbe").textContent = String(probe);
+        $("dSumOrphan").textContent = String(orph);
+        var el = $("dfFam");
+        Object.keys(fams).sort(function (a, b) {
+          var x = Number((String(a).match(/\d+/) || [999])[0]), y = Number((String(b).match(/\d+/) || [999])[0]);
+          return x - y || String(a).localeCompare(String(b));
+        }).forEach(function (f) { var o = document.createElement("option"); o.value = f; o.textContent = f; el.appendChild(o); });
+        dRender();
+      });
+    })(0);
+  }
+
+  function dMatch(r) {
+    if (db.flag === "pdb" && !r.pdb_count) return false;
+    if (db.flag === "af" && r.pdb_count) return false;
+    if (db.flag === "drug" && !r.drug_approved_n) return false;
+    if (db.flag === "probe" && !r.chemical_probes) return false;
+    if (db.flag === "orphan" && String(r.orphan_status || "").indexOf("Orphan") !== 0) return false;
+    if (db.fam && r.family !== db.fam) return false;
+    if (db.loc && dLocSet(r).indexOf(db.loc) === -1) return false;
+    if (!db.q) return true;
+    var q = db.q.toLowerCase();
+    return [r.slc_name, r.hgnc_symbol, r.gene_name, r.family, r.family_name, r.substrates_slctables, r.substrates_resolute,
+      r.disease_resolute, r.disease_ot, r.disease_hpa, r.drug_names, r.chemical_probes, r.loc_resolute, r.loc_hpa, r.uniprot_id, r.transport_type]
+      .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
+  }
+
+  function dRender() {
+    var out = db.rows.filter(dMatch);
+    out.sort(function (a, b) {
+      switch (db.sort) {
+        case "name": return String(a.slc_name).localeCompare(String(b.slc_name), undefined, { numeric: true });
+        case "pdb": return (b.pdb_count || 0) - (a.pdb_count || 0) || dFamNum(a) - dFamNum(b) || String(a.slc_name).localeCompare(String(b.slc_name), undefined, { numeric: true });
+        case "drugs": return (b.drug_approved_n || 0) - (a.drug_approved_n || 0) || (b.drug_clinical_n || 0) - (a.drug_clinical_n || 0) || dFamNum(a) - dFamNum(b);
+        default: return dFamNum(a) - dFamNum(b) || String(a.slc_name).localeCompare(String(b.slc_name), undefined, { numeric: true });
+      }
+    });
+    $("dShown").textContent = String(out.length);
+    $("dEmpty").hidden = out.length > 0;
+    $("dBody").innerHTML = out.map(function (r) {
+      var alias = (r.hgnc_symbol && r.hgnc_symbol !== r.slc_name) ? " · " + esc(r.hgnc_symbol) : "";
+      var subs = dSubstrates(r);
+      var tt = r.transport_type ? String(r.transport_type).replace(/ \(.*\)$/, "") : "";
+      return '<tr class="row" data-g="' + esc(r.slc_name) + '" tabindex="0" role="button">' +
+        '<td class="d-gene">' + esc(r.slc_name) + alias + (r.gene_name ? "<small>" + esc(r.gene_name) + "</small>" : "") + "</td>" +
+        '<td class="d-loc">' + esc(r.family || "") + "</td>" +
+        '<td class="d-sub">' + (subs ? esc(subs) : '<span style="color:var(--muted-2)">No curated substrate</span>') +
+          (tt || r.coupling_ion ? '<small style="display:block;margin-top:3px;color:var(--muted);font-size:11px">' + esc([tt, r.coupling_ion].filter(Boolean).join(" · ")) + "</small>" : "") + "</td>" +
+        '<td class="d-loc hide-sm">' + esc(dShortLoc(r)) + "</td>" +
+        "<td>" + dStructBadges(r) + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  // ---------- 3D structure viewer ----------
+  var SV = { viewer: null, row: null, mode: "", token: 0, plddt: true, cache: {} };
+
+  function svSet(html) { var e = $("svMeta"); if (e) e.innerHTML = html; }
+
+  function svScript(cb) {
+    if (window.$3Dmol) return cb();
+    var ex = document.getElementById("sv3dmol");
+    if (ex && ex.getAttribute("data-ready") === "1") return cb();
+    if (ex) { ex.addEventListener("load", cb); return; }
+    var s = document.createElement("script");
+    s.id = "sv3dmol";
+    s.src = "https://3Dmol.org/build/3Dmol-min.js";
+    s.onload = function () { s.setAttribute("data-ready", "1"); cb(); };
+    s.onerror = function () { svSet("The 3D viewer library could not be loaded. The structure links below still open the models."); };
+    document.head.appendChild(s);
+  }
+
+  function svViewer() {
+    if (!SV.viewer && window.$3Dmol) SV.viewer = window.$3Dmol.createViewer($("svCanvas"), { backgroundColor: "white" });
+    return SV.viewer;
+  }
+
+  function svFetch(url) {
+    if (SV.cache[url]) return Promise.resolve(SV.cache[url]);
+    return fetch(url, { mode: "cors" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (t) { SV.cache[url] = t; return t; });
+  }
+
+  function plddtColor(a) {
+    var b = a.b;
+    if (b >= 90) return 0x1f5fbf;
+    if (b >= 70) return 0x7fb3e8;
+    if (b >= 50) return 0xf2d16b;
+    return 0xe08a3c;
+  }
+
+  function svMatrix(r) {
+    if (!r.align_matrix) return null;
+    try { var m = JSON.parse(r.align_matrix); return (m && m.length === 12) ? m : null; } catch (e) { return null; }
+  }
+
+  function svTransform(text, m) {
+    if (!m) return text;
+    var out = [];
+    text.split("\n").forEach(function (ln) {
+      if (ln.indexOf("ATOM") === 0) {
+        var x = parseFloat(ln.substr(30, 8)), y = parseFloat(ln.substr(38, 8)), z = parseFloat(ln.substr(46, 8));
+        if (isFinite(x) && isFinite(y) && isFinite(z)) {
+          var nx = m[0] * x + m[1] * y + m[2] * z + m[9];
+          var ny = m[3] * x + m[4] * y + m[5] * z + m[10];
+          var nz = m[6] * x + m[7] * y + m[8] * z + m[11];
+          ln = ln.substr(0, 30) + nx.toFixed(3).padStart(8) + ny.toFixed(3).padStart(8) + nz.toFixed(3).padStart(8) + ln.substr(54);
+        }
+      }
+      out.push(ln);
+    });
+    return out.join("\n");
+  }
+
+  function svPdbUrl(r) { return r.pdb_best_id ? "https://files.rcsb.org/download/" + r.pdb_best_id + ".pdb" : ""; }
+
+  function svDraw() {
+    var r = SV.row; if (!r) return;
+    var tok = SV.token;
+    var pdbUrl = svPdbUrl(r), afUrl = r.af_url || "", mat = svMatrix(r);
+    var v, m;
+    if (SV.mode === "pdb" && pdbUrl) {
+      svSet("Loading " + r.pdb_best_id + "…");
+      svFetch(pdbUrl).then(function (txt) {
+        if (tok !== SV.token) return;
+        v = svViewer(); if (!v) return; v.clear();
+        v.addModel(txt, "pdb");
+        v.setStyle({ model: 0 }, { cartoon: { color: "#0f9d9d" } });
+        v.setStyle({ model: 0, hetflag: true }, { stick: { radius: 0.14, colorscheme: "grayCarbon" } });
+        v.zoomTo(); v.resize(); v.render();
+        svSet("<b>" + esc(r.pdb_best_id) + "</b> · " + esc(r.pdb_best_method || "experimental") +
+          (r.pdb_best_resolution ? " · " + r.pdb_best_resolution + " Å" : "") +
+          " · " + r.pdb_count + " human structure" + (r.pdb_count > 1 ? "s" : "") + " on record" +
+          (r.pdb_best_title ? "<br>" + esc(r.pdb_best_title) : ""));
+      }).catch(function (e) { if (tok === SV.token) svSet("Could not load " + esc(r.pdb_best_id) + " (" + esc(e.message) + "). The AlphaFold model may still load."); });
+    } else if (SV.mode === "af" && afUrl) {
+      svSet("Loading " + r.af_id + "…");
+      svFetch(afUrl).then(function (txt) {
+        if (tok !== SV.token) return;
+        v = svViewer(); if (!v) return; v.clear();
+        v.addModel(txt, "pdb");
+        if (SV.plddt) v.setStyle({ model: 0 }, { cartoon: { colorfunc: plddtColor } });
+        else v.setStyle({ model: 0 }, { cartoon: { color: "#e0a12a" } });
+        v.zoomTo(); v.resize(); v.render();
+        svSet("<b>" + esc(r.af_id) + "</b> · AlphaFold model v" + esc(r.af_version || "") +
+          (SV.plddt ? ' · coloured by pLDDT <span class="sv-legend">' +
+            '<span class="sv-dot" style="background:#1f5fbf"></span>&gt;90' +
+            '<span class="sv-dot" style="background:#7fb3e8"></span>70–90' +
+            '<span class="sv-dot" style="background:#f2d16b"></span>50–70' +
+            '<span class="sv-dot" style="background:#e08a3c"></span>&lt;50</span>' : " · single colour") +
+          (r.pdb_count ? "" : " · no human experimental structure on record"));
+      }).catch(function (e) { if (tok === SV.token) svSet("Could not load the AlphaFold model (" + esc(e.message) + ")."); });
+    } else if (SV.mode === "cmp" && pdbUrl && afUrl && mat) {
+      svSet("Loading both structures…");
+      Promise.all([svFetch(afUrl), svFetch(pdbUrl)]).then(function (res) {
+        if (tok !== SV.token) return;
+        v = svViewer(); if (!v) return; v.clear();
+        v.addModel(res[0], "pdb");
+        v.setStyle({ model: 0 }, { cartoon: { color: "#e0a12a" } });
+        v.addModel(svTransform(res[1], mat), "pdb");
+        v.setStyle({ model: 1 }, { cartoon: { color: "#0f9d9d" } });
+        v.zoomTo(); v.resize(); v.render();
+        var cov = (r.align_coverage != null) ? Math.round(r.align_coverage * 100) + "%" : "n/a";
+        svSet('<span class="sv-legend" style="margin-left:0"><span class="sv-dot" style="background:#0f9d9d"></span>' + esc(r.pdb_best_id) + "</span> over " +
+          '<span class="sv-legend" style="margin-left:6px"><span class="sv-dot" style="background:#e0a12a"></span>' + esc(r.af_id) + "</span><br>" +
+          "Cα RMSD <b>" + (r.rmsd_ca != null ? r.rmsd_ca + " Å" : "n/a") + "</b> over " + cov + " of the model · " +
+          esc(r.pdb_best_method || "") + (r.pdb_best_resolution ? " " + r.pdb_best_resolution + " Å" : ""));
+      }).catch(function (e) { if (tok === SV.token) svSet("Could not load both structures (" + esc(e.message) + ")."); });
+    }
+  }
+
+  function svGo(mode) {
+    var r = SV.row; if (!r) return;
+    SV.mode = mode; SV.token++;
+    $("svBtnPdb").setAttribute("aria-pressed", mode === "pdb" ? "true" : "false");
+    $("svBtnAf").setAttribute("aria-pressed", mode === "af" ? "true" : "false");
+    $("svBtnCmp").setAttribute("aria-pressed", mode === "cmp" ? "true" : "false");
+    var link = $("svLink");
+    if (mode === "pdb" && r.pdb_best_id) { link.href = "https://www.rcsb.org/structure/" + r.pdb_best_id; link.textContent = "RCSB ↗"; link.hidden = false; }
+    else if (mode === "af" && r.af_url) { link.href = "https://alphafold.ebi.ac.uk/entry/" + r.af_id; link.textContent = "AlphaFold ↗"; link.hidden = false; }
+    else { link.hidden = true; }
+    svDraw();
+  }
+
+  function svSetup(r) {
+    var hasPdb = !!(r.pdb_count && r.pdb_best_id), hasAf = !!r.af_url, mat = svMatrix(r);
+    $("svBtnPdb").disabled = !hasPdb;
+    $("svBtnAf").disabled = !hasAf;
+    $("svBtnCmp").disabled = !(hasPdb && hasAf && mat);
+    $("svBtnColor").hidden = !SV.plddt && !hasAf;
+    svScript(function () {
+      setTimeout(function () {
+        if (SV.viewer) SV.viewer.resize();
+        svGo(hasPdb ? "pdb" : (hasAf ? "af" : ""));
+        if (!hasPdb && !hasAf) svSet("No structure available for this SLC.");
+      }, 80);
+    });
+  }
+
+  // ---------- drawer ----------
+  function dOpen(r) {
+    if (!r) return;
+    SV.row = r; SV.token++;
+    $("sldbKind").textContent = (r.family || "") + " · " + (r.family_name || "");
+    $("sldbTitle").textContent = r.slc_name + (r.hgnc_symbol && r.hgnc_symbol !== r.slc_name ? " (" + r.hgnc_symbol + ")" : "");
+    $("sldbSub").textContent = [r.gene_name, r.transport_type, (r.pdb_count ? "" : "AlphaFold model")].filter(Boolean).join("  ·  ");
+    $("sldbBadges").innerHTML = (r.pdb_count ? '<span class="badge badge--pdb">Human PDB ' + r.pdb_count + "</span>" : '<span class="badge badge--af">Human AlphaFold</span>') +
+      (String(r.orphan_status || "").indexOf("Orphan") === 0 ? '<span class="badge badge--orphan">' + esc(String(r.orphan_status).replace(" (", " · ").replace(")", "")) + "</span>" : "") +
+      (r.drug_approved_n ? '<span class="badge badge--drug">' + r.drug_approved_n + " marketed</span>" : "") +
+      (r.drug_clinical_n ? '<span class="badge badge--drug">' + r.drug_clinical_n + " clinical</span>" : "") +
+      (r.chemical_probes ? '<span class="badge">Chemical probe</span>' : "");
+
+    var kv = [];
+    function add(k, v) { if (v != null && String(v).trim() !== "" && String(v) !== "—") kv.push("<dt>" + k + "</dt><dd>" + v + "</dd>"); }
+    function link(u, t) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + " ↗</a>" : ""; }
+    function esc2(v) { return esc(String(v || "")); }
+
+    add("Gene", esc2(r.hgnc_symbol) + (r.previous_symbol ? " <span style=\"color:var(--muted)\">(was " + esc(r.previous_symbol) + ")</span>" : ""));
+    add("Locus", [r.chromosome ? "chr" + r.chromosome : "", r.band].filter(Boolean).join(" · "));
+    add("Identifiers", [link(r.link_uniprot, r.uniprot_id), r.ensembl_gene, r.entrez ? "Entrez " + esc(r.entrez) : "", r.omim ? "OMIM " + esc(r.omim) : "", esc(r.hgnc_id)].filter(Boolean).join(" · "));
+    add("Substrates", esc2(r.substrates_resolute) || "—");
+    add("SLC Tables", [r.substrates_slctables ? esc2(r.substrates_slctables) : "", r.tissue_expression ? "expressed in " + esc2(r.tissue_expression) : ""].filter(Boolean).join("<br>"));
+    add("Transport", [r.transport_type, r.coupling_ion ? "(" + esc(r.coupling_ion) + ")" : "", r.transport_source ? '<span style="color:var(--muted);font-size:11.5px">' + esc(r.transport_source) + "</span>" : ""].filter(Boolean).join(" "));
+    add("Localization", [
+      r.loc_resolute ? "RESOLUTE: " + esc2(r.loc_resolute) : "",
+      r.loc_hpa ? "HPA: " + esc2(r.loc_hpa) : "",
+      r.loc_uniprot ? "UniProt: " + esc2(r.loc_uniprot) : ""
+    ].filter(Boolean).join("<br>"));
+    add("Disease", [
+      r.disease_resolute ? "RESOLUTE: " + esc2(r.disease_resolute) : "",
+      r.disease_ot ? "Open Targets: " + esc2(r.disease_ot) + (r.disease_ot_count ? " <span style=\"color:var(--muted)\">(" + r.disease_ot_count + " associated)</span>" : "") : "",
+      r.disease_hpa ? "HPA: " + esc2(r.disease_hpa) : "",
+      r.spg_disease ? "SPG: " + esc2(r.spg_disease) : ""
+    ].filter(Boolean).join("<br>"));
+    add("Structure", [
+      r.pdb_count ? "Human PDB: " + r.pdb_count + " entries · best " + esc(r.pdb_best_id) + " (" + esc(r.pdb_best_method) + (r.pdb_best_resolution ? ", " + r.pdb_best_resolution + " Å" : "") + ")" : "Human PDB: none",
+      r.pdb_ids ? '<span style="color:var(--muted);font-size:11.5px">' + esc(r.pdb_ids) + "</span>" : "",
+      r.af_id ? "AlphaFold: " + esc(r.af_id) + " (v" + esc(r.af_version) + ")" : "",
+      (r.rmsd_ca != null) ? "PDB↔AF Cα RMSD: " + r.rmsd_ca + " Å over " + Math.round((r.align_coverage || 0) * 100) + "%" : ""
+    ].filter(Boolean).join("<br>"));
+    add("Drugs", [
+      r.drug_approved_n ? r.drug_approved_n + " marketed" + (r.drug_names ? ": " + esc2(r.drug_names) : "") : "",
+      r.drug_clinical_n ? r.drug_clinical_n + " clinical-stage" : "",
+      r.ot_drug_n ? "Open Targets: " + r.ot_drug_n + " known drug" + (r.ot_drug_n > 1 ? "s" : "") + (r.ot_max_phase ? " (max " + esc(String(r.ot_max_phase).replace(/_/g, " ").toLowerCase()) + ")" : "") : ""
+    ].filter(Boolean).join("<br>"));
+    add("Chemical matter", [
+      r.chemical_probes ? "Probes: " + esc2(r.chemical_probes) + (r.probe_high_quality_n ? " (" + r.probe_high_quality_n + " high-quality)" : "") : "",
+      r.sm_tractability ? "Tractability: " + esc2(r.sm_tractability) : "",
+      r.chembl_target ? "ChEMBL " + esc(r.chembl_target) : ""
+    ].filter(Boolean).join("<br>"));
+    add("Programme", [r.cm_program ? esc2(r.cm_program) : "", r.neuro_rehab ? "Neuro/rehab: " + esc2(r.neuro_rehab) : "", r.cancer_link ? "Cancer: " + esc2(r.cancer_link) : ""].filter(Boolean).join("<br>"));
+    add("Annotation", [r.resolute_member === "Yes" ? "Studied in RESOLUTE" : "", r.fold ? "Fold " + esc(r.fold) : "", r.cluster ? esc2(r.cluster) : "", r.publications ? r.publications + " publications" : ""].filter(Boolean).join(" · "));
+    add("Function", r.function_summary ? esc2(r.function_summary) : "");
+    add("Links", [link(r.link_resolute, "RESOLUTE"), link(r.link_slctables, "SLC Tables"), link(r.link_uniprot, "UniProt"), link(r.link_hpa, "HPA"), link(r.link_gtopdb, "Guide to Pharmacology"), link(r.link_genecards, "GeneCards"), link(r.link_pubmed, "PubMed")].filter(Boolean).join(" · "));
+    $("sldbKv").innerHTML = kv.join("");
+
+    var flag = $("sldbFlag");
+    if (!r.pdb_count) {
+      flag.hidden = false;
+      flag.textContent = "No human experimental structure is on record for this SLC — the viewer opens the human AlphaFold model directly.";
+    } else { flag.hidden = true; }
+
+    $("sldbModal").hidden = false;
+    $("sldbModal").querySelector(".d-close").focus();
+    svSetup(r);
+  }
+
+  $("dBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr.row"); if (!tr) return;
+    var g = tr.getAttribute("data-g");
+    dOpen(db.rows.filter(function (x) { return x.slc_name === g; })[0]);
+  });
+  $("dBody").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest("tr.row"); if (!tr) return;
+    e.preventDefault();
+    var g = tr.getAttribute("data-g");
+    dOpen(db.rows.filter(function (x) { return x.slc_name === g; })[0]);
+  });
+  $("dq").addEventListener("input", function () { db.q = this.value.trim(); dRender(); });
+  $("dfFam").addEventListener("change", function () { db.fam = this.value; dRender(); });
+  $("dfLoc").addEventListener("change", function () { db.loc = this.value; dRender(); });
+  $("dfSort").addEventListener("change", function () { db.sort = this.value; dRender(); });
+  document.querySelectorAll("#dSummary .gt-chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f");
+      db.flag = db.flag === f ? "" : f;
+      document.querySelectorAll("#dSummary .gt-chip").forEach(function (o) {
+        o.setAttribute("aria-pressed", o.getAttribute("data-f") === db.flag ? "true" : "false");
+      });
+      dRender();
+    });
+  });
+  $("dResetBtn").addEventListener("click", function () {
+    db.q = ""; db.fam = ""; db.loc = ""; db.flag = ""; db.sort = "family";
+    $("dq").value = ""; $("dfFam").value = ""; $("dfLoc").value = ""; $("dfSort").value = "family";
+    document.querySelectorAll("#dSummary .gt-chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    dRender();
+  });
+  $("svBtnPdb").addEventListener("click", function () { svGo("pdb"); });
+  $("svBtnAf").addEventListener("click", function () { svGo("af"); });
+  $("svBtnCmp").addEventListener("click", function () { svGo("cmp"); });
+  $("svBtnColor").addEventListener("click", function () {
+    SV.plddt = !SV.plddt;
+    this.setAttribute("aria-pressed", SV.plddt ? "true" : "false");
+    if (SV.mode === "af") svGo("af");
+  });
+  $("dCsvBtn").addEventListener("click", function () {
+    var out = db.rows.filter(dMatch);
+    var cols = ["slc_name", "hgnc_symbol", "gene_name", "family", "family_name", "substrates_resolute", "substrates_slctables", "transport_type", "coupling_ion", "orphan_status", "loc_resolute", "loc_hpa", "loc_uniprot", "uniprot_id", "ensembl_gene", "disease_resolute", "disease_ot", "pdb_count", "pdb_best_id", "pdb_best_resolution", "pdb_best_method", "rmsd_ca", "align_coverage", "af_id", "drug_approved_n", "drug_clinical_n", "drug_names", "chemical_probes", "cm_program"];
+    var lines = [cols.join(",")];
+    out.forEach(function (r) {
+      lines.push(cols.map(function (c) { var v = r[c] == null ? "" : String(r[c]); return '"' + v.replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chomedicine_slc_master_db.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  $("sldbModal").addEventListener("click", function (e) {
+    if (e.target.getAttribute && e.target.getAttribute("data-close")) $("sldbModal").hidden = true;
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("sldbModal").hidden) $("sldbModal").hidden = true;
+  });
+  window.addEventListener("resize", function () { if (SV.viewer) SV.viewer.resize(); });
+
   // =====================================================
   //  REGENERATION & TF TRIALS
   // =====================================================
@@ -1578,24 +2121,28 @@
   });
 
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
+    $("paneSldb").hidden = !sldb;
     $("paneRegen").hidden = !regen;
-    $("paneJournals").hidden = genes || slcTab || regen;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
+    $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
     $("tabRegen").setAttribute("aria-selected", regen ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen) ? "false" : "true");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
+    if (sldb) dLoad();
     if (regen) rgLoad();
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : window.location.pathname)));
+      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : window.location.pathname))));
     }
   }
   $("tabGenes").addEventListener("click", function () { showTab("genes"); });
   $("tabSlc").addEventListener("click", function () { showTab("slc"); });
+  $("tabSldb").addEventListener("click", function () { showTab("slcdb"); });
   $("tabRegen").addEventListener("click", function () { showTab("regen"); });
   $("tabJournals").addEventListener("click", function () { showTab("journals"); });
 
@@ -1617,6 +2164,7 @@
   $("csvBtn").addEventListener("click", function () {
     if (!$("paneSlc").hidden) { $("slcCsvBtn").click(); return; }
     if (!$("paneGenes").hidden) { $("gCsvBtn").click(); return; }
+    if (!$("paneSldb").hidden) { $("dCsvBtn").click(); return; }
     if (!$("paneRegen").hidden) { $("rgCsvBtn").click(); return; }
     var cols = ["track", "cancer_type", "tier", "journal_name", "publisher", "impact_factor", "annual_volume", "apc_status", "apc_amount", "first_decision", "total_turnaround", "fit_rationale", "portal_url"];
     var lines = [cols.join(",")];
