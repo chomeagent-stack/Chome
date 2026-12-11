@@ -340,7 +340,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .mobile-panel a[aria-current="page"] { color: var(--teal-deep); }
 .mobile-panel a .mono { font-size: 10px; }
-.mobile-panel .btn { margin-top: 20px; width: 100%; }
+.mobile-panel a.btn {
+  margin-top: 22px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 22px;
+  justify-content: center;
+  border-bottom: 0;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.mobile-panel a.btn:hover { color: #fff; }
 
 @media (max-width: 1040px) {
   .nav, .header-actions .btn { display: none; }
@@ -501,6 +513,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (max-width: 760px) {
   .statstrip-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat span { font-size: 9px; letter-spacing: .08em; }
   .stat { border-left: 0; border-top: 1px solid var(--line-soft); padding: 20px 0; }
   .stat:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line-soft); }
   .stat:first-child, .stat:nth-child(2) { border-top: 0; }
@@ -1008,7 +1021,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .footer-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, .72fr));
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .78fr) minmax(0, .68fr) minmax(0, .92fr);
   gap: clamp(28px, 4vw, 56px);
   padding-bottom: 44px;
   border-bottom: 1px solid rgba(255,255,255,.10);
@@ -1158,15 +1171,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .spec-list { margin-top: 20px; border-top: 1px solid var(--line); }
 .spec-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px;
   padding: 11px 0;
   border-bottom: 1px solid var(--line-soft);
   font-size: 13.5px;
 }
-.spec-list li span:first-child { color: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding-top: 3px; }
-.spec-list li span:last-child { color: var(--ink); text-align: right; }
+.spec-list li span:first-child { color: var(--muted); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; padding-top: 4px; }
+.spec-list li span:last-child { color: var(--ink); }
+@media (max-width: 480px) {
+  .spec-list li { grid-template-columns: 1fr; gap: 2px; }
+}
 
 /* ---------- Process rows ---------- */
 .process { border-top: 1px solid var(--line); }
