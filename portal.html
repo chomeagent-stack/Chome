@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Portal — Target Journals · SLC Therapeutics · Gene Therapy Landscape · CHOMEDICINE</title>
+<title>Team Portal — Target Journals · SLC Therapeutics · Gene Therapy Landscape · Regen &amp; TF Trials · CHOMEDICINE</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape, and approved / clinical gene therapies.">
 <meta name="theme-color" content="#0B1F33">
@@ -141,6 +141,9 @@
   td.slc-gene { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); white-space: nowrap; }
   td.slc-gene small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 400; }
   td.slc-ind { font-size: 12.8px; color: var(--body); }
+  .rg-cat { display: block; font-size: 12.4px; font-weight: 600; color: var(--ink); }
+  .rg-tf { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  table.jt.gt tbody tr.row:hover .rg-cat { color: var(--teal-deep); }
   .slc-cta { font-family: var(--font-mono); font-size: 10px; color: var(--muted-2); white-space: nowrap; text-align: right; }
   table.jt.slc tbody tr.row:hover .slc-cta { color: var(--teal-deep); }
 
@@ -312,6 +315,7 @@
       <button type="button" role="tab" id="tabJournals" aria-selected="true" aria-controls="paneJournals">Target Journal List<span class="count" id="tabCountJ">—</span></button>
       <button type="button" role="tab" id="tabSlc" aria-selected="false" aria-controls="paneSlc">SLC Therapeutics<span class="count" id="tabCountS">—</span></button>
       <button type="button" role="tab" id="tabGenes" aria-selected="false" aria-controls="paneGenes">Gene Therapy Landscape<span class="count" id="tabCountG">—</span></button>
+      <button type="button" role="tab" id="tabRegen" aria-selected="false" aria-controls="paneRegen">Regen &amp; TF Trials<span class="count" id="tabCountR">—</span></button>
     </div>
 
     <div id="paneJournals" role="tabpanel" aria-labelledby="tabJournals">
@@ -453,7 +457,7 @@
       <div id="paneGenes" role="tabpanel" aria-labelledby="tabGenes" hidden>
         <div class="portal-head">
           <div>
-            <p class="eyebrow"><span class="idx">02</span> Gene therapy landscape</p>
+            <p class="eyebrow"><span class="idx">03</span> Gene therapy landscape</p>
             <h1>Marketed &amp; Clinical Gene Therapies</h1>
             <p>Every approved gene therapy in the US, EU, Japan and Korea, plus 2,269 gene-therapy trials registered on ClinicalTrials.gov. Tap any row for the full record.</p>
           </div>
@@ -515,6 +519,64 @@
           <b>Trials</b> — ClinicalTrials.gov API v2, data version 2026-12-10 (3,274 records → 2,880 interventional → 2,269 after removing gene-based vaccines). Vector classes are keyword-derived; product-code-only entries stay “Unspecified”.
           Research-stage information — not medical advice.
         </p>
+      </div>
+
+      <div id="paneRegen" role="tabpanel" aria-labelledby="tabRegen" hidden>
+        <div class="portal-head">
+          <div>
+            <p class="eyebrow"><span class="idx">04</span> <span id="rgHeadCount">—</span> trials · <span id="rgHeadGenes">—</span> genes / TFs</p>
+            <h1>Regeneration &amp; TF Trials</h1>
+            <p>Clinical-stage gene therapies that aim to rebuild tissue: transcription-factor reprogramming, neurotrophic and axon-growth support, muscle / cartilage / bone anabolism, and cardiac or vascular regeneration. Tap a row for the vector, target gene, mechanism and registry record.</p>
+          </div>
+        </div>
+
+        <div class="gt-summary" id="rgSummary" role="group" aria-label="Filter by category"></div>
+
+        <div class="controls gt-controls">
+          <label><span class="k">Search</span>
+            <input id="rq" type="search" placeholder="Trial, gene, TF, sponsor, indication…" autocomplete="off">
+          </label>
+          <label><span class="k">Phase</span>
+            <select id="rfPhase"><option value="">All phases</option></select>
+          </label>
+          <label><span class="k">Focus area</span>
+            <select id="rfSub"><option value="">All areas</option></select>
+          </label>
+          <label><span class="k">Sort</span>
+            <select id="rfSort">
+              <option value="cat">Category → phase</option>
+              <option value="phase">Phase (latest first)</option>
+              <option value="gene">Gene / TF A→Z</option>
+              <option value="name">Trial title A→Z</option>
+              <option value="enroll">Enrolment (largest first)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="results-meta">
+          <span><span class="mono" id="rgShown">—</span> of <span class="mono" id="rgTotal">—</span> trials</span>
+          <span class="meta-actions">
+            <button type="button" id="rgCsvBtn">Export this list (CSV)</button>
+            <button type="button" id="rgResetBtn">Reset filters</button>
+          </span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="jt gt" id="rgTable">
+            <thead>
+              <tr>
+                <th>Trial / Gene</th>
+                <th style="width:210px">Category / TF</th>
+                <th style="width:110px">Phase</th>
+                <th class="hide-sm">Indication</th>
+              </tr>
+            </thead>
+            <tbody id="rgBody"></tbody>
+          </table>
+          <div class="empty" id="rgEmpty" hidden>No trial matches those filters.</div>
+        </div>
+
+        <p class="portal-foot-note">Screened 2026-12-11 from 8,488 ClinicalTrials.gov records (API v2, data version 2026-12-10): every study with a genetic intervention, every gene / vector intervention name and every condition-side search in these organs. Included only where the transgene is a regeneration or reprogramming effector — transcription factor, neurotrophic or growth factor, axon-growth modulator, or anabolic / angiogenic effector for muscle, cartilage, bone, myocardium or wound. Gene replacement for a defective structural gene (haemophilia, SMA, dystrophin, RPE65, OTOF / GJB2, COL7A1), anti-VEGF blockade for AMD, and CAR-T / oncolytic / vaccine products are out of scope. Research-stage information — not medical advice.</p>
       </div>
     </div>
   </section>
@@ -580,6 +642,19 @@
   </aside>
 </div>
 
+<div class="gt-modal" id="rgModal" hidden>
+  <div class="gt-modal-bg" data-close="1"></div>
+  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="rgModalTitle">
+    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
+    <p class="eyebrow" id="rgModalKind">—</p>
+    <h2 id="rgModalTitle">—</h2>
+    <p class="d-sub" id="rgModalSub"></p>
+    <div class="d-badges" id="rgModalBadges"></div>
+    <dl class="gt-kv" id="rgModalKv"></dl>
+    <div class="gt-flag" id="rgModalFlag" hidden></div>
+  </aside>
+</div>
+
 <div class="gt-modal" id="gtModal" hidden>
   <div class="gt-modal-bg" data-close="1"></div>
   <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="gtModalTitle">
@@ -641,7 +716,7 @@
     $("whoEmail").textContent = user && user.email ? user.email : "—";
     loadRows();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen") showTab(h.slice(1));
   }
   function showSetPassword(session) {
     $("authView").hidden = false;
@@ -1302,22 +1377,226 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("slcModal").hidden) $("slcModal").hidden = true; });
 
+  // =====================================================
+  //  REGENERATION & TF TRIALS
+  // =====================================================
+  var rg = { rows: [], loaded: false, loading: false, q: "", cat: "", phase: "", sub: "", sort: "cat" };
+  var RG_CATS = ["TFs & Reprogramming", "Neuroregeneration", "Muscle & Joint", "Cardiac & Other Regen"];
+  var RG_CHIP = { "TFs & Reprogramming": "TFs &amp; Reprogramming", "Neuroregeneration": "Neuroregeneration", "Muscle & Joint": "Muscle &amp; Joint", "Cardiac & Other Regen": "Cardiac / Other Regen" };
+  var RG_SHORT = { "TFs & Reprogramming": "TF &amp; Reprogramming", "Neuroregeneration": "Neuroregeneration", "Muscle & Joint": "Muscle &amp; Joint", "Cardiac & Other Regen": "Cardiac / Other" };
+  var RG_PHASE_ORDER = { "Phase 4": 0, "Phase 3": 1, "Phase 2/3": 2, "Phase 2": 3, "Phase 1/2": 4, "Phase 1": 5, "Early Phase 1": 6, "N/A": 7 };
+  var RG_PHASES = ["Phase 4", "Phase 3", "Phase 2/3", "Phase 2", "Phase 1/2", "Phase 1", "Early Phase 1", "N/A"];
+
+  function rgMsg(text) {
+    $("rgBody").innerHTML = "";
+    var e = $("rgEmpty");
+    e.hidden = false;
+    e.textContent = text;
+  }
+
+  function rgLoad() {
+    if (rg.loaded || rg.loading) return;
+    rg.loading = true;
+    rgMsg("Loading the trials…");
+    var all = [];
+    (function page(from) {
+      sb.from("regen_tf_gene_trials").select("*").order("sort_order", { ascending: true }).range(from, from + 999).then(function (res) {
+        if (res.error) { rg.loading = false; rgMsg("Could not load the trial list: " + res.error.message); return; }
+        var chunk = res.data || [];
+        all = all.concat(chunk);
+        if (chunk.length === 1000) { page(from + 1000); return; }
+        rg.rows = all;
+        rg.loaded = true; rg.loading = false;
+        var genes = {};
+        all.forEach(function (r) {
+          String(r.gene || "").split(/\s*·\s*/).forEach(function (g) { g = g.replace(/\(.*$/, "").trim(); if (g) genes[g] = 1; });
+        });
+        $("rgHeadCount").textContent = String(all.length);
+        $("rgHeadGenes").textContent = String(Object.keys(genes).length);
+        $("tabCountR").textContent = String(all.length);
+        $("rgTotal").textContent = String(all.length);
+        rgFillFilters();
+        rgRender();
+      });
+    })(0);
+  }
+
+  function rgFillFilters() {
+    var ph = $("rfPhase"), sub = $("rfSub"), curP = ph.value, curS = sub.value;
+    ph.innerHTML = '<option value="">All phases</option>';
+    RG_PHASES.forEach(function (p) {
+      if (!rg.rows.some(function (r) { return r.phase === p; })) return;
+      var o = document.createElement("option"); o.value = p; o.textContent = p; ph.appendChild(o);
+    });
+    sub.innerHTML = '<option value="">All areas</option>';
+    var seen = {};
+    rg.rows.forEach(function (r) { if (r.subcategory) seen[r.subcategory] = 1; });
+    Object.keys(seen).sort().forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; sub.appendChild(o);
+    });
+    ph.value = curP; sub.value = curS;
+  }
+
+  function rgBadge(r) {
+    var p = r.phase || "N/A";
+    var cls = p === "Phase 4" || p === "Phase 3" || p === "Phase 2/3" ? "badge--p3" : (p === "Phase 2" ? "badge--p2" : "badge--p1");
+    return '<span class="badge ' + cls + '">' + esc(p) + "</span>";
+  }
+
+  function rgMatch(r) {
+    if (rg.cat && r.category !== rg.cat) return false;
+    if (rg.phase && r.phase !== rg.phase) return false;
+    if (rg.sub && r.subcategory !== rg.sub) return false;
+    if (!rg.q) return true;
+    var q = rg.q.toLowerCase();
+    return [r.title, r.nct, r.gene, r.mechanism, r.indication, r.sponsor, r.subcategory, r.category, r.modality, r.intervention, r.note]
+      .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
+  }
+
+  function rgRender() {
+    var out = rg.rows.filter(rgMatch);
+    out.sort(function (a, b) {
+      if (rg.sort === "phase") {
+        var x = RG_PHASE_ORDER[a.phase], y = RG_PHASE_ORDER[b.phase];
+        return (x == null ? 9 : x) - (y == null ? 9 : y) || String(a.title).localeCompare(String(b.title));
+      }
+      if (rg.sort === "gene") return String(a.gene).localeCompare(String(b.gene)) || String(a.title).localeCompare(String(b.title));
+      if (rg.sort === "name") return String(a.title).localeCompare(String(b.title));
+      if (rg.sort === "enroll") return (b.enrollment || 0) - (a.enrollment || 0);
+      var ca = RG_CATS.indexOf(a.category), cb = RG_CATS.indexOf(b.category);
+      if (ca !== cb) return ca - cb;
+      var pa = RG_PHASE_ORDER[a.phase], pb = RG_PHASE_ORDER[b.phase];
+      return (pa == null ? 9 : pa) - (pb == null ? 9 : pb) || String(a.title).localeCompare(String(b.title));
+    });
+    $("rgShown").textContent = String(out.length);
+    $("rgEmpty").hidden = out.length > 0;
+    $("rgBody").innerHTML = out.map(function (r) {
+      var cat = RG_SHORT[r.category] || esc(r.category);
+      var sub = r.subcategory ? esc(r.subcategory) : "";
+      return '<tr class="row" data-rg="' + r.id + '" tabindex="0" role="button">' +
+        '<td class="gname">' + esc(r.title || "—") + '<small>' + esc(r.nct) + (r.modality ? " · " + esc(r.modality) : "") + '</small></td>' +
+        '<td><span class="rg-cat">' + cat + '</span><small class="rg-tf">' + esc(r.gene || "—") + (sub ? " · " + sub : "") + '</small></td>' +
+        '<td>' + rgBadge(r) + '</td>' +
+        '<td class="hide-sm">' + esc(r.indication || "—") + '</td>' +
+        '</tr>';
+    }).join("");
+    rgChips();
+  }
+
+  function rgChips() {
+    var saved = rg.cat; rg.cat = "";
+    var base = rg.rows.filter(rgMatch);
+    rg.cat = saved;
+    var counts = {};
+    base.forEach(function (r) { counts[r.category] = (counts[r.category] || 0) + 1; });
+    $("rgSummary").innerHTML = RG_CATS.map(function (c) {
+      return '<button type="button" class="gt-chip" data-cat="' + esc(c) + '" aria-pressed="' + (rg.cat === c ? "true" : "false") + '">' +
+        (RG_CHIP[c] || esc(c)) + "<b>" + (counts[c] || 0) + "</b></button>";
+    }).join("");
+  }
+
+  function rgOpen(r) {
+    if (!r) return;
+    $("rgModalKind").textContent = (r.category || "") + (r.subcategory ? " · " + r.subcategory : "");
+    $("rgModalTitle").textContent = r.title || "—";
+    $("rgModalSub").textContent = [r.gene, r.modality, r.delivery].filter(Boolean).join("  ·  ");
+    $("rgModalBadges").innerHTML = rgBadge(r) +
+      (r.status ? '<span class="badge">' + esc(r.status) + "</span>" : "") +
+      (r.delivery ? '<span class="badge">' + esc(r.delivery) + "</span>" : "");
+    var kv = [];
+    function add(k, v) { if (v != null && String(v).trim() !== "" && String(v) !== "—") kv.push("<dt>" + k + "</dt><dd>" + v + "</dd>"); }
+    add("Registry", '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nct) + " ↗</a>");
+    add("Target gene / TF", esc(r.gene));
+    add("Mechanism", esc(r.mechanism));
+    add("Phase", esc(r.phase));
+    add("Status", esc(r.status));
+    add("Sponsor", esc(r.sponsor));
+    add("Enrolment", r.enrollment == null ? "" : String(r.enrollment));
+    add("Start", esc(r.start_date));
+    add("Indication", esc(r.indication));
+    add("Vector", esc(r.modality));
+    add("Product", esc(r.intervention));
+    $("rgModalKv").innerHTML = kv.join("");
+    var flag = $("rgModalFlag");
+    if (r.note) { flag.hidden = false; flag.innerHTML = "<b>Note.</b> " + esc(r.note); } else { flag.hidden = true; flag.innerHTML = ""; }
+    $("rgModal").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("rgModal").querySelector(".d-close").focus();
+  }
+  function rgClose() {
+    $("rgModal").hidden = true;
+    document.body.style.overflow = "";
+  }
+  $("rgModal").addEventListener("click", function (e) {
+    if (e.target.getAttribute && e.target.getAttribute("data-close")) rgClose();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("rgModal").hidden) rgClose(); });
+
+  $("rgBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    var id = Number(tr.getAttribute("data-rg"));
+    rgOpen(rg.rows.filter(function (x) { return Number(x.id) === id; })[0]);
+  });
+  $("rgBody").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    e.preventDefault();
+    var id = Number(tr.getAttribute("data-rg"));
+    rgOpen(rg.rows.filter(function (x) { return Number(x.id) === id; })[0]);
+  });
+
+  $("rgSummary").addEventListener("click", function (e) {
+    var b = e.target.closest(".gt-chip");
+    if (!b) return;
+    var c = b.getAttribute("data-cat");
+    rg.cat = rg.cat === c ? "" : c;
+    rgRender();
+  });
+  $("rq").addEventListener("input", function () { rg.q = this.value.trim(); rgRender(); });
+  $("rfPhase").addEventListener("change", function () { rg.phase = this.value; rgRender(); });
+  $("rfSub").addEventListener("change", function () { rg.sub = this.value; rgRender(); });
+  $("rfSort").addEventListener("change", function () { rg.sort = this.value; rgRender(); });
+  $("rgResetBtn").addEventListener("click", function () {
+    rg.q = ""; rg.cat = ""; rg.phase = ""; rg.sub = ""; rg.sort = "cat";
+    $("rq").value = ""; $("rfPhase").value = ""; $("rfSub").value = ""; $("rfSort").value = "cat";
+    rgRender();
+  });
+  $("rgCsvBtn").addEventListener("click", function () {
+    var out = rg.rows.filter(rgMatch);
+    var cols = ["nct", "title", "category", "subcategory", "gene", "mechanism", "phase", "status", "sponsor", "enrollment", "start_date", "indication", "modality", "delivery", "intervention", "note", "url"];
+    var lines = [cols.join(",")];
+    out.forEach(function (r) {
+      lines.push(cols.map(function (c) { var v = r[c] == null ? "" : String(r[c]); return '"' + v.replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chomedicine_regen_tf_trials.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
-    $("paneJournals").hidden = genes || slcTab;
+    $("paneRegen").hidden = !regen;
+    $("paneJournals").hidden = genes || slcTab || regen;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab) ? "false" : "true");
+    $("tabRegen").setAttribute("aria-selected", regen ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
+    if (regen) rgLoad();
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : window.location.pathname));
+      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : window.location.pathname)));
     }
   }
   $("tabGenes").addEventListener("click", function () { showTab("genes"); });
   $("tabSlc").addEventListener("click", function () { showTab("slc"); });
+  $("tabRegen").addEventListener("click", function () { showTab("regen"); });
   $("tabJournals").addEventListener("click", function () { showTab("journals"); });
 
   $("gCsvBtn").addEventListener("click", function () {
@@ -1338,6 +1617,7 @@
   $("csvBtn").addEventListener("click", function () {
     if (!$("paneSlc").hidden) { $("slcCsvBtn").click(); return; }
     if (!$("paneGenes").hidden) { $("gCsvBtn").click(); return; }
+    if (!$("paneRegen").hidden) { $("rgCsvBtn").click(); return; }
     var cols = ["track", "cancer_type", "tier", "journal_name", "publisher", "impact_factor", "annual_volume", "apc_status", "apc_amount", "first_decision", "total_turnaround", "fit_rationale", "portal_url"];
     var lines = [cols.join(",")];
     rows.forEach(function (r) {
