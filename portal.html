@@ -250,6 +250,7 @@
             <option value="if-desc">Impact factor ↓</option>
             <option value="vol-desc">Annual volume ↓</option>
             <option value="speed">First decision (fast first)</option>
+            <option value="turnaround">Submit→publish (fast first)</option>
             <option value="name">Journal name A→Z</option>
             <option value="track">Track</option>
           </select>
@@ -510,11 +511,17 @@
     $("kpiFree").textContent = rows.filter(function (r) { return r.apc_status === "Hybrid" || r.apc_status === "Free"; }).length;
   }
 
-  function firstDecisionDays(v) {
+  function days(v) {
     if (!v) return Infinity;
-    var m = String(v).match(/(\d+)\s*일/);
-    return m ? parseInt(m[1], 10) : Infinity;
+    var s = String(v);
+    var d = s.match(/(\d+)\s*일/);
+    if (d) return parseInt(d[1], 10);
+    var w = s.match(/(\d+)\s*주/);
+    if (w) return parseInt(w[1], 10) * 7;
+    return Infinity;
   }
+
+  function firstDecisionDays(v) { return days(v); }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -559,6 +566,8 @@
           return (b.annual_volume == null ? -1 : b.annual_volume) - (a.annual_volume == null ? -1 : a.annual_volume);
         case "speed":
           return firstDecisionDays(a.first_decision) - firstDecisionDays(b.first_decision);
+        case "turnaround":
+          return days(a.total_turnaround) - days(b.total_turnaround);
         case "track":
           return String(a.track).localeCompare(String(b.track), "ko") || String(a.journal_name).localeCompare(String(b.journal_name));
         default:
