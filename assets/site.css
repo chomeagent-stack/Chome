@@ -458,6 +458,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   100% { box-shadow: 0 0 0 0 rgba(13,148,136,0); }
 }
 
+@media (max-width: 560px) {
+  .hero .btn-row { gap: 10px; }
+  .hero .btn-row .btn { flex: 1 1 0; min-width: 0; }
+}
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: 1fr;
@@ -1479,6 +1483,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding-top: 4px;
 }
 .info-row dd { margin: 0; color: var(--ink); line-height: 1.6; }
+@media (max-width: 600px) {
+  .info-row { grid-template-columns: 1fr; gap: 3px; padding: 13px 0; }
+  .info-row dt { padding-top: 0; }
+}
 .info-row dd a:hover { color: var(--teal-deep); }
 
 .form { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); background: #fff; }
