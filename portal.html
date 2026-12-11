@@ -805,32 +805,27 @@
   }
 
   // Top summary: one chip per phase + one for non-viral. Each chip is also a filter.
-  function gtBuildFilters() {
+  // Counts follow the current record-type filter, so a chip never promises empty rows.
+  function gtChips() {
+    var base = gt.rows.filter(function (r) { return !gt.type || r.record_type === gt.type; });
     var counts = {};
-    gt.rows.forEach(function (r) { counts[r.phase] = (counts[r.phase] || 0) + 1; });
-    var nv = gt.rows.filter(function (r) { return r.modality_group === "Non-viral"; }).length;
+    base.forEach(function (r) { counts[r.phase] = (counts[r.phase] || 0) + 1; });
+    var nv = base.filter(function (r) { return r.modality_group === "Non-viral"; }).length;
     var chips = [];
     ["시판", "3상", "2/3상", "2상", "1/2상", "1상", "Early 1상"].forEach(function (p) {
       if (!counts[p]) return;
-      chips.push('<button type="button" class="gt-chip" data-phase="' + p + '" aria-pressed="false">' + PH_LABEL[p] + "<b>" + counts[p] + "</b></button>");
+      chips.push('<button type="button" class="gt-chip" data-phase="' + p + '" aria-pressed="' + (gt.phase === p ? "true" : "false") + '">' + PH_LABEL[p] + "<b>" + counts[p].toLocaleString() + "</b></button>");
     });
-    chips.push('<button type="button" class="gt-chip gt-chip--nv" data-mod="Non-viral" aria-pressed="false">Non-viral / LNP<b>' + nv + "</b></button>");
+    chips.push('<button type="button" class="gt-chip gt-chip--nv" data-mod="Non-viral" aria-pressed="' + (gt.mod === "Non-viral" ? "true" : "false") + '">Non-viral / LNP<b>' + nv.toLocaleString() + "</b></button>");
     $("gtSummary").innerHTML = chips.join("");
+  }
 
+  function gtBuildFilters() {
     var areas = {};
     gt.rows.forEach(function (r) { if (r.area) String(r.area).split(/,\s*/).forEach(function (a) { if (a) areas[a] = 1; }); });
     gtFill("gArea", Object.keys(areas).sort(), "All areas");
-
     $("tabCountG").textContent = String(gt.rows.length);
     $("tabCountJ").textContent = String(rows.length);
-  }
-
-  function gtChipSync() {
-    Array.prototype.forEach.call($("gtSummary").querySelectorAll(".gt-chip"), function (b) {
-      var on = (b.getAttribute("data-phase") && b.getAttribute("data-phase") === gt.phase) ||
-               (b.getAttribute("data-mod") && b.getAttribute("data-mod") === gt.mod);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
   }
 
   function gtPhaseBadge(r) {
@@ -869,7 +864,7 @@
     $("gTotal").textContent = String(gt.rows.length);
     $("gShown").textContent = String(out.length);
     $("gEmpty").hidden = out.length > 0;
-    gtChipSync();
+    gtChips();
 
     var slice = out.slice(0, gt.show);
     $("gBody").innerHTML = slice.map(function (r, i) {
