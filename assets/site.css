@@ -1008,7 +1008,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   top: 0; right: 0; bottom: 0;
   width: 54%; height: 100%;
   object-fit: cover;
-  object-position: 54% 50%;
+  object-position: 50% 50%;
   opacity: .9;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 30%, #000 62%);
