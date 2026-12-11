@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Portal — Target Journal List · CHOMEDICINE</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journal list for every active programme.">
+<meta name="theme-color" content="#0B1F33">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=10">
+<style>
+  /* ---------- Portal: sign-in ---------- */
+  .portal-main { min-height: calc(100vh - var(--header-h)); background: var(--bg-2); }
+  .auth-wrap { max-width: 1080px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) var(--gutter) clamp(64px, 8vw, 112px); display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .auth-copy .eyebrow { margin-bottom: 18px; }
+  .auth-copy h1 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.15; letter-spacing: -.03em; margin-bottom: 16px; }
+  .auth-copy p { color: var(--body); font-size: 15.5px; max-width: 46ch; }
+  .auth-points { margin-top: 28px; display: grid; gap: 14px; }
+  .auth-points li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--body); line-height: 1.55; }
+  .auth-points .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex: 0 0 auto; margin-top: 8px; }
+  .auth-points b { color: var(--ink); font-weight: 600; }
+
+  .auth-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 36px); box-shadow: 0 22px 60px -34px rgba(11,31,51,.35); }
+  .auth-card h2 { font-size: 1.16rem; letter-spacing: -.015em; margin-bottom: 6px; }
+  .auth-card .auth-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 22px; }
+  .field { display: block; margin-bottom: 16px; }
+  .field span { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .field input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #CBD5E1; border-radius: 3px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); transition: border-color .15s; }
+  .field input:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px var(--teal-tint); }
+  .auth-card .btn { width: 100%; }
+  .auth-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .auth-link { font-size: 13px; color: var(--teal-deep); border-bottom: 1px solid transparent; }
+  .auth-link:hover { border-color: var(--teal); }
+  .auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted-2); font-size: 11px; font-family: var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .auth-divider::before, .auth-divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+  .auth-msg { margin-top: 16px; font-size: 13.5px; line-height: 1.5; padding: 11px 13px; border-radius: 3px; display: none; }
+  .auth-msg.on { display: block; }
+  .auth-msg.is-ok { background: var(--teal-tint-2); border: 1px solid #CDE9E2; color: var(--teal-deep); }
+  .auth-msg.is-err { background: #FEF3F2; border: 1px solid #FCD9D3; color: #9A3412; }
+  .auth-note { margin-top: 18px; font-size: 12px; color: var(--muted-2); line-height: 1.5; }
+
+  /* ---------- Portal: data view ---------- */
+  #appView[hidden], #authView[hidden], #setPassView[hidden] { display: none; }
+  .portal-bar { background: var(--ink); color: rgba(255,255,255,.72); }
+  .portal-bar-inner { max-width: var(--wrap); margin: 0 auto; padding: 16px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .portal-bar .label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal-bright); }
+  .portal-bar .who { font-size: 13px; color: rgba(255,255,255,.62); margin-top: 4px; }
+  .portal-bar .who b { color: #fff; font-weight: 500; }
+  .portal-bar .bar-actions { display: flex; gap: 10px; align-items: center; }
+  .portal-bar .btn { min-height: 36px; padding: 0 14px; font-size: 12.5px; background: transparent; border-color: rgba(255,255,255,.28); color: #fff; }
+  .portal-bar .btn:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .portal-body { max-width: var(--wrap); margin: 0 auto; padding: clamp(28px, 4vw, 44px) var(--gutter) clamp(64px, 8vw, 100px); }
+  .portal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+  .portal-head h1 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -.025em; }
+  .portal-head p { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 62ch; }
+  .kpis { display: flex; gap: 26px; flex-wrap: wrap; }
+  .kpi b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); line-height: 1.1; }
+  .kpi span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); }
+
+  .controls { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px; display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .controls label { display: block; }
+  .controls .k { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 5px; }
+  .controls input, .controls select { width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; background: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+  .controls input:focus, .controls select:focus { border-color: var(--teal); outline: none; }
+  .controls .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--body); min-height: 40px; }
+  .controls .chk input { width: 16px; height: 16px; min-height: 0; accent-color: var(--teal); }
+
+  .results-meta { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .results-meta .mono { color: var(--ink); font-size: 12px; }
+  .results-meta .meta-actions { display: flex; gap: 14px; }
+  .results-meta button { font-size: 12.5px; color: var(--teal-deep); border-bottom: 1px solid transparent; }
+  .results-meta button:hover { border-color: var(--teal); }
+
+  .tbl-wrap { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  table.jt { width: 100%; border-collapse: collapse; font-size: 13.4px; }
+  table.jt thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-2); border-bottom: 1px solid var(--line); text-align: left; padding: 12px 12px; font-family: var(--font-mono); font-size: 9.8px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  table.jt thead th.num, table.jt tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.jt tbody td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: var(--body); }
+  table.jt tbody tr.row { cursor: pointer; }
+  table.jt tbody tr.row:hover { background: var(--teal-tint-2); }
+  table.jt tbody tr.row td.jname { color: var(--ink); font-weight: 500; }
+  table.jt tbody tr.row td.jname small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .tag { display: inline-block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 2px; border: 1px solid var(--line); color: var(--muted); background: var(--bg-2); white-space: nowrap; }
+  .tag--flagship { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .tag--free { border-color: #BFE3DA; background: var(--teal-tint-2); color: var(--teal-deep); }
+  .tag--paid { border-color: #E7DCC8; background: #FBF7EF; color: #8A6D3B; }
+  .tag--cancer { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .ifcell { font-family: var(--font-mono); color: var(--ink); }
+  .detail-row td { background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 4px 12px 18px; }
+  .detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 26px; font-size: 13px; color: var(--body); }
+  .detail div b { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 4px; font-weight: 500; }
+  .empty { padding: 48px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+  .portal-foot-note { margin-top: 22px; font-size: 12px; color: var(--muted-2); line-height: 1.6; }
+
+  @media (max-width: 960px) {
+    .auth-wrap { grid-template-columns: 1fr; }
+    .controls { grid-template-columns: 1fr 1fr; }
+    table.jt { font-size: 12.6px; }
+    .hide-sm { display: none; }
+  }
+  @media (max-width: 560px) {
+    .portal-bar-inner { align-items: flex-start; }
+    .controls { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="CHOMEDICINE — home">
+      <img src="assets/chomedicine-logo.png" alt="CHOMEDICINE" width="151" height="25">
+      <span class="brand-tag">RESEARCH<br>FACTORY</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="science.html">Our Science</a>
+      <a href="pipeline.html">Pipeline</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--sm" href="portal.html" aria-current="page">Team Portal
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-panel" id="mobile-panel">
+  <a href="index.html">Home <span class="mono">01</span></a>
+  <a href="science.html">Our Science <span class="mono">02</span></a>
+  <a href="pipeline.html">Pipeline <span class="mono">03</span></a>
+  <a href="news.html">News <span class="mono">04</span></a>
+  <a href="contact.html">Contact <span class="mono">05</span></a>
+  <a class="btn" href="portal.html">Team Portal</a>
+</div>
+
+<main id="main" class="portal-main">
+
+  <!-- ============ SIGN IN ============ -->
+  <section id="authView" class="auth-wrap">
+    <div class="auth-copy">
+      <p class="eyebrow"><span class="idx">TP</span> Team Portal · Internal</p>
+      <h1>Target Journal List,<br>behind the door.</h1>
+      <p>The submission targets for every CHOMEDICINE Research Factory programme — HSP · neuroregeneration · LNP (CM-101), rehabilitation · muscle · joint (CM-102), pan-cancer 464 SLC (CM-201), CKD · quantum (CM-301) and clinical biobank papers — with impact factor, annual volume, APC route and turnaround for each candidate.</p>
+      <ul class="auth-points">
+        <li><span class="dot" aria-hidden="true"></span><div><b>Members only.</b> The list is served from a private database to signed-in accounts; it is not part of this public site and no row is in the page source.</div></li>
+        <li><span class="dot" aria-hidden="true"></span><div><b>No open sign-up.</b> Accounts are created by the team. New self-registration is switched off.</div></li>
+        <li><span class="dot" aria-hidden="true"></span><div><b>Read-only.</b> Portal accounts can read the list and nothing else.</div></li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <div id="signInPane">
+        <h2>Sign in</h2>
+        <p class="auth-sub">Use the address the team invited.</p>
+        <form id="signInForm" autocomplete="on">
+          <label class="field"><span>Email</span>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="you@chomedicine.com" required>
+          </label>
+          <label class="field"><span>Password</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </label>
+          <button class="btn" type="submit" id="signInBtn">Sign in
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="auth-row">
+          <button type="button" class="auth-link" id="magicBtn">Email me a magic link</button>
+          <button type="button" class="auth-link" id="forgotBtn">Forgot password</button>
+        </div>
+        <div class="auth-divider">or</div>
+        <p class="auth-note">First visit? Open the invitation link the team sent you, set a password, then sign in here.</p>
+        <div class="auth-msg" id="authMsg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div id="setPassPane" hidden>
+        <h2>Set your password</h2>
+        <p class="auth-sub">Choose a password for <b id="setPassEmail">your account</b>. Eight characters or more.</p>
+        <form id="setPassForm">
+          <label class="field"><span>New password</span>
+            <input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="••••••••" required>
+          </label>
+          <label class="field"><span>Repeat password</span>
+            <input id="newPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="••••••••" required>
+          </label>
+          <button class="btn" type="submit">Save password &amp; open the portal</button>
+        </form>
+        <div class="auth-msg" id="setPassMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTAL ============ -->
+  <section id="appView" hidden>
+    <div class="portal-bar">
+      <div class="portal-bar-inner">
+        <div>
+          <div class="label">Research Factory · Team Portal</div>
+          <div class="who">Signed in as <b id="whoEmail">—</b></div>
+        </div>
+        <div class="bar-actions">
+          <button class="btn" type="button" id="csvBtn">Export CSV</button>
+          <button class="btn" type="button" id="signOutBtn">Sign out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="portal-body">
+      <div class="portal-head">
+        <div>
+          <p class="eyebrow"><span class="idx">01</span> Submission targets</p>
+          <h1>Target Journal List</h1>
+          <p>Every candidate journal for the active programmes, read from the private portal database. Filter by track, fee route or clinical-rehab scope; sort by impact factor, annual volume or turnaround. Click a row for the full rationale.</p>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b id="kpiCount">—</b><span>Journals</span></div>
+          <div class="kpi"><b id="kpiTracks">—</b><span>Tracks</span></div>
+          <div class="kpi"><b id="kpiFree">—</b><span>$0 routes</span></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label><span class="k">Search</span>
+          <input id="q" type="search" placeholder="Journal, publisher, cancer type…" autocomplete="off">
+        </label>
+        <label><span class="k">Track</span>
+          <select id="fTrack"><option value="">All tracks</option></select>
+        </label>
+        <label><span class="k">Tier</span>
+          <select id="fTier"><option value="">All tiers</option></select>
+        </label>
+        <label><span class="k">Fee route</span>
+          <select id="fApc">
+            <option value="">All</option>
+            <option value="free">$0 route (Hybrid / Free)</option>
+            <option value="paid">Paid OA</option>
+          </select>
+        </label>
+        <label><span class="k">Sort</span>
+          <select id="fSort">
+            <option value="if-desc">Impact factor ↓</option>
+            <option value="vol-desc">Annual volume ↓</option>
+            <option value="speed">First decision (fast first)</option>
+            <option value="name">Journal name A→Z</option>
+            <option value="track">Track</option>
+          </select>
+        </label>
+        <label class="chk hide-sm" style="grid-column:1/-1"><input type="checkbox" id="fRehab"> Clinical / rehabilitation scope only</label>
+      </div>
+
+      <div class="results-meta">
+        <span><span class="mono" id="shownCount">—</span> of <span class="mono" id="totalCount">—</span> journals</span>
+        <span class="meta-actions"><button type="button" id="resetBtn">Reset filters</button></span>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="jt" id="jt">
+          <thead>
+            <tr>
+              <th>Journal</th>
+              <th class="hide-sm">Track</th>
+              <th class="hide-sm">Tier</th>
+              <th class="num">JIF</th>
+              <th class="num hide-sm">Vol/yr</th>
+              <th class="hide-sm">Fee</th>
+              <th class="hide-sm">1st decision</th>
+              <th class="hide-sm">Submit→pub</th>
+            </tr>
+          </thead>
+          <tbody id="jtBody"></tbody>
+        </table>
+        <div class="empty" id="emptyState" hidden>No journal matches those filters.</div>
+      </div>
+
+      <p class="portal-foot-note">Figures are as verified on 2026-12-11 (JIF: 2025 JCR release; annual volume: OpenAlex 2024; APC and turnaround: publisher pages). “$0 route” means a hybrid journal where the subscription (non-OA) copyright option carries no APC. Unverified cells are left blank rather than estimated.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/chomedicine-logo-white.png" alt="CHOMEDICINE" width="151" height="22">
+        <p>A research factory for non-viral gene therapy — neural regeneration first, then every disease where transporter biology runs out of supply.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="pipeline.html">CM-101 · HSP</a></li>
+          <li><a href="pipeline.html">CM-102 · Neuromuscular &amp; joint</a></li>
+          <li><a href="pipeline.html">CM-201 · Pan-cancer SLC</a></li>
+          <li><a href="pipeline.html">CM-301 · Metabolic</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="science.html">Our Science</a></li>
+          <li><a href="news.html">News &amp; Media</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://www.youtube.com/@chomedicine" target="_blank" rel="noopener">YouTube ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Office</h4>
+        <address>
+          Chomedicine Inc.<br>
+          Suite 408, Daejeon TIPS Town<br>
+          99 Daehak-ro, Yuseong-gu<br>
+          Daejeon 34134, Republic of Korea
+        </address>
+        <ul style="margin-top:12px">
+          <li><a href="mailto:info@chomedicine.com">info@chomedicine.com</a></li>
+          <li><a href="tel:+82427160960">+82-42-716-0960</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CHOMEDICINE Inc. All rights reserved.</span>
+      <span>Business Registration 876-88-02024</span>
+      <span>Research-stage information — not medical advice</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // Public client configuration. The anon key is a browser key by design:
+  // it carries no privileges beyond what Row Level Security grants to the
+  // "authenticated" role, so anonymous visitors read zero rows.
+  var SUPABASE_URL = "https://pvybkncphhikodngyaxw.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2eWJrbmNwaGhpa29kbmd5YXh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODI3MTYsImV4cCI6MjExMjU1ODcxNn0.f1ewZqT8TXq9_YtoKqXbYokvbWwpEuPR2wm-nT68ZyY";
+  var REDIRECT = "https://www.chomedicine.com/portal.html";
+
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = [];
+  var state = { q: "", track: "", tier: "", apc: "", sort: "if-desc", rehab: false };
+
+  // ---------- auth screens ----------
+  function msg(el, text, kind) {
+    el.className = "auth-msg on " + (kind === "err" ? "is-err" : "is-ok");
+    el.textContent = text;
+  }
+  function clearMsg(el) { el.className = "auth-msg"; el.textContent = ""; }
+
+  function showAuth() {
+    $("appView").hidden = true;
+    $("authView").hidden = false;
+  }
+  function showApp(user) {
+    $("authView").hidden = true;
+    $("appView").hidden = false;
+    $("whoEmail").textContent = user && user.email ? user.email : "—";
+    loadRows();
+  }
+  function showSetPassword(session) {
+    $("authView").hidden = false;
+    $("appView").hidden = true;
+    $("signInPane").hidden = true;
+    $("setPassPane").hidden = false;
+    $("setPassEmail").textContent = (session && session.user && session.user.email) || "your account";
+  }
+
+  // Recovery / invite links land here with tokens in the URL hash.
+  function hasRecoveryHash() {
+    var h = window.location.hash || "";
+    return /(^#|&)(type=(recovery|invite|signup|magiclink))/.test(h) && /access_token=/.test(h);
+  }
+
+  sb.auth.onAuthStateChange(function (event, session) {
+    if (event === "PASSWORD_RECOVERY") { showSetPassword(session); return; }
+    if (session) { showApp(session.user); } else { showAuth(); }
+  });
+
+  sb.auth.getSession().then(function (res) {
+    var session = res.data ? res.data.session : null;
+    if (hasRecoveryHash()) { showSetPassword(session); return; }
+    if (session) { showApp(session.user); } else { showAuth(); }
+  });
+
+  // ---------- sign in ----------
+  $("signInForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msgEl = $("authMsg");
+    clearMsg(msgEl);
+    var btn = $("signInBtn");
+    btn.disabled = true;
+    sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value })
+      .then(function (res) {
+        btn.disabled = false;
+        if (res.error) {
+          msg(msgEl, res.error.message === "Invalid login credentials"
+            ? "That email and password do not match an account. Check the invitation email, or use “Forgot password”."
+            : res.error.message, "err");
+          return;
+        }
+        $("password").value = "";
+        showApp(res.data.user);
+      })
+      .catch(function () { btn.disabled = false; msg(msgEl, "Network error — please try again.", "err"); });
+  });
+
+  $("magicBtn").addEventListener("click", function () {
+    var email = $("email").value.trim();
+    var msgEl = $("authMsg");
+    clearMsg(msgEl);
+    if (!email) { msg(msgEl, "Enter your email address first, then press “Email me a magic link”.", "err"); return; }
+    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: REDIRECT, shouldCreateUser: false } })
+      .then(function (res) {
+        if (res.error) { msg(msgEl, res.error.message, "err"); return; }
+        msg(msgEl, "Sign-in link sent to " + email + ". It expires shortly, so open it straight away.", "ok");
+      });
+  });
+
+  $("forgotBtn").addEventListener("click", function () {
+    var email = $("email").value.trim();
+    var msgEl = $("authMsg");
+    clearMsg(msgEl);
+    if (!email) { msg(msgEl, "Enter your email address first, then press “Forgot password”.", "err"); return; }
+    sb.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT })
+      .then(function (res) {
+        if (res.error) { msg(msgEl, res.error.message, "err"); return; }
+        msg(msgEl, "If " + email + " has an account, a password-reset link is on its way.", "ok");
+      });
+  });
+
+  // ---------- set password ----------
+  $("setPassForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msgEl = $("setPassMsg");
+    var p1 = $("newPassword").value, p2 = $("newPassword2").value;
+    clearMsg(msgEl);
+    if (p1.length < 8) { msg(msgEl, "Use at least 8 characters.", "err"); return; }
+    if (p1 !== p2) { msg(msgEl, "The two passwords do not match.", "err"); return; }
+    sb.auth.updateUser({ password: p1 }).then(function (res) {
+      if (res.error) { msg(msgEl, res.error.message, "err"); return; }
+      msg(msgEl, "Password saved. Opening the portal…", "ok");
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      setTimeout(function () {
+        sb.auth.getSession().then(function (r) {
+          if (r.data && r.data.session) { showApp(r.data.session.user); }
+          else { $("setPassPane").hidden = true; $("signInPane").hidden = false; showAuth(); }
+        });
+      }, 700);
+    });
+  });
+
+  // ---------- sign out ----------
+  $("signOutBtn").addEventListener("click", function () {
+    sb.auth.signOut().then(function () { rows = []; showAuth(); });
+  });
+
+  // ---------- data ----------
+  function loadRows() {
+    sb.from("target_journals").select("*").order("journal_name", { ascending: true }).then(function (res) {
+      if (res.error) {
+        $("jtBody").innerHTML = "";
+        $("emptyState").hidden = false;
+        $("emptyState").textContent = "Could not load the list: " + res.error.message;
+        return;
+      }
+      rows = res.data || [];
+      buildFilters();
+      render();
+    });
+  }
+
+  function uniq(key) {
+    var seen = {}, out = [];
+    rows.forEach(function (r) { var v = r[key]; if (v && !seen[v]) { seen[v] = 1; out.push(v); } });
+    return out.sort(function (a, b) { return a.localeCompare(b, "ko"); });
+  }
+
+  function buildFilters() {
+    var t = $("fTrack"), tier = $("fTier");
+    var curT = t.value, curTier = tier.value;
+    t.innerHTML = '<option value="">All tracks</option>';
+    uniq("track").forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; t.appendChild(o);
+    });
+    tier.innerHTML = '<option value="">All tiers</option>';
+    uniq("tier").forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; tier.appendChild(o);
+    });
+    t.value = curT; tier.value = curTier;
+    $("kpiTracks").textContent = String(uniq("track").length).padStart(2, "0");
+    $("kpiFree").textContent = rows.filter(function (r) { return r.apc_status === "Hybrid" || r.apc_status === "Free"; }).length;
+  }
+
+  function firstDecisionDays(v) {
+    if (!v) return Infinity;
+    var m = String(v).match(/(\d+)\s*일/);
+    return m ? parseInt(m[1], 10) : Infinity;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function trackShort(t) {
+    return (t || "").replace(/ · .*$/, "").replace(/^0\d\s*/, "");
+  }
+
+  function feeTag(r) {
+    if (r.apc_status === "Free") return '<span class="tag tag--free">Free</span>';
+    if (r.apc_status === "Hybrid") return '<span class="tag tag--free">$0 route</span>';
+    return '<span class="tag tag--paid">Paid OA</span>';
+  }
+
+  function tierTag(r) {
+    var t = r.tier || "";
+    var cls = /Flagship|Top/.test(t) ? "tag--flagship" : (/Cancer/.test(t) ? "tag--cancer" : "");
+    return '<span class="tag ' + cls + '">' + esc(t || "—") + "</span>";
+  }
+
+  function render() {
+    var q = state.q.toLowerCase();
+    var out = rows.filter(function (r) {
+      if (state.track && r.track !== state.track) return false;
+      if (state.tier && r.tier !== state.tier) return false;
+      if (state.apc === "free" && !(r.apc_status === "Hybrid" || r.apc_status === "Free")) return false;
+      if (state.apc === "paid" && r.apc_status !== "Paid") return false;
+      if (state.rehab && !r.is_clinical_rehab) return false;
+      if (!q) return true;
+      return [r.journal_name, r.publisher, r.track, r.cancer_type, r.tier, r.fit_rationale, r.apc_amount]
+        .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
+    });
+
+    out.sort(function (a, b) {
+      switch (state.sort) {
+        case "if-desc":
+          return (b.impact_factor == null ? -1 : b.impact_factor) - (a.impact_factor == null ? -1 : a.impact_factor);
+        case "vol-desc":
+          return (b.annual_volume == null ? -1 : b.annual_volume) - (a.annual_volume == null ? -1 : a.annual_volume);
+        case "speed":
+          return firstDecisionDays(a.first_decision) - firstDecisionDays(b.first_decision);
+        case "track":
+          return String(a.track).localeCompare(String(b.track), "ko") || String(a.journal_name).localeCompare(String(b.journal_name));
+        default:
+          return String(a.journal_name).localeCompare(String(b.journal_name));
+      }
+    });
+
+    $("kpiCount").textContent = String(rows.length);
+    $("totalCount").textContent = String(rows.length);
+    $("shownCount").textContent = String(out.length);
+    $("emptyState").hidden = out.length > 0;
+
+    var html = out.map(function (r, i) {
+      var sub = [r.publisher, r.cancer_type ? "cancer: " + r.cancer_type : null].filter(Boolean).join(" · ");
+      return '<tr class="row" data-i="' + i + '" data-id="' + r.id + '">' +
+        '<td class="jname">' + esc(r.journal_name) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</td>" +
+        '<td class="hide-sm">' + esc(trackShort(r.track)) + "</td>" +
+        '<td class="hide-sm">' + tierTag(r) + "</td>" +
+        '<td class="num ifcell">' + (r.impact_factor == null ? "—" : Number(r.impact_factor).toFixed(1)) + "</td>" +
+        '<td class="num hide-sm">' + (r.annual_volume == null ? "—" : Number(r.annual_volume).toLocaleString()) + "</td>" +
+        '<td class="hide-sm">' + feeTag(r) + "</td>" +
+        '<td class="hide-sm">' + esc(r.first_decision || "—") + "</td>" +
+        '<td class="hide-sm">' + esc(r.total_turnaround || "—") + "</td>" +
+        "</tr>" +
+        '<tr class="detail-row" data-d="' + i + '" hidden><td colspan="8"><div class="detail">' +
+          "<div><b>Track</b>" + esc(r.track || "—") + "</div>" +
+          "<div><b>Tier</b>" + esc(r.tier || "—") + "</div>" +
+          "<div><b>Publisher</b>" + esc(r.publisher || "—") + "</div>" +
+          "<div><b>APC</b>" + esc(r.apc_amount || (r.apc_status === "Hybrid" ? "구독 경로 $0" : "—")) + "</div>" +
+          "<div><b>First decision</b>" + esc(r.first_decision || "—") + "</div>" +
+          "<div><b>Submit → publish</b>" + esc(r.total_turnaround || "—") + "</div>" +
+          (r.fit_rationale ? '<div style="grid-column:1/-1"><b>Fit</b>' + esc(r.fit_rationale) + "</div>" : "") +
+          (r.portal_url ? '<div style="grid-column:1/-1"><b>Submission portal</b><a class="auth-link" href="' + esc(r.portal_url) + '" target="_blank" rel="noopener">' + esc(r.portal_url) + "</a></div>" : "") +
+        "</div></td></tr>";
+    }).join("");
+
+    $("jtBody").innerHTML = html;
+  }
+
+  $("jtBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    var d = $("jtBody").querySelector('tr[data-d="' + tr.getAttribute("data-i") + '"]');
+    if (d) d.hidden = !d.hidden;
+  });
+
+  // ---------- filters ----------
+  $("q").addEventListener("input", function () { state.q = this.value.trim(); render(); });
+  $("fTrack").addEventListener("change", function () { state.track = this.value; render(); });
+  $("fTier").addEventListener("change", function () { state.tier = this.value; render(); });
+  $("fApc").addEventListener("change", function () { state.apc = this.value; render(); });
+  $("fSort").addEventListener("change", function () { state.sort = this.value; render(); });
+  $("fRehab").addEventListener("change", function () { state.rehab = this.checked; render(); });
+  $("resetBtn").addEventListener("click", function () {
+    state = { q: "", track: "", tier: "", apc: "", sort: "if-desc", rehab: false };
+    $("q").value = ""; $("fTrack").value = ""; $("fTier").value = ""; $("fApc").value = ""; $("fSort").value = "if-desc"; $("fRehab").checked = false;
+    render();
+  });
+
+  // ---------- CSV ----------
+  $("csvBtn").addEventListener("click", function () {
+    var cols = ["track", "cancer_type", "tier", "journal_name", "publisher", "impact_factor", "annual_volume", "apc_status", "apc_amount", "first_decision", "total_turnaround", "fit_rationale", "portal_url"];
+    var lines = [cols.join(",")];
+    rows.forEach(function (r) {
+      lines.push(cols.map(function (c) {
+        var v = r[c] == null ? "" : String(r[c]);
+        return '"' + v.replace(/"/g, '""') + '"';
+      }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chomedicine_target_journals.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+})();
+</script>
+<script src="assets/site.js?v=5"></script>
+</body>
+</html>
