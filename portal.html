@@ -1724,7 +1724,7 @@
         v.addModel(txt, "pdb");
         v.setStyle({ model: 0 }, { cartoon: { color: "#0f9d9d" } });
         v.setStyle({ model: 0, hetflag: true }, { stick: { radius: 0.14, colorscheme: "grayCarbon" } });
-        v.zoomTo(); v.resize(); v.render();
+        v.zoomTo(); v.zoom(1.22); v.resize(); v.render();
         svSet("<b>" + esc(r.pdb_best_id) + "</b> · " + esc(r.pdb_best_method || "experimental") +
           (r.pdb_best_resolution ? " · " + r.pdb_best_resolution + " Å" : "") +
           " · " + r.pdb_count + " human structure" + (r.pdb_count > 1 ? "s" : "") + " on record" +
@@ -1738,7 +1738,7 @@
         v.addModel(txt, "pdb");
         if (SV.plddt) v.setStyle({ model: 0 }, { cartoon: { colorfunc: plddtColor } });
         else v.setStyle({ model: 0 }, { cartoon: { color: "#e0a12a" } });
-        v.zoomTo(); v.resize(); v.render();
+        v.zoomTo(); v.zoom(1.22); v.resize(); v.render();
         svSet("<b>" + esc(r.af_id) + "</b> · AlphaFold model v" + esc(r.af_version || "") +
           (SV.plddt ? ' · coloured by pLDDT <span class="sv-legend">' +
             '<span class="sv-dot" style="background:#1f5fbf"></span>&gt;90' +
@@ -1756,7 +1756,7 @@
         v.setStyle({ model: 0 }, { cartoon: { color: "#e0a12a" } });
         v.addModel(svTransform(res[1], mat, r.align_chain), "pdb");
         v.setStyle({ model: 1 }, { cartoon: { color: "#0f9d9d" } });
-        v.zoomTo(); v.resize(); v.render();
+        v.zoomTo(); v.zoom(1.22); v.resize(); v.render();
         var cov = (r.align_coverage != null) ? Math.round(r.align_coverage * 100) + "%" : "n/a";
         svSet('<span class="sv-legend" style="margin-left:0"><span class="sv-dot" style="background:#0f9d9d"></span>' + esc(r.pdb_best_id) + "</span> over " +
           '<span class="sv-legend" style="margin-left:6px"><span class="sv-dot" style="background:#e0a12a"></span>' + esc(r.af_id) + "</span><br>" +
