@@ -369,6 +369,12 @@
   function showAuth() {
     $("appView").hidden = true;
     $("authView").hidden = false;
+    $("setPassPane").hidden = true;
+    $("signInPane").hidden = false;
+    $("newPassword").value = "";
+    $("newPassword2").value = "";
+    $("password").value = "";
+    LINK_SETUP = false;
   }
   function showApp(user) {
     $("authView").hidden = true;
@@ -456,6 +462,8 @@
     sb.auth.updateUser({ password: p1 }).then(function (res) {
       if (res.error) { msg(msgEl, res.error.message, "err"); return; }
       LINK_SETUP = false;
+      $("newPassword").value = "";
+      $("newPassword2").value = "";
       msg(msgEl, "Password saved. Opening the portal…", "ok");
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, "", window.location.pathname);
