@@ -102,10 +102,50 @@
   .portal-tabs button:hover { color: var(--ink); }
   .portal-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--teal); font-weight: 600; }
   .portal-tabs .count { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-2); margin-left: 7px; }
-  .gt-controls { grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr)); }
-  table.jt td.gname { min-width: 260px; }
-  table.jt td.gname small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-  .gt-note { margin-top: 22px; font-size: 12px; color: var(--muted-2); line-height: 1.6; }
+
+  .gt-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .gt-chip { font: inherit; font-size: 12.5px; line-height: 1; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: border-color .15s, background .15s; }
+  .gt-chip b { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); font-weight: 500; }
+  .gt-chip:hover { border-color: #B9C6D6; }
+  .gt-chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); color: var(--teal-deep); }
+  .gt-chip[aria-pressed="true"] b { color: var(--teal-deep); }
+  .gt-chip--nv { border-style: dashed; }
+
+  .gt-controls { grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); }
+  table.jt.gt thead th { padding: 11px 12px; }
+  table.jt.gt tbody td { padding: 13px 12px; }
+  table.jt.gt tbody tr.row:hover td.gname { color: var(--teal-deep); }
+  td.gname { color: var(--ink); font-weight: 500; }
+  td.gname small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .badge { display: inline-block; font-family: var(--font-mono); font-size: 9.8px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px; white-space: nowrap; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); }
+  .badge--mkt { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .badge--p3 { border-color: #C9D8EA; background: #EEF4FC; color: #1E4C7A; }
+  .badge--p2 { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .badge--p1 { border-color: #E7E1D6; background: #FAF7F1; color: #6B5A3A; }
+  .badge--stop { border-color: #F4C7BE; background: #FDF1EE; color: #9A3412; }
+
+  /* detail drawer */
+  .gt-modal { position: fixed; inset: 0; z-index: 90; }
+  .gt-modal[hidden] { display: none; }
+  .gt-modal-bg { position: absolute; inset: 0; background: rgba(11,31,51,.42); }
+  .gt-drawer { position: absolute; top: 0; right: 0; height: 100%; width: min(580px, 100%); background: #fff; box-shadow: -30px 0 70px -50px rgba(11,31,51,.8); overflow-y: auto; padding: 26px 26px 48px; animation: gtSlide .18s ease-out; }
+  @keyframes gtSlide { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .gt-drawer .d-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+  .gt-drawer .d-close:hover { color: var(--ink); border-color: #B9C6D6; }
+  .gt-drawer .eyebrow { margin-bottom: 10px; }
+  .gt-drawer h2 { font-size: 1.24rem; letter-spacing: -.02em; line-height: 1.25; padding-right: 44px; }
+  .gt-drawer .d-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; }
+  .gt-drawer .d-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .gt-kv { display: grid; grid-template-columns: 118px 1fr; gap: 11px 18px; font-size: 13.4px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .gt-kv dt { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); padding-top: 3px; }
+  .gt-kv dd { color: var(--ink); line-height: 1.55; }
+  .gt-kv dd a { color: var(--teal-deep); border-bottom: 1px solid var(--teal-tint); }
+  .gt-flag { margin-top: 18px; padding: 11px 13px; border-radius: 3px; background: var(--bg-2); border: 1px solid var(--line); font-size: 12.5px; color: var(--body); line-height: 1.55; }
+  @media (max-width: 960px) {
+    .gt-controls { grid-template-columns: 1fr 1fr; }
+    .gt-kv { grid-template-columns: 1fr; gap: 3px 0; }
+    .gt-kv dt { padding-top: 10px; }
+  }
 
   @media (max-width: 960px) {
     .auth-wrap { grid-template-columns: 1fr; }
@@ -309,18 +349,15 @@
           <div>
             <p class="eyebrow"><span class="idx">02</span> Gene therapy landscape</p>
             <h1>Marketed &amp; Clinical Gene Therapies</h1>
-            <p>Every approved gene therapy in the US, EU, Japan and Korea, plus every gene-therapy clinical trial registered on ClinicalTrials.gov — by phase and by vector. Filter by record type, phase, modality (viral vs non-viral) or disease area. Click a row for the full entry.</p>
-          </div>
-          <div class="kpis">
-            <div class="kpi"><b id="kpiProducts">—</b><span>Approved</span></div>
-            <div class="kpi"><b id="kpiTrials">—</b><span>Trials</span></div>
-            <div class="kpi"><b id="kpiPhase3">—</b><span>Phase 3 / 2-3</span></div>
+            <p>Every approved gene therapy in the US, EU, Japan and Korea, plus 2,269 gene-therapy trials registered on ClinicalTrials.gov. Tap any row for the full record.</p>
           </div>
         </div>
 
+        <div class="gt-summary" id="gtSummary" role="group" aria-label="Filter by phase"></div>
+
         <div class="controls gt-controls">
           <label><span class="k">Search</span>
-            <input id="gq" type="search" placeholder="Product, trial, indication, sponsor, NCT…" autocomplete="off">
+            <input id="gq" type="search" placeholder="Product, trial, indication, gene, sponsor…" autocomplete="off">
           </label>
           <label><span class="k">Record</span>
             <select id="gType">
@@ -328,9 +365,6 @@
               <option value="approved">Approved products</option>
               <option value="trial">Clinical trials</option>
             </select>
-          </label>
-          <label><span class="k">Phase</span>
-            <select id="gPhase"><option value="">All phases</option></select>
           </label>
           <label><span class="k">Modality</span>
             <select id="gMod">
@@ -342,7 +376,7 @@
               <option value="Unspecified">Unspecified</option>
             </select>
           </label>
-          <label style="grid-column:1/-1"><span class="k">Disease area</span>
+          <label><span class="k">Disease area</span>
             <select id="gArea"><option value="">All areas</option></select>
           </label>
         </div>
@@ -356,15 +390,13 @@
         </div>
 
         <div class="tbl-wrap">
-          <table class="jt" id="gTable">
+          <table class="jt gt" id="gTable">
             <thead>
               <tr>
                 <th>Product / Trial</th>
-                <th class="hide-sm">Phase</th>
-                <th class="hide-sm">Status</th>
-                <th>Modality</th>
-                <th class="hide-sm">Indication</th>
-                <th class="hide-sm">Company / Sponsor</th>
+                <th style="width:120px">Phase</th>
+                <th class="hide-sm" style="width:170px">Vector</th>
+                <th>Indication</th>
               </tr>
             </thead>
             <tbody id="gBody"></tbody>
@@ -373,9 +405,8 @@
         </div>
 
         <p class="gt-note">
-          <b>Approved</b> — 42 products (US FDA 34 · EMA 26 · PMDA 14 · MFDS 7), approval dates as published by each agency; a “→” note marks a later withdrawal or discontinuation.
-          <b>Trials</b> — ClinicalTrials.gov API v2, data version 2026-12-10: 3,274 gene-therapy intervention records → 2,880 interventional → 2,269 after removing gene-based vaccines and antiretroviral-only records.
-          Phase totals: 3상 158 · 2/3상 36 · 2상 312 · 1/2상 606 · 1상 830 · Early 1상 146 · 4상 38 · N/A 143. Vector classes are keyword-derived; entries listed only by product code stay “Unspecified”.
+          <b>Approved</b> — 42 products (US FDA 34 · EMA 26 · PMDA 14 · MFDS 7); “→” notes mark a later withdrawal or discontinuation.
+          <b>Trials</b> — ClinicalTrials.gov API v2, data version 2026-12-10 (3,274 records → 2,880 interventional → 2,269 after removing gene-based vaccines). Vector classes are keyword-derived; product-code-only entries stay “Unspecified”.
           Research-stage information — not medical advice.
         </p>
       </div>
@@ -733,8 +764,9 @@
   });
 
   // ---------- Gene Therapy Landscape ----------
-  var gt = { rows: [], loaded: false, loading: false, q: "", type: "", phase: "", mod: "", area: "", show: 500 };
-  var PH_ORDER = { "3상": 0, "2/3상": 1, "2상": 2, "1/2상": 3, "1상": 4, "Early 1상": 5, "4상": 6, "NA": 7, "시판": -1 };
+  var gt = { rows: [], loaded: false, loading: false, q: "", type: "", phase: "", mod: "", area: "", show: 300, open: null };
+  var PH_ORDER = { "시판": 0, "3상": 1, "2/3상": 2, "2상": 3, "1/2상": 4, "1상": 5, "Early 1상": 6, "4상": 7, "NA": 8 };
+  var PH_LABEL = { "시판": "Marketed", "3상": "Phase 3", "2/3상": "Phase 2/3", "2상": "Phase 2", "1/2상": "Phase 1/2", "1상": "Phase 1", "Early 1상": "Early 1", "4상": "Phase 4", "NA": "N/A" };
 
   function gtMsg(text) {
     $("gBody").innerHTML = "";
@@ -772,111 +804,176 @@
     el.value = cur;
   }
 
+  // Top summary: one chip per phase + one for non-viral. Each chip is also a filter.
   function gtBuildFilters() {
-    var phases = {}, areas = {};
-    gt.rows.forEach(function (r) {
-      if (r.phase && r.phase !== "시판") phases[r.phase] = 1;
-      if (r.area) String(r.area).split(/,\s*/).forEach(function (a) { if (a) areas[a] = 1; });
+    var counts = {};
+    gt.rows.forEach(function (r) { counts[r.phase] = (counts[r.phase] || 0) + 1; });
+    var nv = gt.rows.filter(function (r) { return r.modality_group === "Non-viral"; }).length;
+    var chips = [];
+    ["시판", "3상", "2/3상", "2상", "1/2상", "1상", "Early 1상"].forEach(function (p) {
+      if (!counts[p]) return;
+      chips.push('<button type="button" class="gt-chip" data-phase="' + p + '" aria-pressed="false">' + PH_LABEL[p] + "<b>" + counts[p] + "</b></button>");
     });
-    gtFill("gPhase", Object.keys(phases).sort(function (a, b) { return PH_ORDER[a] - PH_ORDER[b]; }), "All phases");
+    chips.push('<button type="button" class="gt-chip gt-chip--nv" data-mod="Non-viral" aria-pressed="false">Non-viral / LNP<b>' + nv + "</b></button>");
+    $("gtSummary").innerHTML = chips.join("");
+
+    var areas = {};
+    gt.rows.forEach(function (r) { if (r.area) String(r.area).split(/,\s*/).forEach(function (a) { if (a) areas[a] = 1; }); });
     gtFill("gArea", Object.keys(areas).sort(), "All areas");
-    var ap = gt.rows.filter(function (r) { return r.record_type === "approved"; }).length;
-    var tr = gt.rows.filter(function (r) { return r.record_type === "trial"; }).length;
-    var p3 = gt.rows.filter(function (r) { return r.record_type === "trial" && (r.phase === "3상" || r.phase === "2/3상"); }).length;
-    $("kpiProducts").textContent = String(ap);
-    $("kpiTrials").textContent = String(tr);
-    $("kpiPhase3").textContent = String(p3);
-    $("tabCountG").textContent = String(ap + tr);
+
+    $("tabCountG").textContent = String(gt.rows.length);
+    $("tabCountJ").textContent = String(rows.length);
   }
 
-  function gtTag(r) {
-    if (r.record_type === "approved") return '<span class="tag tag--flagship">Approved</span>';
-    var m = r.modality_group || "";
-    var cls = m === "Non-viral" ? "tag--free" : (m === "Viral" ? "tag--cancer" : "");
-    return '<span class="tag ' + cls + '">' + esc(m || "—") + "</span>";
+  function gtChipSync() {
+    Array.prototype.forEach.call($("gtSummary").querySelectorAll(".gt-chip"), function (b) {
+      var on = (b.getAttribute("data-phase") && b.getAttribute("data-phase") === gt.phase) ||
+               (b.getAttribute("data-mod") && b.getAttribute("data-mod") === gt.mod);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function gtPhaseBadge(r) {
+    if (r.record_type === "approved") {
+      var stop = /철수|중단|철회|실효/.test(r.status || "");
+      return '<span class="badge ' + (stop ? "badge--stop" : "badge--mkt") + '">' + (stop ? "Marketed · stopped" : "Marketed") + "</span>";
+    }
+    var cls = r.phase === "3상" || r.phase === "2/3상" ? "badge--p3" : (r.phase === "2상" ? "badge--p2" : "badge--p1");
+    return '<span class="badge ' + cls + '">' + esc(PH_LABEL[r.phase] || r.phase || "—") + "</span>";
+  }
+
+  function gtVector(r) {
+    var v = r.modality || "";
+    if (r.record_type === "approved") v = r.vector || r.modality || "";
+    return esc(v.replace("Viral: ", "").replace("Non-viral: ", "") || "—");
+  }
+
+  function gtMatch(r) {
+    if (gt.type && r.record_type !== gt.type) return false;
+    if (gt.phase && r.phase !== gt.phase) return false;
+    if (gt.mod && r.modality_group !== gt.mod) return false;
+    if (gt.area && String(r.area || "").split(/,\s*/).indexOf(gt.area) === -1) return false;
+    if (!gt.q) return true;
+    var q = gt.q.toLowerCase();
+    return [r.name, r.inn, r.indication, r.developer, r.sponsor, r.nct, r.target_gene, r.area, r.status, r.modality]
+      .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
   }
 
   function gtRender() {
-    var q = gt.q.toLowerCase();
-    var out = gt.rows.filter(function (r) {
-      if (gt.type && r.record_type !== gt.type) return false;
-      if (gt.phase && r.phase !== gt.phase) return false;
-      if (gt.mod && r.modality_group !== gt.mod) return false;
-      if (gt.area && String(r.area || "").split(/,\s*/).indexOf(gt.area) === -1) return false;
-      if (!q) return true;
-      return [r.name, r.inn, r.indication, r.developer, r.sponsor, r.nct, r.target_gene, r.area, r.status]
-        .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
-    });
-
+    var out = gt.rows.filter(gtMatch);
     out.sort(function (a, b) {
       var pa = PH_ORDER[a.phase], pb = PH_ORDER[b.phase];
       if (pa !== pb) return (pa == null ? 99 : pa) - (pb == null ? 99 : pb);
       return String(a.name || "").localeCompare(String(b.name || ""));
     });
-
     $("gTotal").textContent = String(gt.rows.length);
     $("gShown").textContent = String(out.length);
     $("gEmpty").hidden = out.length > 0;
+    gtChipSync();
 
     var slice = out.slice(0, gt.show);
     $("gBody").innerHTML = slice.map(function (r, i) {
-      var sub = [];
-      if (r.inn) sub.push(r.inn);
-      if (r.nct) sub.push(r.nct);
-      if (r.target_gene) sub.push("gene: " + r.target_gene);
-      var name = esc(r.name || "—") + (sub.length ? "<small>" + esc(sub.join(" · ")) + "</small>" : "");
-      var ph = r.record_type === "approved" ? "Marketed" : (r.phase || "—");
-      var comp = r.developer || r.sponsor || "—";
-      return '<tr class="row" data-g="' + i + '">' +
-        '<td class="gname">' + name + "</td>" +
-        '<td class="hide-sm">' + esc(ph) + "</td>" +
-        '<td class="hide-sm">' + esc(r.status || "—") + "</td>" +
-        '<td>' + gtTag(r) + "</td>" +
-        '<td class="hide-sm">' + esc(r.indication || "—") + "</td>" +
-        '<td class="hide-sm">' + esc(comp) + "</td>" +
-        "</tr>" +
-        '<tr class="detail-row" data-gd="' + i + '" hidden><td colspan="6"><div class="detail">' +
-        (r.record_type === "approved"
-          ? "<div><b>Vector</b>" + esc(r.vector || "—") + "</div>" +
-            "<div><b>Route</b>" + esc(r.route || "—") + "</div>" +
-            "<div><b>US FDA</b>" + esc(r.us_date || "—") + "</div>" +
-            "<div><b>EMA</b>" + esc(r.eu_date || "—") + "</div>" +
-            "<div><b>PMDA (Japan)</b>" + esc(r.jp_date || "—") + "</div>" +
-            "<div><b>MFDS (Korea)</b>" + esc(r.kr_date || "—") + "</div>" +
-            (r.note ? '<div style="grid-column:1/-1"><b>Note</b>' + esc(r.note) + "</div>" : "") +
-            "<div><b>Class</b>" + esc(r.product_class || "—") + "</div>" +
-            '<div style="grid-column:1/-1"><b>Area</b>' + esc(r.area || "—") + "</div>"
-          : "<div><b>NCT</b>" + (r.url ? '<a class="auth-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nct) + " ↗</a>" : esc(r.nct || "—")) + "</div>" +
-            "<div><b>Phase</b>" + esc(r.phase || "—") + "</div>" +
-            "<div><b>Status</b>" + esc(r.status || "—") + "</div>" +
-            "<div><b>Delivery</b>" + esc(r.delivery || "—") + "</div>" +
-            "<div><b>Vector</b>" + esc(r.vector || "—") + "</div>" +
-            "<div><b>Start</b>" + esc(r.start_year || "—") + " · <b>N</b> " + (r.enrollment == null ? "—" : r.enrollment) + "</div>" +
-            "<div><b>Sponsor</b>" + esc(r.sponsor || "—") + "</div>" +
-            '<div style="grid-column:1/-1"><b>Area</b>' + esc(r.area || "—") + "</div>") +
-        "</div></td></tr>";
+      var sub = r.record_type === "approved" ? (r.inn || "") : (r.nct || "");
+      var gene = r.target_gene ? " · " + r.target_gene : "";
+      return '<tr class="row" data-gx="' + gt.rows.indexOf(r) + '" tabindex="0" role="button">' +
+        '<td class="gname">' + esc(r.name || "—") + (sub ? "<small>" + esc(sub) + gene + "</small>" : "") + "</td>" +
+        "<td>" + gtPhaseBadge(r) + "</td>" +
+        '<td class="hide-sm">' + gtVector(r) + "</td>" +
+        "<td>" + esc(r.indication || "—") + "</td>" +
+        "</tr>";
     }).join("");
 
     if (out.length > slice.length) {
-      $("gBody").innerHTML += '<tr><td colspan="6" class="empty" style="padding:18px">Showing the first ' + gt.show + " of " + out.length + " — narrow the filters to see the rest, or export the CSV.</td></tr>";
+      $("gBody").innerHTML += '<tr><td colspan="4" class="empty" style="padding:18px">Showing the first ' + gt.show + " of " + out.length + " — narrow the filters, or export the CSV.</td></tr>";
     }
   }
+
+  // ---------- detail drawer ----------
+  function gtOpen(r) {
+    if (!r) return;
+    gt.open = r;
+    var isProd = r.record_type === "approved";
+    $("gtModalKind").textContent = isProd ? "Approved product" : "Clinical trial";
+    $("gtModalTitle").textContent = r.name || "—";
+    $("gtModalSub").textContent = isProd ? (r.inn || "") : (r.indication || "");
+    $("gtModalBadges").innerHTML = gtPhaseBadge(r) +
+      (r.modality_group ? '<span class="badge">' + esc(r.modality_group) + "</span>" : "") +
+      (r.delivery ? '<span class="badge">' + esc(r.delivery) + "</span>" : "");
+
+    var kv = [];
+    function add(k, v) { if (v != null && String(v).trim() !== "" && String(v) !== "—") kv.push("<dt>" + k + "</dt><dd>" + v + "</dd>"); }
+    if (isProd) {
+      add("Class", esc(r.product_class || r.area));
+      add("Indication", esc(r.indication));
+      add("Target gene", esc(r.target_gene));
+      add("Vector", esc(r.vector));
+      add("Route", esc(r.route));
+      add("US FDA", esc(r.us_date));
+      add("EMA (EU)", esc(r.eu_date));
+      add("PMDA (Japan)", esc(r.jp_date));
+      add("MFDS (Korea)", esc(r.kr_date));
+      add("Developer", esc(r.developer));
+      add("Area", esc(r.area));
+    } else {
+      add("NCT", r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.nct) + " ↗</a>" : esc(r.nct));
+      add("Phase", esc(PH_LABEL[r.phase] || r.phase));
+      add("Status", esc(r.status));
+      add("Modality", esc(r.modality));
+      add("Delivery", esc(r.delivery));
+      add("Indication", esc(r.indication));
+      add("Area", esc(r.area));
+      add("Sponsor", esc(r.sponsor));
+      add("Start", esc(r.start_year));
+      add("Enrollment", r.enrollment == null ? "" : String(r.enrollment));
+    }
+    $("gtModalKv").innerHTML = kv.join("");
+    var flag = $("gtModalFlag");
+    if (r.note) { flag.hidden = false; flag.innerHTML = "<b>Note.</b> " + esc(r.note); }
+    else { flag.hidden = true; flag.innerHTML = ""; }
+    $("gtModal").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("gtModal").querySelector(".d-close").focus();
+  }
+  function gtClose() {
+    $("gtModal").hidden = true;
+    document.body.style.overflow = "";
+    gt.open = null;
+  }
+  $("gtModal").addEventListener("click", function (e) {
+    if (e.target.getAttribute && e.target.getAttribute("data-close")) gtClose();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("gtModal").hidden) gtClose(); });
 
   $("gBody").addEventListener("click", function (e) {
     var tr = e.target.closest("tr.row");
     if (!tr) return;
-    var d = $("gBody").querySelector('tr[data-gd="' + tr.getAttribute("data-g") + '"]');
-    if (d) d.hidden = !d.hidden;
+    gtOpen(gt.rows[Number(tr.getAttribute("data-gx"))]);
+  });
+  $("gBody").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    e.preventDefault();
+    gtOpen(gt.rows[Number(tr.getAttribute("data-gx"))]);
+  });
+
+  $("gtSummary").addEventListener("click", function (e) {
+    var b = e.target.closest(".gt-chip");
+    if (!b) return;
+    var p = b.getAttribute("data-phase"), m = b.getAttribute("data-mod");
+    if (p) { gt.phase = (gt.phase === p ? "" : p); gt.mod = ""; }
+    if (m) { gt.mod = (gt.mod === m ? "" : m); gt.phase = ""; }
+    $("gMod").value = gt.mod;
+    gtRender();
   });
 
   $("gq").addEventListener("input", function () { gt.q = this.value.trim(); gtRender(); });
   $("gType").addEventListener("change", function () { gt.type = this.value; gtRender(); });
-  $("gPhase").addEventListener("change", function () { gt.phase = this.value; gtRender(); });
-  $("gMod").addEventListener("change", function () { gt.mod = this.value; gtRender(); });
+  $("gMod").addEventListener("change", function () { gt.mod = this.value; gt.phase = ""; gtRender(); });
   $("gArea").addEventListener("change", function () { gt.area = this.value; gtRender(); });
   $("gResetBtn").addEventListener("click", function () {
     gt.q = ""; gt.type = ""; gt.phase = ""; gt.mod = ""; gt.area = "";
-    $("gq").value = ""; $("gType").value = ""; $("gPhase").value = ""; $("gMod").value = ""; $("gArea").value = "";
+    $("gq").value = ""; $("gType").value = ""; $("gMod").value = ""; $("gArea").value = "";
     gtRender();
   });
 
@@ -892,9 +989,10 @@
   $("tabJournals").addEventListener("click", function () { showTab("journals"); });
 
   $("gCsvBtn").addEventListener("click", function () {
-    var cols = ["record_type", "name", "inn", "nct", "phase", "status", "modality_group", "modality", "delivery", "indication", "target_gene", "developer", "sponsor", "area", "start_year", "enrollment", "us_date", "eu_date", "jp_date", "kr_date", "url"];
+    var out = gt.rows.filter(gtMatch);
+    var cols = ["record_type", "name", "inn", "nct", "phase", "status", "modality_group", "modality", "delivery", "indication", "target_gene", "developer", "sponsor", "area", "start_year", "enrollment", "us_date", "eu_date", "jp_date", "kr_date", "note", "url"];
     var lines = [cols.join(",")];
-    gt.rows.forEach(function (r) {
+    out.forEach(function (r) {
       lines.push(cols.map(function (c) { var v = r[c] == null ? "" : String(r[c]); return '"' + v.replace(/"/g, '""') + '"'; }).join(","));
     });
     var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
@@ -923,5 +1021,18 @@
 })();
 </script>
 <script src="assets/site.js?v=5"></script>
+<div class="gt-modal" id="gtModal" hidden>
+  <div class="gt-modal-bg" data-close="1"></div>
+  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="gtModalTitle">
+    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
+    <p class="eyebrow" id="gtModalKind">—</p>
+    <h2 id="gtModalTitle">—</h2>
+    <p class="d-sub" id="gtModalSub"></p>
+    <div class="d-badges" id="gtModalBadges"></div>
+    <dl class="gt-kv" id="gtModalKv"></dl>
+    <div class="gt-flag" id="gtModalFlag" hidden></div>
+  </aside>
+</div>
+
 </body>
 </html>
