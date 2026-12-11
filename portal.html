@@ -1896,7 +1896,7 @@
 
   // ---------- 3D structure viewer ----------
   var SV = { viewer: null, row: null, mode: "", token: 0, plddt: true, cache: {}, ligs: [], lig: null, ligOn: false };
-  var ION_RES = /^(HOH|WAT|DOD|NA|CL|K|MG|CA|ZN|MN|FE|FE2|CU|CO|NI|CD|HG|SO4|PO4|ACT|GOL|EDO|PEG|PG4|DMS|MPD|TRS|FMT|NH4|NO3|CO3|BME|CIT|TLA|MES|EPE|IMD|1PE|2PE|P6G|SDS|LDA|MOH|H4B|PLP|UNX|UNL|CL-|BR|IOD)$/;
+  var ION_RES = /^(HOH|WAT|DOD|NA|CL|K|MG|CA|ZN|MN|FE|FE2|CU|CO|NI|CD|HG|SO4|PO4|ACT|GOL|EDO|PEG|PG4|DMS|MPD|TRS|FMT|NH4|NO3|CO3|BME|CIT|TLA|MES|EPE|IMD|1PE|2PE|P6G|SDS|LDA|MOH|H4B|PLP|UNX|UNL|CL-|BR|IOD|NAG|BMA|MAN|LMT|DDM|UDM|OGD|C8E|PGE|BOG|HEG|SIN|FLC|TAR|MLA|ACY|ETA|MSE|SEP|TPO|PTR|CSO|CME|KCX|LLP)$/;
 
   // non-water, non-ion heteroatoms in a PDB / mmCIF file, biggest residue first
   function svLigands(txt, cif) {
@@ -1911,7 +1911,7 @@
         resn = ln.substr(17, 3);
       }
       resn = String(resn).replace(/["']/g, "").trim();
-      if (!resn || resn.length > 3) return;
+      if (!resn || resn.length > (cif ? 12 : 3)) return;
       if (ION_RES.test(resn.toUpperCase())) return;
       if (!map[resn]) { map[resn] = { resn: resn, n: 0 }; order.push(resn); }
       map[resn].n++;
