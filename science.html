@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Science — CHOMEDICINE Research Factory</title>
-<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, intrathecal mRNA-LNP assembly, a 464-gene SLC atlas and an exploratory quantum-classical hybrid computing track.">
+<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, intrathecal mRNA-LNP assembly, a 464-gene SLC atlas, and a quantum-classical hybrid chemistry track aimed at the non-viral vector's membrane-delivery bottleneck.">
 <meta name="theme-color" content="#0B1F33">
 <meta property="og:title" content="Our Science — CHOMEDICINE">
 <meta property="og:description" content="The Research Factory: screening, mechanism engineering, non-viral assembly, therapeutic output.">
@@ -362,116 +362,125 @@
     <div class="wrap">
       <div class="sec-head sec-head--row reveal">
         <div>
-          <p class="eyebrow"><span class="idx">04</span> Exploratory track</p>
-          <h2 class="h2">Quantum-classical hybrid computing.</h2>
+          <p class="eyebrow"><span class="idx">04</span> Quantum-classical track</p>
+          <h2 class="h2">Quantum-classical chemistry for the non-viral vector.</h2>
         </div>
         <p class="lede">
-          An R&amp;D track with a benchmark attached, not a claim. The same selection and scoring problems run on
-          classical GPU/CPU pipelines and on small quantum circuits, and the comparison — accuracy, calibration,
-          feature stability, wall-clock and cost — is the result.
+          Our quantum work starts where the lipid meets the membrane. Classical MD already follows a bilayer through
+          its motions and its fusion, and DFT gives the electronic structure — but neither closes the one place that
+          decides delivery: a lipid headgroup protonating inside an acidifying endosome. Protonation, the pKa it
+          shifts to, local lipid–headgroup binding and the barrier to endosomal escape are electron-level events, and
+          the classical cost of getting them right grows faster than the hardware does. That is the bottleneck we put
+          a quantum-classical hybrid on.
         </p>
       </div>
 
       <div class="card-grid card-grid--2 reveal">
         <article class="card card--flat">
           <span class="mono">Method 01</span>
-          <h3>Quantum kernel · QSVM</h3>
-          <p>Tumour-subtype and patient stratification over a reduced SLC feature set, scored on the same split and the
-            same feature budget as classical SVM and gradient-boosted baselines.</p>
+          <h3>Non-viral vector &amp; membrane chemistry</h3>
+          <p>The lead method. VQE on a truncated active space of the ionizable-lipid headgroup as it protonates in the
+            acidifying endosome — pKa shift, local lipid–headgroup binding, and the energy that sets endosomal escape.
+            Deliberately small, which is exactly where a quantum circuit earns its place.</p>
         </article>
         <article class="card card--flat">
           <span class="mono">Method 02</span>
-          <h3>QUBO · annealing</h3>
-          <p>Feature selection and gene-combination optimisation written as a QUBO, solved by annealing and by
-            classical solvers, and judged on how stable the selected set is — not on a single run.</p>
+          <h3>MD + DFT coupling · the classical frame</h3>
+          <p>GPU molecular dynamics for the bilayer, fusion and LNP assembly; DFT for geometry, electronic structure
+            and reference energies. The hybrid borrows this frame and returns to it — a VQE number is only useful if
+            it lands on the same potential energy surface as the classical calculation around it.</p>
         </article>
         <article class="card card--flat">
           <span class="mono">Method 03</span>
-          <h3>VQE · hybrid quantum chemistry</h3>
-          <p>Protonation states and local interaction energies for ionizable-lipid headgroups in truncated models,
-            checked against DFT and measured pKa before any of it is believed.</p>
+          <h3>Quantum kernel · QSVM</h3>
+          <p>Secondary and exploratory. Tumour-subtype and patient stratification over a reduced SLC feature set,
+            scored on the same split and the same feature budget as classical SVM and gradient-boosted baselines.</p>
         </article>
         <article class="card card--flat">
           <span class="mono">Method 04</span>
-          <h3>Classical first — GPU · DFT · MD</h3>
-          <p>The workhorses stay classical: diffusion, conjugation, formulation and assay design run on GPU simulation
-            and at the bench. A quantum result enters only when it survives that comparison.</p>
+          <h3>QUBO · annealing</h3>
+          <p>Secondary and exploratory. Feature selection and gene-combination optimisation written as a QUBO, solved
+            by annealing and by classical solvers, and judged on how stable the selected set is — not on a single run.</p>
         </article>
       </div>
 
       <div class="sci-block reveal">
         <div class="sci-copy">
-          <h3 class="h3">The quantum part is a benchmark, not the engine.</h3>
+          <h3 class="h3">Built for the membrane-chemistry bottleneck.</h3>
           <p>
-            No current quantum processor is a better computer for this work than the classical stack beside it. Where a
-            QPU is used, it is used on deliberately small problems — a reduced feature set, one lipid headgroup, a
-            truncated site — and the classical result is the baseline it has to beat.
+            The claim is narrow enough to test. A classical force field treats the headgroup's protonation as a
+            parameter, and full DFT on a lipid assembly is out of reach, so the number that governs escape is usually
+            assumed or measured — rarely computed where it is decided. We compute it where it is decided: DFT and MD
+            fix the geometry and the classical energies, VQE carries the electron correlation in the truncated active
+            space, and the headgroup pKa measured at the bench is what the calculation has to reproduce.
           </p>
           <p>
-            What we build first is the classical system: DFT for electronic structure, GPU molecular dynamics for
-            membranes and assembly, gradient-boosted and kernel models across the SLC atlas. Quantum circuits are added
-            where the problem fits the hardware and the comparison teaches us something.
+            What we build first is still the classical system — DFT, GPU molecular dynamics, and the models across the
+            SLC atlas. Quantum is added where the problem is genuinely electronic and small enough to be honest
+            about, and a quantum result enters the design only after it agrees with the classical baseline and the
+            wet-lab reading.
           </p>
           <ul class="spec-list">
             <li><span>Status</span><span>Exploratory R&amp;D · reported as benchmarks</span></li>
-            <li><span>Quantum side</span><span>Quantum kernel / QSVM · QUBO and annealing · VQE</span></li>
-            <li><span>Classical side</span><span>GPU/CPU machine learning · DFT · molecular dynamics</span></li>
-            <li><span>Compared on</span><span>Accuracy · calibration · feature stability · wall-clock · QPU cost</span></li>
+            <li><span>Lead problem</span><span>Ionizable-lipid headgroup pKa and endosomal escape at the membrane interface</span></li>
+            <li><span>Quantum side</span><span>VQE on truncated active spaces · QSVM and QUBO as secondary methods</span></li>
+            <li><span>Classical side</span><span>GPU molecular dynamics · DFT · ML across the SLC atlas</span></li>
+            <li><span>Compared on</span><span>Measured pKa and delivery · calibration · wall-clock · QPU cost</span></li>
             <li><span>Data</span><span>Open data and de-identified summary structures only</span></li>
           </ul>
         </div>
         <div class="sci-fig">
           <div class="sci-fig__canvas">
-          <svg viewBox="0 0 620 320" role="img" aria-label="Diagram: open or de-identified summary data passes through classical pre-processing; classical models and quantum circuits then run on the same split and are compared on the same metrics">
-            <text x="410" y="20" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" letter-spacing="1.4" fill="#94A3B8">CLASSICAL PATH</text>
-            <text x="410" y="306" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" letter-spacing="1.4" fill="#94A3B8">QUANTUM PATH</text>
+          <svg viewBox="0 0 620 320" role="img" aria-label="Diagram: a truncated ionizable-lipid headgroup model feeds classical MD and DFT, which set the geometry and baseline energies; VQE runs on the small active space and both are checked against the measured pKa and delivery">
+            <text x="410" y="20" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" letter-spacing="1.4" fill="#94A3B8">CLASSICAL SIDE</text>
+            <text x="410" y="306" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" letter-spacing="1.4" fill="#94A3B8">QUANTUM SIDE</text>
 
             <rect x="4" y="132" width="118" height="66" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="63" y="155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">OPEN DATA</text>
-            <text x="63" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">TCGA · GTEx</text>
-            <text x="63" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">de-identified</text>
+            <text x="63" y="155" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">HEADGROUP</text>
+            <text x="63" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">ionizable lipid</text>
+            <text x="63" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">truncated site</text>
 
             <path d="M122 165h34m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
 
             <rect x="164" y="124" width="140" height="82" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="234" y="147" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">CLASSICAL PREP</text>
-            <text x="234" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">CPU / GPU</text>
-            <text x="234" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">one split · one budget</text>
-            <text x="234" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">leak-free holdout</text>
+            <text x="234" y="147" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">CLASSICAL SETUP</text>
+            <text x="234" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">MD + DFT</text>
+            <text x="234" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">geometry · energies</text>
+            <text x="234" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">bilayer · fusion</text>
 
             <path d="M304 165h28v-97h8m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
             <path d="M304 165h28v91h8m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
 
             <rect x="340" y="36" width="140" height="64" rx="3" fill="#F1FAF8" stroke="#0D9488"/>
-            <text x="410" y="59" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">CLASSICAL MODEL</text>
-            <text x="410" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">XGBoost · SVM</text>
-            <text x="410" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">reference result</text>
+            <text x="410" y="59" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">DFT + MD BASELINE</text>
+            <text x="410" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">protonation · pKa</text>
+            <text x="410" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">fusion energetics</text>
 
             <rect x="340" y="224" width="140" height="64" rx="3" fill="#F1FAF8" stroke="#0D9488" stroke-dasharray="3 3"/>
-            <text x="410" y="247" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">QUANTUM CIRCUIT</text>
-            <text x="410" y="264" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">QSVM · QUBO · VQE</text>
-            <text x="410" y="278" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">small · truncated</text>
+            <text x="410" y="247" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.9" fill="#0B1F33">VQE · HYBRID</text>
+            <text x="410" y="264" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">active space</text>
+            <text x="410" y="278" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">electrons in the site</text>
 
             <path d="M480 68h18v97" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
             <path d="M480 256h18v-91" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
             <path d="M498 165h12m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
 
             <rect x="512" y="118" width="100" height="96" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="562" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#0B1F33">COMPARISON</text>
-            <text x="562" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">AUROC · AUPRC</text>
-            <text x="562" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">calibration</text>
-            <text x="562" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">feature stability</text>
-            <text x="562" y="199" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">time · QPU cost</text>
+            <text x="562" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#0B1F33">CHECKED ON</text>
+            <text x="562" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">measured pKa</text>
+            <text x="562" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">escape energy</text>
+            <text x="562" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">time · QPU cost</text>
+            <text x="562" y="199" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">vs classical</text>
           </svg>
           </div>
-          <div class="fig-label"><span>Method track</span><span>Same split · same metrics</span></div>
+          <div class="fig-label"><span>Method track</span><span>Membrane chemistry · two machines</span></div>
         </div>
       </div>
 
       <div class="note-box">
         <b>Data governance.</b> Restricted individual-level cohort data never leave their secure environment for an
         external QPU or cloud. Quantum-classical benchmarks run on open data or de-identified summary structures: a
-        processor receives feature vectors and small molecular models, never a participant record.
+        processor receives feature vectors and small molecular models — never a participant record.
       </div>
     </div>
   </section>
