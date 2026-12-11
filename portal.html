@@ -1709,7 +1709,11 @@
     return out.join("\n");
   }
 
-  function svPdbUrl(r) { return r.pdb_best_id ? "https://files.rcsb.org/download/" + r.pdb_best_id + ".pdb" : ""; }
+  function svPdbUrl(r) {
+    if (!r.pdb_best_id) return "";
+    return "https://files.rcsb.org/download/" + r.pdb_best_id + (r.pdb_file === "cif" ? ".cif" : ".pdb");
+  }
+  function svFmt(r) { return r.pdb_file === "cif" ? "cif" : "pdb"; }
 
   function svDraw() {
     var r = SV.row; if (!r) return;
@@ -1721,7 +1725,7 @@
       svFetch(pdbUrl).then(function (txt) {
         if (tok !== SV.token) return;
         v = svViewer(); if (!v) return; v.clear();
-        v.addModel(txt, "pdb");
+        v.addModel(txt, svFmt(r));
         v.setStyle({ model: 0 }, { cartoon: { color: "#0f9d9d" } });
         v.setStyle({ model: 0, hetflag: true }, { stick: { radius: 0.14, colorscheme: "grayCarbon" } });
         v.zoomTo(); v.zoom(1.22); v.resize(); v.render();
@@ -1783,7 +1787,7 @@
     var hasPdb = !!(r.pdb_count && r.pdb_best_id), hasAf = !!r.af_url, mat = svMatrix(r);
     $("svBtnPdb").disabled = !hasPdb;
     $("svBtnAf").disabled = !hasAf;
-    $("svBtnCmp").disabled = !(hasPdb && hasAf && mat);
+    $("svBtnCmp").disabled = !(hasPdb && hasAf && mat && r.pdb_file !== "cif");
     $("svBtnColor").hidden = !SV.plddt && !hasAf;
     svScript(function () {
       setTimeout(function () {
