@@ -1113,6 +1113,14 @@
   var slc = { rows: [], loaded: false, q: "", fam: "", target: "", stage: "", sort: "stage" };
   var SLC_STAGE_ORDER = { "Approved": 0, "Phase 3": 1, "Phase 2": 2, "Phase 1/2": 3, "Phase 2/3": 3, "Phase 1": 4, "Early Phase 1": 5 };
 
+  function slcPhaseLabel(p) {
+    if (!p) return "";
+    return String(p).split("/").map(function (x) {
+      var m = { "PHASE1": "Phase 1", "PHASE2": "Phase 2", "PHASE3": "Phase 3", "PHASE4": "Phase 4", "EARLY_PHASE1": "Early Phase 1", "NA": "N/A" };
+      return m[x] || x;
+    }).join("/");
+  }
+
   function slcStageBadge(stage) {
     var cls = stage === "Approved" ? "badge--mkt" : (stage === "Phase 3" ? "badge--p3" : (stage === "Phase 2" ? "badge--p2" : "badge--p1"));
     return '<span class="badge ' + cls + '">' + esc(stage || "—") + "</span>";
@@ -1229,7 +1237,7 @@
     add("ATC", esc(r.atc));
     if (r.nct) {
       add("Lead trial", '<a class="auth-link" href="https://clinicaltrials.gov/study/' + encodeURIComponent(r.nct) + '" target="_blank" rel="noopener">' + esc(r.nct) + " ↗</a>");
-      add("Trial phase", esc(r.trial_phase));
+      add("Trial phase", esc(slcPhaseLabel(r.trial_phase)));
       add("Trial status", esc(String(r.trial_status || "").replace(/_/g, " ").toLowerCase()));
       add("Sponsor", esc(r.sponsor));
       add("Enrolment", r.enrollment ? String(r.enrollment) : "");
