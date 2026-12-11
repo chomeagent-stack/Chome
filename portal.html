@@ -2201,7 +2201,7 @@
     var sc = S / sum;
     widths = widths.map(function (w) { return w * sc; });
     var W = Math.round(Wc);
-    var barY = 58, treeTop = barY + 8, treeH = 168, leafY = treeTop + treeH, H = leafY + 10;
+    var barY = 58, treeTop = barY + 8, treeH = 148, leafY = treeTop + treeH, H = leafY + 10;
     var hd = 0.02;
     folds.forEach(function (f) { var h = d.nodes[d.clades[f]].h || 0; if (h > hd) hd = h; });
     var hits = null;
@@ -2211,6 +2211,7 @@
     }
     var o = [], x = 12;
     var items = [];
+    var apexX = [];
     folds.forEach(function (f, idx) {
       var w = widths[idx], x0 = x, x1 = x + w - 1.2, xc = (x0 + x1) / 2;
       var cl = d.clades[f], h = d.nodes[cl].h || 0;
@@ -2222,16 +2223,23 @@
         for (var q = 0; q < lv.length; q++) if (hits[d.nodes[lv[q]].s]) hitN++;
       }
       var dim = hits && !hitN;
-      if (leafY - apex < 5) {
-        o.push('<rect x="' + x0 + '" y="' + (leafY - 4) + '" width="' + (x1 - x0) + '" height="4" fill="' + col + '" opacity="' + (dim ? ".25" : ".95") + '" data-fold="' + esc(f) + '"/>');
+      apexX.push(xc + ',' + apex + ',' + (leafY - apex));
+      if (n <= 3 || leafY - apex < 5) {
+        o.push('<rect x="' + (xc - 2) + '" y="' + Math.min(apex + 2, leafY - 5) + '" width="4" height="' + (leafY - Math.min(apex + 2, leafY - 5)) + '" fill="' + col + '" opacity="' + (dim ? ".25" : ".85") + '" data-fold="' + esc(f) + '"/>');
       } else {
-        o.push('<path d="M' + x0 + ',' + leafY + 'L' + xc + ',' + apex + 'L' + x1 + ',' + leafY + 'Z" fill="' + col + '" fill-opacity="' + (dim ? ".06" : ".16") +
-          '" stroke="' + col + '" stroke-opacity="' + (dim ? ".3" : ".75") + '" stroke-width="1" data-fold="' + esc(f) + '"/>');
+        o.push('<path d="M' + x0 + ',' + leafY + 'L' + xc + ',' + apex + 'L' + x1 + ',' + leafY + 'Z" fill="' + col + '" fill-opacity="' + (dim ? ".06" : ".15") +
+          '" stroke="' + col + '" stroke-opacity="' + (dim ? ".3" : ".7") + '" stroke-width="1" data-fold="' + esc(f) + '"/>');
       }
       o.push('<rect x="' + x0 + '" y="' + (leafY - 1) + '" width="' + (x1 - x0) + '" height="2.4" fill="' + col + '" data-fold="' + esc(f) + '"/>');
       items.push({ x: xc, text: f + " · " + n + (hits && hitN ? " · " + hitN + " match" : ""), fold: f, color: col, dim: dim });
       x += w;
     });
+    // trunk: all fold clades attach to one unresolved root line
+    if (apexX.length) {
+      var p0 = apexX[0].split(","), pN = apexX[apexX.length - 1].split(",");
+      o.push('<path class="lnk" d="M' + p0[0] + ',' + treeTop + 'H' + pN[0] + '"/>');
+      o.push('<path class="lnk" d="M' + p0[0] + ',' + treeTop + 'V' + (+p0[1]) + '"/>');
+    }
     items.sort(function (a, b) { return a.x - b.x; });
     var minGap = 10.6, lastx = -1e9;
     items.forEach(function (g) { g.lx = Math.max(g.x, lastx + minGap); lastx = g.lx; });
