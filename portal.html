@@ -1688,21 +1688,24 @@
     try { var m = JSON.parse(r.align_matrix); return (m && m.length === 12) ? m : null; } catch (e) { return null; }
   }
 
-  function svTransform(text, m) {
+  function svTransform(text, m, chain) {
     if (!m) return text;
-    var out = [];
+    var out = [], atoms = 0;
     text.split("\n").forEach(function (ln) {
       if (ln.indexOf("ATOM") === 0) {
+        if (chain && ln.charAt(21) !== chain) return;
         var x = parseFloat(ln.substr(30, 8)), y = parseFloat(ln.substr(38, 8)), z = parseFloat(ln.substr(46, 8));
         if (isFinite(x) && isFinite(y) && isFinite(z)) {
           var nx = m[0] * x + m[1] * y + m[2] * z + m[9];
           var ny = m[3] * x + m[4] * y + m[5] * z + m[10];
           var nz = m[6] * x + m[7] * y + m[8] * z + m[11];
           ln = ln.substr(0, 30) + nx.toFixed(3).padStart(8) + ny.toFixed(3).padStart(8) + nz.toFixed(3).padStart(8) + ln.substr(54);
+          atoms++;
         }
       }
       out.push(ln);
     });
+    if (!atoms && chain) return svTransform(text, m, null);
     return out.join("\n");
   }
 
@@ -1751,7 +1754,7 @@
         v = svViewer(); if (!v) return; v.clear();
         v.addModel(res[0], "pdb");
         v.setStyle({ model: 0 }, { cartoon: { color: "#e0a12a" } });
-        v.addModel(svTransform(res[1], mat), "pdb");
+        v.addModel(svTransform(res[1], mat, r.align_chain), "pdb");
         v.setStyle({ model: 1 }, { cartoon: { color: "#0f9d9d" } });
         v.zoomTo(); v.resize(); v.render();
         var cov = (r.align_coverage != null) ? Math.round(r.align_coverage * 100) + "%" : "n/a";
