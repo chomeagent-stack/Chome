@@ -1287,6 +1287,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sci-block .h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); letter-spacing: -0.026em; line-height: 1.18; }
 .sci-block p { margin-top: 16px; font-size: 15.2px; }
 .sci-fig {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: linear-gradient(180deg, #fff, var(--bg-2));
