@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Science — CHOMEDICINE Research Factory</title>
-<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: multi-omics screening, TF–SLC substrate-supply engineering, modular mRNA-LNP assembly and a 464-gene SLC atlas.">
+<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, intrathecal mRNA-LNP assembly, a 464-gene SLC atlas and an exploratory quantum-classical hybrid computing track.">
 <meta name="theme-color" content="#0B1F33">
 <meta property="og:title" content="Our Science — CHOMEDICINE">
 <meta property="og:description" content="The Research Factory: screening, mechanism engineering, non-viral assembly, therapeutic output.">
@@ -64,6 +64,7 @@
         <span class="chip"><span class="d"></span>Non-viral · mRNA-LNP</span>
         <span class="chip"><span class="d"></span>464 human SLC genes</span>
         <span class="chip"><span class="d"></span>33 TCGA · 54 GTEx</span>
+        <span class="chip"><span class="d"></span>Quantum-classical · exploratory</span>
       </div>
     </div>
   </section>
@@ -98,6 +99,12 @@
             also a supply failure: the cell cannot sustain the metabolite, ion and amino-acid flux that growth demands.
           </p>
           <p>
+            In hereditary spastic paraplegia the longest corticospinal axons degenerate first, and they degenerate
+            across dozens of genotypes. That pattern is the premise of our lead programme: a genotype-agnostic
+            modifier therapy that supports mitochondrial homeostasis in the neurons least able to survive its loss,
+            rather than replacing each mutated gene in turn.
+          </p>
+          <p>
             Solute carriers — the SLC superfamily — are the gates for that flux, and their capacity is set upstream by
             transcriptional programmes. CHOMEDICINE engineers both ends of that relationship at once: the transcription
             factors that set transport capacity, and the transporters that deliver it.
@@ -130,9 +137,11 @@
           <span class="process-num">STAGE 01</span>
           <div class="process-main">
             <h3>Multi-Omics Screening</h3>
-            <p>Public reference atlases and controlled-access cohorts are read together against the human SLC
-              superfamily and its upstream transcriptional regulators. The screen ranks targets by disease relevance,
-              tissue specificity and tractability — not by novelty alone.</p>
+            <p>Public reference atlases and controlled-access cohorts are read together against the 464-gene human SLC
+              superfamily, its mitochondrial carriers and its upstream transcriptional regulators — across 33 TCGA
+              tumour types and 54 GTEx tissues. Feature selection runs classical first; QUBO and quantum-kernel
+              variants are benchmarked on the same split. Targets are ranked by disease relevance, tissue specificity
+              and tractability, not by novelty alone.</p>
           </div>
           <div class="process-side">
             <div class="kv"><b>Input</b><span>Expression, eQTL and phenotype layers across disease-relevant tissues</span></div>
@@ -144,13 +153,15 @@
           <span class="process-num">STAGE 02</span>
           <div class="process-main">
             <h3>Mechanism Engineering</h3>
-            <p>A target is only useful if the mechanism can be moved. We pair an upstream transcription factor with
-              the SLC it governs, then test whether restoring that axis recovers substrate supply in a disease-relevant
-              cell system.</p>
+            <p>A target is only useful if the mechanism can be moved. In hereditary spastic paraplegia we work
+              genotype-agnostically: instead of correcting one gene, we address what the genotypes share —
+              mitochondrial homeostasis through PGC-1α and its partners, and the mitochondrial and membrane SLC supply
+              that long corticospinal axons depend on. Restoring that axis is then tested in a disease-relevant cell
+              system.</p>
           </div>
           <div class="process-side">
-            <div class="kv"><b>Input</b><span>Ranked targets and the regulatory map above them</span></div>
-            <div class="kv"><b>Output</b><span>A validated TF–SLC axis with a measurable functional readout</span></div>
+            <div class="kv"><b>Input</b><span>Ranked targets, the regulatory map above them, and the mitochondrial supply they set</span></div>
+            <div class="kv"><b>Output</b><span>A validated modifier axis with a measurable functional readout</span></div>
           </div>
         </article>
 
@@ -158,8 +169,11 @@
           <span class="process-num">STAGE 03</span>
           <div class="process-main">
             <h3>Non-Viral Assembly</h3>
-            <p>An mRNA payload is written as a replaceable cassette and packaged in an ionizable lipid nanoparticle.
-              The shell stays; the cassette changes with the programme. No viral vector, no genome integration.</p>
+            <p>An mRNA payload is written as a replaceable cassette and packaged in an ionizable lipid nanoparticle
+              for intrathecal CNS dosing. Headgroup pKa and endosomal escape are screened as a hybrid problem — DFT for
+              protonation and local interaction energies, MD for membrane and fusion behaviour, VQE on truncated models
+              where it can be compared against DFT. The shell stays; the cassette changes with the programme. No viral
+              vector, no genome integration.</p>
           </div>
           <div class="process-side">
             <div class="kv"><b>Input</b><span>A validated mechanism and its effector sequence</span></div>
@@ -200,9 +214,15 @@
             layer above each transporter family, then ask which control point restores flux with the least
             disturbance to the rest of the cell.
           </p>
+          <p>
+            For HSP the relevant network is mitochondrial. PGC-1α sets a biogenesis and quality-control programme,
+            and SLC carriers move the substrates that programme runs on. Acting on the network rather than on the
+            mutated gene is what makes one modifier candidate testable across genotypes — and what puts the
+            vulnerable long axon, not the gene list, at the centre of the programme.
+          </p>
           <ul class="spec-list">
-            <li><span>Control layer</span><span>Transcription factors and co-regulators</span></li>
-            <li><span>Effector layer</span><span>SLC transporters at the plasma and organelle membrane</span></li>
+            <li><span>Control layer</span><span>Transcription factors and co-activators, PGC-1α among them</span></li>
+            <li><span>Effector layer</span><span>SLC transporters at the mitochondrial and plasma membrane</span></li>
             <li><span>Readout</span><span>Substrate flux and process outgrowth</span></li>
           </ul>
         </div>
@@ -257,9 +277,18 @@
             indication means writing a new open reading frame — not rebuilding a vector, and not integrating anything
             into the genome.
           </p>
+          <p>
+            For CNS targets the route is intrathecal, into cerebrospinal fluid. The levers that decide whether mRNA
+            becomes protein are the ionizable lipid's headgroup pKa, its protonation as the endosome acidifies, and
+            the membrane destabilisation that follows; distribution through CSF, cell uptake and translation sit
+            downstream of all three. Headgroup design is where computation earns its place — and where our quantum
+            screens are pointed.
+          </p>
           <ul class="spec-list">
             <li><span>Shell</span><span>Ionizable lipid nanoparticle</span></li>
             <li><span>Payload</span><span>mRNA cassette, replaceable per programme</span></li>
+            <li><span>Route</span><span>Intrathecal · CSF dosing for CNS targets</span></li>
+            <li><span>Screen</span><span>Headgroup pKa and endosomal escape · DFT + MD + hybrid VQE</span></li>
             <li><span>Properties</span><span>Transient expression · re-dosable · no integrase</span></li>
           </ul>
         </div>
@@ -308,9 +337,15 @@
             therapeutic class. We read it as a single atlas — expression, regulation and dependency together — so that
             a target chosen in one disease is evaluated against every other tissue it touches.
           </p>
+          <p>
+            The same atlas carries patient stratification. A reduced SLC signature is scored classically and, on an
+            identical split and feature budget, with quantum kernels and QUBO selection — so a quantum gain, if there
+            is one, is measured against the classical model rather than assumed.
+          </p>
           <ul class="spec-list">
             <li><span>Scope</span><span>464 human SLC genes</span></li>
             <li><span>Context</span><span>33 TCGA tumour types · 54 GTEx reference tissues</span></li>
+            <li><span>Stratification</span><span>Classical reference · quantum kernel / QUBO benchmark</span></li>
             <li><span>Question</span><span>Which transporter is both causal and reachable</span></li>
           </ul>
         </div>
@@ -322,12 +357,129 @@
     </div>
   </section>
 
+  <!-- Quantum-classical hybrid computing -->
+  <section class="section" id="quantum">
+    <div class="wrap">
+      <div class="sec-head sec-head--row reveal">
+        <div>
+          <p class="eyebrow"><span class="idx">04</span> Exploratory track</p>
+          <h2 class="h2">Quantum-classical hybrid computing.</h2>
+        </div>
+        <p class="lede">
+          An R&amp;D track with a benchmark attached, not a claim. The same selection and scoring problems run on
+          classical GPU/CPU pipelines and on small quantum circuits, and the comparison — accuracy, calibration,
+          feature stability, wall-clock and cost — is the result.
+        </p>
+      </div>
+
+      <div class="card-grid card-grid--2 reveal">
+        <article class="card card--flat">
+          <span class="mono">Method 01</span>
+          <h3>Quantum kernel · QSVM</h3>
+          <p>Tumour-subtype and patient stratification over a reduced SLC feature set, scored on the same split and the
+            same feature budget as classical SVM and gradient-boosted baselines.</p>
+        </article>
+        <article class="card card--flat">
+          <span class="mono">Method 02</span>
+          <h3>QUBO · annealing</h3>
+          <p>Feature selection and gene-combination optimisation written as a QUBO, solved by annealing and by
+            classical solvers, and judged on how stable the selected set is — not on a single run.</p>
+        </article>
+        <article class="card card--flat">
+          <span class="mono">Method 03</span>
+          <h3>VQE · hybrid quantum chemistry</h3>
+          <p>Protonation states and local interaction energies for ionizable-lipid headgroups in truncated models,
+            checked against DFT and measured pKa before any of it is believed.</p>
+        </article>
+        <article class="card card--flat">
+          <span class="mono">Method 04</span>
+          <h3>Classical first — GPU · DFT · MD</h3>
+          <p>The workhorses stay classical: diffusion, conjugation, formulation and assay design run on GPU simulation
+            and at the bench. A quantum result enters only when it survives that comparison.</p>
+        </article>
+      </div>
+
+      <div class="sci-block reveal">
+        <div class="sci-copy">
+          <h3 class="h3">The quantum part is a benchmark, not the engine.</h3>
+          <p>
+            No current quantum processor is a better computer for this work than the classical stack beside it. Where a
+            QPU is used, it is used on deliberately small problems — a reduced feature set, one lipid headgroup, a
+            truncated site — and the classical result is the baseline it has to beat.
+          </p>
+          <p>
+            What we build first is the classical system: DFT for electronic structure, GPU molecular dynamics for
+            membranes and assembly, gradient-boosted and kernel models across the SLC atlas. Quantum circuits are added
+            where the problem fits the hardware and the comparison teaches us something.
+          </p>
+          <ul class="spec-list">
+            <li><span>Status</span><span>Exploratory R&amp;D · reported as benchmarks</span></li>
+            <li><span>Quantum side</span><span>Quantum kernel / QSVM · QUBO and annealing · VQE</span></li>
+            <li><span>Classical side</span><span>GPU/CPU machine learning · DFT · molecular dynamics</span></li>
+            <li><span>Compared on</span><span>Accuracy · calibration · feature stability · wall-clock · QPU cost</span></li>
+            <li><span>Data</span><span>Open data and de-identified summary structures only</span></li>
+          </ul>
+        </div>
+        <div class="sci-fig">
+          <svg viewBox="0 0 820 344" role="img" aria-label="Diagram: open or de-identified summary data passes through classical pre-processing; classical models and quantum circuits then run on the same split and are compared on the same metrics">
+            <text x="528" y="26" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" letter-spacing="1.4" fill="#94A3B8">CLASSICAL PATH</text>
+            <text x="528" y="330" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="8.5" letter-spacing="1.4" fill="#94A3B8">QUANTUM PATH</text>
+
+            <rect x="8" y="140" width="150" height="68" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <text x="83" y="164" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.1" fill="#0B1F33">OPEN DATA</text>
+            <text x="83" y="181" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">TCGA · GTEx</text>
+            <text x="83" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">de-identified summaries</text>
+
+            <path d="M158 174h44m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+
+            <rect x="210" y="130" width="190" height="88" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <text x="305" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.1" fill="#0B1F33">CLASSICAL PREP</text>
+            <text x="305" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">CPU / GPU</text>
+            <text x="305" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">one split · one feature budget</text>
+            <text x="305" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">leak-free holdout</text>
+
+            <path d="M400 174h30v-94h8m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+            <path d="M400 174h30v94h8m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+
+            <rect x="438" y="40" width="180" height="80" rx="3" fill="#F1FAF8" stroke="#0D9488"/>
+            <text x="528" y="66" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.1" fill="#0B1F33">CLASSICAL MODEL</text>
+            <text x="528" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">XGBoost · SVM</text>
+            <text x="528" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">reference result</text>
+
+            <rect x="438" y="228" width="180" height="80" rx="3" fill="#F1FAF8" stroke="#0D9488" stroke-dasharray="3 3"/>
+            <text x="528" y="254" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.1" fill="#0B1F33">QUANTUM CIRCUIT</text>
+            <text x="528" y="271" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">QSVM · QUBO · VQE</text>
+            <text x="528" y="285" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">small · truncated · explicit</text>
+
+            <path d="M618 80h32v94" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+            <path d="M618 268h32v-94" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+            <path d="M650 174h28m-8-4 8 4-8 4" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+
+            <rect x="682" y="126" width="130" height="96" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/>
+            <text x="747" y="148" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" letter-spacing="1.1" fill="#0B1F33">COMPARISON</text>
+            <text x="747" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#64748B">AUROC · AUPRC</text>
+            <text x="747" y="179" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#64748B">calibration</text>
+            <text x="747" y="193" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#64748B">feature stability</text>
+            <text x="747" y="207" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#64748B">time · QPU cost</text>
+          </svg>
+          <div class="fig-label"><span>Method track</span><span>Same split · same metrics</span></div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <b>Data governance.</b> Restricted individual-level cohort data never leave their secure environment for an
+        external QPU or cloud. Quantum-classical benchmarks run on open data or de-identified summary structures: a
+        processor receives feature vectors and small molecular models, never a participant record.
+      </div>
+    </div>
+  </section>
+
   <!-- Disclosure -->
   <section class="section section--soft">
     <div class="wrap">
       <div class="split">
         <div class="reveal">
-          <p class="eyebrow"><span class="idx">04</span> Disclosure</p>
+          <p class="eyebrow"><span class="idx">05</span> Disclosure</p>
           <h2 class="h2">What we publish, and what we keep.</h2>
           <p class="lede">A public site should be honest about its own boundary. This is ours.</p>
         </div>
@@ -335,6 +487,7 @@
           <ul class="spec-list" style="margin-top:0">
             <li><span>Published</span><span>Framework, target families, programme stage, data sources</span></li>
             <li><span>Published</span><span>Open research assets released under CC BY</span></li>
+            <li><span>Published</span><span>Quantum-classical benchmarks, including where the classical model wins</span></li>
             <li><span>Withheld</span><span>Specific unpublished candidate genes</span></li>
             <li><span>Withheld</span><span>Compound identifiers and formulations</span></li>
             <li><span>Withheld</span><span>Unpublished quantitative results</span></li>
