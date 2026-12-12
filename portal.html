@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Portal — Target Journals · SLC Therapeutics · Gene Therapy Landscape · Regen &amp; TF Trials · CHOMEDICINE</title>
+<title>Team Portal — Target Journals · SLC Therapeutics · Gene Therapy Landscape · Regen &amp; TF Trials · Omics &amp; Cell DBs · CHOMEDICINE</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape, and approved / clinical gene therapies.">
+<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape, approved / clinical gene therapies, and a launcher for every free omics and cell database.">
 <meta name="theme-color" content="#0B1F33">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,6 +317,87 @@
     .portal-bar-inner { align-items: flex-start; }
     .controls { grid-template-columns: 1fr; }
   }
+
+  /* ---------- Omics & Cell DBs: launcher ---------- */
+  .om-launch { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; margin: 0 0 18px; }
+  .om-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+  .om-form label .k { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 6px; }
+  .om-form input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #CBD5E1; border-radius: 4px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); }
+  .om-form input:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px var(--teal-tint); }
+  .om-form .btn { min-height: 46px; padding: 0 20px; }
+  .om-examples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 11px; }
+  .om-ex-k { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-right: 2px; }
+  .om-ex { font: inherit; font-size: 11.6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--muted); cursor: pointer; }
+  .om-ex:hover { border-color: var(--teal); color: var(--teal-deep); background: var(--teal-tint-2); }
+
+  .om-res { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .om-res[hidden] { display: none; }
+  .om-ent { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 14px; }
+  .om-ent h2 { font-size: 1.22rem; letter-spacing: -.02em; margin: 0; }
+  .om-ent .om-ent-name { font-size: 12.8px; color: var(--muted); }
+  .om-kind { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); }
+  .om-kind.k-gene { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .om-kind.k-disease { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .om-kind.k-term { border-color: #E7E1D6; background: #FAF7F1; color: #6B5A3A; }
+  .om-sect-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); margin: 18px 0 9px; }
+  .om-sect-h:first-of-type { margin-top: 0; }
+  .om-hint { font-family: Inter, sans-serif; font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--muted-2); }
+
+  .om-live { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 9px; }
+  .om-card { border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px 10px; background: #FBFCFD; min-height: 82px; display: flex; flex-direction: column; }
+  .om-card.is-done { background: #fff; }
+  .om-card b { display: block; font-family: var(--font-display); font-size: 1.34rem; line-height: 1.12; color: var(--ink); letter-spacing: -.02em; }
+  .om-card .om-val { display: block; font-size: 12.8px; color: var(--ink); font-weight: 500; line-height: 1.35; word-break: break-word; }
+  .om-card .om-lbl { display: block; font-family: var(--font-mono); font-size: 8.8px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 5px; }
+  .om-card .om-note { display: block; font-size: 10.8px; color: var(--muted); line-height: 1.4; margin-top: 5px; }
+  .om-card .om-src { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 8.6px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); display: flex; align-items: center; gap: 5px; }
+  .om-card .om-src i { width: 5px; height: 5px; border-radius: 50%; background: #CBD5E1; display: inline-block; }
+  .om-card.is-done .om-src i { background: var(--teal); }
+  .om-card.is-err { background: #FDF8F7; border-color: #F0DCD7; }
+  .om-card.is-err b { font-size: .95rem; color: var(--muted); font-family: Inter, sans-serif; font-weight: 500; }
+  .om-card .om-skel { display: block; height: 11px; border-radius: 2px; background: linear-gradient(90deg, #EEF2F6, #F7FAFC, #EEF2F6); background-size: 200% 100%; animation: omShine 1.1s linear infinite; margin-top: 3px; }
+  @keyframes omShine { 0% { background-position: 0% 0; } 100% { background-position: -200% 0; } }
+
+  .om-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(224px, 1fr)); gap: 8px; }
+  .om-link { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: #fff; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .om-link:hover { border-color: var(--teal); transform: translateY(-1px); box-shadow: 0 10px 24px -18px rgba(11,31,51,.55); }
+  .om-link .lp { display: block; font-size: 12.7px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .om-link .lq { display: block; font-family: var(--font-mono); font-size: 9.4px; color: var(--muted-2); margin-top: 3px; word-break: break-all; }
+  .om-link .ar { margin-left: auto; color: var(--muted-2); font-size: 11px; }
+  .om-link:hover .ar { color: var(--teal-deep); }
+  .om-none { font-size: 12.5px; color: var(--muted); padding: 10px 0; }
+
+  /* ---------- Omics & Cell DBs: directory ---------- */
+  .om-bar { display: grid; grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr)); gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .om-bar .k { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 5px; }
+  .om-bar input, .om-bar select { width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; background: #fff; font: inherit; font-size: 13.5px; color: var(--ink); }
+  .om-bar input:focus, .om-bar select:focus { border-color: var(--teal); outline: none; }
+  table.jt.om tbody td { padding: 11px 12px; vertical-align: middle; }
+  table.jt.om tbody tr:hover { background: var(--teal-tint-2); }
+  td.om-rank { font-family: var(--font-mono); font-size: 11px; color: var(--muted-2); }
+  td.om-name b { display: block; font-size: 13.4px; color: var(--ink); font-weight: 600; }
+  td.om-name small { display: block; font-size: 11px; color: var(--muted-2); margin-top: 2px; }
+  td.om-name .om-use { color: var(--muted); font-size: 11.4px; line-height: 1.4; margin-top: 4px; max-width: 46ch; }
+  .om-axis { display: inline-flex; gap: 3px; }
+  .om-ax { font-family: var(--font-mono); font-size: 9px; line-height: 1; padding: 3px 5px; border-radius: 2px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); }
+  .om-ax.a1 { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .om-ax.a2 { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .om-ax.a3 { border-color: #E7E1D6; background: #FAF7F1; color: #6B5A3A; }
+  .om-scale { font-family: var(--font-mono); font-size: 12.6px; color: var(--ink); white-space: nowrap; }
+  .om-scale small { display: block; font-family: Inter, sans-serif; font-size: 10.4px; color: var(--muted); margin-top: 2px; }
+  .om-cost { font-family: var(--font-mono); font-size: 9.2px; letter-spacing: .05em; text-transform: uppercase; padding: 3px 6px; border-radius: 2px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); white-space: nowrap; }
+  .om-cost.open { border-color: #BFE3DA; background: var(--teal-tint-2); color: var(--teal-deep); }
+  .om-cost.review { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .om-cost.paid { border-color: #E7DCC8; background: #FBF7EF; color: #8A6D3B; }
+  .om-link-cell { text-align: right; white-space: nowrap; }
+  .om-open { font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-deep); border-bottom: 1px solid transparent; }
+  .om-open:hover { border-color: var(--teal); }
+  .om-api { font-family: var(--font-mono); font-size: 8.6px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-deep); background: var(--teal-tint); border-radius: 2px; padding: 2px 4px; margin-left: 5px; vertical-align: 1px; }
+  @media (max-width: 860px) {
+    .om-form { grid-template-columns: minmax(0, 1fr); }
+    .om-bar { grid-template-columns: 1fr 1fr; }
+    table.jt.om td.om-name .om-use { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -454,6 +535,7 @@
       <button type="button" role="tab" id="tabSldb" aria-selected="false" aria-controls="paneSldb">SLC DB<span class="count" id="tabCountD">—</span></button>
       <button type="button" role="tab" id="tabGenes" aria-selected="false" aria-controls="paneGenes">Gene Therapy Landscape<span class="count" id="tabCountG">—</span></button>
       <button type="button" role="tab" id="tabRegen" aria-selected="false" aria-controls="paneRegen">Regen &amp; TF Trials<span class="count" id="tabCountR">—</span></button>
+      <button type="button" role="tab" id="tabOmics" aria-selected="false" aria-controls="paneOmics">Omics &amp; Cell DBs<span class="count" id="tabCountO">—</span></button>
     </div>
 
     <div id="paneJournals" role="tabpanel" aria-labelledby="tabJournals">
@@ -855,6 +937,110 @@
 
         <p class="portal-foot-note">Screened 2026-12-11 from 8,488 ClinicalTrials.gov records (API v2, data version 2026-12-10): every study with a genetic intervention, every gene / vector intervention name and every condition-side search in these organs. Included only where the transgene is a regeneration or reprogramming effector — transcription factor, neurotrophic or growth factor, axon-growth modulator, or anabolic / angiogenic effector for muscle, cartilage, bone, myocardium or wound. Gene replacement for a defective structural gene (haemophilia, SMA, dystrophin, RPE65, OTOF / GJB2, COL7A1), anti-VEGF blockade for AMD, and CAR-T / oncolytic / vaccine products are out of scope. Research-stage information — not medical advice.</p>
       </div>
+
+      <div id="paneOmics" role="tabpanel" aria-labelledby="tabOmics" hidden>
+        <div class="portal-head">
+          <div>
+            <p class="eyebrow"><span class="idx">05</span> Open data · free · no application</p>
+            <h1>Omics &amp; Cell DBs</h1>
+            <p>Every free database behind the three programmes in one launcher. Type a gene, a disease or a compound once: each database opens at the right record, and the public APIs answer inside this page. The directory below runs from the largest corpus down — structures, protein entries, compounds, cells, samples, patients.</p>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b id="omKpiCount">—</b><span>Databases</span></div>
+            <div class="kpi"><b id="omKpiOpen">—</b><span>Open · no application</span></div>
+            <div class="kpi"><b id="omKpiTop">—</b><span>Largest corpus</span></div>
+          </div>
+        </div>
+
+        <section class="om-launch" aria-label="Interactive database search launcher">
+          <form id="omForm" class="om-form" autocomplete="off">
+            <label>
+              <span class="k">Gene · disease · compound</span>
+              <input id="omQ" type="search" placeholder="SLC3A2 · SLC35B2 · SPG11 · BLCA · hepatocellular carcinoma · spinal cord injury" aria-label="Gene, disease or compound">
+            </label>
+            <button class="btn" type="submit" id="omGo">Search every DB</button>
+          </form>
+          <div class="om-examples" id="omExamples">
+            <span class="om-ex-k">Try</span>
+            <button type="button" class="om-ex" data-q="SLC3A2">SLC3A2</button>
+            <button type="button" class="om-ex" data-q="SLC35B2">SLC35B2</button>
+            <button type="button" class="om-ex" data-q="SLC7A11">SLC7A11</button>
+            <button type="button" class="om-ex" data-q="SPG11">SPG11</button>
+            <button type="button" class="om-ex" data-q="BLCA">BLCA</button>
+            <button type="button" class="om-ex" data-q="hepatocellular carcinoma">hepatocellular carcinoma</button>
+            <button type="button" class="om-ex" data-q="spinal cord injury">spinal cord injury</button>
+            <button type="button" class="om-ex" data-q="sarcopenia">sarcopenia</button>
+          </div>
+
+          <div class="om-res" id="omRes" hidden>
+            <div class="om-ent" id="omEnt"></div>
+            <div class="om-sect-h">Live answers <span class="om-hint">public APIs queried from this browser — nothing is stored</span></div>
+            <div class="om-live" id="omLive"></div>
+            <div class="om-sect-h">One-click lookups <span class="om-hint" id="omLinkCount"></span></div>
+            <div class="om-links" id="omLinks"></div>
+          </div>
+        </section>
+
+        <div class="om-bar">
+          <label><span class="k">Search</span>
+            <input id="omFilter" type="search" placeholder="Database, data type, access route…" autocomplete="off">
+          </label>
+          <label><span class="k">Axis</span>
+            <select id="omAxis">
+              <option value="">All three axes</option>
+              <option value="1">1 · Pan-cancer × SLC</option>
+              <option value="2">2 · HSP &amp; neuroregeneration</option>
+              <option value="3">3 · Cancer &amp; neuro rehabilitation</option>
+            </select>
+          </label>
+          <label><span class="k">Access</span>
+            <select id="omAccess">
+              <option value="">Any access</option>
+              <option value="open">Open — no application</option>
+              <option value="review">Application / DUA / review</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <label><span class="k">Sort</span>
+            <select id="omSort">
+              <option value="size">Corpus size (largest first)</option>
+              <option value="name">Name A→Z</option>
+              <option value="axis">Axis → size</option>
+              <option value="access">Access → size</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="results-meta">
+          <span><span class="mono" id="omShown">—</span> of <span class="mono" id="omTotal">—</span> databases</span>
+          <span class="meta-actions">
+            <button type="button" id="omCsvBtn">Export this list (CSV)</button>
+            <button type="button" id="omResetBtn">Reset filters</button>
+          </span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="jt om" id="omTable">
+            <thead>
+              <tr>
+                <th class="num" style="width:42px">#</th>
+                <th>Database</th>
+                <th style="width:76px">Axis</th>
+                <th class="hide-sm">Data</th>
+                <th class="num" style="width:118px">Scale</th>
+                <th class="hide-sm" style="width:112px">Access</th>
+                <th style="width:96px"></th>
+              </tr>
+            </thead>
+            <tbody id="omBody"></tbody>
+          </table>
+          <div class="empty" id="omEmpty" hidden>No database matches those filters.</div>
+        </div>
+
+        <p class="portal-foot-note">
+          Scale figures are institutional releases or counts measured on 2026-12-12; the unit column says whether a number counts structures, protein entries, compounds, cells, samples, participants, patients, donors or cell lines, so a “larger” database is not always a larger cohort. Axis 1 pan-cancer × 464 SLC · Axis 2 HSP, spinal cord and axon regeneration · Axis 3 cancer and neuro rehabilitation. Live answers come from MyGene.info, UniProt, AlphaFold DB, NCBI E-utilities, Europe PMC, Open Targets and ChEMBL; if a service is down or rate-limited the card says so and the direct links still work. Public catalogues — no project data is stored on this page.
+        </p>
+      </div>
     </div>
   </section>
 </main>
@@ -1001,7 +1187,7 @@
     $("whoEmail").textContent = user && user.email ? user.email : "—";
     loadRows();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics") showTab(h.slice(1));
   }
   function showSetPassword(session) {
     $("authView").hidden = false;
@@ -3060,23 +3246,26 @@
   });
 
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
     $("paneSldb").hidden = !sldb;
     $("paneRegen").hidden = !regen;
-    $("paneJournals").hidden = genes || slcTab || regen || sldb;
+    $("paneOmics").hidden = !omics;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
     $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
     $("tabRegen").setAttribute("aria-selected", regen ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb) ? "false" : "true");
+    $("tabOmics").setAttribute("aria-selected", omics ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
     if (sldb) dLoad();
     if (regen) rgLoad();
+    if (omics) omRenderTable();
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : window.location.pathname))));
+      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : (omics ? "#omics" : window.location.pathname)))));
     }
   }
   $("tabGenes").addEventListener("click", function () { showTab("genes"); });
@@ -3084,6 +3273,7 @@
   $("tabSldb").addEventListener("click", function () { showTab("slcdb"); });
   $("tabRegen").addEventListener("click", function () { showTab("regen"); });
   $("tabJournals").addEventListener("click", function () { showTab("journals"); });
+  $("tabOmics").addEventListener("click", function () { showTab("omics"); });
 
   $("gCsvBtn").addEventListener("click", function () {
     var out = gt.rows.filter(gtMatch);
@@ -3099,12 +3289,468 @@
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
 
+  // ---------- Omics & Cell DBs ----------
+  var OM_AX = { 1: "Pan-cancer × 464 SLC", 2: "HSP & neuroregeneration", 3: "Cancer & neuro rehabilitation" };
+  var OM_COST = { open: "Open", review: "Application", paid: "Paid" };
+  var OMDBS = [
+    { id: "af", n: "AlphaFold DB", f: "AlphaFold Protein Structure Database", a: [1, 2], t: "Predicted protein structure", size: 260000000, unit: "structures", acc: "API · FTP · web", cost: "open", url: "https://alphafold.ebi.ac.uk", note: "3D models for all 464 SLCs and every regeneration target", api: 1 },
+    { id: "uniprot", n: "UniProtKB", f: "UniProt Knowledgebase", a: [1, 2], t: "Curated protein annotation", size: 154222205, unit: "protein entries", acc: "REST · FTP · SPARQL", cost: "open", url: "https://www.uniprot.org", note: "Substrate, function and disease annotation; the ID backbone", api: 1 },
+    { id: "pubchem", n: "PubChem", f: "PubChem (NCBI)", a: [1], t: "Compounds & bioassays", size: 119000000, unit: "compounds", acc: "PUG-REST · FTP", cost: "open", url: "https://pubchem.ncbi.nlm.nih.gov", note: "SLC ligands, inhibitors and structure–activity data", api: 1 },
+    { id: "hira", n: "HIRA Bigdata", f: "Health Insurance Review & Assessment Service (Korea)", a: [3], t: "National claims", size: 51000000, unit: "people (whole population)", acc: "Remote analysis · centre", cost: "paid", url: "https://opendata.hira.or.kr", note: "Rehab and cancer-rehab service volume, cost and intensity" },
+    { id: "nhis", n: "NHIS Sample & Custom DB", f: "National Health Insurance Service (Korea)", a: [3], t: "Claims · screening · eligibility", size: 51000000, unit: "people (whole population)", acc: "Research room · VPN", cost: "paid", url: "https://nhiss.nhis.or.kr", note: "HSP and cancer-rehab utilisation, prescriptions and survival" },
+    { id: "sra", n: "NCBI SRA", f: "Sequence Read Archive", a: [1, 2, 3], t: "Raw sequencing reads", size: 48394301, unit: "runs", acc: "Toolkit · cloud mirror", cost: "open", url: "https://www.ncbi.nlm.nih.gov/sra", note: "Raw fastq behind every GEO series, re-runnable" },
+    { id: "cellxgene", n: "CZ CELLxGENE", f: "CZ CELLxGENE Discover", a: [2], t: "Single-cell atlas", size: 33000000, unit: "cells", acc: "Web · Census · h5ad", cost: "open", url: "https://cellxgene.cziscience.com", note: "Which spinal cord, DRG and brain cell types express each SLC", api: 1 },
+    { id: "seer", n: "SEER", f: "Surveillance, Epidemiology and End Results (NCI)", a: [3], t: "Population cancer registry", size: 18809827, unit: "tumour records", acc: "SEER*Stat", cost: "open", url: "https://seer.cancer.gov", note: "US comparison arm: survival and treatment after diagnosis" },
+    { id: "scp", n: "Single Cell Portal", f: "Single Cell Portal (Broad)", a: [2], t: "Single-cell studies", size: 10000000, unit: "cells", acc: "Web · download", cost: "open", url: "https://singlecell.broadinstitute.org", note: "Perturb-seq and neural single-cell reanalysis" },
+    { id: "geo", n: "NCBI GEO", f: "Gene Expression Omnibus", a: [1, 2, 3], t: "Transcriptome archive", size: 8896926, unit: "samples", acc: "E-utilities · FTP · GEO2R", cost: "open", url: "https://www.ncbi.nlm.nih.gov/geo", note: "The independent validation cohort for all three axes", api: 1 },
+    { id: "clinvar", n: "ClinVar", f: "ClinVar (NCBI)", a: [1, 2], t: "Clinical variants", size: 4714721, unit: "variant records", acc: "FTP · E-utilities · web", cost: "open", url: "https://www.ncbi.nlm.nih.gov/clinvar", note: "SPG / HSP variant pathogenicity; SLC variant–cancer links" },
+    { id: "bindingdb", n: "BindingDB", f: "BindingDB", a: [1], t: "Binding affinity", size: 3300000, unit: "measurements", acc: "Web · bulk SDF/TSV", cost: "open", url: "https://www.bindingdb.org", note: "Quantitative ligand binding for transporter targets" },
+    { id: "kbds", n: "K-BDS", f: "Korea BioData Station (KOBIC)", a: [1, 2, 3], t: "Korean research data", size: 3249411, unit: "registered datasets", acc: "Cloud · web", cost: "open", url: "https://kbds.re.kr", note: "Domestic RNA-seq, spatial and proteome data, free compute" },
+    { id: "lincs", n: "LINCS / CLUE", f: "LINCS Connectivity Map (Broad)", a: [1, 2], t: "Perturbation signatures", size: 3000000, unit: "profiles", acc: "clue.io · iLINCS", cost: "open", url: "https://clue.io", note: "Signature reversal to reposition drugs onto SLC targets" },
+    { id: "chembl", n: "ChEMBL", f: "ChEMBL (EMBL-EBI)", a: [1], t: "Bioactivity & drugs", size: 2921148, unit: "compounds", acc: "REST · FTP · web", cost: "open", url: "https://www.ebi.ac.uk/chembl", note: "IC50 and clinical stage for every compound that reaches an SLC", api: 1 },
+    { id: "kcure", n: "K-CURE Cancer Library", f: "Korea Cancer Patient Public Library", a: [1, 3], t: "Linked cancer-patient data", size: 2610000, unit: "cancer patients", acc: "Closed analysis centre", cost: "review", url: "https://k-cure.mohw.go.kr", note: "Cancer-rehab use, survival and comorbidity by cancer type" },
+    { id: "replogle", n: "Replogle Perturb-seq", f: "Genome-wide CRISPRi Perturb-seq", a: [1, 2], t: "Perturbation single cell", size: 2500000, unit: "cells", acc: "GEO GSE168735", cost: "open", url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168735", note: "What an SLC knockdown does to the transcriptome" },
+    { id: "seermed", n: "SEER-Medicare", f: "SEER–Medicare linked data", a: [3], t: "Registry + claims", size: 2000000, unit: "patients", acc: "Files · DUA", cost: "review", url: "https://healthcaredelivery.cancer.gov/seermedicare/", note: "PT/OT use and cost after cancer — the US mirror of NHIS" },
+    { id: "scperturb", n: "scPerturb", f: "scPerturb integrated perturbation data", a: [2], t: "Perturbation single cell", size: 1600000, unit: "cells", acc: "Zenodo · packages", cost: "open", url: "https://scperturb.org", note: "Benchmarks for perturbation response comparison" },
+    { id: "kbn", n: "KBN", f: "Korea National Biobank", a: [2, 3], t: "Human biospecimens", size: 1110000, unit: "biospecimens", acc: "HuBIS · bank review", cost: "paid", url: "https://www.kbn.re.kr", note: "Tissue and blood to validate SLC expression at the bench" },
+    { id: "gnomad", n: "gnomAD v4", f: "Genome Aggregation Database", a: [1, 2], t: "Population variants", size: 807162, unit: "individuals", acc: "Browser · GraphQL", cost: "open", url: "https://gnomad.broadinstitute.org", note: "LoF constraint and rare SLC variants in HSP" },
+    { id: "aou", n: "All of Us", f: "All of Us Research Program", a: [1, 2, 3], t: "Genome + EHR + wearable", size: 747000, unit: "participants", acc: "Researcher Workbench", cost: "review", url: "https://www.researchallofus.org", note: "Already running: WGS 535k, EHR 481k, Fitbit 68k" },
+    { id: "finngen", n: "FinnGen", f: "FinnGen DF13 / R13", a: [1, 2], t: "National biobank GWAS", size: 500186, unit: "participants", acc: "Summary stats · sandbox", cost: "open", url: "https://www.finngen.fi", note: "European replication of HSP and SLC variant associations" },
+    { id: "ukb", n: "UK Biobank", f: "UK Biobank", a: [1, 2, 3], t: "Cohort + imaging + wearable", size: 500000, unit: "participants", acc: "Research Analysis Platform", cost: "paid", url: "https://www.ukbiobank.ac.uk", note: "Grip, gait and accelerometry in rare HSP variants" },
+    { id: "cbioportal", n: "cBioPortal", f: "cBioPortal for Cancer Genomics", a: [1], t: "Cancer genomics portal", size: 415408, unit: "samples", acc: "Web · REST · cgdsr", cost: "open", url: "https://www.cbioportal.org", note: "BLCA / LIHC alteration and survival check in minutes" },
+    { id: "brfss", n: "BRFSS", f: "Behavioral Risk Factor Surveillance System", a: [3], t: "Telephone health survey", size: 400000, unit: "respondents per year", acc: "Web download", cost: "open", url: "https://www.cdc.gov/brfss/", note: "Physical activity and quality of life in cancer survivors" },
+    { id: "mimic", n: "MIMIC-IV", f: "MIMIC-IV (BIDMC)", a: [3], t: "Critical-care EHR", size: 364627, unit: "patients", acc: "PhysioNet · training + DUA", cost: "review", url: "https://physionet.org/content/mimiciv/", note: "Early rehab, delirium and weakness after critical illness" },
+    { id: "pdb", n: "RCSB PDB", f: "Protein Data Bank", a: [1, 2], t: "Experimental structures", size: 264460, unit: "structures", acc: "REST · FTP · Mol*", cost: "open", url: "https://www.rcsb.org", note: "Cryo-EM and X-ray SLC structures against AlphaFold" },
+    { id: "bbj", n: "BioBank Japan", f: "BioBank Japan (PheWeb)", a: [1, 2], t: "Disease-based biobank", size: 260000, unit: "participants", acc: "PheWeb · application", cost: "open", url: "https://pheweb.jp", note: "East-Asian replication, closest population to Korean" },
+    { id: "kccr", n: "KCCR", f: "Korea Central Cancer Registry", a: [3], t: "National cancer statistics", size: 250000, unit: "cases per year", acc: "KOSIS · web", cost: "open", url: "https://kosis.kr", note: "Background incidence and survival to size rehab demand" },
+    { id: "genie", n: "AACR GENIE", f: "AACR Project GENIE v20", a: [1], t: "Clinical cancer genomics", size: 242866, unit: "patients", acc: "cBioPortal · Synapse", cost: "open", url: "https://aacrprojectgenie.org", note: "Real-world SLC alteration frequency beyond TCGA" },
+    { id: "koges", n: "KoGES", f: "Korean Genome and Epidemiology Study", a: [1, 2, 3], t: "Population cohort + genome", size: 211562, unit: "participants", acc: "OPEN KoGES cloud", cost: "review", url: "https://coda.nih.go.kr", note: "Korean sarcopenia and metabolic controls for HSP" },
+    { id: "eicu", n: "eICU-CRD", f: "eICU Collaborative Research Database", a: [3], t: "Multi-site ICU EHR", size: 200859, unit: "admissions", acc: "PhysioNet · training + DUA", cost: "review", url: "https://physionet.org/content/eicu-crd/", note: "Early mobilisation and delirium across ICUs" },
+    { id: "share", n: "SHARE", f: "Survey of Health, Ageing and Retirement in Europe", a: [3], t: "Ageing panel", size: 140000, unit: "participants", acc: "Portal · DUA", cost: "review", url: "https://share-eric.eu", note: "Functional decline comparison across 28 countries" },
+    { id: "biostudies", n: "ArrayExpress", f: "EBI BioStudies · ArrayExpress", a: [1, 2], t: "Functional genomics archive", size: 87000, unit: "experiments", acc: "API · FTP", cost: "open", url: "https://www.ebi.ac.uk/biostudies/arrayexpress", note: "European cohorts and single-cell metadata GEO lacks" },
+    { id: "ot", n: "Open Targets", f: "Open Targets Platform 26.06", a: [1, 2], t: "Target–disease evidence", size: 78691, unit: "targets", acc: "GraphQL · download (CC0)", cost: "open", url: "https://platform.opentargets.org", note: "Disease links, tractability and drugs per SLC target", api: 1 },
+    { id: "sage", n: "WHO SAGE", f: "Study on Global Ageing and Adult Health", a: [3], t: "Global ageing survey", size: 70000, unit: "participants", acc: "WHO data portal", cost: "open", url: "https://www.who.int/data/data-collection-tools/study-on-global-ageing-and-adult-health", note: "Low- and middle-income rehabilitation comparison" },
+    { id: "nacc", n: "NACC", f: "National Alzheimer's Coordinating Center", a: [2, 3], t: "Alzheimer cohort", size: 58524, unit: "participants", acc: "Data Front Door · DUA", cost: "review", url: "https://www.naccdata.org", note: "Cognitive and functional trajectory baselines for recovery models" },
+    { id: "scims", n: "SCIMS / NSCISC", f: "Spinal Cord Injury Model Systems", a: [2, 3], t: "SCI longitudinal registry", size: 55715, unit: "participants", acc: "Data request", cost: "review", url: "https://sites.uab.edu/nscisc/", note: "World's largest SCI functional and rehab follow-up; HSP comparator" },
+    { id: "gdc", n: "GDC / TCGA", f: "NCI Genomic Data Commons", a: [1], t: "Cancer genome source", size: 50571, unit: "cases", acc: "GDC API · gdc-client", cost: "open", url: "https://portal.gdc.cancer.gov", note: "TCGA 33 cancer types: expression, mutation, survival" },
+    { id: "pride", n: "PRIDE", f: "PRIDE Archive · ProteomeXchange", a: [1, 2], t: "Proteomics archive", size: 43291, unit: "projects", acc: "FTP · REST", cost: "open", url: "https://www.ebi.ac.uk/pride", note: "SLC protein abundance and post-translational modification" },
+    { id: "hpa", n: "Human Protein Atlas", f: "Human Protein Atlas v25", a: [1, 2], t: "Protein expression & location", size: 24000, unit: "genes", acc: "Web · TSV · API", cost: "open", url: "https://www.proteinatlas.org", note: "BLCA SLC protein staining; spinal cord and brain expression", api: 1 },
+    { id: "charls", n: "CHARLS", f: "China Health and Retirement Longitudinal Study", a: [3], t: "Ageing panel", size: 20000, unit: "participants", acc: "Web · registration", cost: "open", url: "https://charls.pku.edu.cn", note: "East-Asian rehabilitation and function comparison" },
+    { id: "hrs", n: "HRS", f: "Health and Retirement Study", a: [3], t: "Ageing panel", size: 20000, unit: "participants", acc: "Web · DUA", cost: "review", url: "https://hrs.isr.umich.edu", note: "Retirement, function and dementia trajectories" },
+    { id: "gtex", n: "GTEx", f: "Genotype-Tissue Expression v10", a: [1, 2, 3], t: "Normal tissue expression & eQTL", size: 19788, unit: "RNA-seq samples", acc: "Portal · API · FTP", cost: "open", url: "https://gtexportal.org", note: "Spinal cord and cortex SLC co-expression; muscle expression" },
+    { id: "knhanes", n: "KNHANES", f: "Korea National Health and Nutrition Examination Survey", a: [3], t: "National health survey", size: 10000, unit: "participants per year", acc: "KDCA download", cost: "open", url: "https://knhanes.kdca.go.kr", note: "Korean grip strength, activity and quality-of-life reference" },
+    { id: "nhanes", n: "NHANES", f: "National Health and Nutrition Examination Survey", a: [3], t: "Health & function survey", size: 10000, unit: "participants per cycle", acc: "CDC download · R", cost: "open", url: "https://www.cdc.gov/nchs/nhanes/", note: "Grip, gait, accelerometry and cancer history — rehab reference" },
+    { id: "timer", n: "TIMER2.0", f: "Tumor Immune Estimation Resource", a: [1], t: "Immune infiltration", size: 10000, unit: "tumours (TCGA)", acc: "Web · download", cost: "open", url: "http://timer.cistrome.org", note: "SLC expression versus immune infiltration in BLCA and LIHC" },
+    { id: "klosa", n: "KLoSA", f: "Korean Longitudinal Study of Ageing", a: [3], t: "Korean ageing panel", size: 10000, unit: "participants", acc: "Web · registration", cost: "open", url: "https://www.kli.re.kr/klosa/", note: "Korean older-adult function, depression and care use" },
+    { id: "hubmap", n: "HuBMAP", f: "Human BioMolecular Atlas Program", a: [1, 2], t: "Spatial & imaging atlas", size: 9727, unit: "datasets", acc: "Portal · Vitessce · Globus", cost: "open", url: "https://portal.hubmapconsortium.org", note: "Normal tissue reference against tumour and regenerating tissue" },
+    { id: "icgc", n: "ICGC ARGO", f: "ICGC ARGO Data Platform", a: [1], t: "International cancer genome", size: 7056, unit: "donors", acc: "Platform · DACO", cost: "review", url: "https://www.icgc-argo.org", note: "Non-European cancer types to replicate TCGA findings" },
+    { id: "impc", n: "IMPC", f: "International Mouse Phenotyping Consortium", a: [2], t: "Mouse phenotypes", size: 7000, unit: "genes", acc: "Web · API", cost: "open", url: "https://www.mousephenotype.org", note: "Motor and neural phenotypes for HSP and SLC knockouts" },
+    { id: "amp", n: "AMP-AD", f: "AMP-AD Knowledge Portal (Synapse)", a: [2], t: "Neurodegeneration multi-omics", size: 3000, unit: "samples", acc: "Synapse · DUA", cost: "review", url: "https://www.synapse.org", note: "Neurodegeneration comparator for HSP mechanism" },
+    { id: "pdc", n: "CPTAC / PDC", f: "Clinical Proteomic Tumor Analysis Consortium", a: [1], t: "Clinical proteomics", size: 3000, unit: "patients", acc: "PDC API · download", cost: "open", url: "https://pdc.cancer.gov", note: "Where SLC protein disagrees with mRNA across cancer types" },
+    { id: "pcawg", n: "PCAWG", f: "Pan-Cancer Analysis of Whole Genomes", a: [1], t: "Whole-genome cancer", size: 2658, unit: "tumours", acc: "Download · results", cost: "open", url: "https://dcc.icgc.org/pcawg", note: "Non-coding SLC variants and structural rearrangements" },
+    { id: "adni", n: "ADNI", f: "Alzheimer's Disease Neuroimaging Initiative", a: [2, 3], t: "Multimodal neuro cohort", size: 2400, unit: "participants", acc: "LONI IDA · DUA", cost: "review", url: "https://adni.loni.usc.edu", note: "Natural history, imaging and biomarker models to borrow" },
+    { id: "depmap", n: "DepMap 26Q3", f: "Cancer Dependency Map", a: [1], t: "Cell-line dependency & omics", size: 2000, unit: "cell lines", acc: "Portal · figshare · API", cost: "open", url: "https://depmap.org/portal/", note: "464 SLC CRISPR dependency — the empty column in axis 1", api: 1 },
+    { id: "psychencode", n: "PsychENCODE", f: "PsychENCODE Consortium", a: [2], t: "Neuro single cell & regulation", size: 1800, unit: "samples", acc: "Synapse · web", cost: "open", url: "https://psychencode.org", note: "Neuronal subtype regulatory elements for SLC and TF" },
+    { id: "openneuro", n: "OpenNeuro", f: "OpenNeuro", a: [2, 3], t: "Brain imaging (MRI, EEG)", size: 1200, unit: "datasets", acc: "Web · AWS · DataLad", cost: "open", url: "https://openneuro.org", note: "Stroke and SCI rehabilitation imaging biomarkers" },
+    { id: "gdsc", n: "GDSC", f: "Genomics of Drug Sensitivity in Cancer", a: [1], t: "Drug sensitivity", size: 970, unit: "cell lines", acc: "Web · FTP · R", cost: "open", url: "https://depmap.sanger.ac.uk", note: "SLC expression versus IC50; old cancerRxgene.org is retired" },
+    { id: "prism", n: "DepMap PRISM", f: "PRISM drug screen", a: [1], t: "Large drug screen", size: 900, unit: "cell lines", acc: "DepMap portal", cost: "open", url: "https://depmap.org/portal/prism/", note: "Broad sensitivity map for compounds hitting SLC targets" },
+    { id: "ctrp", n: "CTRP v2", f: "Cancer Therapeutics Response Portal", a: [1], t: "Drug sensitivity", size: 860, unit: "cell lines", acc: "Web · download", cost: "open", url: "https://portals.broadinstitute.org/ctrp/", note: "Third corner of the GDSC / PRISM triangle" },
+    { id: "physionet", n: "PhysioNet", f: "PhysioNet", a: [2, 3], t: "Physiological & clinical open data", size: 200, unit: "databases", acc: "Web · FTP · WFDB", cost: "review", url: "https://physionet.org", note: "Gait, EMG, accelerometry and HRV for wearable rehab analysis" },
+    { id: "cellminer", n: "CellMinerCDB", f: "NCI-60 / CellMinerCDB", a: [1], t: "Cell-line drug & omics", size: 60, unit: "cell lines", acc: "Web · download", cost: "open", url: "https://discover.nci.nih.gov/cellminercdb/", note: "Long-standing reference drug data for axis 1 support" },
+    { id: "brainspan", n: "BrainSpan", f: "BrainSpan Developmental Transcriptome", a: [2], t: "Developmental brain transcriptome", size: 57, unit: "donors", acc: "Web · download", cost: "open", url: "https://www.brainspan.org", note: "When in development each HSP gene is expressed" },
+    { id: "allen", n: "Allen Brain Atlas", f: "Allen Human Brain & Spinal Cord Atlas", a: [2], t: "Brain and cord expression map", size: 6, unit: "human donors", acc: "API · web · download", cost: "open", url: "https://human.brain-map.org", note: "Anatomical region expression for SLCs; cord atlas is mouse ISH" }
+  ];
+  (function () {
+    var bySize = OMDBS.slice().sort(function (a, b) { return b.size - a.size; });
+    bySize.forEach(function (d, i) { d.rank = i + 1; });
+  })();
+
+  var omS = { q: "", axis: "", access: "", sort: "size" };
+  var omEnt = null;
+  var omSeq = 0;
+
+  function omFmt(n) {
+    if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, "") + "B";
+    if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M";
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k";
+    return String(n);
+  }
+  function omNum(n) {
+    if (n == null || isNaN(n)) return "—";
+    return Number(n).toLocaleString("en-US");
+  }
+  function omDb(id) {
+    for (var i = 0; i < OMDBS.length; i++) if (OMDBS[i].id === id) return OMDBS[i];
+    return { id: id, n: id };
+  }
+
+  // --- launcher: where each database wants a query ---
+  function omLinkFor(d, e) {
+    if (!d || !e) return null;
+    var t = encodeURIComponent(e.text);
+    var g = e.kind === "gene", dis = e.kind === "disease";
+    var sym = e.sym || e.text, ens = e.ens, acc = e.acc, af = e.af;
+    switch (d.id) {
+      case "af": return acc ? "https://alphafold.ebi.ac.uk/entry/" + acc : (g ? "https://alphafold.ebi.ac.uk/search/text/" + t : null);
+      case "uniprot": return acc ? "https://www.uniprot.org/uniprotkb/" + acc + "/entry" : (g ? "https://www.uniprot.org/uniprotkb?query=" + encodeURIComponent("gene_exact:" + sym + " AND organism_id:9606") : null);
+      case "pubchem": return "https://pubchem.ncbi.nlm.nih.gov/#query=" + t;
+      case "sra": return "https://www.ncbi.nlm.nih.gov/sra/?term=" + t;
+      case "cellxgene": return g ? "https://cellxgene.cziscience.com/gene-expression" : "https://cellxgene.cziscience.com/datasets?searchTerm=" + t;
+      case "seer": return dis ? "https://seer.cancer.gov/statistics-network/explorer/application.html" : null;
+      case "geo": return "https://www.ncbi.nlm.nih.gov/gds/?term=" + t;
+      case "clinvar": return g ? "https://www.ncbi.nlm.nih.gov/clinvar/?term=" + encodeURIComponent(sym + "[gene]") : null;
+      case "chembl": return "https://www.ebi.ac.uk/chembl/g/#search_results/all/query=" + t;
+      case "gnomad": return g ? "https://gnomad.broadinstitute.org/gene/" + encodeURIComponent(ens || sym) : null;
+      case "cbioportal": return g ? "https://www.cbioportal.org/results?gene_list=" + encodeURIComponent(sym) : (dis ? "https://www.cbioportal.org/datasets?search=" + t : null);
+      case "ot": return g ? (ens ? "https://platform.opentargets.org/target/" + ens : "https://platform.opentargets.org/search?q=" + t) : (e.otDis ? "https://platform.opentargets.org/disease/" + e.otDis : "https://platform.opentargets.org/search?q=" + t);
+      case "gtex": return g ? "https://gtexportal.org/home/gene/" + encodeURIComponent(sym) : null;
+      case "depmap": return g ? "https://depmap.org/portal/gene/" + encodeURIComponent(sym) : null;
+      case "hpa": return g ? (ens ? "https://www.proteinatlas.org/" + ens + "-" + encodeURIComponent(sym) : "https://www.proteinatlas.org/search/" + encodeURIComponent(sym)) : null;
+      case "physionet": return "https://physionet.org/content/?q=" + t;
+      case "biostudies": return "https://www.ebi.ac.uk/biostudies/arrayexpress/studies?query=" + t;
+      case "timer": return g ? "http://timer.cistrome.org/" : null;
+      default: return null;
+    }
+  }
+
+  function omMatch(d) {
+    if (omS.axis && d.a.indexOf(Number(omS.axis)) < 0) return false;
+    if (omS.access && d.cost !== omS.access) return false;
+    if (omS.q) {
+      var hay = [d.n, d.f, d.t, d.acc, d.unit, d.note || "", d.a.join(" ")].join(" ").toLowerCase();
+      if (hay.indexOf(omS.q.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+  function omSorted() {
+    var out = OMDBS.filter(omMatch);
+    if (omS.sort === "name") out.sort(function (a, b) { return a.n.localeCompare(b.n); });
+    else if (omS.sort === "axis") out.sort(function (a, b) { return (a.a[0] - b.a[0]) || (b.size - a.size); });
+    else if (omS.sort === "access") {
+      var r = { open: 0, review: 1, paid: 2 };
+      out.sort(function (a, b) { return (r[a.cost] - r[b.cost]) || (b.size - a.size); });
+    } else out.sort(function (a, b) { return b.size - a.size; });
+    return out;
+  }
+
+  function omRenderTable() {
+    var list = omSorted();
+    $("omBody").innerHTML = list.map(function (d) {
+      var u = omLinkFor(d, omEnt);
+      var ax = d.a.map(function (x) {
+        return '<i class="om-ax a' + x + '" title="Axis ' + x + ' · ' + OM_AX[x] + '">' + x + "</i>";
+      }).join("");
+      var tail = u
+        ? '<a class="om-open" href="' + esc(u) + '" target="_blank" rel="noopener" title="Open this database at the query above">Query ↗</a>'
+        : '<a class="om-open" href="' + esc(d.url) + '" target="_blank" rel="noopener">Open ↗</a>';
+      return "<tr>" +
+        '<td class="num om-rank">' + d.rank + "</td>" +
+        '<td class="om-name"><b>' + esc(d.n) + (d.api ? '<span class="om-api">live</span>' : "") + "</b>" +
+          "<small>" + esc(d.f) + "</small>" +
+          (d.note ? '<small class="om-use">' + esc(d.note) + "</small>" : "") + "</td>" +
+        '<td><span class="om-axis">' + ax + "</span></td>" +
+        '<td class="hide-sm">' + esc(d.t) + "</td>" +
+        '<td class="num"><span class="om-scale">' + omFmt(d.size) + "<small>" + esc(d.unit) + "</small></span></td>" +
+        '<td class="hide-sm"><span class="om-cost ' + d.cost + '">' + OM_COST[d.cost] + "</span>" +
+          '<small style="display:block;margin-top:4px;font-size:10.3px;color:var(--muted);line-height:1.35">' + esc(d.acc) + "</small></td>" +
+        '<td class="om-link-cell">' + tail + "</td>" +
+      "</tr>";
+    }).join("");
+    $("omShown").textContent = list.length;
+    $("omTotal").textContent = OMDBS.length;
+    $("omEmpty").hidden = list.length > 0;
+  }
+
+  // --- live APIs ---
+  function omGet(url, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 13000);
+    return fetch(url, { signal: ctl ? ctl.signal : undefined, headers: { "Accept": "application/json" } })
+      .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(function (err) { clearTimeout(timer); throw err; });
+  }
+  function omPost(url, body, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 13000);
+    return fetch(url, { method: "POST", signal: ctl ? ctl.signal : undefined, headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(function (err) { clearTimeout(timer); throw err; });
+  }
+
+  var OMCARD_LBL = {
+    id: "MyGene.info · gene identity",
+    prot: "UniProt · protein record",
+    af: "AlphaFold DB · predicted model",
+    geo: "NCBI GEO · datasets",
+    lit: "PubMed · Europe PMC · papers",
+    ot: "Open Targets · disease links",
+    ch: "ChEMBL · bioactivities"
+  };
+  function omSkel(id) {
+    return '<div class="om-card" id="omc-' + id + '"><span class="om-lbl">' + OMCARD_LBL[id] + "</span>" +
+      '<span class="om-skel" style="width:58%"></span><span class="om-skel" style="width:84%;margin-top:8px"></span>' +
+      '<span class="om-src"><i></i>querying</span></div>';
+  }
+  function omCard(id, big, sub, note, src, isErr) {
+    var el = $("omc-" + id);
+    if (!el) return;
+    el.className = "om-card" + (isErr ? " is-err" : " is-done");
+    el.innerHTML = '<span class="om-lbl">' + OMCARD_LBL[id] + "</span>" +
+      (isErr ? "<b>" + esc(big) + "</b>"
+             : "<b>" + esc(big) + "</b>" + (sub ? '<span class="om-val">' + esc(sub) + "</span>" : "") + (note ? '<span class="om-note">' + esc(note) + "</span>" : "")) +
+      (isErr && (note || sub) ? '<span class="om-note">' + esc(note || sub) + "</span>" : "") +
+      '<span class="om-src"><i></i>' + esc(src || "") + "</span>";
+  }
+
+  function omEntHeader(e, sub) {
+    var kind = e.kind === "gene" ? ["k-gene", "Gene"] : e.kind === "disease" ? ["k-disease", "Disease / term"] : ["k-term", "Free text"];
+    $("omEnt").innerHTML = '<span class="om-kind ' + kind[0] + '">' + kind[1] + "</span>" +
+      "<h2>" + esc(e.sym || e.text) + "</h2>" +
+      (sub ? '<span class="om-ent-name">' + esc(sub) + "</span>" : "");
+  }
+
+  function omRenderLinks(e) {
+    var rows = [], g = e.kind === "gene", dis = e.kind === "disease";
+    function add(dbId, label, sub) {
+      var u = omLinkFor(omDb(dbId), e);
+      if (u) rows.push({ l: label || omDb(dbId).n, s: sub, u: u });
+    }
+    if (g) {
+      add("ot", "Open Targets", "disease associations · tractability");
+      add("hpa", "Human Protein Atlas", "tissue and cancer staining");
+      add("depmap", "DepMap", "CRISPR dependency by cell line");
+      add("gtex", "GTEx", "normal tissue expression");
+      add("cellxgene", "CZ CELLxGENE", "which cell types express it");
+      add("gnomad", "gnomAD v4", "constraint and rare variants");
+      add("clinvar", "ClinVar", "clinical variant assertions");
+      add("uniprot", "UniProt", "curated protein record");
+      add("af", "AlphaFold DB", "predicted 3D structure");
+      add("chembl", "ChEMBL", "bioactivities against this target");
+      add("pubchem", "PubChem", "compounds and bioassays");
+    }
+    if (dis) {
+      add("ot", "Open Targets", "target–disease evidence");
+      add("seer", "SEER", "incidence and survival explorer");
+      add("cellxgene", "CZ CELLxGENE", "single-cell datasets");
+      add("physionet", "PhysioNet", "rehab and ICU datasets");
+    }
+    add("geo", "NCBI GEO", g ? "expression datasets" : "disease datasets");
+    add("cbioportal", "cBioPortal", g ? "alterations and survival" : "cohort datasets");
+    add("sra", "NCBI SRA", "raw sequencing runs");
+    add("timer", "TIMER2.0", "immune infiltration");
+    rows.push({ l: "PubMed", s: "literature records", u: "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(e.text) });
+    rows.push({ l: "Europe PMC", s: "papers · open full text", u: "https://europepmc.org/search?query=" + encodeURIComponent(e.text) });
+
+    var seen = {};
+    rows = rows.filter(function (x) { if (seen[x.u]) return false; seen[x.u] = 1; return true; });
+    $("omLinks").innerHTML = rows.map(function (x) {
+      return '<a class="om-link" href="' + esc(x.u) + '" target="_blank" rel="noopener">' +
+        '<span><span class="lp">' + esc(x.l) + '</span><span class="lq">' + esc(x.s || "") + "</span></span>" +
+        '<span class="ar" aria-hidden="true">↗</span></a>';
+    }).join("") || '<div class="om-none">No destination for this term.</div>';
+    $("omLinkCount").textContent = rows.length + " destinations";
+  }
+
+  function omGeoLit(e) {
+    var t = encodeURIComponent(e.text);
+    omGet("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmode=json&retmax=0&term=" + t)
+      .then(function (j) {
+        var n = Number(j.esearchresult.count);
+        e.geo = n;
+        omCard("geo", omNum(n), "GEO datasets", 'Series and datasets matching “' + e.text + '”', "NCBI E-utilities");
+      })
+      .catch(function () { omCard("geo", "No answer", "NCBI did not respond", "", "NCBI E-utilities", true); });
+
+    var pm = omGet("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=0&term=" + t)
+      .then(function (j) { return Number(j.esearchresult.count); }).catch(function () { return null; });
+    var ep = omGet("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=1&resultType=idlist&query=" + t)
+      .then(function (j) { return Number(j.hitCount); }).catch(function () { return null; });
+    Promise.all([pm, ep]).then(function (r) {
+      if (r[0] == null && r[1] == null) { omCard("lit", "No answer", null, "Both literature services failed.", "PubMed · Europe PMC", true); return; }
+      e.pub = r[0];
+      omCard("lit", omNum(r[0]), "PubMed records",
+        (r[1] != null ? omNum(r[1]) + " in Europe PMC" : ""), "E-utilities · Europe PMC");
+    });
+  }
+
+  function omOpenTargetsGene(e) {
+    if (!e.ens) { omCard("ot", "No Ensembl id", null, "Gene could not be mapped to Ensembl.", "Open Targets", true); return; }
+    omPost("https://api.platform.opentargets.org/api/v4/graphql", {
+      query: "query($id:String!){target(ensemblId:$id){approvedSymbol approvedName biotype associatedDiseases(page:{index:0,size:1}){count}}}",
+      variables: { id: e.ens }
+    }).then(function (j) {
+      var t = j.data && j.data.target;
+      if (!t) { omCard("ot", "No target", null, "Open Targets has no record for this gene.", "Open Targets", true); return; }
+      e.otN = t.associatedDiseases && t.associatedDiseases.count;
+      omCard("ot", omNum(e.otN), "associated diseases",
+        (t.approvedName || "") + (t.biotype ? " · " + t.biotype.replace(/_/g, " ") : ""), "Open Targets");
+    }).catch(function () { omCard("ot", "No answer", null, "GraphQL endpoint did not respond.", "Open Targets", true); });
+  }
+
+  function omAlpha(e) {
+    if (!e.acc) return;
+    omGet("https://alphafold.ebi.ac.uk/api/prediction/" + e.acc)
+      .then(function (j) {
+        var m = j && j[0];
+        if (!m) { omCard("af", "No model", null, "No predicted structure for this accession.", "AlphaFold DB", true); return; }
+        e.af = m.entryId || ("AF-" + e.acc + "-F1");
+        var p = m.globalMetricValue;
+        omCard("af", (p != null ? "pLDDT " + Number(p).toFixed(1) : "Model ready"),
+          (e.af || "") + (m.latestVersion ? " · v" + m.latestVersion : ""),
+          "Mean confidence over the chain", "AlphaFold DB");
+        omRenderLinks(e); omRenderTable();
+      })
+      .catch(function () { omCard("af", "No answer", null, "AlphaFold API did not respond.", "AlphaFold DB", true); });
+  }
+
+  function omChembl(e) {
+    if (!e.acc) return;
+    omGet("https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1&target_components__accession=" + encodeURIComponent(e.acc))
+      .then(function (j) {
+        var t = j.targets && j.targets[0];
+        if (!t) { omCard("ch", "No target", null, "No ChEMBL target carries this UniProt accession.", "ChEMBL", true); return; }
+        return omGet("https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=1&target_chembl_id=" + encodeURIComponent(t.target_chembl_id))
+          .then(function (a) {
+            var n = a.page_meta && a.page_meta.total_count;
+            omCard("ch", omNum(n), "bioactivities", (t.pref_name || t.target_chembl_id) + " · " + t.target_chembl_id, "ChEMBL");
+          });
+      })
+      .catch(function () { omCard("ch", "No answer", null, "ChEMBL API did not respond.", "ChEMBL", true); });
+  }
+
+  function omGeneDeep(e) {
+    omGeoLit(e);
+    omOpenTargetsGene(e);
+    var url = "https://rest.uniprot.org/uniprotkb/search?format=json&size=1&fields=accession,id,protein_name,sequence&query=" +
+      encodeURIComponent("gene_exact:" + e.sym + " AND organism_id:9606");
+    omGet(url)
+      .then(function (j) {
+        var r = j.results && j.results[0];
+        if (!r) { omCard("prot", "No entry", null, "No reviewed human entry for this symbol.", "UniProt", true); return; }
+        e.acc = r.primaryAccession;
+        var pd = r.proteinDescription || {};
+        var nm = (pd.recommendedName && pd.recommendedName.fullName && pd.recommendedName.fullName.value) || r.uniProtkbId;
+        var len = r.sequence && r.sequence.length;
+        omCard("prot", e.acc, nm, len ? len + " aa" : "",
+          "UniProt" + (/reviewed/.test(r.entryType || "") ? " · Swiss-Prot" : " · TrEMBL"));
+        omRenderLinks(e); omRenderTable();
+        omAlpha(e);
+        omChembl(e);
+      })
+      .catch(function () { omCard("prot", "No answer", null, "UniProt REST did not respond.", "UniProt", true); });
+  }
+
+  function omDiseaseDeep(e) {
+    omGeoLit(e);
+    omPost("https://api.platform.opentargets.org/api/v4/graphql", {
+      query: "query($q:String!){search(queryString:$q,entityNames:[\"disease\"]){hits{id name}}}",
+      variables: { q: e.text }
+    }).then(function (j) {
+      var hits = (j.data && j.data.search && j.data.search.hits) || [];
+      if (!hits.length) { omCard("ot", "No disease match", null, "Try a tumour site, MONDO term or a shorter phrase.", "Open Targets", true); return; }
+      var h = hits[0];
+      e.otDis = h.id;
+      omEntHeader(e, "disease match: " + h.name + " · " + h.id);
+      omRenderLinks(e); omRenderTable();
+      omCard("ot", h.id, h.name, "Open Targets disease entity", "Open Targets");
+    }).catch(function () { omCard("ot", "No answer", null, "GraphQL endpoint did not respond.", "Open Targets", true); });
+  }
+
+  function omSearch(term) {
+    term = String(term || "").trim();
+    if (!term) return;
+    var seq = ++omSeq;
+    var e = { text: term, kind: "term" };
+    omEnt = e;
+    $("omRes").hidden = false;
+    $("omLive").innerHTML = ["id", "prot", "af", "geo", "lit", "ot", "ch"].map(omSkel).join("");
+    $("omLinks").innerHTML = '<div class="om-none">Resolving identifiers…</div>';
+    $("omLinkCount").textContent = "";
+    omEntHeader(e, "reading seven public APIs…");
+    omRenderLinks(e);
+    omRenderTable();
+
+    omGet("https://mygene.info/v3/query?species=human&size=1&fields=" +
+        encodeURIComponent("symbol,name,entrezgene,summary,genomic_pos") + "&q=" + encodeURIComponent("symbol:" + term))
+      .then(function (j) { return (j.hits && j.hits.length) ? j.hits[0] : null; })
+      .catch(function () { return null; })
+      .then(function (hit) {
+        if (seq !== omSeq) return;
+        if (hit) {
+          e.kind = "gene";
+          e.sym = hit.symbol || term.toUpperCase();
+          e.ens = hit.genomic_pos && hit.genomic_pos.ensemblgene;
+          e.entrez = hit.entrezgene;
+          omEntHeader(e, [hit.name, e.ens, e.entrez ? "Entrez " + e.entrez : ""].filter(Boolean).join(" · "));
+          omCard("id", e.sym, hit.name || "", e.ens || "", "MyGene.info");
+          omRenderLinks(e); omRenderTable();
+          omGeneDeep(e);
+        } else {
+          e.kind = "disease";
+          omEntHeader(e, "no human gene symbol matched — running it as a disease or free-text term");
+          omCard("id", "No gene match", null, "Ran as a disease / free-text term instead.", "MyGene.info");
+          omCard("prot", "Not a gene", null, "Needs a gene symbol.", "UniProt", true);
+          omCard("af", "Not a gene", null, "Needs a protein accession.", "AlphaFold DB", true);
+          omCard("ch", "Not a gene", null, "Needs a ChEMBL target.", "ChEMBL", true);
+          omRenderLinks(e); omRenderTable();
+          omDiseaseDeep(e);
+        }
+      });
+  }
+
+  $("omForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    omSearch($("omQ").value);
+  });
+  $("omExamples").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".om-ex");
+    if (!b) return;
+    $("omQ").value = b.getAttribute("data-q");
+    omSearch($("omQ").value);
+  });
+  $("omFilter").addEventListener("input", function () { omS.q = this.value.trim(); omRenderTable(); });
+  $("omAxis").addEventListener("change", function () { omS.axis = this.value; omRenderTable(); });
+  $("omAccess").addEventListener("change", function () { omS.access = this.value; omRenderTable(); });
+  $("omSort").addEventListener("change", function () { omS.sort = this.value; omRenderTable(); });
+  $("omResetBtn").addEventListener("click", function () {
+    omS = { q: "", axis: "", access: "", sort: "size" };
+    $("omFilter").value = ""; $("omAxis").value = ""; $("omAccess").value = ""; $("omSort").value = "size";
+    omRenderTable();
+  });
+  $("omCsvBtn").addEventListener("click", function () {
+    var out = omSorted();
+    var cols = ["rank", "database", "full_name", "axis", "data_type", "scale", "unit", "access", "cost", "url", "use"];
+    var lines = [cols.join(",")];
+    out.forEach(function (d) {
+      var row = [d.rank, d.n, d.f, d.a.join("+"), d.t, d.size, d.unit, d.acc, d.cost, d.url, d.note || ""];
+      lines.push(row.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chomedicine_omics_cell_databases.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  function omInit() {
+    $("omKpiCount").textContent = OMDBS.length;
+    var tabCount = $("tabCountO");
+    if (tabCount) tabCount.textContent = OMDBS.length;
+    var open = OMDBS.filter(function (d) { return d.cost === "open"; }).length;
+    $("omKpiOpen").textContent = open;
+    var top = OMDBS.slice().sort(function (a, b) { return b.size - a.size; })[0];
+    $("omKpiTop").textContent = omFmt(top.size) + " " + top.unit.split(" ")[0];
+    omRenderTable();
+  }
+  omInit();
+
   // ---------- CSV ----------
   $("csvBtn").addEventListener("click", function () {
     if (!$("paneSlc").hidden) { $("slcCsvBtn").click(); return; }
     if (!$("paneGenes").hidden) { $("gCsvBtn").click(); return; }
     if (!$("paneSldb").hidden) { $("dCsvBtn").click(); return; }
     if (!$("paneRegen").hidden) { $("rgCsvBtn").click(); return; }
+    if (!$("paneOmics").hidden) { $("omCsvBtn").click(); return; }
     var cols = ["track", "cancer_type", "tier", "journal_name", "publisher", "impact_factor", "annual_volume", "apc_status", "apc_amount", "first_decision", "total_turnaround", "fit_rationale", "portal_url"];
     var lines = [cols.join(",")];
     rows.forEach(function (r) {
