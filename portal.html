@@ -472,6 +472,82 @@
   .gd-hint { margin: 10px 0 0; font-size: 11.6px; line-height: 1.55; color: var(--muted); }
   .gd-hint b { color: var(--ink); font-weight: 600; }
   .gd-hint .gd-k { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-deep); margin-right: 6px; }
+
+  /* seven-layer map */
+  .g7 { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px; margin: 0 0 14px; }
+  .g7-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .g7-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-deep); margin: 0 0 5px; }
+  .g7-lead { font-size: 12.6px; line-height: 1.55; color: var(--muted); margin: 0; max-width: 86ch; }
+  .g7-all { font: inherit; font-size: 11.8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .g7-all:hover { border-color: #B9C6D6; color: var(--ink); }
+  .g7-all[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); color: var(--teal-deep); }
+  .g7-list { list-style: none; margin: 0; padding: 0; position: relative; }
+  .g7-list::before { content: ""; position: absolute; left: 25px; top: 24px; bottom: 24px; width: 1px; background: var(--line); }
+  .g7-btn { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1.2fr) minmax(0, 1fr) 60px; grid-template-areas: "no name dbs n"; align-items: center; gap: 14px; width: 100%; text-align: left; font: inherit; background: transparent; border: 0; border-top: 1px solid var(--line-soft); padding: 10px 8px 10px 0; cursor: pointer; border-radius: 8px; }
+  .g7-list li:first-child .g7-btn { border-top: 0; }
+  .g7-btn:hover { background: var(--bg-2); }
+  .g7-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+  .g7-btn[aria-pressed="true"] { background: var(--teal-tint-2); }
+  .g7-no { grid-area: no; justify-self: center; position: relative; z-index: 1; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted); font-family: var(--font-mono); font-size: 10.4px; letter-spacing: .02em; }
+  .g7-name { grid-area: name; min-width: 0; }
+  .g7-name b { display: block; font-family: var(--font-display); font-size: 13.2px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .g7-name em { display: block; font-style: normal; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .g7-btn[aria-pressed="true"] .g7-name b { color: var(--teal-deep); }
+  .g7-dbs { grid-area: dbs; font-family: var(--font-mono); font-size: 10px; letter-spacing: .02em; color: var(--muted-2); line-height: 1.5; }
+  .g7-n { grid-area: n; text-align: right; font-family: var(--font-mono); font-size: 12.4px; color: var(--muted); }
+  .g7-n small { display: block; font-size: 8.6px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); margin-top: 1px; }
+  .g7-row.l1 .g7-no { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .g7-row.l2 .g7-no { border-color: #CFE0EF; background: #F1F7FC; color: #2F5F82; }
+  .g7-row.l3 .g7-no { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .g7-row.l4 .g7-no { border-color: #D6E4C8; background: #F4F9EF; color: #4A6B31; }
+  .g7-row.l5 .g7-no { border-color: #E7E1D6; background: #FAF7F1; color: #6B5A3A; }
+  .g7-row.l6 .g7-no { border-color: #E3D6E7; background: #FAF4FB; color: #6C4478; }
+  .g7-row.l7 .g7-no { border-color: #E8D8D8; background: #FCF5F5; color: #7E4A4A; }
+
+  /* workflow guide */
+  .g7wf { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 0 0 14px; }
+  .g7wf-top { display: flex; align-items: baseline; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .g7wf-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); margin: 0; }
+  .g7wf-lead { font-size: 12.2px; color: var(--muted); margin: 0; flex: 1 1 320px; line-height: 1.55; }
+  .g7wf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .g7wf-chip { font: inherit; font-size: 11.8px; line-height: 1; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: border-color .15s, background .15s; }
+  .g7wf-chip b { font-family: var(--font-mono); font-size: 10.4px; font-weight: 500; letter-spacing: .02em; color: var(--muted-2); }
+  .g7wf-chip:hover { border-color: #B9C6D6; }
+  .g7wf-chip.is-key { border-color: #BFE3DA; background: var(--teal-tint-2); }
+  .g7wf-chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); color: var(--teal-deep); }
+  .g7wf-chip[aria-pressed="true"] b { color: var(--teal-deep); }
+  .g7wf-body { margin-top: 12px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+  .g7wf-q { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .g7wf-q .id { font-family: var(--font-mono); font-size: 10.4px; letter-spacing: .05em; color: var(--teal-deep); background: var(--teal-tint); border: 1px solid #BFE3DA; border-radius: 3px; padding: 3px 7px; }
+  .g7wf-q b { font-family: var(--font-display); font-size: 13.4px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .g7wf-chain { list-style: none; margin: 11px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
+  .g7wf-chain li { display: inline-flex; align-items: center; gap: 6px; font-size: 12.2px; color: var(--body); }
+  .g7wf-chain li + li::before { content: "\2192"; color: var(--muted-2); font-size: 11px; margin-right: 2px; }
+  .g7wf-chain li b { font-weight: 500; color: var(--ink); }
+  .g7wf-chain li em { font-style: normal; font-size: 10.8px; color: var(--muted); }
+  .g7wf-chain li.is-out b { font-weight: 400; color: var(--muted); }
+  .g7wf-chain li.is-out em { color: var(--muted-2); }
+  .g7wf-foot { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; }
+  .g7wf-note { margin: 0; font-size: 11.6px; color: var(--muted-2); line-height: 1.55; max-width: 84ch; }
+  .g7wf-clear { font: inherit; font-size: 12px; color: var(--teal-deep); background: none; border: 0; border-bottom: 1px solid transparent; padding: 0; cursor: pointer; white-space: nowrap; }
+  .g7wf-clear:hover { border-color: var(--teal); }
+
+  /* layer dividers inside the table */
+  table.jt.gd tr.g7-div td { background: var(--bg-2); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  tr.g7-div .g7d { display: flex; align-items: center; gap: 7px 9px; flex-wrap: wrap; }
+  tr.g7-div .g7d b { font-family: var(--font-display); font-size: 12.6px; font-weight: 600; color: var(--ink); }
+  tr.g7-div .g7d .q { font-size: 11.8px; color: var(--muted); }
+  tr.g7-div .g7d .c { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--muted-2); letter-spacing: .05em; text-transform: uppercase; }
+  table.jt.gd tr.g7-wfrow td:first-child { box-shadow: inset 2px 0 0 var(--teal); }
+
+  @media (max-width: 760px) {
+    .g7 { padding: 14px 14px 8px; }
+    .g7-list::before { left: 20px; }
+    .g7-btn { grid-template-columns: 40px minmax(0, 1fr) 46px; grid-template-areas: "no name n" "no dbs n"; gap: 3px 12px; padding: 11px 4px 11px 0; }
+    .g7-dbs { font-size: 9.4px; }
+    .g7wf { padding: 14px; }
+    tr.g7-div .g7d .q { display: none; }
+  }
   /* GENOME-MULTI-ANGLE END */
 </style>
 </head>
@@ -1266,7 +1342,7 @@
         <div id="omGenome" hidden>
           <div class="portal-head">
             <div>
-              <p class="eyebrow"><span class="idx">05c</span> Genome · seven layers · largest corpus first</p>
+              <p class="eyebrow"><span class="idx">05c</span> Genome · seven layers · read in order</p>
               <h1>Genome Multi-Angle DBs</h1>
               <p>Forty-five databases that, read in order, answer what a genome actually is: the reference you align to, the populations that carry the variant, the clinic that judged it, the model that scored it, the chromatin that switches it, the QTL that ties it to expression, and the repeats and conservation that decide whether it matters. Pick a layer, or type a gene, an rsID or a coordinate once — every row then opens at the matching record.</p>
             </div>
@@ -1296,7 +1372,25 @@
             <p class="gd-hint" id="gmxHint">Type a gene symbol, an rsID or a coordinate — every row's <b>Query ↗</b> then opens that database at the matching record.</p>
           </section>
 
-          <div class="kt-chips" id="gmxChips" role="group" aria-label="Filter by genome layer"></div>
+          <section class="g7" id="gmxMap" aria-label="Seven layers of genome evidence, read in order">
+            <div class="g7-top">
+              <div>
+                <p class="g7-k">Seven layers · read in order</p>
+                <p class="g7-lead">One variant is never settled by one database. The same coordinate is passed down all seven layers, and each layer answers a different question — from which reference base it is, to whether evolution kept it. Pick a layer to narrow the table below.</p>
+              </div>
+              <button type="button" class="g7-all" id="gmxAllBtn" aria-pressed="true">All 45 databases</button>
+            </div>
+            <ol class="g7-list" id="gmxLayerList"></ol>
+          </section>
+
+          <section class="g7wf" id="gmxWf" aria-label="Research workflows W1 to W11">
+            <div class="g7wf-top">
+              <p class="g7wf-k">Research workflows</p>
+              <p class="g7wf-lead">Eleven questions you actually ask. Each one is a chain through the layers — pick it to see the order, and the table narrows to exactly those databases.</p>
+            </div>
+            <div class="g7wf-chips" id="gmxWfChips"></div>
+            <div class="g7wf-body" id="gmxWfBody" hidden></div>
+          </section>
 
           <div class="om-bar">
             <label><span class="k">Search</span>
@@ -1324,8 +1418,8 @@
             </label>
             <label><span class="k">Sort</span>
               <select id="gmxSort">
+                <option value="layer">Grouped by 7 layers</option>
                 <option value="size">Corpus size (largest first)</option>
-                <option value="layer">Layer → size</option>
                 <option value="name">Name A→Z</option>
               </select>
             </label>
@@ -1357,7 +1451,7 @@
           </div>
 
           <p class="portal-foot-note">
-            Every figure is the database's own latest release, read on 2026-12-12; the unit under each number says whether it counts variants, individuals, experiments, peaks, panels or base pairs, so the top of the table is not automatically the best evidence. Layer 1 fixes the coordinate system, layer 2 removes common variation, layer 3 states what a clinic concluded, layer 4 scores what a model predicts, layer 5 shows what binds and loops, layer 6 ties it to expression and disease, layer 7 covers structure, repeats and conservation. Predictive scores are not experimental evidence — pair them with an eQTL, MPRA or CRISPRi result before claiming causality. Source workbook and per-database provenance: <b>Genome_MultiAngle_DBs_2026-12-12.xlsx</b> in Dropbox /5.피클/18_Research_Databases_Directory.
+            Every figure is the database's own latest release, read on 2026-12-12; the unit under each number says whether it counts variants, individuals, experiments, peaks, panels or base pairs, so the top of the table is not automatically the best evidence. The table opens grouped by the seven layers: layer 1 fixes the coordinate system, layer 2 removes common variation, layer 3 states what a clinic concluded, layer 4 scores what a model predicts, layer 5 shows what binds and loops, layer 6 ties it to expression and disease, layer 7 covers structure, repeats and conservation. A workflow reorders the same rows into its own research order. Predictive scores are not experimental evidence — pair them with an eQTL, MPRA or CRISPRi result before claiming causality. Source workbook and per-database provenance: <b>Genome_MultiAngle_DBs_2026-12-12.xlsx</b> in Dropbox /5.피클/18_Research_Databases_Directory.
           </p>
         </div><!-- /omGenome -->
       </div>
@@ -4178,6 +4272,149 @@
   ];
   var GM_ROMAN = ["\u2460", "\u2461", "\u2462", "\u2463", "\u2464", "\u2465", "\u2466"];
   var GM_SHORT = { 1: "Ref", 2: "Pop", 3: "Clin", 4: "Effect", 5: "Epi\u00b7TF", 6: "QTL", 7: "SV\u00b7Evo" };
+  var GM_Q = {
+    1: "Which coordinate and transcript am I on?",
+    2: "How rare is it \u2014 in the population, and in Korea?",
+    3: "Is a clinic calling it pathogenic?",
+    4: "Does it break the protein, the splice, or the regulation?",
+    5: "Who binds this gene, and which 3D loop switches it on?",
+    6: "Does it actually move expression or disease risk?",
+    7: "Is a structural variant, a repeat, or deep conservation involved?"
+  };
+  var GM_ANCHOR = {
+    1: ["ensembl", "ucsc", "t2t"],
+    2: ["gnomad", "aou", "dbsnp"],
+    3: ["clinvar", "clingen", "omim"],
+    4: ["alphagenome", "cadd", "dbnsfp"],
+    5: ["screen", "encode", "jaspar"],
+    6: ["gtex", "eqtlcatalogue", "gwascatalog"],
+    7: ["dbvar", "dfam", "zoonomia"]
+  };
+  var GM_WF = [
+    { id: "W11", tag: "464 \u00d7 1,639 matrix", key: true,
+      q: "464 SLC \u00d7 1,639 TF \u2014 build the regulatory matrix",
+      note: "Layers 1, 5 and 6 only: fix the coordinate, find every cCRE around the 464 SLC genes, score each TF motif, check binding, then prove it with an eQTL. No clinical layer is needed.",
+      steps: [
+        { id: "ensembl", t: "coordinate \u00b7 MANE transcript" },
+        { id: "screen", t: "cCREs within \u00b150 kb" },
+        { id: "jaspar", t: "motif per TF" },
+        { id: "chipatlas", t: "binding peaks" },
+        { id: "remap", t: "peak cross-check" },
+        { id: "4dn", t: "enhancer\u2013promoter loop" },
+        { id: "gtex", t: "expression" },
+        { id: "eqtlcatalogue", t: "eQTL evidence" }
+      ] },
+    { id: "W1", tag: "VUS escape", key: true,
+      q: "Why is this SLC variant pathogenic? \u2014 VUS escape",
+      note: "Start at frequency and end at a mechanism. ClinVar alone settles nothing: 51.6% of its records are still VUS.",
+      steps: [
+        { id: "gnomad", t: "AF with AN" },
+        { id: "aou", t: "frequency in 747k" },
+        { id: "clinvar", t: "submitted assertions" },
+        { id: "clingen", t: "gene\u2013disease grade" },
+        { id: "dbnsfp", t: "37 predictors, one row" },
+        { id: "alphamissense", t: "missense" },
+        { id: "revel", t: "second opinion" },
+        { id: "eve", t: "label-free" },
+        { id: "spliceai", t: "splice gain / loss" },
+        { id: "cadd", t: "genome-wide PHRED" },
+        { id: "alphagenome", t: "non-coding effect" }
+      ] },
+    { id: "W2", tag: "HSP missense", key: true,
+      q: "SPG11 \u00b7 SPG7 rare missense \u2014 is it the cause of the HSP?",
+      note: "HSP variants are often missing from ClinVar and live in the gene-level LSDBs; the spinal-cord eQTL is the tissue that matters.",
+      steps: [
+        { id: "clingen", t: "gene\u2013disease validity" },
+        { id: "omim", t: "SPG subtype" },
+        { id: "lovd", t: "gene-level variants" },
+        { id: "gnomad", t: "frequency" },
+        { id: "alphamissense", t: "missense class" },
+        { id: "spliceai", t: "splice effect" },
+        { id: "gtex", t: "spinal cord eQTL" }
+      ] },
+    { id: "W3", tag: "TF \u2192 SLC enhancer", key: true,
+      q: "This TF binds where \u2014 and which SLC does it switch on?",
+      note: "The same chain as W11, for one TF. The cell type has to match the tissue you claim; a mismatch is the weakest point of any regulatory story.",
+      steps: [
+        { id: "screen", t: "cCRE near the gene" },
+        { id: "chipatlas", t: "binding peaks" },
+        { id: "remap", t: "peak cross-check" },
+        { id: "jaspar", t: "motif at the peak" },
+        { id: "4dn", t: "loop to promoter" },
+        { id: "gtex", t: "expression" },
+        { id: "eqtlcatalogue", t: "eQTL" }
+      ] },
+    { id: "W4", tag: "Non-coding variant", key: true,
+      q: "A variant outside the SLC promoter \u2014 does it still change expression?",
+      note: "A regulatory variant needs a predicted effect plus an eQTL or MPRA; a score alone is PP3 support, not evidence.",
+      steps: [
+        { id: "alphagenome", t: "AVI effect" },
+        { id: "screen", t: "does it sit in a cCRE?" },
+        { id: "gwascatalog", t: "reported association" },
+        { id: "eqtlcatalogue", t: "expression link" },
+        { id: "opentargets", t: "L2G target" }
+      ] },
+    { id: "W5", tag: "Tissue & cancer",
+      q: "Where is this SLC switched on \u2014 tissue, and cancer?",
+      note: "Only GTEx is among the 45 above; HPA, GDC/TCGA, cBioPortal and DepMap are expression and dependency portals used beside it.",
+      steps: [
+        { id: "gtex", t: "normal tissue expression" },
+        { x: "HPA", t: "protein-level" },
+        { x: "GDC / TCGA", t: "tumour RNA-seq" },
+        { x: "cBioPortal", t: "alterations & survival" },
+        { x: "DepMap", t: "dependency" }
+      ] },
+    { id: "W6", tag: "SV & repeats",
+      q: "Is a structural variant or a repeat insertion the cause?",
+      note: "Check the healthy-population SV set before calling a deletion pathogenic, and a graph reference shows what GRCh38 never assembled.",
+      steps: [
+        { id: "dbvar", t: "public SVs" },
+        { id: "dgv", t: "SVs in healthy people" },
+        { id: "gnomad", t: "SV frequency" },
+        { id: "aou", t: "SVs in 747k" },
+        { id: "t2t", t: "centromere / duplication" },
+        { id: "dfam", t: "repeat family" }
+      ] },
+    { id: "W7", tag: "Korean / East Asian",
+      q: "How common is this variant in Korea and East Asia?",
+      note: "gnomAD's East Asian slice is small \u2014 read AN with AF, then cross-check with All of Us and RGC-ME.",
+      steps: [
+        { id: "gnomad", t: "East Asian AF" },
+        { id: "aou", t: "747k, ancestry-resolved" },
+        { id: "rgc", t: "985k exomes" },
+        { id: "topmed", t: "non-European AF" },
+        { id: "igsr", t: "26 populations" }
+      ] },
+    { id: "W8", tag: "Conservation",
+      q: "Is this base evolutionarily conserved?",
+      note: "Conservation is PP3 support only. In a deep intron it is often the only signal there is.",
+      steps: [
+        { id: "zoonomia", t: "241-way mammals" },
+        { id: "phylop", t: "base-level score" },
+        { id: "cadd", t: "PHRED with conservation" },
+        { id: "dbnsfp", t: "9 scores in one row" }
+      ] },
+    { id: "W9", tag: "Causality",
+      q: "Is this gene really the cause of this disease?",
+      note: "Gene\u2013disease validity first, then diagnostic status, then the genetic evidence behind both.",
+      steps: [
+        { id: "omim", t: "gene\u2013phenotype" },
+        { id: "clingen", t: "expert-panel grade" },
+        { id: "panelapp", t: "NHS diagnostic panel" },
+        { id: "opentargets", t: "integrated score" },
+        { id: "gwascatalog", t: "associations" },
+        { id: "finngen", t: "replication" }
+      ] },
+    { id: "W10", tag: "Coordinates",
+      q: "GRCh38 \u00b7 hs1 \u00b7 T2T \u2014 how do the coordinates line up?",
+      note: "Fix the assembly and the transcript set before comparing anything; liftOver between hg38 and hs1 is not one-to-one.",
+      steps: [
+        { id: "ensembl", t: "VEP / BioMart" },
+        { id: "ucsc", t: "liftOver \u00b7 hs1 tracks" },
+        { id: "gencode", t: "MANE transcript set" },
+        { id: "refseq", t: "NM_ / NP_ spelling" }
+      ] }
+  ];
   var GMDB = [
     {"id": "alphagenome", "ln": 4, "n": "AG Atlas", "f": "AlphaGenome Atlas", "org": "Google DeepMind", "size": 9000000000, "u": "SNV 전량(1PB)", "uen": "SNVs", "v": "2026-09-08 공개(Science)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업) / 상업용 Cloud 예정", "api": "웹 포털 · AlphaGenome API · Antigravity skill", "url": "https://deepmind.google/science/alphagenome/atlas", "e": "Precomputed molecular effect for all 9 billion SNVs, coding and non-coding, as one AVI score.", "rank": 1, "rsid": "https://deepmind.google/science/alphagenome/atlas", "coord": "https://deepmind.google/science/alphagenome/atlas"},
     {"id": "cadd", "ln": 4, "n": "CADD v1.7", "f": "CADD", "org": "Univ. Washington / Berlin", "size": 8812917339, "u": "SNV 전량 점수(GRCh38)", "uen": "scored SNVs", "v": "v1.7 (2024-01 파일, 현행)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업) / 상업 문의", "api": "웹 조회 · VCF scoring · FTP(81GB)", "url": "https://cadd.gs.washington.edu", "e": "One PHRED score across the whole genome: the first-pass filter before anything expensive.", "rank": 2, "coord": "https://cadd.gs.washington.edu/snv"},
@@ -4226,8 +4463,11 @@
     {"id": "ukbpheweb", "ln": 6, "n": "UKB PheWeb", "f": "UKB PheWeb", "org": "Univ. Michigan / UKB", "size": null, "u": "형질 브라우저(변이·유전자 단위)", "uen": "variant × phenotype browser", "v": "UKB-SAIGE / Neale 파이프라인 공개 결과", "acc": "open", "accl": "Open summary", "accraw": "무료(요약)", "api": "웹 · tabix 다운로드", "url": "https://pheweb.org/UKB-SAIGE/", "e": "PheWAS for UK Biobank variants without a Tier 3 application — summary only.", "rank": 45, "gene": "https://pheweb.org/UKB-SAIGE/gene/{g}", "rsid": "https://pheweb.org/UKB-SAIGE/variant/{r}"}
   ];
 
-  var gmS = { q: "", layer: "", access: "", sort: "size" };
+  var gmS = { q: "", layer: "", access: "", sort: "layer", wf: "" };
   var gmEnt = null;
+  function gmById(id) { for (var i = 0; i < GMDB.length; i++) if (GMDB[i].id === id) return GMDB[i]; return null; }
+  function gmWf() { if (!gmS.wf) return null; for (var i = 0; i < GM_WF.length; i++) if (GM_WF[i].id === gmS.wf) return GM_WF[i]; return null; }
+  function gmWfOrder(w) { var m = {}; (w ? w.steps : []).forEach(function (s, i) { if (s.id && !(s.id in m)) m[s.id] = i; }); return m; }
 
   function gmParse(raw) {
     var q = (raw || "").replace(/\s+/g, "");
@@ -4259,6 +4499,12 @@
   }
   function gmHits() { return GMDB.filter(function (d) { return !gSame(gmLinkFor(d), d.url); }).length; }
   function gmMatch(d) {
+    var w = gmWf();
+    if (w) {
+      var inWf = false;
+      w.steps.forEach(function (s) { if (s.id === d.id) inWf = true; });
+      if (!inWf) return false;
+    }
     if (gmS.layer && d.ln !== Number(gmS.layer)) return false;
     if (gmS.access) {
       if (gmS.access === "review" && d.acc === "open") return false;
@@ -4272,11 +4518,18 @@
   }
   function gmSorted() {
     var out = GMDB.filter(gmMatch);
+    var w = gmWf();
+    if (w) {
+      var idx = gmWfOrder(w);
+      out.sort(function (a, b) { return idx[a.id] - idx[b.id]; });
+      return out;
+    }
     if (gmS.sort === "name") out.sort(function (a, b) { return a.n.localeCompare(b.n); });
     else if (gmS.sort === "layer") out.sort(function (a, b) { return (a.ln - b.ln) || ((b.size || -1) - (a.size || -1)); });
     else out.sort(function (a, b) { return (b.size || -1) - (a.size || -1); });
     return out;
   }
+  function gmLayerTag(n) { return '<span class="gmb l' + n + '">' + GM_ROMAN[n - 1] + " " + GM_SHORT[n] + "</span>"; }
   function gmHintHtml() {
     if (!gmEnt) return 'Type a gene symbol, an rsID or a coordinate \u2014 every row\'s <b>Query \u2197</b> then opens that database at the matching record.';
     var n = gmHits();
@@ -4289,15 +4542,27 @@
   }
   function gmRender() {
     var list = gmSorted();
-    $("gmxBody").innerHTML = list.map(function (d) {
+    var w = gmWf();
+    var counts = {};
+    list.forEach(function (d) { counts[d.ln] = (counts[d.ln] || 0) + 1; });
+    var cur = 0;
+    $("gmxBody").innerHTML = list.map(function (d, i) {
       var u = gmLinkFor(d);
       var isQ = gmEnt && !gSame(u, d.url);
-      return "<tr>" +
-        '<td class="num om-rank">' + d.rank + "</td>" +
+      var head = "";
+      if (!w && gmS.sort === "layer" && d.ln !== cur) {
+        cur = d.ln;
+        head = '<tr class="g7-div"><td colspan="6"><span class="g7d">' + gmLayerTag(d.ln) +
+          "<b>Layer " + d.ln + " \u00b7 " + esc(GM_LAYERS[d.ln - 1].ko) + "</b>" +
+          '<span class="q">' + esc(GM_Q[d.ln]) + "</span>" +
+          '<span class="c">' + counts[d.ln] + " databases</span></span></td></tr>";
+      }
+      return head + "<tr" + (w ? ' class="g7-wfrow"' : "") + ">" +
+        '<td class="num om-rank">' + (i + 1) + "</td>" +
         '<td class="om-name"><b>' + esc(d.n) + "</b>" +
           "<small>" + esc(d.f) + " \u00b7 " + esc(d.org) + "</small>" +
           '<small class="om-use">' + esc(d.e) + "</small></td>" +
-        '<td><span class="gmb l' + d.ln + '">' + GM_ROMAN[d.ln - 1] + " " + GM_SHORT[d.ln] + "</span></td>" +
+        "<td>" + gmLayerTag(d.ln) + "</td>" +
         '<td class="num"><span class="om-scale">' + (d.size == null ? "\u2014" : omFmt(d.size)) + "<small>" + esc(d.uen) + "</small></span></td>" +
         '<td><span class="om-cost ' + d.acc + '" title="' + esc(d.accraw) + '">' + esc(d.accl) + "</span></td>" +
         '<td class="om-link-cell"><a class="om-open" href="' + esc(u) + '" target="_blank" rel="noopener" title="' + esc(d.accl + " \u00b7 " + d.v) + '">' + (isQ ? "Query \u2197" : "Open \u2197") + "</a></td>" +
@@ -4308,14 +4573,62 @@
     $("gmxEmpty").hidden = list.length > 0;
     $("gmxHint").innerHTML = gmHintHtml();
   }
-  function gmxChips() {
+  function gmRenderLayers() {
     var counts = {};
     GMDB.forEach(function (d) { counts[d.ln] = (counts[d.ln] || 0) + 1; });
-    var html = '<button class="kt-chip" type="button" data-f="" aria-pressed="true"><b>' + GMDB.length + "</b> All layers</button>";
-    GM_LAYERS.forEach(function (L) {
-      html += '<button class="kt-chip" type="button" data-f="' + L.no + '" aria-pressed="false"><b>' + (counts[L.no] || 0) + "</b> " + GM_ROMAN[L.no - 1] + " " + L.ko + "</button>";
+    $("gmxLayerList").innerHTML = GM_LAYERS.map(function (L) {
+      var anchor = GM_ANCHOR[L.no].map(function (id) { var d = gmById(id); return d ? d.n : ""; }).join(" \u00b7 ");
+      return '<li class="g7-row l' + L.no + '"><button type="button" class="g7-btn" data-layer="' + L.no + '" aria-pressed="false">' +
+        '<span class="g7-no">L' + L.no + "</span>" +
+        '<span class="g7-name"><b>' + esc(L.ko) + "</b><em>" + esc(GM_Q[L.no]) + "</em></span>" +
+        '<span class="g7-dbs">' + esc(anchor) + "</span>" +
+        '<span class="g7-n">' + (counts[L.no] || 0) + "<small>DBs</small></span>" +
+        "</button></li>";
+    }).join("");
+  }
+  function gmSetLayer(v) {
+    gmS.layer = v || "";
+    $("gmxLayer").value = gmS.layer;
+    Array.prototype.forEach.call($("gmxLayerList").querySelectorAll(".g7-btn"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-layer") === gmS.layer ? "true" : "false");
     });
-    $("gmxChips").innerHTML = html;
+    $("gmxAllBtn").setAttribute("aria-pressed", (!gmS.layer && !gmS.wf) ? "true" : "false");
+  }
+  function gmRenderWfChips() {
+    $("gmxWfChips").innerHTML = GM_WF.map(function (w) {
+      return '<button type="button" class="g7wf-chip' + (w.key ? " is-key" : "") + '" data-wf="' + w.id + '" aria-pressed="false"><b>' + w.id + "</b>" + esc(w.tag) + "</button>";
+    }).join("");
+  }
+  function gmSyncWf() {
+    Array.prototype.forEach.call($("gmxWfChips").querySelectorAll(".g7wf-chip"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-wf") === gmS.wf ? "true" : "false");
+    });
+  }
+  function gmRenderWfBody() {
+    var w = gmWf();
+    var box = $("gmxWfBody");
+    if (!w) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var chain = w.steps.map(function (s) {
+      if (s.id) {
+        var d = gmById(s.id);
+        if (!d) return "";
+        return "<li>" + gmLayerTag(d.ln) + "<b>" + esc(d.n) + "</b><em>" + esc(s.t || "") + "</em></li>";
+      }
+      return '<li class="is-out"><b>' + esc(s.x) + "</b><em>" + esc(s.t || "outside these 45") + "</em></li>";
+    }).join("");
+    box.innerHTML = '<div class="g7wf-q"><span class="id">' + w.id + "</span><b>" + esc(w.q) + "</b></div>" +
+      '<ol class="g7wf-chain">' + chain + "</ol>" +
+      '<div class="g7wf-foot"><p class="g7wf-note">' + esc(w.note || "") + '</p>' +
+      '<button type="button" class="g7wf-clear" id="gmxWfClear">Show all 45 databases \u2192</button></div>';
+  }
+  function gmPickWf(id) {
+    gmS.wf = gmS.wf === id ? "" : (id || "");
+    if (gmS.wf) gmSetLayer("");
+    gmSyncWf();
+    gmRenderWfBody();
+    gmSetLayer(gmS.layer);
+    gmRender();
   }
   function gmSetQuery(raw) {
     gmEnt = gmParse(raw);
@@ -4323,7 +4636,10 @@
     gmRender();
   }
   function gmInit() {
-    gmxChips();
+    gmRenderLayers();
+    gmRenderWfChips();
+    gmRenderWfBody();
+    gmSetLayer(gmS.layer);
     $("gmxKpiCount").textContent = GMDB.length;
     var top = GMDB.slice().sort(function (a, b) { return (b.size || -1) - (a.size || -1); })[0];
     $("gmxKpiTop").textContent = omFmt(top.size) + " " + top.uen;
@@ -4335,30 +4651,40 @@
     var b = ev.target.closest(".om-ex"); if (!b) return;
     gmSetQuery(b.getAttribute("data-q"));
   });
-  $("gmxChips").addEventListener("click", function (ev) {
-    var b = ev.target.closest(".kt-chip"); if (!b) return;
-    gmS.layer = b.getAttribute("data-f");
-    $("gmxLayer").value = gmS.layer;
-    Array.prototype.forEach.call(this.querySelectorAll(".kt-chip"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    gmRender();
+  $("gmxLayerList").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".g7-btn"); if (!b) return;
+    var v = b.getAttribute("data-layer");
+    gmS.wf = "";
+    gmSetLayer(gmS.layer === v ? "" : v);
+    gmSyncWf(); gmRenderWfBody(); gmRender();
+  });
+  $("gmxAllBtn").addEventListener("click", function () {
+    gmS.wf = ""; gmSetLayer(""); gmSyncWf(); gmRenderWfBody(); gmRender();
+  });
+  $("gmxWfChips").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".g7wf-chip"); if (!b) return;
+    gmPickWf(b.getAttribute("data-wf"));
+  });
+  $("gmxWfBody").addEventListener("click", function (ev) {
+    if (!ev.target.closest("#gmxWfClear")) return;
+    gmS.wf = ""; gmSyncWf(); gmRenderWfBody(); gmSetLayer(gmS.layer); gmRender();
   });
   $("gmxFilter").addEventListener("input", function () { gmS.q = this.value.trim(); gmRender(); });
   $("gmxLayer").addEventListener("change", function () {
-    gmS.layer = this.value;
-    Array.prototype.forEach.call($("gmxChips").querySelectorAll(".kt-chip"), function (x) {
-      x.setAttribute("aria-pressed", x.getAttribute("data-f") === gmS.layer ? "true" : "false");
-    });
-    gmRender();
+    gmS.wf = "";
+    gmSetLayer(this.value);
+    gmSyncWf(); gmRenderWfBody(); gmRender();
   });
   $("gmxAccess").addEventListener("change", function () { gmS.access = this.value; gmRender(); });
-  $("gmxSort").addEventListener("change", function () { gmS.sort = this.value; gmRender(); });
-  $("gmxResetBtn").addEventListener("click", function () {
-    gmS.q = ""; gmS.layer = ""; gmS.access = ""; gmS.sort = "size"; gmEnt = null;
-    $("gmxFilter").value = ""; $("gmxLayer").value = ""; $("gmxAccess").value = ""; $("gmxSort").value = "size"; $("gmxQ").value = "";
-    Array.prototype.forEach.call($("gmxChips").querySelectorAll(".kt-chip"), function (x) {
-      x.setAttribute("aria-pressed", x.getAttribute("data-f") === "" ? "true" : "false");
-    });
+  $("gmxSort").addEventListener("change", function () {
+    gmS.sort = this.value;
+    if (gmS.wf) { gmS.wf = ""; gmSyncWf(); gmRenderWfBody(); gmSetLayer(gmS.layer); }
     gmRender();
+  });
+  $("gmxResetBtn").addEventListener("click", function () {
+    gmS.q = ""; gmS.layer = ""; gmS.access = ""; gmS.sort = "layer"; gmS.wf = ""; gmEnt = null;
+    $("gmxFilter").value = ""; $("gmxAccess").value = ""; $("gmxSort").value = "layer"; $("gmxQ").value = "";
+    gmSetLayer(""); gmSyncWf(); gmRenderWfBody(); gmRender();
   });
   $("gmxCsvBtn").addEventListener("click", function () {
     var cols = ["rank", "layer", "database", "full_name", "organisation", "scale", "unit", "release", "access", "api", "query_url", "site_url", "what_it_answers"];
