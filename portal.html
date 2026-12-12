@@ -3621,18 +3621,24 @@
   function omGeneDeep(e) {
     omGeoLit(e);
     omOpenTargetsGene(e);
-    var url = "https://rest.uniprot.org/uniprotkb/search?format=json&size=1&fields=accession,id,protein_name,sequence&query=" +
-      encodeURIComponent("gene_exact:" + e.sym + " AND organism_id:9606");
-    omGet(url)
+    var base = "https://rest.uniprot.org/uniprotkb/search?format=json&size=1&fields=accession,id,protein_name,sequence&query=";
+    // The reviewed (Swiss-Prot) entry is the canonical one; fall back to TrEMBL if none.
+    omGet(base + encodeURIComponent("gene_exact:" + e.sym + " AND organism_id:9606 AND reviewed:true"))
       .then(function (j) {
         var r = j.results && j.results[0];
-        if (!r) { omCard("prot", "No entry", null, "No reviewed human entry for this symbol.", "UniProt", true); return; }
+        if (r) return r;
+        return omGet(base + encodeURIComponent("gene_exact:" + e.sym + " AND organism_id:9606"))
+          .then(function (k) { return (k.results && k.results[0]) || null; });
+      })
+      .then(function (r) {
+        if (!r) { omCard("prot", "No entry", null, "No human UniProt entry for this symbol.", "UniProt", true); return; }
         e.acc = r.primaryAccession;
         var pd = r.proteinDescription || {};
         var nm = (pd.recommendedName && pd.recommendedName.fullName && pd.recommendedName.fullName.value) || r.uniProtkbId;
         var len = r.sequence && r.sequence.length;
-        omCard("prot", e.acc, nm, len ? len + " aa" : "",
-          "UniProt" + (/reviewed/.test(r.entryType || "") ? " · Swiss-Prot" : " · TrEMBL"));
+        var reviewed = !/unreviewed/.test(r.entryType || "");
+        omCard("prot", e.acc, nm, (len ? len + " aa · " : "") + (r.uniProtkbId || ""),
+          "UniProt" + (reviewed ? " · Swiss-Prot" : " · TrEMBL"));
         omRenderLinks(e); omRenderTable();
         omAlpha(e);
         omChembl(e);
