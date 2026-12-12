@@ -1552,7 +1552,7 @@
         <div id="omCam" hidden>
           <div class="portal-head">
             <div>
-              <p class="eyebrow"><span class="idx">05d</span> Integrative &middot; TKM &middot; TCM &middot; CAM &middot; six layers</p>
+              <p class="eyebrow"><span class="idx">05d</span> Integrative &middot; TKM &middot; TCM &middot; CAM</p>
               <h1>Integrative &middot; TKM &middot; TCM &middot; CAM DBs</h1>
               <p>One hundred and two databases that hold what a herb is, what it contains, what it hits, and whether it works in people &mdash; and, in a sixth layer, where an acupoint sits and what stimulating it does to the brain and spinal cord. Korean medicine (OASIS, KTKP, TM-MC), Chinese medicine (ETCM, HERB, TCMSP), Japanese Kampo, Ayurveda, the natural-product chemistry underneath them (COCONUT, LOTUS, NPASS), and the acupuncture standards that fix a point code (WHO, KS P 3010, GB/T 12346), place it in 3D (KMCRIC, Acu361) and pool its neural response (BrainMap, OpenNeuro). Read them in six layers: the clinical evidence that decides whether an intervention works, the materia medica that fixes its name and pharmacopoeia, the phytochemistry that lists its compounds, the target layer that ties those compounds to an SLC, the transcriptome that shows what a cell does when it is given one, and the acupoint layer that fixes where the needle goes and what it does to the nervous system.</p>
             </div>
@@ -5237,7 +5237,7 @@
         head = '<tr class="g7-div"><td colspan="8"><span class="g7d">' + camLayerTag(d.ln) +
           "<b>Layer " + d.ln + " \u00b7 " + esc(CAM_LAYERS[d.ln - 1].en) + "</b>" +
           '<span class="q">' + esc(CAM_LAYERS[d.ln - 1].q) + "</span>" +
-          '<span class="c">' + (counts[d.ln] || 0) + " databases</span></span></td></tr>";
+          '<span class="c">' + (counts[d.ln] || 0) + ((counts[d.ln] || 0) === 1 ? " database" : " databases") + "</span></span></td></tr>";
       }
       var warn = (d.st === "blocked" || d.st === "down" || d.st === "restricted") ? " warn" : "";
       var stl = (d.st && d.st !== "live") ? '<small class="cam-st">' + esc(d.stl) + "</small>" : "";
