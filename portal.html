@@ -83,6 +83,32 @@
   table.jt tbody tr.row { cursor: pointer; }
   table.jt tbody tr.row:hover { background: var(--teal-tint-2); }
   table.jt tbody tr.row td.jname { color: var(--ink); font-weight: 500; }
+  .topic-bar { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; padding: 16px 18px 14px; }
+  .topic-form { display: flex; align-items: center; gap: 10px; }
+  .topic-ico { font-size: 17px; color: var(--teal); line-height: 1; }
+  .topic-form input { flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 15.5px; color: var(--ink); padding: 7px 0; }
+  .topic-form input::placeholder { color: var(--muted-2); }
+  .topic-go { font: inherit; font-size: 12.5px; letter-spacing: .02em; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--teal); background: var(--teal); color: #fff; cursor: pointer; white-space: nowrap; }
+  .topic-go:hover { background: var(--teal-deep); border-color: var(--teal-deep); }
+  .topic-clear { font: inherit; font-size: 12.5px; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; }
+  .topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .topic-chips .gt-chip { font-size: 12px; padding: 6px 11px; }
+  .topic-chips .gt-chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint-2); color: var(--teal-deep); }
+  .topic-status { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); min-height: 18px; }
+  .topic-status.is-busy { color: var(--teal-deep); }
+  .topic-status.is-err { color: #A3382E; }
+  .hitscell a { color: var(--teal-deep); text-decoration: none; font-variant-numeric: tabular-nums; border-bottom: 1px solid transparent; }
+  .hitscell a:hover { border-color: var(--teal); }
+  .hitscell .zero { color: var(--muted-2); }
+  .hitscell .busy { color: var(--muted-2); }
+  a.sub { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; font-size: 11.5px; line-height: 1.3; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  a.sub:hover { background: var(--teal-tint-2); border-color: var(--teal); }
+  a.sub.is-journal { color: var(--muted); }
+  a.sub.is-portal { border-color: #BFE3DA; background: var(--teal-tint-2); color: var(--teal-deep); }
+  .ifproxy { color: var(--muted); font-size: .86em; margin-right: 1px; }
+  .detail .dlist { margin: 4px 0 0; padding: 0; list-style: none; }
+  .detail .dlist li { margin: 0 0 3px; color: var(--body); }
+  .detail .dlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   table.jt tbody tr.row td.jname small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
   .tag { display: inline-block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 2px; border: 1px solid var(--line); color: var(--muted); background: var(--bg-2); white-space: nowrap; }
   .tag--flagship { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
@@ -626,7 +652,7 @@
   <section id="authView" class="auth-wrap">
     <div class="auth-copy">
       <p class="eyebrow"><span class="idx">TP</span> Team Portal · Internal</p>
-      <h1>Target Journal List,<br>behind the door.</h1>
+      <h1>Target Journals,<br>behind the door.</h1>
       <p>The submission targets for every CHOMEDICINE Research Factory programme — HSP · neuroregeneration · LNP (CM-101), rehabilitation · muscle · joint (CM-102), pan-cancer 464 SLC (CM-201), CKD · quantum (CM-301) and clinical biobank papers — with impact factor, annual volume, APC route and turnaround for each candidate.</p>
       <ul class="auth-points">
         <li><span class="dot" aria-hidden="true"></span><div><b>Members only.</b> The list is served from a private database to signed-in accounts; it is not part of this public site and no row is in the page source.</div></li>
@@ -715,7 +741,7 @@
     </section>
 
     <div class="portal-tabs" role="tablist" aria-label="Portal sections">
-      <button type="button" role="tab" id="tabJournals" aria-selected="true" aria-controls="paneJournals">Target Journal List<span class="count" id="tabCountJ">—</span></button>
+      <button type="button" role="tab" id="tabJournals" aria-selected="true" aria-controls="paneJournals">Target Journals<span class="count" id="tabCountJ">—</span></button>
       <button type="button" role="tab" id="tabSlc" aria-selected="false" aria-controls="paneSlc">SLC Therapeutics<span class="count" id="tabCountS">—</span></button>
       <button type="button" role="tab" id="tabSldb" aria-selected="false" aria-controls="paneSldb">SLC DB<span class="count" id="tabCountD">—</span></button>
       <button type="button" role="tab" id="tabGenes" aria-selected="false" aria-controls="paneGenes">Gene Therapy Landscape<span class="count" id="tabCountG">—</span></button>
@@ -727,19 +753,43 @@
       <div class="portal-head">
         <div>
           <p class="eyebrow"><span class="idx">01</span> Submission targets</p>
-          <h1>Target Journal List</h1>
-          <p>Every candidate journal for the active programmes, read from the private portal database. Filter by track, fee route or clinical-rehab scope; sort by impact factor, annual volume or turnaround. Click a row for the full rationale.</p>
+          <h1>Target Journals</h1>
+          <p>Every journal worth sending a CHOMEDICINE programme to — screened across medicine, biology, biochemistry, drug discovery, genomics and computation. Type a topic and each row shows how many papers that journal has published on it, so a target is chosen on fit as well as impact factor. Click a row for scope, recent papers and both links.</p>
         </div>
         <div class="kpis">
           <div class="kpi"><b id="kpiCount">—</b><span>Journals</span></div>
-          <div class="kpi"><b id="kpiTracks">—</b><span>Tracks</span></div>
+          <div class="kpi"><b id="kpiFields">—</b><span>Fields</span></div>
           <div class="kpi"><b id="kpiFree">—</b><span>$0 routes</span></div>
+          <div class="kpi"><b id="kpiPortals">—</b><span>Direct portals</span></div>
         </div>
+      </div>
+
+      <div class="topic-bar">
+        <form class="topic-form" id="topicForm" autocomplete="off">
+          <span class="topic-ico" aria-hidden="true">⌕</span>
+          <input id="topicQ" type="search" placeholder="Topic search — SLC, BLCA, HSP, neuroregeneration, LNP, gene therapy…" aria-label="Topic search across all journals">
+          <button type="submit" class="topic-go">Count papers</button>
+          <button type="button" class="topic-clear" id="topicClear" hidden>Clear</button>
+        </form>
+        <div class="topic-chips" id="topicChips">
+          <button type="button" class="gt-chip" data-topic="SLC">SLC</button>
+          <button type="button" class="gt-chip" data-topic="BLCA">BLCA</button>
+          <button type="button" class="gt-chip" data-topic="LIHC">LIHC</button>
+          <button type="button" class="gt-chip" data-topic="HSP">HSP</button>
+          <button type="button" class="gt-chip" data-topic="neuroregeneration">neuroregeneration</button>
+          <button type="button" class="gt-chip" data-topic="cancer rehabilitation">cancer rehabilitation</button>
+          <button type="button" class="gt-chip" data-topic="LNP">LNP</button>
+          <button type="button" class="gt-chip" data-topic="gene therapy">gene therapy</button>
+        </div>
+        <p class="topic-status" id="topicStatus">Paper counts are read live from OpenAlex for all journals at once — nothing is stored, and every count links to the papers behind it.</p>
       </div>
 
       <div class="controls">
         <label><span class="k">Search</span>
-          <input id="q" type="search" placeholder="Journal, publisher, cancer type…" autocomplete="off">
+          <input id="q" type="search" placeholder="Journal, publisher, scope…" autocomplete="off">
+        </label>
+        <label><span class="k">Field</span>
+          <select id="fField"><option value="">All fields</option></select>
         </label>
         <label><span class="k">Track</span>
           <select id="fTrack"><option value="">All tracks</option></select>
@@ -747,21 +797,30 @@
         <label><span class="k">Tier</span>
           <select id="fTier"><option value="">All tiers</option></select>
         </label>
-        <label><span class="k">Fee route</span>
+        <label><span class="k">Cost</span>
           <select id="fApc">
             <option value="">All</option>
-            <option value="free">$0 route (Hybrid / Free)</option>
-            <option value="paid">Paid OA</option>
+            <option value="free">$0 route (hybrid / diamond)</option>
+            <option value="paid">Paid OA only</option>
+          </select>
+        </label>
+        <label><span class="k">Min IF</span>
+          <select id="fMinIf">
+            <option value="">Any</option>
+            <option value="5">5+</option>
+            <option value="10">10+</option>
+            <option value="15">15+</option>
+            <option value="20">20+</option>
           </select>
         </label>
         <label><span class="k">Sort</span>
           <select id="fSort">
             <option value="if-desc">Impact factor ↓</option>
+            <option value="hits">Topic hits ↓</option>
             <option value="vol-desc">Annual volume ↓</option>
             <option value="speed">First decision (fast first)</option>
-            <option value="turnaround">Submit→publish (fast first)</option>
             <option value="name">Journal name A→Z</option>
-            <option value="track">Track</option>
+            <option value="field">Field</option>
           </select>
         </label>
         <label class="chk hide-sm" style="grid-column:1/-1"><input type="checkbox" id="fRehab"> Clinical / rehabilitation scope only</label>
@@ -777,13 +836,13 @@
           <thead>
             <tr>
               <th>Journal</th>
-              <th class="hide-sm">Track</th>
-              <th class="hide-sm">Tier</th>
-              <th class="num">JIF</th>
+              <th class="hide-sm">Field</th>
+              <th class="num">IF</th>
               <th class="num hide-sm">Vol/yr</th>
-              <th class="hide-sm">Fee</th>
+              <th class="hide-sm">Cost</th>
               <th class="hide-sm">1st decision</th>
-              <th class="hide-sm">Submit→pub</th>
+              <th class="num" id="thHits" hidden>Topic hits</th>
+              <th>Submit</th>
             </tr>
           </thead>
           <tbody id="jtBody"></tbody>
@@ -791,7 +850,7 @@
         <div class="empty" id="emptyState" hidden>No journal matches those filters.</div>
       </div>
 
-      <p class="portal-foot-note">Figures are as verified on 2026-12-11 (JIF: 2025 JCR release; annual volume: OpenAlex 2024; APC and turnaround: publisher pages). “$0 route” means a hybrid journal where the subscription (non-OA) copyright option carries no APC. Unverified cells are left blank rather than estimated.</p>
+      <p class="portal-foot-note">Impact factors are JCR 2025 (June 2026 release) where the publisher or JCR record confirms them; a value marked ≈ is the OpenAlex two-year mean citedness, shown so no journal is silently left blank — it is a proxy, not a JCR figure, and differs by a median 24% from the confirmed values. Annual volume is OpenAlex 2025 output. APC is given in the publisher’s own currency; “$0 route” marks a hybrid journal whose subscription (non-OA) option carries no charge, or a diamond open-access journal. Editorial speed is the publisher’s published median. Blank cells are unverified, never estimated. Established 2026-12-12.</p>
 
       </div><!-- /paneJournals -->
 
@@ -1927,7 +1986,12 @@
     sb.auth.signOut().then(function () { rows = []; showAuth(); });
   });
 
-  // ---------- data ----------
+  // ---------- Target Journals ----------
+  var jHits = null;      // { openalex source id : paper count } for the active topic
+  var jTopic = "";
+  var jPending = 0, jSeq = 0, jFailed = 0;
+  state = { q: "", field: "", track: "", tier: "", cost: "", minif: "", sort: "if-desc", rehab: false };
+
   function loadRows() {
     sb.from("target_journals").select("*").order("journal_name", { ascending: true }).then(function (res) {
       if (res.error) {
@@ -1940,29 +2004,25 @@
       $("tabCountJ").textContent = String(rows.length);
       buildFilters();
       render();
+      var m = (window.location.hash || "").match(/topic=([^&]+)/);
+      if (m) {
+        var t = decodeURIComponent(m[1].replace(/\+/g, " "));
+        $("topicQ").value = t;
+        runTopic(t);
+      }
     });
   }
 
   function uniq(key) {
     var seen = {}, out = [];
     rows.forEach(function (r) { var v = r[key]; if (v && !seen[v]) { seen[v] = 1; out.push(v); } });
-    return out.sort(function (a, b) { return a.localeCompare(b, "ko"); });
+    return out.sort(function (x, y) { return x.localeCompare(y, "ko"); });
   }
 
-  function buildFilters() {
-    var t = $("fTrack"), tier = $("fTier");
-    var curT = t.value, curTier = tier.value;
-    t.innerHTML = '<option value="">All tracks</option>';
-    uniq("track").forEach(function (v) {
-      var o = document.createElement("option"); o.value = v; o.textContent = v; t.appendChild(o);
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
-    tier.innerHTML = '<option value="">All tiers</option>';
-    uniq("tier").forEach(function (v) {
-      var o = document.createElement("option"); o.value = v; o.textContent = v; tier.appendChild(o);
-    });
-    t.value = curT; tier.value = curTier;
-    $("kpiTracks").textContent = String(uniq("track").length).padStart(2, "0");
-    $("kpiFree").textContent = rows.filter(function (r) { return r.apc_status === "Hybrid" || r.apc_status === "Free"; }).length;
   }
 
   function days(v) {
@@ -1975,110 +2035,279 @@
     return Infinity;
   }
 
-  function firstDecisionDays(v) { return days(v); }
+  function ifVal(r) {
+    if (r.impact_factor != null) return Number(r.impact_factor);
+    if (r.jif_proxy != null) return Number(r.jif_proxy);
+    return null;
+  }
+  function isProxy(r) { return r.impact_factor == null && r.jif_proxy != null; }
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  function buildFilters() {
+    var f = $("fField"), t = $("fTrack"), tier = $("fTier");
+    var cf = {}, ct = {}, cti = {};
+    rows.forEach(function (r) {
+      if (r.field_category) cf[r.field_category] = (cf[r.field_category] || 0) + 1;
+      if (r.track) ct[r.track] = (ct[r.track] || 0) + 1;
+      if (r.tier) cti[r.tier] = (cti[r.tier] || 0) + 1;
     });
+    f.innerHTML = '<option value="">All fields</option>';
+    Object.keys(cf).sort(function (x, y) { return cf[y] - cf[x]; }).forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v + " (" + cf[v] + ")"; f.appendChild(o);
+    });
+    t.innerHTML = '<option value="">All tracks</option>';
+    Object.keys(ct).sort().forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; t.appendChild(o);
+    });
+    tier.innerHTML = '<option value="">All tiers</option>';
+    uniq("tier").forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; tier.appendChild(o);
+    });
+    $("kpiCount").textContent = String(rows.length);
+    $("kpiFields").textContent = String(Object.keys(cf).length);
+    $("kpiFree").textContent = String(rows.filter(function (r) { return r.free_route; }).length);
+    $("kpiPortals").textContent = String(rows.filter(function (r) { return r.submit_kind === "portal"; }).length);
+    $("totalCount").textContent = String(rows.length);
   }
 
-  function trackShort(t) {
-    return (t || "").replace(/ · .*$/, "").replace(/^0\d\s*/, "");
+  function freqFee(r) {
+    if (r.free_route) {
+      return '<span class="tag tag--free">$0</span>';
+    }
+    return '<span class="tag tag--paid">APC</span>';
   }
 
-  function feeTag(r) {
-    if (r.apc_status === "Free") return '<span class="tag tag--free">Free</span>';
-    if (r.apc_status === "Hybrid") return '<span class="tag tag--free">$0 route</span>';
-    return '<span class="tag tag--paid">Paid OA</span>';
+  function submitCell(r) {
+    if (!r.submit_url) return '<span class="muted">—</span>';
+    if (r.submit_kind === "portal") {
+      return '<a class="sub is-portal" href="' + esc(r.submit_url) + '" target="_blank" rel="noopener" title="Direct submission portal">Submit ↗</a>';
+    }
+    return '<a class="sub is-journal" href="' + esc(r.submit_url) + '" target="_blank" rel="noopener" title="Journal page — the Submit button is on this page">Open ↗</a>';
   }
 
-  function tierTag(r) {
-    var t = r.tier || "";
-    var cls = /Flagship|Top/.test(t) ? "tag--flagship" : (/Cancer/.test(t) ? "tag--cancer" : "");
-    return '<span class="tag ' + cls + '">' + esc(t || "—") + "</span>";
+  function hitsCell(r) {
+    if (!jTopic || !jHits) return '<span class="busy">…</span>';
+    var n = jHits[r.openalex_source_id] || 0;
+    if (!n) return '<span class="zero">0</span>';
+    var f = "default.search:" + jTopic.replace(/,/g, " ") + ",primary_location.source.id:" + r.openalex_source_id;
+    var u = "https://openalex.org/works?filter=" + encodeURIComponent(f);
+    return '<a href="' + esc(u) + '" target="_blank" rel="noopener" title="Open the ' + n + ' matching papers">' + n.toLocaleString() + "</a>";
+  }
+
+  function detailHtml(r) {
+    var bits = [];
+    bits.push("<div><b>Field</b>" + esc(r.field_category || "—") + "</div>");
+    bits.push("<div><b>Tier</b>" + esc(r.tier || "—") + "</div>");
+    bits.push("<div><b>Track</b>" + esc((r.tracks || r.track || "—").replace(/;/g, " · ")) + "</div>");
+    bits.push("<div><b>Publisher</b>" + esc(r.publisher || "—") + "</div>");
+    bits.push("<div><b>ISSN</b>" + esc(r.issn || r.issn_l || "—") + " · <b>OpenAlex</b> " + esc(r.openalex_source_id || "—") + "</div>");
+    bits.push("<div><b>Cost</b>" + esc(r.oa_model || "—") + (r.apc_amount ? " · " + esc(r.apc_amount) : "") + "</div>");
+    bits.push("<div><b>Speed</b>1st decision " + esc(r.first_decision || "—") + " · accept " + (r.accept_days ? r.accept_days + "일" : esc(r.total_turnaround || "—")) + "</div>");
+    bits.push("<div><b>Volume</b>" + (r.annual_volume ? Number(r.annual_volume).toLocaleString() + " papers (" + (r.volume_year || "") + ")" : "—") + "</div>");
+    var scope = r.scope_topics ? '<div style="grid-column:1/-1"><b>Scope</b>' + esc(r.scope_topics) + "</div>" : "";
+    var fit = r.fit_rationale ? '<div style="grid-column:1/-1"><b>Fit</b>' + esc(r.fit_rationale) + "</div>" : "";
+    var note = r.status_note ? '<div style="grid-column:1/-1"><b>Note</b>' + esc(r.status_note) + "</div>" : "";
+    var rec = "";
+    if (r.recent_examples) {
+      var items = String(r.recent_examples).split(" | ").filter(Boolean).map(function (x) {
+        return "<li>" + esc(x) + "</li>";
+      }).join("");
+      rec = '<div style="grid-column:1/-1"><b>Recent papers</b><ul class="dlist">' + items + "</ul></div>";
+    }
+    var links = '<div style="grid-column:1/-1"><b>Links</b><div class="dlinks">' +
+      (r.submit_url ? '<a class="sub ' + (r.submit_kind === "portal" ? "is-portal" : "is-journal") + '" href="' + esc(r.submit_url) + '" target="_blank" rel="noopener">' + (r.submit_kind === "portal" ? "Submission portal ↗" : "Journal page ↗") + "</a>" : "") +
+      (r.guidelines_url ? '<a class="sub" href="' + esc(r.guidelines_url) + '" target="_blank" rel="noopener">Author guidelines ↗</a>' : "") +
+      (r.homepage_url ? '<a class="sub" href="' + esc(r.homepage_url) + '" target="_blank" rel="noopener">Homepage ↗</a>' : "") +
+      (r.openalex_source_id ? '<a class="sub" href="https://openalex.org/sources/' + esc(r.openalex_source_id) + '" target="_blank" rel="noopener">OpenAlex record ↗</a>' : "") +
+      "</div></div>";
+    return bits.join("") + scope + fit + note + rec + links;
   }
 
   function render() {
     var q = state.q.toLowerCase();
     var out = rows.filter(function (r) {
-      if (state.track && r.track !== state.track) return false;
+      if (state.field && r.field_category !== state.field) return false;
+      if (state.track && String(r.tracks || r.track || "").indexOf(state.track) === -1) return false;
       if (state.tier && r.tier !== state.tier) return false;
-      if (state.apc === "free" && !(r.apc_status === "Hybrid" || r.apc_status === "Free")) return false;
-      if (state.apc === "paid" && r.apc_status !== "Paid") return false;
+      if (state.cost === "free" && !r.free_route) return false;
+      if (state.cost === "paid" && r.free_route) return false;
       if (state.rehab && !r.is_clinical_rehab) return false;
+      if (state.minif) {
+        var v = ifVal(r);
+        if (v == null || v < Number(state.minif)) return false;
+      }
       if (!q) return true;
-      return [r.journal_name, r.publisher, r.track, r.cancer_type, r.tier, r.fit_rationale, r.apc_amount]
+      return [r.journal_name, r.publisher, r.field_category, r.track, r.tracks, r.scope_topics, r.fit_rationale, r.status_note]
         .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
     });
 
-    out.sort(function (a, b) {
+    out.sort(function (x, y) {
       switch (state.sort) {
-        case "if-desc":
-          return (b.impact_factor == null ? -1 : b.impact_factor) - (a.impact_factor == null ? -1 : a.impact_factor);
+        case "hits":
+          var hx = jHits ? (jHits[x.openalex_source_id] || 0) : -1;
+          var hy = jHits ? (jHits[y.openalex_source_id] || 0) : -1;
+          return hy - hx || (ifVal(y) || 0) - (ifVal(x) || 0);
         case "vol-desc":
-          return (b.annual_volume == null ? -1 : b.annual_volume) - (a.annual_volume == null ? -1 : a.annual_volume);
+          return (y.annual_volume || 0) - (x.annual_volume || 0);
         case "speed":
-          return firstDecisionDays(a.first_decision) - firstDecisionDays(b.first_decision);
-        case "turnaround":
-          return days(a.total_turnaround) - days(b.total_turnaround);
-        case "track":
-          return String(a.track).localeCompare(String(b.track), "ko") || String(a.journal_name).localeCompare(String(b.journal_name));
+          return days(x.first_decision) - days(y.first_decision);
+        case "field":
+          return String(x.field_category).localeCompare(String(y.field_category)) || (ifVal(y) || 0) - (ifVal(x) || 0);
+        case "name":
+          return String(x.journal_name).localeCompare(String(y.journal_name));
         default:
-          return String(a.journal_name).localeCompare(String(b.journal_name));
+          return (ifVal(y) || 0) - (ifVal(x) || 0);
       }
     });
 
-    $("kpiCount").textContent = String(rows.length);
-    $("totalCount").textContent = String(rows.length);
     $("shownCount").textContent = String(out.length);
     $("emptyState").hidden = out.length > 0;
 
     var html = out.map(function (r, i) {
-      var sub = [r.publisher, r.cancer_type ? "cancer: " + r.cancer_type : null].filter(Boolean).join(" · ");
-      return '<tr class="row" data-i="' + i + '" data-id="' + r.id + '">' +
-        '<td class="jname">' + esc(r.journal_name) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</td>" +
-        '<td class="hide-sm">' + esc(trackShort(r.track)) + "</td>" +
-        '<td class="hide-sm">' + tierTag(r) + "</td>" +
-        '<td class="num ifcell">' + (r.impact_factor == null ? "—" : Number(r.impact_factor).toFixed(1)) + "</td>" +
+      var sub = r.publisher || "";
+      var scopeLine = r.scope_topics ? String(r.scope_topics).slice(0, 96) : "";
+      var small = [sub, scopeLine].filter(Boolean).join(" — ");
+      var ifCell = (isProxy(r) ? '<span class="ifproxy">≈</span>' : "") +
+        (ifVal(r) == null ? "—" : (Number(ifVal(r)).toFixed(1)));
+      return '<tr class="row" data-i="' + i + '" data-id="' + esc(r.id) + '">' +
+        '<td class="jname">' + esc(r.journal_name) + (small ? "<small>" + esc(small) + "</small>" : "") + "</td>" +
+        '<td class="hide-sm">' + esc(r.field_category || "—") + "</td>" +
+        '<td class="num ifcell">' + ifCell + "</td>" +
         '<td class="num hide-sm">' + (r.annual_volume == null ? "—" : Number(r.annual_volume).toLocaleString()) + "</td>" +
-        '<td class="hide-sm">' + feeTag(r) + "</td>" +
+        '<td class="hide-sm">' + (r.free_route ? '<span class="tag tag--free">$0</span>' : '<span class="tag tag--paid">APC</span>') + "</td>" +
         '<td class="hide-sm">' + esc(r.first_decision || "—") + "</td>" +
-        '<td class="hide-sm">' + esc(r.total_turnaround || "—") + "</td>" +
+        (jTopic ? '<td class="num hitscell">' + hitsCell(r) + "</td>" : "") +
+        "<td>" + submitCell(r) + "</td>" +
         "</tr>" +
-        '<tr class="detail-row" data-d="' + i + '" hidden><td colspan="8"><div class="detail">' +
-          "<div><b>Track</b>" + esc(r.track || "—") + "</div>" +
-          "<div><b>Tier</b>" + esc(r.tier || "—") + "</div>" +
-          "<div><b>Publisher</b>" + esc(r.publisher || "—") + "</div>" +
-          "<div><b>APC</b>" + esc(r.apc_amount || (r.apc_status === "Hybrid" ? "$0 via subscription" : "—")) + "</div>" +
-          "<div><b>First decision</b>" + esc(r.first_decision || "—") + "</div>" +
-          "<div><b>Submit → publish</b>" + esc(r.total_turnaround || "—") + "</div>" +
-          (r.fit_rationale ? '<div style="grid-column:1/-1"><b>Fit</b>' + esc(r.fit_rationale) + "</div>" : "") +
-          (r.portal_url ? '<div style="grid-column:1/-1"><b>Submission portal</b><a class="auth-link" href="' + esc(r.portal_url) + '" target="_blank" rel="noopener">' + esc(r.portal_url) + "</a></div>" : "") +
-        "</div></td></tr>";
+        '<tr class="detail-row" data-d="' + i + '" hidden><td colspan="' + (jTopic ? 8 : 7) + '"><div class="detail">' +
+        detailHtml(r) + "</div></td></tr>";
     }).join("");
 
     $("jtBody").innerHTML = html;
   }
 
   $("jtBody").addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
     var tr = e.target.closest("tr.row");
     if (!tr) return;
     var d = $("jtBody").querySelector('tr[data-d="' + tr.getAttribute("data-i") + '"]');
     if (d) d.hidden = !d.hidden;
   });
 
+  // ---------- live topic counts (OpenAlex Works API, batched) ----------
+  function setTopicStatus(msg, cls) {
+    var el = $("topicStatus");
+    el.textContent = msg;
+    el.className = "topic-status" + (cls ? " " + cls : "");
+  }
+
+  function syncHitsCol() {
+    var th = $("thHits");
+    if (th) th.hidden = !jTopic;
+    $("topicClear").hidden = !jTopic;
+    Array.prototype.forEach.call(document.querySelectorAll("#topicChips .gt-chip"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-topic") === jTopic ? "true" : "false");
+    });
+  }
+
+  function runTopic(q) {
+    q = (q || "").trim();
+    jTopic = q;
+    jHits = null;
+    syncHitsCol();
+    if (!q) {
+      setTopicStatus("Paper counts are read live from OpenAlex for all journals at once — nothing is stored, and every count links to the papers behind it.");
+      render();
+      return;
+    }
+    var ids = rows.map(function (r) { return r.openalex_source_id; }).filter(Boolean);
+    if (!ids.length) { setTopicStatus("No journal identifiers loaded yet.", "is-err"); return; }
+    var seq = ++jSeq;
+    var got = {}, total = 0, done = 0;
+    jPending = 0; jFailed = 0;
+    var CH = 40, chunks = [];
+    for (var i = 0; i < ids.length; i += CH) chunks.push(ids.slice(i, i + CH));
+    setTopicStatus("Counting “" + q + "” across " + ids.length + " journals …", "is-busy");
+    render();
+
+    chunks.forEach(function (chunk) {
+      var filter = "default.search:" + encodeURIComponent(q.replace(/,/g, " ")) +
+        ",primary_location.source.id:" + chunk.join("|");
+      var url = "https://api.openalex.org/works?filter=" + encodeURIComponent(filter) +
+        "&group_by=" + encodeURIComponent("primary_location.source.id") + "&per-page=200&mailto=chomedicine@researchallofus.org";
+      jPending++;
+      fetch(url).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function (d) {
+        (d.group_by || []).forEach(function (g) {
+          if (!g || !g.key) return;
+          var id = String(g.key).split("/").pop();
+          got[id] = (got[id] || 0) + (g.count || 0);
+          total += (g.count || 0);
+        });
+      }).catch(function () {
+        jFailed++;
+      }).then(function () {
+        if (seq !== jSeq) return;
+        done++; jPending--;
+        if (jPending > 0) {
+          setTopicStatus("Counting “" + q + "” … " + done + "/" + chunks.length + " batches", "is-busy");
+          return;
+        }
+        if (jFailed === chunks.length) {
+          jHits = null;
+          setTopicStatus("OpenAlex did not answer for “" + q + "” (its free daily quota is shared by IP). Try again later or open a count on the journal page.", "is-err");
+          render();
+          return;
+        }
+        jHits = got;
+        var nz = Object.keys(got).filter(function (k) { return got[k] > 0; }).length;
+        setTopicStatus("“" + q + "” — " + total.toLocaleString() + " papers in " + nz + " of " + ids.length +
+          " journals" + (jFailed ? " · " + jFailed + " batch(es) failed, counts partial" : "") +
+          ". Click any number to read those papers.");
+        render();
+      });
+    });
+  }
+
+  var topicTimer = null;
+  $("topicForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (topicTimer) clearTimeout(topicTimer);
+    runTopic($("topicQ").value);
+  });
+  $("topicQ").addEventListener("input", function () {
+    var v = this.value;
+    if (topicTimer) clearTimeout(topicTimer);
+    if (!v.trim()) { runTopic(""); return; }
+    topicTimer = setTimeout(function () { runTopic(v); }, 700);
+  });
+  $("topicClear").addEventListener("click", function () {
+    $("topicQ").value = "";
+    runTopic("");
+  });
+  $("topicChips").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-topic]");
+    if (!b) return;
+    $("topicQ").value = b.getAttribute("data-topic");
+    runTopic(b.getAttribute("data-topic"));
+  });
+
   // ---------- filters ----------
   $("q").addEventListener("input", function () { state.q = this.value.trim(); render(); });
+  $("fField").addEventListener("change", function () { state.field = this.value; render(); });
   $("fTrack").addEventListener("change", function () { state.track = this.value; render(); });
   $("fTier").addEventListener("change", function () { state.tier = this.value; render(); });
-  $("fApc").addEventListener("change", function () { state.apc = this.value; render(); });
+  $("fApc").addEventListener("change", function () { state.cost = this.value; render(); });
+  $("fMinIf").addEventListener("change", function () { state.minif = this.value; render(); });
   $("fSort").addEventListener("change", function () { state.sort = this.value; render(); });
   $("fRehab").addEventListener("change", function () { state.rehab = this.checked; render(); });
   $("resetBtn").addEventListener("click", function () {
-    state = { q: "", track: "", tier: "", apc: "", sort: "if-desc", rehab: false };
-    $("q").value = ""; $("fTrack").value = ""; $("fTier").value = ""; $("fApc").value = ""; $("fSort").value = "if-desc"; $("fRehab").checked = false;
-    render();
+    state = { q: "", field: "", track: "", tier: "", cost: "", minif: "", sort: "if-desc", rehab: false };
+    $("q").value = ""; $("fField").value = ""; $("fTrack").value = ""; $("fTier").value = "";
+    $("fApc").value = ""; $("fMinIf").value = ""; $("fSort").value = "if-desc"; $("fRehab").checked = false;
+    $("topicQ").value = "";
+    runTopic("");
   });
 
   // ---------- Gene Therapy Landscape ----------
