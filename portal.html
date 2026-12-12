@@ -3597,6 +3597,14 @@
   $("tabJournals").addEventListener("click", function () { showTab("journals"); });
   $("tabOmics").addEventListener("click", function () { showTab("omics"); });
 
+  // deep links: #genome / #korea / #omics also work on a hash change, not only on load
+  window.addEventListener("hashchange", function () {
+    var h = window.location.hash || "";
+    if (h === "#genome") { showTab("omics"); kScope("genome"); }
+    else if (h === "#korea") { showTab("omics"); kScope("korea"); }
+    else if (h === "#omics") { showTab("omics"); kScope("global"); }
+  });
+
   $("gCsvBtn").addEventListener("click", function () {
     var out = gt.rows.filter(gtMatch);
     var cols = ["record_type", "name", "inn", "nct", "phase", "status", "modality_group", "modality", "delivery", "indication", "target_gene", "developer", "sponsor", "area", "start_year", "enrollment", "us_date", "eu_date", "jp_date", "kr_date", "note", "url"];
