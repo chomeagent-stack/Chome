@@ -392,6 +392,8 @@
   .kacc.onsite { border-color: #E7DCC8; background: #FBF7EF; color: #8A6D3B; }
   .kacc.excl { border-style: dashed; }
   .kd-route { display: block; margin-top: 4px; font-size: 10.1px; line-height: 1.35; color: var(--muted); max-width: 20ch; }
+  table.jt.kd .om-scale { display: block; }
+  table.jt.kd .om-scale small { white-space: normal; text-align: right; line-height: 1.3; font-size: 10px; }
   .kd-cost { font-size: 11.6px; color: var(--ink); }
   .kd-elig { font-size: 10.8px; line-height: 1.35; color: var(--teal-deep); }
   .kd-elig.is-off { color: var(--muted); }
@@ -1145,7 +1147,7 @@
                   <th class="num" style="width:38px">#</th>
                   <th>Database · 기관</th>
                   <th style="width:74px">Axis</th>
-                  <th class="num" style="width:136px">Scale</th>
+                  <th class="num" style="width:152px">Scale</th>
                   <th style="width:132px">Access</th>
                   <th style="width:104px">Cost</th>
                   <th class="hide-sm" style="width:132px">Who may apply</th>
@@ -3454,14 +3456,14 @@
     { id: "geo", n: "NCBI GEO", f: "Gene Expression Omnibus", a: [1, 2, 3], t: "Transcriptome archive", size: 8896926, unit: "samples", acc: "E-utilities · FTP · GEO2R", cost: "open", url: "https://www.ncbi.nlm.nih.gov/geo", note: "The independent validation cohort for all three axes", api: 1 },
     { id: "clinvar", n: "ClinVar", f: "ClinVar (NCBI)", a: [1, 2], t: "Clinical variants", size: 4714721, unit: "variant records", acc: "FTP · E-utilities · web", cost: "open", url: "https://www.ncbi.nlm.nih.gov/clinvar", note: "SPG / HSP variant pathogenicity; SLC variant–cancer links" },
     { id: "bindingdb", n: "BindingDB", f: "BindingDB", a: [1], t: "Binding affinity", size: 3300000, unit: "measurements", acc: "Web · bulk SDF/TSV", cost: "open", url: "https://www.bindingdb.org", note: "Quantitative ligand binding for transporter targets" },
-    { id: "kbds", n: "K-BDS", f: "Korea BioData Station (KOBIC)", a: [1, 2, 3], t: "Korean research data", size: 3249411, unit: "registered datasets", acc: "Cloud · web", cost: "open", url: "https://kbds.re.kr", note: "Domestic RNA-seq, spatial and proteome data, free compute" },
+    { id: "kbds", n: "K-BDS", f: "Korea BioData Station (KOBIC)", a: [1, 2, 3], t: "Korean research data", size: 2618071, unit: "registered data records", acc: "Cloud · web", cost: "open", url: "https://kbds.re.kr", note: "Domestic RNA-seq, spatial and proteome data, free compute" },
     { id: "lincs", n: "LINCS / CLUE", f: "LINCS Connectivity Map (Broad)", a: [1, 2], t: "Perturbation signatures", size: 3000000, unit: "profiles", acc: "clue.io · iLINCS", cost: "open", url: "https://clue.io", note: "Signature reversal to reposition drugs onto SLC targets" },
     { id: "chembl", n: "ChEMBL", f: "ChEMBL (EMBL-EBI)", a: [1], t: "Bioactivity & drugs", size: 2921148, unit: "compounds", acc: "REST · FTP · web", cost: "open", url: "https://www.ebi.ac.uk/chembl", note: "IC50 and clinical stage for every compound that reaches an SLC", api: 1 },
-    { id: "kcure", n: "K-CURE Cancer Library", f: "Korea Cancer Patient Public Library", a: [1, 3], t: "Linked cancer-patient data", size: 2610000, unit: "cancer patients", acc: "Closed analysis centre", cost: "review", url: "https://k-cure.mohw.go.kr", note: "Cancer-rehab use, survival and comorbidity by cancer type" },
+    { id: "kcure", n: "K-CURE Cancer Library", f: "Korea Cancer Patient Public Library", a: [1, 3], t: "Linked cancer-patient data", size: 2923903, unit: "cancer patients (built 2012–2022)", acc: "Closed analysis centre", cost: "review", url: "https://k-cure.mohw.go.kr", note: "Cancer-rehab use, survival and comorbidity by cancer type" },
     { id: "replogle", n: "Replogle Perturb-seq", f: "Genome-wide CRISPRi Perturb-seq", a: [1, 2], t: "Perturbation single cell", size: 2500000, unit: "cells", acc: "GEO GSE168735", cost: "open", url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168735", note: "What an SLC knockdown does to the transcriptome" },
     { id: "seermed", n: "SEER-Medicare", f: "SEER–Medicare linked data", a: [3], t: "Registry + claims", size: 2000000, unit: "patients", acc: "Files · DUA", cost: "review", url: "https://healthcaredelivery.cancer.gov/seermedicare/", note: "PT/OT use and cost after cancer — the US mirror of NHIS" },
     { id: "scperturb", n: "scPerturb", f: "scPerturb integrated perturbation data", a: [2], t: "Perturbation single cell", size: 1600000, unit: "cells", acc: "Zenodo · packages", cost: "open", url: "https://scperturb.org", note: "Benchmarks for perturbation response comparison" },
-    { id: "kbn", n: "KBN", f: "Korea National Biobank", a: [2, 3], t: "Human biospecimens", size: 1110000, unit: "biospecimens", acc: "HuBIS · bank review", cost: "paid", url: "https://www.kbn.re.kr", note: "Tissue and blood to validate SLC expression at the bench" },
+    { id: "kbn", n: "KBN", f: "Korea National Biobank", a: [2, 3], t: "Human biospecimens", size: 1390000, unit: "donors · 22M vials", acc: "HuBIS · bank review", cost: "paid", url: "https://www.kbn.re.kr", note: "Tissue and blood to validate SLC expression at the bench" },
     { id: "gnomad", n: "gnomAD v4", f: "Genome Aggregation Database", a: [1, 2], t: "Population variants", size: 807162, unit: "individuals", acc: "Browser · GraphQL", cost: "open", url: "https://gnomad.broadinstitute.org", note: "LoF constraint and rare SLC variants in HSP" },
     { id: "aou", n: "All of Us", f: "All of Us Research Program", a: [1, 2, 3], t: "Genome + EHR + wearable", size: 747000, unit: "participants", acc: "Researcher Workbench", cost: "review", url: "https://www.researchallofus.org", note: "Already running: WGS 535k, EHR 481k, Fitbit 68k" },
     { id: "finngen", n: "FinnGen", f: "FinnGen DF13 / R13", a: [1, 2], t: "National biobank GWAS", size: 500186, unit: "participants", acc: "Summary stats · sandbox", cost: "open", url: "https://www.finngen.fi", note: "European replication of HSP and SLC variant associations" },
