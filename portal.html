@@ -458,6 +458,21 @@
     .om-bar { grid-template-columns: 1fr 1fr; }
     table.jt.om td.om-name .om-use { display: none; }
   }
+
+  /* GENOME-MULTI-ANGLE START */
+  .gmb { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 9.2px; letter-spacing: .05em; text-transform: uppercase; padding: 4px 6px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); white-space: nowrap; }
+  .gmb.l1 { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .gmb.l2 { border-color: #CFE0EF; background: #F1F7FC; color: #2F5F82; }
+  .gmb.l3 { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .gmb.l4 { border-color: #D6E4C8; background: #F4F9EF; color: #4A6B31; }
+  .gmb.l5 { border-color: #E7E1D6; background: #FAF7F1; color: #6B5A3A; }
+  .gmb.l6 { border-color: #E3D6E7; background: #FAF4FB; color: #6C4478; }
+  .gmb.l7 { border-color: #E8D8D8; background: #FCF5F5; color: #7E4A4A; }
+  table.jt.gd tbody td { vertical-align: top; }
+  .gd-hint { margin: 10px 0 0; font-size: 11.6px; line-height: 1.55; color: var(--muted); }
+  .gd-hint b { color: var(--ink); font-weight: 600; }
+  .gd-hint .gd-k { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-deep); margin-right: 6px; }
+  /* GENOME-MULTI-ANGLE END */
 </style>
 </head>
 <body>
@@ -1002,6 +1017,7 @@
         <div class="ktabs" role="tablist" aria-label="Database scope">
           <button type="button" role="tab" id="kTabGlobal" aria-selected="true">Global Omics &amp; Cell DBs<span class="count" id="kTabCountG">66</span></button>
           <button type="button" role="tab" id="kTabKorea" aria-selected="false">Korean Research DBs<span class="count" id="kTabCountK">26</span></button>
+          <button type="button" role="tab" id="kTabGenome" aria-selected="false">Genome Multi-Angle DBs<span class="count" id="kTabCountGm">45</span></button>
         </div>
         <div id="omGlobal">
         <div class="portal-head">
@@ -1246,6 +1262,104 @@
             Sizes are the institutions' own published figures read on 2026-12-12; the unit under each number says whether it counts people, patients, visits, discharge records, respondents, donors or data records, so the top of this table is not automatically the best cohort. A “≈” marks a sum of the published annual counts (CHS, KNHANES, KYRBS) rather than one published cumulative figure. <b>Remote Analysis</b> means approval and analysis without visiting a centre: VPN research rooms (NHIS sample cohorts), cloud/VDI (CODA, K-CURE, Bio Big Data), or approved extraction (KSR, KBN). HIRA is listed only to mark it as excluded by instruction. Fees, documents and review timings change — confirm with the institution when you apply. Full procedures and documents: <b>Korea_Research_DBs_Master_2026-12-12.md</b>.
           </p>
         </div><!-- /omKorea -->
+
+        <div id="omGenome" hidden>
+          <div class="portal-head">
+            <div>
+              <p class="eyebrow"><span class="idx">05c</span> Genome · seven layers · largest corpus first</p>
+              <h1>Genome Multi-Angle DBs</h1>
+              <p>Forty-five databases that, read in order, answer what a genome actually is: the reference you align to, the populations that carry the variant, the clinic that judged it, the model that scored it, the chromatin that switches it, the QTL that ties it to expression, and the repeats and conservation that decide whether it matters. Pick a layer, or type a gene, an rsID or a coordinate once — every row then opens at the matching record.</p>
+            </div>
+            <div class="kpis">
+              <div class="kpi"><b id="gKpiCount">—</b><span>Databases</span></div>
+              <div class="kpi"><b>7</b><span>Layers</span></div>
+              <div class="kpi"><b id="gKpiTop">—</b><span>Largest corpus</span></div>
+            </div>
+          </div>
+
+          <section class="om-launch" aria-label="Genome query launcher">
+            <form id="gForm" class="om-form" autocomplete="off">
+              <label>
+                <span class="k">Gene · rsID · coordinate</span>
+                <input id="gQ" type="search" placeholder="SLC7A11 · SPG11 · rs7412 · chr15:40699840-40701000" aria-label="Gene symbol, rsID or genomic coordinate">
+              </label>
+              <button class="btn" type="submit" id="gGo">Query every DB</button>
+            </form>
+            <div class="om-examples" id="gExamples">
+              <span class="om-ex-k">Try</span>
+              <button type="button" class="om-ex" data-q="SLC7A11">SLC7A11</button>
+              <button type="button" class="om-ex" data-q="SLC3A2">SLC3A2</button>
+              <button type="button" class="om-ex" data-q="SPG11">SPG11</button>
+              <button type="button" class="om-ex" data-q="rs7412">rs7412</button>
+              <button type="button" class="om-ex" data-q="chr15:40699840-40701000">chr15:40699840-40701000</button>
+            </div>
+            <p class="gd-hint" id="gHint">Type a gene symbol, an rsID or a coordinate — every row's <b>Query ↗</b> then opens that database at the matching record.</p>
+          </section>
+
+          <div class="kt-chips" id="gChips" role="group" aria-label="Filter by genome layer"></div>
+
+          <div class="om-bar">
+            <label><span class="k">Search</span>
+              <input id="gFilter" type="search" placeholder="Database, organisation, release, use case…" autocomplete="off">
+            </label>
+            <label><span class="k">Layer</span>
+              <select id="gLayer">
+                <option value="">All seven layers</option>
+                <option value="1">1 · Reference &amp; Pangenome</option>
+                <option value="2">2 · Population Variation</option>
+                <option value="3">3 · Clinical &amp; Pathogenicity</option>
+                <option value="4">4 · Functional Effect</option>
+                <option value="5">5 · Epigenome, 3D &amp; TF</option>
+                <option value="6">6 · QTL &amp; GWAS</option>
+                <option value="7">7 · SV, Repeats &amp; Conservation</option>
+              </select>
+            </label>
+            <label><span class="k">Access</span>
+              <select id="gAccess">
+                <option value="">Any access</option>
+                <option value="open">Open · no application</option>
+                <option value="review">Registered / DUA / paid</option>
+                <option value="paid">Paid</option>
+              </select>
+            </label>
+            <label><span class="k">Sort</span>
+              <select id="gSort">
+                <option value="size">Corpus size (largest first)</option>
+                <option value="layer">Layer → size</option>
+                <option value="name">Name A→Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="results-meta">
+            <span><span class="mono" id="gShown">—</span> of <span class="mono" id="gTotal">—</span> databases</span>
+            <span class="meta-actions">
+              <button type="button" id="gCsvBtn">Export this list (CSV)</button>
+              <button type="button" id="gResetBtn">Reset filters</button>
+            </span>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="jt om gd" id="gTable">
+              <thead>
+                <tr>
+                  <th class="num" style="width:40px">#</th>
+                  <th>Database</th>
+                  <th style="width:140px">Layer</th>
+                  <th class="num" style="width:150px">Scale</th>
+                  <th style="width:132px">Access</th>
+                  <th style="width:88px"></th>
+                </tr>
+              </thead>
+              <tbody id="gBody"></tbody>
+            </table>
+            <div class="empty" id="gEmpty" hidden>No database matches those filters.</div>
+          </div>
+
+          <p class="portal-foot-note">
+            Every figure is the database's own latest release, read on 2026-12-12; the unit under each number says whether it counts variants, individuals, experiments, peaks, panels or base pairs, so the top of the table is not automatically the best evidence. Layer 1 fixes the coordinate system, layer 2 removes common variation, layer 3 states what a clinic concluded, layer 4 scores what a model predicts, layer 5 shows what binds and loops, layer 6 ties it to expression and disease, layer 7 covers structure, repeats and conservation. Predictive scores are not experimental evidence — pair them with an eQTL, MPRA or CRISPRi result before claiming causality. Source workbook and per-database provenance: <b>Genome_MultiAngle_DBs_2026-12-12.xlsx</b> in Dropbox /5.피클/18_Research_Databases_Directory.
+          </p>
+        </div><!-- /omGenome -->
       </div>
     </div>
   </section>
@@ -1395,6 +1509,7 @@
     var h = window.location.hash || "";
     if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics") showTab(h.slice(1));
     if (h === "#korea") { showTab("omics"); kScope("korea"); }
+    if (h === "#genome") { showTab("omics"); kScope("genome"); }
   }
   function showSetPassword(session) {
     $("authView").hidden = false;
@@ -3470,9 +3585,9 @@
     if (slcTab) slcLoad();
     if (sldb) dLoad();
     if (regen) rgLoad();
-    if (omics) { if (kS.scope === "korea") kRender(); else omRenderTable(); }
+    if (omics) { if (kS.scope === "korea") kRender(); else if (kS.scope === "genome") gRender(); else omRenderTable(); }
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : (omics ? (kS.scope === "korea" ? "#korea" : "#omics") : window.location.pathname)))));
+      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : (omics ? (kS.scope === "korea" ? "#korea" : (kS.scope === "genome" ? "#genome" : "#omics")) : window.location.pathname)))));
     }
   }
   $("tabGenes").addEventListener("click", function () { showTab("genes"); });
@@ -4042,19 +4157,231 @@
     $("kTotal").textContent = KDBS.length;
     $("kEmpty").hidden = list.length > 0;
   }
+
+  // ---------- Genome Multi-Angle DBs ----------
+  var GM_LAYERS = [
+    { no: 1, ko: "Reference & Pangenome" },
+    { no: 2, ko: "Population Variation" },
+    { no: 3, ko: "Clinical & Pathogenicity" },
+    { no: 4, ko: "Functional Effect" },
+    { no: 5, ko: "Epigenome, 3D & TF" },
+    { no: 6, ko: "QTL & GWAS" },
+    { no: 7, ko: "SV, Repeats & Conservation" }
+  ];
+  var GM_ROMAN = ["\u2460", "\u2461", "\u2462", "\u2463", "\u2464", "\u2465", "\u2466"];
+  var GM_SHORT = { 1: "Ref", 2: "Pop", 3: "Clin", 4: "Effect", 5: "Epi\u00b7TF", 6: "QTL", 7: "SV\u00b7Evo" };
+  var GMDBS = [
+    {"id": "alphagenome", "ln": 4, "n": "AG Atlas", "f": "AlphaGenome Atlas", "org": "Google DeepMind", "size": 9000000000, "u": "SNV 전량(1PB)", "uen": "SNVs", "v": "2026-09-08 공개(Science)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업) / 상업용 Cloud 예정", "api": "웹 포털 · AlphaGenome API · Antigravity skill", "url": "https://deepmind.google/science/alphagenome/atlas", "e": "Precomputed molecular effect for all 9 billion SNVs, coding and non-coding, as one AVI score.", "rank": 1, "gene": "https://deepmind.google/science/alphagenome/atlas", "rsid": "https://deepmind.google/science/alphagenome/atlas", "coord": "https://deepmind.google/science/alphagenome/atlas"},
+    {"id": "cadd", "ln": 4, "n": "CADD v1.7", "f": "CADD", "org": "Univ. Washington / Berlin", "size": 8812917339, "u": "SNV 전량 점수(GRCh38)", "uen": "scored SNVs", "v": "v1.7 (2024-01 파일, 현행)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업) / 상업 문의", "api": "웹 조회 · VCF scoring · FTP(81GB)", "url": "https://cadd.gs.washington.edu", "e": "One PHRED score across the whole genome: the first-pass filter before anything expensive.", "rank": 2, "gene": "https://cadd.gs.washington.edu/snv", "coord": "https://cadd.gs.washington.edu/snv"},
+    {"id": "spliceai", "ln": 4, "n": "SpliceAI2", "f": "SpliceAI / SpliceAI2", "org": "Illumina", "size": 4000000000, "u": "SNV(GENCODE v48) + indel 1.5억", "uen": "SNVs", "v": "SpliceAI2 (2026) · v1.3 precomputed(3.5B)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(학술) / 상업 라이선스", "api": "Hugging Face · DRAGEN Annotation · SpliceAI-lookup", "url": "https://github.com/Illumina/SpliceAI2", "e": "Splice gain and loss for every coding SNV plus observed indels; use SpliceAI2, not v1.3's 50 bp window.", "rank": 3, "rsid": "https://spliceailookup.broadinstitute.org/?variant={r}"},
+    {"id": "t2t", "ln": 1, "n": "T2T-CHM13v2.0", "f": "T2T-CHM13", "org": "T2T Consortium", "size": 3054815472, "u": "bp(무결손, chrY 포함)", "uen": "base pairs", "v": "T2T-CHM13v2.0 (2022, hs1)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "FTP · UCSC hs1 · Ensembl Rapid Release", "url": "https://github.com/marbl/CHM13", "e": "The 8% GRCh38 never finished: centromeres, acrocentric arms, recent duplications.", "rank": 4, "gene": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hs1&position={g}", "coord": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hs1&position={c}"},
+    {"id": "dbsnp", "ln": 2, "n": "dbSNP b156+", "f": "dbSNP", "org": "NCBI", "size": 1197210835, "u": "변이 레코드", "uen": "variant records", "v": "2026-08-18 기준(NCBI 2027 report)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "E-utilities · FTP VCF · SPDI", "url": "https://www.ncbi.nlm.nih.gov/snp", "e": "rsID to GRCh38 coordinate — the normaliser for every variant list you inherit.", "rank": 5, "gene": "https://www.ncbi.nlm.nih.gov/snp/?term={g}%5Bgene%5D", "rsid": "https://www.ncbi.nlm.nih.gov/snp/{r}", "coord": "https://www.ncbi.nlm.nih.gov/snp/?term={c}%5Bchr%5D"},
+    {"id": "ensembl", "ln": 1, "n": "Ensembl 116", "f": "Ensembl", "org": "EMBL-EBI", "size": 1112640907, "u": "단기 변이(GRCh38 human)", "uen": "short variants", "v": "Ensembl 116 (2026-06) / 신 사이트 2026-07 integrated", "acc": "open", "accl": "Open", "accraw": "무료", "api": "REST · BioMart · FTP · VEP", "url": "https://www.ensembl.org", "e": "Coordinate, transcript and variation backbone for every SLC; VEP annotates a whole VCF in one pass.", "rank": 6, "gene": "https://www.ensembl.org/Homo_sapiens/Gene/Summary?g={g}", "rsid": "https://www.ensembl.org/Homo_sapiens/Variation/Explore?v={r}", "coord": "https://www.ensembl.org/Homo_sapiens/Location/View?r={c}"},
+    {"id": "refseq", "ln": 1, "n": "RefSeq 238", "f": "NCBI RefSeq / Gene", "org": "NCBI", "size": 668141021, "u": "레코드(단백질 5.14억·RNA 0.88억)", "uen": "sequence records", "v": "RefSeq release 238 (2026-11-09)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "E-utilities · NCBI Datasets · FTP", "url": "https://www.ncbi.nlm.nih.gov/refseq", "e": "NM_/NP_ reference transcripts — the spelling ClinVar, LOVD and SpliceAI lookups use.", "rank": 7, "gene": "https://www.ncbi.nlm.nih.gov/gene/?term={g}%5Bgene%5D+AND+human%5Borgn%5D", "rsid": "https://www.ncbi.nlm.nih.gov/snp/{r}", "coord": "https://www.ncbi.nlm.nih.gov/gene/?term={c}%5Bchr%5D"},
+    {"id": "remap", "ln": 5, "n": "ReMap2022", "f": "ReMap", "org": "Aix-Marseille Univ.", "size": 182416820, "u": "peak(비중복 6,820만·CRM 340만)", "uen": "peaks", "v": "ReMap2022 (4th release, GRCh38)", "acc": "open", "accl": "Open", "accraw": "무료(CC BY-NC 4.0)", "api": "BED 다운로드 · 웹", "url": "https://remap.univ-amu.fr", "e": "Uniformly reprocessed TF peaks and 3.4M CRMs to cross-check ChIP-Atlas calls.", "rank": 8, "gene": "https://remap.univ-amu.fr/"},
+    {"id": "zoonomia", "ln": 7, "n": "Zoonomia 241-way", "f": "Zoonomia", "org": "Zoonomia Consortium", "size": 101000000, "u": "constrained base(240종 정렬)", "uen": "constrained bases", "v": "241-way Cactus (hg38), phyloP·phastCons", "acc": "open", "accl": "Open", "accraw": "무료", "api": "UCSC track · HAL · bigWig", "url": "https://zoonomiaproject.org", "e": "241-way mammalian alignment; 101M constrained bases give non-coding variants their PP3 evidence.", "rank": 9, "gene": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&g=cons241way&position={g}", "coord": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&g=cons241way&position={c}"},
+    {"id": "dbnsfp", "ln": 4, "n": "dbNSFP 5.4", "f": "dbNSFP", "org": "Genos Bioinformatics", "size": 86701498, "u": "nsSNV(+ssSNV 258만)", "uen": "nsSNVs", "v": "v5.4a (2026-08-01, GENCODE 50/ Ensembl 116)", "acc": "review", "accl": "Registered · DUA", "accraw": "무료(학술, 등록) / 상업 별도", "api": "FTP · search_dbNSFP · 웹 서비스", "url": "https://www.dbnsfp.org", "e": "37 predictors, 9 conservation scores and 6 frequency sets in one row per variant — the pipeline spine.", "rank": 10, "gene": "https://www.dbnsfp.org/", "rsid": "https://www.dbnsfp.org/", "coord": "https://www.dbnsfp.org/"},
+    {"id": "alphamissense", "ln": 4, "n": "AlphaMissense", "f": "AlphaMissense", "org": "Google DeepMind", "size": 71000000, "u": "미스센스 변이(단백질 19,233)", "uen": "missense variants", "v": "2023 공개(2026 Science correction 반영)", "acc": "open", "accl": "Open", "accraw": "무료(CC BY 4.0)", "api": "Zenodo · GCS 버킷 · PDB viewer", "url": "https://github.com/google-deepmind/alphamissense", "e": "Missense pathogenicity calibrated to 90% precision; the gene mean predicts essentiality.", "rank": 11, "gene": "https://www.alphamissense.hegelab.org/"},
+    {"id": "eve", "ln": 4, "n": "EVE", "f": "EVE", "org": "Harvard / Oxford", "size": 36000000, "u": "변이(질환유전자 3,219)", "uen": "variants", "v": "2021 공개(현행)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 다운로드 · GitHub", "url": "https://evemodel.org", "e": "Label-free evolutionary model — a second opinion that does not inherit ClinVar bias.", "rank": 12, "gene": "https://evemodel.org/"},
+    {"id": "dbvar", "ln": 7, "n": "dbVar", "f": "dbVar", "org": "NCBI", "size": 8668934, "u": "record", "uen": "records", "v": "2026-08-18 기준(NCBI 2027 report)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "E-utilities · FTP · TrackHub", "url": "https://www.ncbi.nlm.nih.gov/dbvar", "e": "Public structural-variant archive, including the ClinVar SV and common-SV tracks.", "rank": 13, "gene": "https://www.ncbi.nlm.nih.gov/dbvar/?term={g}%5Bgene%5D", "rsid": "https://www.ncbi.nlm.nih.gov/dbvar/?term={r}", "coord": "https://www.ncbi.nlm.nih.gov/dbvar/?term={c}%5Bchr%5D"},
+    {"id": "dfam", "ln": 7, "n": "Dfam 4.0", "f": "Dfam / RepeatMasker", "org": "Dfam Consortium", "size": 7600000, "u": "family(6,549 taxa)", "uen": "families", "v": "Dfam 4.0 (2026-05-22)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 · FamDB · RepeatMasker", "url": "https://dfam.org", "e": "TE families and HMMs behind RepeatMasker: Alu/LINE insertions and repeat-mediated deletions.", "rank": 14, "gene": "https://dfam.org/search?search_term={g}", "rsid": "https://dfam.org/search?search_term={r}"},
+    {"id": "clinvar", "ln": 3, "n": "ClinVar", "f": "ClinVar", "org": "NCBI", "size": 4714192, "u": "변이 record(2026-12-07)", "uen": "variant records", "v": "주간 릴리스(2026-12-07 조회)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "E-utilities · FTP variant_summary", "url": "https://www.ncbi.nlm.nih.gov/clinvar", "e": "Every submitted clinical assertion; read submitter count and review status, not just the star.", "rank": 15, "gene": "https://www.ncbi.nlm.nih.gov/clinvar/?term={g}%5Bgene%5D", "rsid": "https://www.ncbi.nlm.nih.gov/clinvar/?term={r}", "coord": "https://www.ncbi.nlm.nih.gov/clinvar/?term={c}%5Bchr%5D"},
+    {"id": "lovd", "ln": 3, "n": "LOVD", "f": "LOVD 3.0", "org": "Leiden LUMC", "size": 4684425, "u": "변이(1,855,018명)", "uen": "variants", "v": "공개 15개 설치(shared 23,051 유전자)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 검색 · 다운로드 · HGVS API", "url": "https://www.lovd.nl/3.0/home/", "e": "Gene-level LSDBs where the HSP variants missing from ClinVar actually live, with phenotypes.", "rank": 16, "gene": "https://www.lovd.nl/3.0/search?search={g}", "rsid": "https://www.lovd.nl/3.0/search?search={r}", "coord": "https://www.lovd.nl/3.0/search?search={c}"},
+    {"id": "screen", "ln": 5, "n": "SCREEN", "f": "SCREEN (ENCODE cCREs)", "org": "Weng Lab / ENCODE", "size": 2348854, "u": "cCRE(1,888 세포·조직)", "uen": "cCREs", "v": "Registry V4 / ENCODE4 (Moore et al. Nature 2026)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 · BED 다운로드 · REST", "url": "https://screen.wenglab.org", "e": "2.35M cCREs with cCRE–gene links; the first screen for where an SLC's enhancer sits.", "rank": 17, "gene": "https://screen.wenglab.org/search?q={g}&genome=GRCh38", "rsid": "https://screen.wenglab.org/search?q={r}&genome=GRCh38", "coord": "https://screen.wenglab.org/search?q={c}&genome=GRCh38"},
+    {"id": "dgv", "ln": 7, "n": "DGV", "f": "Database of Genomic Variants", "org": "TCAG / SickKids", "size": 2063913, "u": "merged CNV(+역위 68,204)", "uen": "CNVs", "v": "2025-12-01 릴리스", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 · BED 다운로드", "url": "https://dgv.tcag.ca", "e": "Structural variants seen in healthy people: the first check before calling a CNV pathogenic.", "rank": 18, "gene": "https://dgv.tcag.ca/dgv/app/home"},
+    {"id": "gwascatalog", "ln": 6, "n": "GWAS Catalog", "f": "GWAS Catalog", "org": "NHGRI-EBI", "size": 1213683, "u": "top association(논문 7,931)", "uen": "associations", "v": "2026-12-08 릴리스(GRCh38.p14 / dbSNP b156)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "REST · FTP · summary statistics", "url": "https://www.ebi.ac.uk/gwas/", "e": "1.2M curated associations; map HSP and rehabilitation traits onto SLC coordinates.", "rank": 19, "gene": "https://www.ebi.ac.uk/gwas/search?query={g}", "rsid": "https://www.ebi.ac.uk/gwas/search?query={r}"},
+    {"id": "rgc", "ln": 2, "n": "RGC-ME", "f": "Regeneron Million Exome", "org": "Regeneron Genetics Center", "size": 985830, "u": "exome", "uen": "exomes", "v": "RGC-ME (2023 공개 브라우저, 2026 현재 운영)", "acc": "open", "accl": "Open", "accraw": "무료(브라우저)", "api": "Variant browser(다운로드 제한)", "url": "https://rgc-research.regeneron.com/me/home", "e": "Nearly a million exomes for coding variants gnomAD never saw, ancestry-resolved.", "rank": 20, "gene": "https://rgc-research.regeneron.com/me/gene/{g}"},
+    {"id": "gnomad", "ln": 2, "n": "gnomAD v4.1.1", "f": "gnomAD", "org": "Broad Institute", "size": 807162, "u": "개인(730,947 exome + 76,215 genome)", "uen": "individuals", "v": "v4.1.1 (2026-03-30) · gnomAD-LR beta (2026-10-22) · v5 예고", "acc": "open", "accl": "Open", "accraw": "무료", "api": "Browser · GraphQL · Hail · AWS Open Data", "url": "https://gnomad.broadinstitute.org", "e": "Allele frequency, homozygote counts and LOEUF for any SLC — East Asian slice first.", "rank": 21, "gene": "https://gnomad.broadinstitute.org/gene/{g}", "rsid": "https://gnomad.broadinstitute.org/variant/{r}?dataset=gnomad_r4", "coord": "https://gnomad.broadinstitute.org/region/{c}?dataset=gnomad_r4"},
+    {"id": "aou", "ln": 2, "n": "AoU CDRv9", "f": "All of Us (CDRv9)", "org": "NIH All of Us", "size": 747000, "u": "참가자(WGS 535,662)", "uen": "participants", "v": "CDRv9 (2026-06-26 공개, 데이터 cutoff 2025-01-01)", "acc": "review", "accl": "Registered · DUA", "accraw": "요약=무료 / 개인수준=등록·DUA(무료)", "api": "Data Browser · Workbench(CDR) · BigQuery VAT", "url": "https://databrowser.researchallofus.org", "e": "The programme already running: 535k short-read genomes now joined by long-read, RNA-seq and proteomics.", "rank": 22, "gene": "https://databrowser.researchallofus.org/gene/{g}", "rsid": "https://databrowser.researchallofus.org/variant/{r}"},
+    {"id": "gencode", "ln": 1, "n": "GENCODE 50", "f": "GENCODE", "org": "Sanger / EMBL-EBI", "size": 644292, "u": "전사체(유전자 78,733)", "uen": "transcripts", "v": "GENCODE 50 (GRCh38.p14, 2026)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "FTP GTF/GFF3 · Ensembl REST", "url": "https://www.gencodegenes.org", "e": "GENCODE 50 models; the MANE transcript that fixes c. notation for SLC variants.", "rank": 23, "gene": "https://www.gencodegenes.org/human/"},
+    {"id": "chipatlas", "ln": 5, "n": "ChIP-Atlas", "f": "ChIP-Atlas", "org": "Kumamoto Univ. / DDBJ", "size": 546000, "u": "실험(ChIP/ATAC/DNase/WGBS)", "uen": "experiments", "v": "2026-09 갱신(10주년 NAR 웹서버호)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 · BED/bigWig · API", "url": "https://chip-atlas.org", "e": "546k reprocessed ChIP/ATAC experiments; overlap a TF's peaks with an SLC locus in minutes.", "rank": 24, "gene": "https://chip-atlas.org/search?q={g}"},
+    {"id": "finngen", "ln": 6, "n": "FinnGen DF14", "f": "FinnGen", "org": "FinnGen / Univ. Helsinki", "size": 519870, "u": "유전자형 보유자", "uen": "genotyped participants", "v": "DF14 (2026-02-26) · DF13 공개 결과(2026-06-02)", "acc": "open", "accl": "Open summary (request)", "accraw": "무료(요약통계 신청)", "api": "Sandbox · PheWeb · Google Cloud", "url": "https://www.finngen.fi", "e": "Founder population with 4,867 endpoints — the European replication arm for HSP and rehab traits.", "rank": 25, "gene": "https://r13.finngen.fi/gene/{g}", "rsid": "https://r13.finngen.fi/variant/{r}"},
+    {"id": "ukb", "ln": 2, "n": "UKB 500k WGS", "f": "UK Biobank WGS", "org": "UK Biobank", "size": 490000, "u": "WGS 참가자", "uen": "WGS participants", "v": "DRAGEN pVCF (2026-10 갱신, ML 보정 v2)", "acc": "paid", "accl": "Paid", "accraw": "유료(Tier 3, UKB-RAP)", "api": "UKB-RAP(클라우드 내 분석만)", "url": "https://www.ukbiobank.ac.uk", "e": "Half a million deep genomes for rare-variant burden and pheWAS; analysis stays inside UKB-RAP.", "rank": 26, "gene": "https://biobank.ndph.ox.ac.uk/showcase/"},
+    {"id": "fantom5", "ln": 5, "n": "FANTOM5", "f": "FANTOM5", "org": "RIKEN", "size": 201802, "u": "프로모터(+인핸서 65,423)", "uen": "promoters", "v": "FANTOM5 phase 1+2 (GRCh38 재처리)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 · BioMart · SSTAR · ZENBU", "url": "https://fantom.gsc.riken.jp/5/", "e": "CAGE peaks show alternative promoters and tissue-specific TSS use for SLC genes.", "rank": 27, "gene": "https://fantom.gsc.riken.jp/5/sstar/"},
+    {"id": "opentargets", "ln": 6, "n": "OT 26.09", "f": "Open Targets Platform", "org": "Open Targets", "size": 163181, "u": "GWAS study(credible set 324만)", "uen": "GWAS studies", "v": "26.09 (2026-09-24)", "acc": "open", "accl": "Open", "accraw": "무료(CC0)", "api": "GraphQL · FTP parquet", "url": "https://platform.opentargets.org", "e": "One integrated target–disease score (L2G, association, burden) per SLC.", "rank": 28, "gene": "https://platform.opentargets.org/search?q={g}", "rsid": "https://platform.opentargets.org/search?q={r}"},
+    {"id": "topmed", "ln": 2, "n": "TOPMed Freeze 10", "f": "TOPMed Bravo", "org": "NHLBI / Univ. Michigan", "size": 150899, "u": "whole genome", "uen": "whole genomes", "v": "Freeze 10 (GRCh38)", "acc": "open", "accl": "Open summary", "accraw": "무료(요약) / 개인수준 dbGaP", "api": "Bravo browser · BioData Catalyst", "url": "https://bravo.sph.umich.edu/freeze8/hg38/", "e": "Non-European allele frequencies and an imputation reference that predates gnomAD v4.", "rank": 29},
+    {"id": "eqtlgen", "ln": 6, "n": "eQTLGen II", "f": "eQTLGen", "org": "Univ. Groningen", "size": 43301, "u": "혈액 샘플(phase II)", "uen": "blood samples", "v": "Phase II preprint (2026-02)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 · summary stats 다운로드", "url": "https://eqtlgen.org", "e": "Blood cis- and trans-eQTL that link a TF to SLC genes far from its own locus.", "rank": 30, "gene": "https://eqtlgen.org/"},
+    {"id": "omim", "ln": 3, "n": "OMIM", "f": "OMIM", "org": "Johns Hopkins", "size": 29624, "u": "항목(유전자 17,859·표현형 8,645)", "uen": "MIM entries", "v": "2026-07-17 통계(매일 갱신)", "acc": "review", "accl": "Registered · DUA", "accraw": "무료(등록·API key)", "api": "REST API · 텍스트 파일(mim2gene 등)", "url": "https://www.omim.org", "e": "Gene–phenotype map and allelic variants behind every SPG subtype.", "rank": 31, "gene": "https://www.omim.org/search?search={g}&rettype=geneMap", "rsid": "https://www.omim.org/search?search={r}"},
+    {"id": "ucsc", "ln": 1, "n": "UCSC", "f": "UCSC Genome Browser", "org": "UC Santa Cruz", "size": 28000, "u": "조립체(GenArk 포함)", "uen": "genome assemblies", "v": "hg38 · hs1(T2T-CHM13v2.0) · GenArk 28,000+", "acc": "open", "accl": "Open", "accraw": "무료", "api": "REST API · Table Browser · track hub · liftOver", "url": "https://genome.ucsc.edu", "e": "hg38 and T2T/hs1 side by side with conservation, ENCODE4 cCREs and your own tracks.", "rank": 32, "gene": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position={g}", "rsid": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position={r}", "coord": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position={c}"},
+    {"id": "encode", "ln": 5, "n": "ENCODE4", "f": "ENCODE", "org": "NHGRI ENCODE", "size": 27043, "u": "공개 experiment(파일 166만)", "uen": "experiments", "v": "ENCODE4 (2026-11-15 포털 집계)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "REST JSON · portal search · FTP", "url": "https://www.encodeproject.org", "e": "27k released experiments: the raw TF, chromatin and accessibility evidence behind cCREs.", "rank": 33, "gene": "https://www.encodeproject.org/search/?searchTerm={g}", "rsid": "https://www.encodeproject.org/search/?searchTerm={r}", "coord": "https://www.encodeproject.org/search/?searchTerm={c}"},
+    {"id": "gtex", "ln": 6, "n": "GTEx v10/v11", "f": "GTEx", "org": "NIH GTEx", "size": 19788, "u": "샘플(946 기증자·54 조직)", "uen": "RNA-seq samples", "v": "V10 (GENCODE v39) · V11 (GENCODE v47) 동일 표본", "acc": "open", "accl": "Open", "accraw": "무료", "api": "REST v2 · portal · FTP", "url": "https://gtexportal.org", "e": "Normal-tissue eQTL and expression; spinal cord and skeletal muscle are the HSP-relevant tissues.", "rank": 34, "gene": "https://gtexportal.org/home/gene/{g}", "rsid": "https://gtexportal.org/home/eqtlDashboard"},
+    {"id": "clingen", "ln": 3, "n": "ClinGen", "f": "ClinGen", "org": "NIH ClinGen", "size": 3583, "u": "큐레이션 있는 유전자", "uen": "curated genes", "v": "2026-12-11 통계(매일 갱신)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "CSV 실시간 다운로드 · API", "url": "https://search.clinicalgenome.org", "e": "Expert-panel gene–disease validity and dosage sensitivity — the grade you can cite.", "rank": 35, "gene": "https://search.clinicalgenome.org/kb/genes?search={g}", "rsid": "https://search.clinicalgenome.org/kb/variants?search={r}"},
+    {"id": "4dn", "ln": 5, "n": "4DN", "f": "4D Nucleome", "org": "NIH 4DN", "size": 3392, "u": "experiment set(실험 7,473)", "uen": "experiment sets", "v": "2026-08-27 포털 집계", "acc": "open", "accl": "Open", "accraw": "무료(일부 제한)", "api": "REST search · HiGlass · AWS mirror", "url": "https://data.4dnucleome.org", "e": "Hi-C and Micro-C sets for enhancer–promoter contact and TAD boundaries.", "rank": 36},
+    {"id": "igsr", "ln": 2, "n": "1kGP 30x", "f": "1000 Genomes / IGSR", "org": "IGSR / EMBL-EBI", "size": 3202, "u": "샘플(30x, 602 trio)", "uen": "samples", "v": "NYGC 30x GRCh38 (최종 콜셋)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "FTP · ENA · AWS · AnVIL", "url": "https://www.internationalgenome.org", "e": "The 26-population panel, and the source of the pangenome assemblies.", "rank": 37, "gene": "https://www.internationalgenome.org/data-portal/search?q={g}", "rsid": "https://www.internationalgenome.org/data-portal/search?q={r}", "coord": "https://www.internationalgenome.org/data-portal/search?q={c}"},
+    {"id": "jaspar", "ln": 5, "n": "JASPAR 2026", "f": "JASPAR", "org": "Univ. Oslo / ELIXIR", "size": 2633, "u": "CORE 프로파일(+UNVALIDATED 1,231)", "uen": "CORE profiles", "v": "JASPAR 2026 (NAR 2026)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "REST API v1 · BED · 웹 스캔", "url": "https://jaspar.elixir.no", "e": "Curated PFMs plus BPNet models to test whether a variant breaks a TF motif.", "rank": 38, "gene": "https://jaspar.elixir.no/search/?search={g}&collection=CORE&tax_group=vertebrates"},
+    {"id": "hprc", "ln": 1, "n": "HPRC", "f": "Human Pangenome (HPRC)", "org": "HPRC / NHGRI", "size": 700, "u": "haplotype(Release 3 계획치)", "uen": "haplotypes", "v": "R1 47명/94 hap → R2 200+명/400+ hap(2025 봄) → R3 350+ 조립체/700+ hap(2026 여름)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "FTP · Ensembl 팬지놈 · NCBI Datasets", "url": "https://humanpangenome.org", "e": "Graph reference with haplotypes GRCh38 lacks; test whether a deletion was missed, not absent.", "rank": 39, "gene": "https://www.ensembl.org/Homo_sapiens/Gene/Summary?g={g}"},
+    {"id": "phylop", "ln": 7, "n": "phyloP 470-way", "f": "phyloP / phastCons", "org": "UCSC / PHAST", "size": 470, "u": "정렬 종수(100-way vertebrate·17-way primate)", "uen": "aligned species", "v": "hg38 phyloP 100-way / 470-way mammalian / 17-way primate", "acc": "open", "accl": "Open", "accraw": "무료", "api": "bigWig · UCSC REST · dbNSFP 수록", "url": "https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=hg38&g=cons470way", "e": "Base-level conservation at three depths; already inside dbNSFP, so no extra download.", "rank": 40, "gene": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&g=cons100way&position={g}", "coord": "https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&g=cons100way&position={c}"},
+    {"id": "panelapp", "ln": 3, "n": "PanelApp GE", "f": "PanelApp", "org": "Genomics England", "size": 433, "u": "패널(296 signed-off)", "uen": "panels", "v": "2026-11-12 API 조회", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업)", "api": "REST API · CSV", "url": "https://panelapp.genomicsengland.co.uk", "e": "NHS diagnostic panels with green/amber/red evidence — how a gene becomes diagnostic grade.", "rank": 41, "gene": "https://panelapp.genomicsengland.co.uk/panels/entities/{g}"},
+    {"id": "roadmap", "ln": 5, "n": "Roadmap", "f": "Roadmap Epigenomics", "org": "NIH Roadmap", "size": 111, "u": "참조 epigenome", "uen": "epigenomes", "v": "2015 공개(현행 동결)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "웹 · FTP · WashU Epigenome Browser", "url": "https://egg2.wustl.edu/roadmap/web_portal/", "e": "111 reference epigenomes fill the tissue gap ENCODE leaves: brain, cord, muscle, blood.", "rank": 42, "gene": "https://epigenomegateway.wustl.edu/browser/"},
+    {"id": "eqtlcatalogue", "ln": 6, "n": "eQTL Cat r8", "f": "eQTL Catalogue", "org": "EMBL-EBI", "size": 59, "u": "연구(벌크 35·단일세포 16·array 7·pQTL 1)", "uen": "studies", "v": "release 8 (2026-12 최종)", "acc": "open", "accl": "Open", "accraw": "무료", "api": "FTP(parquet) · 웹 · 메타데이터 TSV", "url": "https://www.ebi.ac.uk/eqtl/", "e": "59 studies reprocessed one way, including stimulation and single-cell eQTLs GTEx lacks.", "rank": 43},
+    {"id": "revel", "ln": 4, "n": "REVEL v1.3", "f": "REVEL", "org": "Mount Sinai", "size": null, "u": "전 미스센스 변이(압축 667MB·해제 6.5GB)", "uen": "missense variants", "v": "v1.3 (2021-05, hg38 좌표 포함)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업)", "api": "Zenodo · 단일 CSV", "url": "https://sites.google.com/site/revelgenomics/", "e": "13-tool ensemble for missense only — a stable PP3 support, no indels or splice effects.", "rank": 44, "gene": "https://sites.google.com/site/revelgenomics/downloads"},
+    {"id": "ukbpheweb", "ln": 6, "n": "UKB PheWeb", "f": "UKB PheWeb", "org": "Univ. Michigan / UKB", "size": null, "u": "형질 브라우저(변이·유전자 단위)", "uen": "phenotypes", "v": "UKB-SAIGE / Neale 파이프라인 공개 결과", "acc": "open", "accl": "Open summary", "accraw": "무료(요약)", "api": "웹 · tabix 다운로드", "url": "https://pheweb.org/UKB-SAIGE/", "e": "PheWAS for UK Biobank variants without a Tier 3 application — summary only.", "rank": 45, "gene": "https://pheweb.org/UKB-SAIGE/gene/{g}", "rsid": "https://pheweb.org/UKB-SAIGE/variant/{r}"}
+  ];
+
+  var gS = { q: "", layer: "", access: "", sort: "size" };
+  var gEnt = null;
+
+  function gmParse(raw) {
+    var q = (raw || "").replace(/\s+/g, "");
+    if (!q) return null;
+    if (/^rs\d+$/i.test(q)) return { kind: "rsid", text: q, rs: q.toLowerCase() };
+    var m = q.match(/^(?:chr)?([0-9]{1,2}|X|Y|M|MT)[:\-]([0-9,]+)(?:[\-\u2013]([0-9,]+))?$/i);
+    if (m) {
+      var ch = m[1].toUpperCase() === "M" ? "MT" : m[1].toUpperCase();
+      var a = m[2].replace(/,/g, ""), b = (m[3] || m[2]).replace(/,/g, "");
+      return { kind: "coord", text: q, c: "chr" + ch + ":" + a + (b !== a ? "-" + b : "") };
+    }
+    return { kind: "gene", text: q, gene: q.toUpperCase() };
+  }
+  function gmCoordFor(d) {
+    if (!gEnt || gEnt.kind !== "coord") return "";
+    var c = gEnt.c;
+    if (/gnomad/.test(d.url)) return c.replace(/^chr/, "").replace(":", "-");
+    if (/ensembl/.test(d.url)) return c.replace(/^chr/, "");
+    return c;
+  }
+  function gmLinkFor(d) {
+    if (!gEnt) return d.url;
+    var t = gEnt.kind === "gene" ? d.gene : gEnt.kind === "rsid" ? d.rsid : d.coord;
+    if (!t) return d.url;
+    if (gEnt.kind === "gene") return t.replace("{g}", encodeURIComponent(gEnt.gene));
+    if (gEnt.kind === "rsid") return t.replace("{r}", encodeURIComponent(gEnt.rs));
+    return t.replace("{c}", encodeURIComponent(gmCoordFor(d)));
+  }
+  function gmHits() { return GMDBS.filter(function (d) { return gEnt && (gEnt.kind === "gene" ? d.gene : gEnt.kind === "rsid" ? d.rsid : d.coord); }).length; }
+  function gmMatch(d) {
+    if (gS.layer && d.ln !== Number(gS.layer)) return false;
+    if (gS.access) {
+      if (gS.access === "review" && d.acc === "open") return false;
+      if (gS.access !== "review" && d.acc !== gS.access) return false;
+    }
+    if (gS.q) {
+      var hay = [d.n, d.f, d.org, d.uen, d.e, d.v, d.api, GM_LAYERS[d.ln - 1].ko].join(" ").toLowerCase();
+      if (hay.indexOf(gS.q.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+  function gmSorted() {
+    var out = GMDBS.filter(gmMatch);
+    if (gS.sort === "name") out.sort(function (a, b) { return a.n.localeCompare(b.n); });
+    else if (gS.sort === "layer") out.sort(function (a, b) { return (a.ln - b.ln) || ((b.size || -1) - (a.size || -1)); });
+    else out.sort(function (a, b) { return (b.size || -1) - (a.size || -1); });
+    return out;
+  }
+  function gHintHtml() {
+    if (!gEnt) return 'Type a gene symbol, an rsID or a coordinate \u2014 every row\'s <b>Query \u2197</b> then opens that database at the matching record.';
+    var n = gmHits();
+    var what = gEnt.kind === "gene" ? "Gene" : gEnt.kind === "rsid" ? "Variant" : "Locus";
+    var val = gEnt.kind === "gene" ? gEnt.gene : gEnt.kind === "rsid" ? gEnt.rs : gEnt.c;
+    var note = gEnt.kind === "coord"
+      ? " Coordinates open in Ensembl, UCSC, T2T/hs1, gnomAD, SCREEN and the NCBI record pages; structure-variant and prediction tools need the variant or gene instead."
+      : "";
+    return '<span class="gd-k">' + what + "</span><b>" + esc(val) + "</b> \u2014 " + n + " of " + GMDBS.length + " databases open at this record." + note;
+  }
+  function gRender() {
+    var list = gmSorted();
+    $("gBody").innerHTML = list.map(function (d) {
+      var u = gmLinkFor(d);
+      var isQ = gEnt && u !== d.url;
+      return "<tr>" +
+        '<td class="num om-rank">' + d.rank + "</td>" +
+        '<td class="om-name"><b>' + esc(d.n) + "</b>" +
+          "<small>" + esc(d.f) + " \u00b7 " + esc(d.org) + "</small>" +
+          '<small class="om-use">' + esc(d.e) + "</small></td>" +
+        '<td><span class="gmb l' + d.ln + '">' + GM_ROMAN[d.ln - 1] + " " + GM_SHORT[d.ln] + "</span></td>" +
+        '<td class="num"><span class="om-scale">' + (d.size == null ? "\u2014" : omFmt(d.size)) + "<small>" + esc(d.uen) + "</small></span></td>" +
+        '<td><span class="om-cost ' + d.acc + '" title="' + esc(d.accraw) + '">' + esc(d.accl) + "</span></td>" +
+        '<td class="om-link-cell"><a class="om-open" href="' + esc(u) + '" target="_blank" rel="noopener" title="' + esc(d.accl + " \u00b7 " + d.v) + '">' + (isQ ? "Query \u2197" : "Open \u2197") + "</a></td>" +
+      "</tr>";
+    }).join("");
+    $("gShown").textContent = list.length;
+    $("gTotal").textContent = GMDBS.length;
+    $("gEmpty").hidden = list.length > 0;
+    $("gHint").innerHTML = gHintHtml();
+  }
+  function gChips() {
+    var counts = {};
+    GMDBS.forEach(function (d) { counts[d.ln] = (counts[d.ln] || 0) + 1; });
+    var html = '<button class="kt-chip" type="button" data-f="" aria-pressed="true"><b>' + GMDBS.length + "</b> All layers</button>";
+    GM_LAYERS.forEach(function (L) {
+      html += '<button class="kt-chip" type="button" data-f="' + L.no + '" aria-pressed="false"><b>' + (counts[L.no] || 0) + "</b> " + GM_ROMAN[L.no - 1] + " " + L.ko + "</button>";
+    });
+    $("gChips").innerHTML = html;
+  }
+  function gSetQuery(raw) {
+    gEnt = gmParse(raw);
+    $("gQ").value = gEnt ? gEnt.text : "";
+    gRender();
+  }
+  function gInit() {
+    gChips();
+    $("gKpiCount").textContent = GMDBS.length;
+    var top = GMDBS.slice().sort(function (a, b) { return (b.size || -1) - (a.size || -1); })[0];
+    $("gKpiTop").textContent = omFmt(top.size) + " " + top.uen;
+    var tc = $("tabCountGm"); if (tc) tc.textContent = GMDBS.length;
+    gRender();
+  }
+  $("gForm").addEventListener("submit", function (ev) { ev.preventDefault(); gSetQuery($("gQ").value); });
+  $("gExamples").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".om-ex"); if (!b) return;
+    gSetQuery(b.getAttribute("data-q"));
+  });
+  $("gChips").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".kt-chip"); if (!b) return;
+    gS.layer = b.getAttribute("data-f");
+    $("gLayer").value = gS.layer;
+    Array.prototype.forEach.call(this.querySelectorAll(".kt-chip"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    gRender();
+  });
+  $("gFilter").addEventListener("input", function () { gS.q = this.value.trim(); gRender(); });
+  $("gLayer").addEventListener("change", function () {
+    gS.layer = this.value;
+    Array.prototype.forEach.call($("gChips").querySelectorAll(".kt-chip"), function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-f") === gS.layer ? "true" : "false");
+    });
+    gRender();
+  });
+  $("gAccess").addEventListener("change", function () { gS.access = this.value; gRender(); });
+  $("gSort").addEventListener("change", function () { gS.sort = this.value; gRender(); });
+  $("gResetBtn").addEventListener("click", function () {
+    gS.q = ""; gS.layer = ""; gS.access = ""; gS.sort = "size"; gEnt = null;
+    $("gFilter").value = ""; $("gLayer").value = ""; $("gAccess").value = ""; $("gSort").value = "size"; $("gQ").value = "";
+    Array.prototype.forEach.call($("gChips").querySelectorAll(".kt-chip"), function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-f") === "" ? "true" : "false");
+    });
+    gRender();
+  });
+  $("gCsvBtn").addEventListener("click", function () {
+    var cols = ["rank", "layer", "database", "full_name", "organisation", "scale", "unit", "release", "access", "api", "query_url", "site_url", "what_it_answers"];
+    var lines = [cols.join(",")];
+    gmSorted().forEach(function (d) {
+      var row = [d.rank, GM_LAYERS[d.ln - 1].ko, d.n, d.f, d.org, d.size == null ? "" : d.size, d.uen, d.v, d.accl, d.api, gmLinkFor(d), d.url, d.e];
+      lines.push(row.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chomedicine_genome_multiangle_dbs.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  gInit();
+
   function kScope(which) {
     kS.scope = which;
     $("omGlobal").hidden = which !== "global";
     $("omKorea").hidden = which !== "korea";
+    $("omGenome").hidden = which !== "genome";
     $("kTabGlobal").setAttribute("aria-selected", which === "global" ? "true" : "false");
     $("kTabKorea").setAttribute("aria-selected", which === "korea" ? "true" : "false");
-    if (which === "korea") kRender(); else omRenderTable();
+    $("kTabGenome").setAttribute("aria-selected", which === "genome" ? "true" : "false");
+    if (which === "korea") kRender(); else if (which === "genome") gRender(); else omRenderTable();
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", which === "korea" ? "#korea" : "#omics");
+      window.history.replaceState(null, "", which === "korea" ? "#korea" : (which === "genome" ? "#genome" : "#omics"));
     }
   }
   $("kTabGlobal").addEventListener("click", function () { kScope("global"); });
   $("kTabKorea").addEventListener("click", function () { kScope("korea"); });
+  $("kTabGenome").addEventListener("click", function () { kScope("genome"); });
   $("kChips").addEventListener("click", function (ev) {
     var b = ev.target.closest(".kt-chip");
     if (!b) return;
@@ -4093,7 +4420,7 @@
   function omInit() {
     $("omKpiCount").textContent = OMDBS.length;
     var tabCount = $("tabCountO");
-    if (tabCount) tabCount.textContent = OMDBS.length + KDBS.length;
+    if (tabCount) tabCount.textContent = OMDBS.length + KDBS.length + GMDBS.length;
     var open = OMDBS.filter(function (d) { return d.cost === "open"; }).length;
     $("omKpiOpen").textContent = open;
     var top = OMDBS.slice().sort(function (a, b) { return b.size - a.size; })[0];
@@ -4109,7 +4436,7 @@
     if (!$("paneGenes").hidden) { $("gCsvBtn").click(); return; }
     if (!$("paneSldb").hidden) { $("dCsvBtn").click(); return; }
     if (!$("paneRegen").hidden) { $("rgCsvBtn").click(); return; }
-    if (!$("paneOmics").hidden) { if (kS.scope === "korea") { $("kCsvBtn").click(); } else { $("omCsvBtn").click(); } return; }
+    if (!$("paneOmics").hidden) { if (kS.scope === "korea") { $("kCsvBtn").click(); } else if (kS.scope === "genome") { $("gCsvBtn").click(); } else { $("omCsvBtn").click(); } return; }
     var cols = ["track", "cancer_type", "tier", "journal_name", "publisher", "impact_factor", "annual_volume", "apc_status", "apc_amount", "first_decision", "total_turnaround", "fit_rationale", "portal_url"];
     var lines = [cols.join(",")];
     rows.forEach(function (r) {
