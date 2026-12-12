@@ -1226,7 +1226,7 @@
           "<div><b>Track</b>" + esc(r.track || "—") + "</div>" +
           "<div><b>Tier</b>" + esc(r.tier || "—") + "</div>" +
           "<div><b>Publisher</b>" + esc(r.publisher || "—") + "</div>" +
-          "<div><b>APC</b>" + esc(r.apc_amount || (r.apc_status === "Hybrid" ? "구독 경로 $0" : "—")) + "</div>" +
+          "<div><b>APC</b>" + esc(r.apc_amount || (r.apc_status === "Hybrid" ? "$0 via subscription" : "—")) + "</div>" +
           "<div><b>First decision</b>" + esc(r.first_decision || "—") + "</div>" +
           "<div><b>Submit → publish</b>" + esc(r.total_turnaround || "—") + "</div>" +
           (r.fit_rationale ? '<div style="grid-column:1/-1"><b>Fit</b>' + esc(r.fit_rationale) + "</div>" : "") +
@@ -1259,8 +1259,8 @@
 
   // ---------- Gene Therapy Landscape ----------
   var gt = { rows: [], loaded: false, loading: false, q: "", type: "", phase: "", mod: "", area: "", show: 300, open: null };
-  var PH_ORDER = { "시판": 0, "3상": 1, "2/3상": 2, "2상": 3, "1/2상": 4, "1상": 5, "Early 1상": 6, "4상": 7, "NA": 8 };
-  var PH_LABEL = { "시판": "Marketed", "3상": "Phase 3", "2/3상": "Phase 2/3", "2상": "Phase 2", "1/2상": "Phase 1/2", "1상": "Phase 1", "Early 1상": "Early 1", "4상": "Phase 4", "NA": "N/A" };
+  var PH_ORDER = { "Marketed": 0, "Phase 3": 1, "Phase 2/3": 2, "Phase 2": 3, "Phase 1/2": 4, "Phase 1": 5, "Early Phase 1": 6, "Phase 4": 7, "NA": 8 };
+  var PH_LABEL = { "Marketed": "Marketed", "Phase 3": "Phase 3", "Phase 2/3": "Phase 2/3", "Phase 2": "Phase 2", "Phase 1/2": "Phase 1/2", "Phase 1": "Phase 1", "Early Phase 1": "Early Phase 1", "Phase 4": "Phase 4", "NA": "N/A" };
 
   function gtMsg(text) {
     $("gBody").innerHTML = "";
@@ -1306,7 +1306,7 @@
     base.forEach(function (r) { counts[r.phase] = (counts[r.phase] || 0) + 1; });
     var nv = base.filter(function (r) { return r.modality_group === "Non-viral"; }).length;
     var chips = [];
-    ["시판", "3상", "2/3상", "2상", "1/2상", "1상", "Early 1상"].forEach(function (p) {
+    ["Marketed", "Phase 3", "Phase 2/3", "Phase 2", "Phase 1/2", "Phase 1", "Early Phase 1"].forEach(function (p) {
       if (!counts[p]) return;
       chips.push('<button type="button" class="gt-chip" data-phase="' + p + '" aria-pressed="' + (gt.phase === p ? "true" : "false") + '">' + PH_LABEL[p] + "<b>" + counts[p].toLocaleString() + "</b></button>");
     });
@@ -1324,10 +1324,10 @@
 
   function gtPhaseBadge(r) {
     if (r.record_type === "approved") {
-      var stop = /철수|중단|철회|실효/.test(r.status || "");
+      var stop = /withdraw|terminat|suspend|revok|lapsed|discontinu/i.test(r.status || "");
       return '<span class="badge ' + (stop ? "badge--stop" : "badge--mkt") + '">' + (stop ? "Marketed · stopped" : "Marketed") + "</span>";
     }
-    var cls = r.phase === "3상" || r.phase === "2/3상" ? "badge--p3" : (r.phase === "2상" ? "badge--p2" : "badge--p1");
+    var cls = r.phase === "Phase 3" || r.phase === "Phase 2/3" ? "badge--p3" : (r.phase === "Phase 2" ? "badge--p2" : "badge--p1");
     return '<span class="badge ' + cls + '">' + esc(PH_LABEL[r.phase] || r.phase || "—") + "</span>";
   }
 
