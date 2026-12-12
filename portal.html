@@ -1271,21 +1271,21 @@
               <p>Forty-five databases that, read in order, answer what a genome actually is: the reference you align to, the populations that carry the variant, the clinic that judged it, the model that scored it, the chromatin that switches it, the QTL that ties it to expression, and the repeats and conservation that decide whether it matters. Pick a layer, or type a gene, an rsID or a coordinate once — every row then opens at the matching record.</p>
             </div>
             <div class="kpis">
-              <div class="kpi"><b id="gKpiCount">—</b><span>Databases</span></div>
+              <div class="kpi"><b id="gmxKpiCount">—</b><span>Databases</span></div>
               <div class="kpi"><b>7</b><span>Layers</span></div>
-              <div class="kpi"><b id="gKpiTop">—</b><span>Largest corpus</span></div>
+              <div class="kpi"><b id="gmxKpiTop">—</b><span>Largest corpus</span></div>
             </div>
           </div>
 
           <section class="om-launch" aria-label="Genome query launcher">
-            <form id="gForm" class="om-form" autocomplete="off">
+            <form id="gmxForm" class="om-form" autocomplete="off">
               <label>
                 <span class="k">Gene · rsID · coordinate</span>
-                <input id="gQ" type="search" placeholder="SLC7A11 · SPG11 · rs7412 · chr15:40699840-40701000" aria-label="Gene symbol, rsID or genomic coordinate">
+                <input id="gmxQ" type="search" placeholder="SLC7A11 · SPG11 · rs7412 · chr15:40699840-40701000" aria-label="Gene symbol, rsID or genomic coordinate">
               </label>
-              <button class="btn" type="submit" id="gGo">Query every DB</button>
+              <button class="btn" type="submit" id="gmxGo">Query every DB</button>
             </form>
-            <div class="om-examples" id="gExamples">
+            <div class="om-examples" id="gmxExamples">
               <span class="om-ex-k">Try</span>
               <button type="button" class="om-ex" data-q="SLC7A11">SLC7A11</button>
               <button type="button" class="om-ex" data-q="SLC3A2">SLC3A2</button>
@@ -1293,17 +1293,17 @@
               <button type="button" class="om-ex" data-q="rs7412">rs7412</button>
               <button type="button" class="om-ex" data-q="chr15:40699840-40701000">chr15:40699840-40701000</button>
             </div>
-            <p class="gd-hint" id="gHint">Type a gene symbol, an rsID or a coordinate — every row's <b>Query ↗</b> then opens that database at the matching record.</p>
+            <p class="gd-hint" id="gmxHint">Type a gene symbol, an rsID or a coordinate — every row's <b>Query ↗</b> then opens that database at the matching record.</p>
           </section>
 
-          <div class="kt-chips" id="gChips" role="group" aria-label="Filter by genome layer"></div>
+          <div class="kt-chips" id="gmxChips" role="group" aria-label="Filter by genome layer"></div>
 
           <div class="om-bar">
             <label><span class="k">Search</span>
-              <input id="gFilter" type="search" placeholder="Database, organisation, release, use case…" autocomplete="off">
+              <input id="gmxFilter" type="search" placeholder="Database, organisation, release, use case…" autocomplete="off">
             </label>
             <label><span class="k">Layer</span>
-              <select id="gLayer">
+              <select id="gmxLayer">
                 <option value="">All seven layers</option>
                 <option value="1">1 · Reference &amp; Pangenome</option>
                 <option value="2">2 · Population Variation</option>
@@ -1315,7 +1315,7 @@
               </select>
             </label>
             <label><span class="k">Access</span>
-              <select id="gAccess">
+              <select id="gmxAccess">
                 <option value="">Any access</option>
                 <option value="open">Open · no application</option>
                 <option value="review">Registered / DUA / paid</option>
@@ -1323,7 +1323,7 @@
               </select>
             </label>
             <label><span class="k">Sort</span>
-              <select id="gSort">
+              <select id="gmxSort">
                 <option value="size">Corpus size (largest first)</option>
                 <option value="layer">Layer → size</option>
                 <option value="name">Name A→Z</option>
@@ -1332,15 +1332,15 @@
           </div>
 
           <div class="results-meta">
-            <span><span class="mono" id="gShown">—</span> of <span class="mono" id="gTotal">—</span> databases</span>
+            <span><span class="mono" id="gmxShown">—</span> of <span class="mono" id="gmxTotal">—</span> databases</span>
             <span class="meta-actions">
-              <button type="button" id="gCsvBtn">Export this list (CSV)</button>
-              <button type="button" id="gResetBtn">Reset filters</button>
+              <button type="button" id="gmxCsvBtn">Export this list (CSV)</button>
+              <button type="button" id="gmxResetBtn">Reset filters</button>
             </span>
           </div>
 
           <div class="tbl-wrap">
-            <table class="jt om gd" id="gTable">
+            <table class="jt om gd" id="gmxTable">
               <thead>
                 <tr>
                   <th class="num" style="width:40px">#</th>
@@ -1351,9 +1351,9 @@
                   <th style="width:88px"></th>
                 </tr>
               </thead>
-              <tbody id="gBody"></tbody>
+              <tbody id="gmxBody"></tbody>
             </table>
-            <div class="empty" id="gEmpty" hidden>No database matches those filters.</div>
+            <div class="empty" id="gmxEmpty" hidden>No database matches those filters.</div>
           </div>
 
           <p class="portal-foot-note">
@@ -3585,7 +3585,7 @@
     if (slcTab) slcLoad();
     if (sldb) dLoad();
     if (regen) rgLoad();
-    if (omics) { if (kS.scope === "korea") kRender(); else if (kS.scope === "genome") gRender(); else omRenderTable(); }
+    if (omics) { if (kS.scope === "korea") kRender(); else if (kS.scope === "genome") gmRender(); else omRenderTable(); }
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : (omics ? (kS.scope === "korea" ? "#korea" : (kS.scope === "genome" ? "#genome" : "#omics")) : window.location.pathname)))));
     }
@@ -4170,7 +4170,7 @@
   ];
   var GM_ROMAN = ["\u2460", "\u2461", "\u2462", "\u2463", "\u2464", "\u2465", "\u2466"];
   var GM_SHORT = { 1: "Ref", 2: "Pop", 3: "Clin", 4: "Effect", 5: "Epi\u00b7TF", 6: "QTL", 7: "SV\u00b7Evo" };
-  var GMDBS = [
+  var GMDB = [
     {"id": "alphagenome", "ln": 4, "n": "AG Atlas", "f": "AlphaGenome Atlas", "org": "Google DeepMind", "size": 9000000000, "u": "SNV 전량(1PB)", "uen": "SNVs", "v": "2026-09-08 공개(Science)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업) / 상업용 Cloud 예정", "api": "웹 포털 · AlphaGenome API · Antigravity skill", "url": "https://deepmind.google/science/alphagenome/atlas", "e": "Precomputed molecular effect for all 9 billion SNVs, coding and non-coding, as one AVI score.", "rank": 1, "gene": "https://deepmind.google/science/alphagenome/atlas", "rsid": "https://deepmind.google/science/alphagenome/atlas", "coord": "https://deepmind.google/science/alphagenome/atlas"},
     {"id": "cadd", "ln": 4, "n": "CADD v1.7", "f": "CADD", "org": "Univ. Washington / Berlin", "size": 8812917339, "u": "SNV 전량 점수(GRCh38)", "uen": "scored SNVs", "v": "v1.7 (2024-01 파일, 현행)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(비상업) / 상업 문의", "api": "웹 조회 · VCF scoring · FTP(81GB)", "url": "https://cadd.gs.washington.edu", "e": "One PHRED score across the whole genome: the first-pass filter before anything expensive.", "rank": 2, "gene": "https://cadd.gs.washington.edu/snv", "coord": "https://cadd.gs.washington.edu/snv"},
     {"id": "spliceai", "ln": 4, "n": "SpliceAI2", "f": "SpliceAI / SpliceAI2", "org": "Illumina", "size": 4000000000, "u": "SNV(GENCODE v48) + indel 1.5억", "uen": "SNVs", "v": "SpliceAI2 (2026) · v1.3 precomputed(3.5B)", "acc": "open", "accl": "Open · non-commercial", "accraw": "무료(학술) / 상업 라이선스", "api": "Hugging Face · DRAGEN Annotation · SpliceAI-lookup", "url": "https://github.com/Illumina/SpliceAI2", "e": "Splice gain and loss for every coding SNV plus observed indels; use SpliceAI2, not v1.3's 50 bp window.", "rank": 3, "rsid": "https://spliceailookup.broadinstitute.org/?variant={r}"},
@@ -4218,8 +4218,8 @@
     {"id": "ukbpheweb", "ln": 6, "n": "UKB PheWeb", "f": "UKB PheWeb", "org": "Univ. Michigan / UKB", "size": null, "u": "형질 브라우저(변이·유전자 단위)", "uen": "phenotypes", "v": "UKB-SAIGE / Neale 파이프라인 공개 결과", "acc": "open", "accl": "Open summary", "accraw": "무료(요약)", "api": "웹 · tabix 다운로드", "url": "https://pheweb.org/UKB-SAIGE/", "e": "PheWAS for UK Biobank variants without a Tier 3 application — summary only.", "rank": 45, "gene": "https://pheweb.org/UKB-SAIGE/gene/{g}", "rsid": "https://pheweb.org/UKB-SAIGE/variant/{r}"}
   ];
 
-  var gS = { q: "", layer: "", access: "", sort: "size" };
-  var gEnt = null;
+  var gmS = { q: "", layer: "", access: "", sort: "size" };
+  var gmEnt = null;
 
   function gmParse(raw) {
     var q = (raw || "").replace(/\s+/g, "");
@@ -4234,55 +4234,55 @@
     return { kind: "gene", text: q, gene: q.toUpperCase() };
   }
   function gmCoordFor(d) {
-    if (!gEnt || gEnt.kind !== "coord") return "";
-    var c = gEnt.c;
+    if (!gmEnt || gmEnt.kind !== "coord") return "";
+    var c = gmEnt.c;
     if (/gnomad/.test(d.url)) return c.replace(/^chr/, "").replace(":", "-");
     if (/ensembl/.test(d.url)) return c.replace(/^chr/, "");
     return c;
   }
   function gmLinkFor(d) {
-    if (!gEnt) return d.url;
-    var t = gEnt.kind === "gene" ? d.gene : gEnt.kind === "rsid" ? d.rsid : d.coord;
+    if (!gmEnt) return d.url;
+    var t = gmEnt.kind === "gene" ? d.gene : gmEnt.kind === "rsid" ? d.rsid : d.coord;
     if (!t) return d.url;
-    if (gEnt.kind === "gene") return t.replace("{g}", encodeURIComponent(gEnt.gene));
-    if (gEnt.kind === "rsid") return t.replace("{r}", encodeURIComponent(gEnt.rs));
+    if (gmEnt.kind === "gene") return t.replace("{g}", encodeURIComponent(gmEnt.gene));
+    if (gmEnt.kind === "rsid") return t.replace("{r}", encodeURIComponent(gmEnt.rs));
     return t.replace("{c}", encodeURIComponent(gmCoordFor(d)));
   }
-  function gmHits() { return GMDBS.filter(function (d) { return gEnt && (gEnt.kind === "gene" ? d.gene : gEnt.kind === "rsid" ? d.rsid : d.coord); }).length; }
+  function gmHits() { return GMDB.filter(function (d) { return gmEnt && (gmEnt.kind === "gene" ? d.gene : gmEnt.kind === "rsid" ? d.rsid : d.coord); }).length; }
   function gmMatch(d) {
-    if (gS.layer && d.ln !== Number(gS.layer)) return false;
-    if (gS.access) {
-      if (gS.access === "review" && d.acc === "open") return false;
-      if (gS.access !== "review" && d.acc !== gS.access) return false;
+    if (gmS.layer && d.ln !== Number(gmS.layer)) return false;
+    if (gmS.access) {
+      if (gmS.access === "review" && d.acc === "open") return false;
+      if (gmS.access !== "review" && d.acc !== gmS.access) return false;
     }
-    if (gS.q) {
+    if (gmS.q) {
       var hay = [d.n, d.f, d.org, d.uen, d.e, d.v, d.api, GM_LAYERS[d.ln - 1].ko].join(" ").toLowerCase();
-      if (hay.indexOf(gS.q.toLowerCase()) < 0) return false;
+      if (hay.indexOf(gmS.q.toLowerCase()) < 0) return false;
     }
     return true;
   }
   function gmSorted() {
-    var out = GMDBS.filter(gmMatch);
-    if (gS.sort === "name") out.sort(function (a, b) { return a.n.localeCompare(b.n); });
-    else if (gS.sort === "layer") out.sort(function (a, b) { return (a.ln - b.ln) || ((b.size || -1) - (a.size || -1)); });
+    var out = GMDB.filter(gmMatch);
+    if (gmS.sort === "name") out.sort(function (a, b) { return a.n.localeCompare(b.n); });
+    else if (gmS.sort === "layer") out.sort(function (a, b) { return (a.ln - b.ln) || ((b.size || -1) - (a.size || -1)); });
     else out.sort(function (a, b) { return (b.size || -1) - (a.size || -1); });
     return out;
   }
-  function gHintHtml() {
-    if (!gEnt) return 'Type a gene symbol, an rsID or a coordinate \u2014 every row\'s <b>Query \u2197</b> then opens that database at the matching record.';
+  function gmHintHtml() {
+    if (!gmEnt) return 'Type a gene symbol, an rsID or a coordinate \u2014 every row\'s <b>Query \u2197</b> then opens that database at the matching record.';
     var n = gmHits();
-    var what = gEnt.kind === "gene" ? "Gene" : gEnt.kind === "rsid" ? "Variant" : "Locus";
-    var val = gEnt.kind === "gene" ? gEnt.gene : gEnt.kind === "rsid" ? gEnt.rs : gEnt.c;
-    var note = gEnt.kind === "coord"
+    var what = gmEnt.kind === "gene" ? "Gene" : gmEnt.kind === "rsid" ? "Variant" : "Locus";
+    var val = gmEnt.kind === "gene" ? gmEnt.gene : gmEnt.kind === "rsid" ? gmEnt.rs : gmEnt.c;
+    var note = gmEnt.kind === "coord"
       ? " Coordinates open in Ensembl, UCSC, T2T/hs1, gnomAD, SCREEN and the NCBI record pages; structure-variant and prediction tools need the variant or gene instead."
       : "";
-    return '<span class="gd-k">' + what + "</span><b>" + esc(val) + "</b> \u2014 " + n + " of " + GMDBS.length + " databases open at this record." + note;
+    return '<span class="gd-k">' + what + "</span><b>" + esc(val) + "</b> \u2014 " + n + " of " + GMDB.length + " databases open at this record." + note;
   }
-  function gRender() {
+  function gmRender() {
     var list = gmSorted();
-    $("gBody").innerHTML = list.map(function (d) {
+    $("gmxBody").innerHTML = list.map(function (d) {
       var u = gmLinkFor(d);
-      var isQ = gEnt && u !== d.url;
+      var isQ = gmEnt && u !== d.url;
       return "<tr>" +
         '<td class="num om-rank">' + d.rank + "</td>" +
         '<td class="om-name"><b>' + esc(d.n) + "</b>" +
@@ -4294,64 +4294,64 @@
         '<td class="om-link-cell"><a class="om-open" href="' + esc(u) + '" target="_blank" rel="noopener" title="' + esc(d.accl + " \u00b7 " + d.v) + '">' + (isQ ? "Query \u2197" : "Open \u2197") + "</a></td>" +
       "</tr>";
     }).join("");
-    $("gShown").textContent = list.length;
-    $("gTotal").textContent = GMDBS.length;
-    $("gEmpty").hidden = list.length > 0;
-    $("gHint").innerHTML = gHintHtml();
+    $("gmxShown").textContent = list.length;
+    $("gmxTotal").textContent = GMDB.length;
+    $("gmxEmpty").hidden = list.length > 0;
+    $("gmxHint").innerHTML = gmHintHtml();
   }
-  function gChips() {
+  function gmxChips() {
     var counts = {};
-    GMDBS.forEach(function (d) { counts[d.ln] = (counts[d.ln] || 0) + 1; });
-    var html = '<button class="kt-chip" type="button" data-f="" aria-pressed="true"><b>' + GMDBS.length + "</b> All layers</button>";
+    GMDB.forEach(function (d) { counts[d.ln] = (counts[d.ln] || 0) + 1; });
+    var html = '<button class="kt-chip" type="button" data-f="" aria-pressed="true"><b>' + GMDB.length + "</b> All layers</button>";
     GM_LAYERS.forEach(function (L) {
       html += '<button class="kt-chip" type="button" data-f="' + L.no + '" aria-pressed="false"><b>' + (counts[L.no] || 0) + "</b> " + GM_ROMAN[L.no - 1] + " " + L.ko + "</button>";
     });
-    $("gChips").innerHTML = html;
+    $("gmxChips").innerHTML = html;
   }
-  function gSetQuery(raw) {
-    gEnt = gmParse(raw);
-    $("gQ").value = gEnt ? gEnt.text : "";
-    gRender();
+  function gmSetQuery(raw) {
+    gmEnt = gmParse(raw);
+    $("gmxQ").value = gmEnt ? gmEnt.text : "";
+    gmRender();
   }
-  function gInit() {
-    gChips();
-    $("gKpiCount").textContent = GMDBS.length;
-    var top = GMDBS.slice().sort(function (a, b) { return (b.size || -1) - (a.size || -1); })[0];
-    $("gKpiTop").textContent = omFmt(top.size) + " " + top.uen;
-    var tc = $("tabCountGm"); if (tc) tc.textContent = GMDBS.length;
-    gRender();
+  function gmInit() {
+    gmxChips();
+    $("gmxKpiCount").textContent = GMDB.length;
+    var top = GMDB.slice().sort(function (a, b) { return (b.size || -1) - (a.size || -1); })[0];
+    $("gmxKpiTop").textContent = omFmt(top.size) + " " + top.uen;
+    var tc = $("tabCountGm"); if (tc) tc.textContent = GMDB.length;
+    gmRender();
   }
-  $("gForm").addEventListener("submit", function (ev) { ev.preventDefault(); gSetQuery($("gQ").value); });
-  $("gExamples").addEventListener("click", function (ev) {
+  $("gmxForm").addEventListener("submit", function (ev) { ev.preventDefault(); gmSetQuery($("gmxQ").value); });
+  $("gmxExamples").addEventListener("click", function (ev) {
     var b = ev.target.closest(".om-ex"); if (!b) return;
-    gSetQuery(b.getAttribute("data-q"));
+    gmSetQuery(b.getAttribute("data-q"));
   });
-  $("gChips").addEventListener("click", function (ev) {
+  $("gmxChips").addEventListener("click", function (ev) {
     var b = ev.target.closest(".kt-chip"); if (!b) return;
-    gS.layer = b.getAttribute("data-f");
-    $("gLayer").value = gS.layer;
+    gmS.layer = b.getAttribute("data-f");
+    $("gmxLayer").value = gmS.layer;
     Array.prototype.forEach.call(this.querySelectorAll(".kt-chip"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    gRender();
+    gmRender();
   });
-  $("gFilter").addEventListener("input", function () { gS.q = this.value.trim(); gRender(); });
-  $("gLayer").addEventListener("change", function () {
-    gS.layer = this.value;
-    Array.prototype.forEach.call($("gChips").querySelectorAll(".kt-chip"), function (x) {
-      x.setAttribute("aria-pressed", x.getAttribute("data-f") === gS.layer ? "true" : "false");
+  $("gmxFilter").addEventListener("input", function () { gmS.q = this.value.trim(); gmRender(); });
+  $("gmxLayer").addEventListener("change", function () {
+    gmS.layer = this.value;
+    Array.prototype.forEach.call($("gmxChips").querySelectorAll(".kt-chip"), function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-f") === gmS.layer ? "true" : "false");
     });
-    gRender();
+    gmRender();
   });
-  $("gAccess").addEventListener("change", function () { gS.access = this.value; gRender(); });
-  $("gSort").addEventListener("change", function () { gS.sort = this.value; gRender(); });
-  $("gResetBtn").addEventListener("click", function () {
-    gS.q = ""; gS.layer = ""; gS.access = ""; gS.sort = "size"; gEnt = null;
-    $("gFilter").value = ""; $("gLayer").value = ""; $("gAccess").value = ""; $("gSort").value = "size"; $("gQ").value = "";
-    Array.prototype.forEach.call($("gChips").querySelectorAll(".kt-chip"), function (x) {
+  $("gmxAccess").addEventListener("change", function () { gmS.access = this.value; gmRender(); });
+  $("gmxSort").addEventListener("change", function () { gmS.sort = this.value; gmRender(); });
+  $("gmxResetBtn").addEventListener("click", function () {
+    gmS.q = ""; gmS.layer = ""; gmS.access = ""; gmS.sort = "size"; gmEnt = null;
+    $("gmxFilter").value = ""; $("gmxLayer").value = ""; $("gmxAccess").value = ""; $("gmxSort").value = "size"; $("gmxQ").value = "";
+    Array.prototype.forEach.call($("gmxChips").querySelectorAll(".kt-chip"), function (x) {
       x.setAttribute("aria-pressed", x.getAttribute("data-f") === "" ? "true" : "false");
     });
-    gRender();
+    gmRender();
   });
-  $("gCsvBtn").addEventListener("click", function () {
+  $("gmxCsvBtn").addEventListener("click", function () {
     var cols = ["rank", "layer", "database", "full_name", "organisation", "scale", "unit", "release", "access", "api", "query_url", "site_url", "what_it_answers"];
     var lines = [cols.join(",")];
     gmSorted().forEach(function (d) {
@@ -4364,7 +4364,7 @@
     a.download = "chomedicine_genome_multiangle_dbs.csv";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
-  gInit();
+  gmInit();
 
   function kScope(which) {
     kS.scope = which;
@@ -4374,7 +4374,7 @@
     $("kTabGlobal").setAttribute("aria-selected", which === "global" ? "true" : "false");
     $("kTabKorea").setAttribute("aria-selected", which === "korea" ? "true" : "false");
     $("kTabGenome").setAttribute("aria-selected", which === "genome" ? "true" : "false");
-    if (which === "korea") kRender(); else if (which === "genome") gRender(); else omRenderTable();
+    if (which === "korea") kRender(); else if (which === "genome") gmRender(); else omRenderTable();
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, "", which === "korea" ? "#korea" : (which === "genome" ? "#genome" : "#omics"));
     }
@@ -4420,7 +4420,7 @@
   function omInit() {
     $("omKpiCount").textContent = OMDBS.length;
     var tabCount = $("tabCountO");
-    if (tabCount) tabCount.textContent = OMDBS.length + KDBS.length + GMDBS.length;
+    if (tabCount) tabCount.textContent = OMDBS.length + KDBS.length + GMDB.length;
     var open = OMDBS.filter(function (d) { return d.cost === "open"; }).length;
     $("omKpiOpen").textContent = open;
     var top = OMDBS.slice().sort(function (a, b) { return b.size - a.size; })[0];
@@ -4436,7 +4436,7 @@
     if (!$("paneGenes").hidden) { $("gCsvBtn").click(); return; }
     if (!$("paneSldb").hidden) { $("dCsvBtn").click(); return; }
     if (!$("paneRegen").hidden) { $("rgCsvBtn").click(); return; }
-    if (!$("paneOmics").hidden) { if (kS.scope === "korea") { $("kCsvBtn").click(); } else if (kS.scope === "genome") { $("gCsvBtn").click(); } else { $("omCsvBtn").click(); } return; }
+    if (!$("paneOmics").hidden) { if (kS.scope === "korea") { $("kCsvBtn").click(); } else if (kS.scope === "genome") { $("gmxCsvBtn").click(); } else { $("omCsvBtn").click(); } return; }
     var cols = ["track", "cancer_type", "tier", "journal_name", "publisher", "impact_factor", "annual_volume", "apc_status", "apc_amount", "first_decision", "total_turnaround", "fit_rationale", "portal_url"];
     var lines = [cols.join(",")];
     rows.forEach(function (r) {
