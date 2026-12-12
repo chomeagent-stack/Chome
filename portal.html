@@ -4012,13 +4012,14 @@
     return '<span class="kd-elig is-off">' + esc(d.elig) + "</span>";
   }
   function kFeeHtml(d) {
+    var badges = (d.disc.srh === d.disc.skku && d.disc.skku === d.disc.chome)
+      ? '<i class="ds" title="' + esc(d.dt) + '">3소속 공통 · ' + esc(d.disc.srh) + "</i>"
+      : '<i class="ds" title="' + esc("서울재활병원 — " + d.dt) + '">서울재활 ' + esc(d.disc.srh) + "</i>" +
+        '<i class="ds" title="' + esc("성균관대 의학연구소 — " + d.dt) + '">성대 ' + esc(d.disc.skku) + "</i>" +
+        '<i class="ds" title="' + esc("초메디신 — " + d.dt) + '">초메디신 ' + esc(d.disc.chome) + "</i>";
     return '<span class="kd-cost" title="' + esc(d.fee + " · " + d.basis) + '">' + esc(d.cost) + "</span>" +
       '<small class="kd-route kd-fee">' + esc(d.fee) + "</small>" +
-      '<span class="kd-disc" title="' + esc(d.dt) + '">' +
-      '<i class="ds" title="' + esc("서울재활병원 — " + d.dt) + '">서울재활 ' + esc(d.disc.srh) + "</i>" +
-      '<i class="ds" title="' + esc("성균관대 의학연구소 — " + d.dt) + '">성대 ' + esc(d.disc.skku) + "</i>" +
-      '<i class="ds" title="' + esc("초메디신 — " + d.dt) + '">초메디신 ' + esc(d.disc.chome) + "</i>" +
-      "</span>";
+      '<span class="kd-disc" title="' + esc(d.dt) + '">' + badges + "</span>";
   }
   function kRender() {
     var list = kSorted();
