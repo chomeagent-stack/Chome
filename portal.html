@@ -4240,6 +4240,7 @@
     if (/ensembl/.test(d.url)) return c.replace(/^chr/, "");
     return c;
   }
+  function gSame(a, b) { return String(a || "").replace(/\/$/, "") === String(b || "").replace(/\/$/, ""); }
   function gmLinkFor(d) {
     if (!gmEnt) return d.url;
     var t = gmEnt.kind === "gene" ? d.gene : gmEnt.kind === "rsid" ? d.rsid : d.coord;
@@ -4248,7 +4249,7 @@
     if (gmEnt.kind === "rsid") return t.replace("{r}", encodeURIComponent(gmEnt.rs));
     return t.replace("{c}", encodeURIComponent(gmCoordFor(d)));
   }
-  function gmHits() { return GMDB.filter(function (d) { return gmLinkFor(d) !== d.url; }).length; }
+  function gmHits() { return GMDB.filter(function (d) { return !gSame(gmLinkFor(d), d.url); }).length; }
   function gmMatch(d) {
     if (gmS.layer && d.ln !== Number(gmS.layer)) return false;
     if (gmS.access) {
@@ -4282,7 +4283,7 @@
     var list = gmSorted();
     $("gmxBody").innerHTML = list.map(function (d) {
       var u = gmLinkFor(d);
-      var isQ = gmEnt && u !== d.url;
+      var isQ = gmEnt && !gSame(u, d.url);
       return "<tr>" +
         '<td class="num om-rank">' + d.rank + "</td>" +
         '<td class="om-name"><b>' + esc(d.n) + "</b>" +
