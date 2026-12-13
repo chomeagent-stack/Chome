@@ -633,6 +633,7 @@
   .as-cat--E { border-color: #F2CCC4; background: #FDF3F0; color: #8C3A2A; }
   .as-cat--F { border-color: #CFE0CE; background: #F1F8F0; color: #35603A; }
   .as-cat--G { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .as-sm-layer { display: none; }
   .as-kv { grid-template-columns: 118px 1fr; gap: 10px 14px; font-size: 12.8px; }
   .as-kv dt { font-size: 9px; }
   .as-kv dd { line-height: 1.55; }
@@ -641,6 +642,7 @@
   @media (max-width: 760px) {
     #paneAssays .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     #paneAssays table.jt { min-width: 460px; }
+    #paneAssays .as-sm-layer { display: inline; }
   }
   @media (max-width: 620px) { #paneAssays .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; } }
   @media (max-width: 560px) { .ag-qs { grid-template-columns: 1fr; } .as-kv { grid-template-columns: 1fr; gap: 3px 0; } }
@@ -4319,7 +4321,7 @@
     $("asmBody").innerHTML = list.map(function (a) {
       var m = a.md.length > 98 ? a.md.slice(0, 96) + "…" : a.md;
       return '<tr class="row" data-ax="' + ASM.indexOf(a) + '" tabindex="0" role="button">' +
-        '<td class="gname">' + esc(a.n) + "<small>" + esc(a.ab) + " · " + a.cat + " \u00b7 " + esc(AS_CAT[a.cat]) + " \u00b7 " + esc(a.ro) + " assay</small></td>" +
+        '<td class="gname">' + esc(a.n) + "<small>" + esc(a.ab) + " · <span class=\"as-sm-layer\">" + a.cat + " · " + esc(AS_CAT[a.cat]) + " · </span>" + esc(a.ro) + " assay</small></td>" +
         '<td class="hide-sm">' + asCatBadge(a.cat) + "</td>" +
         "<td>" + asLbBadge(a.lb) + "</td>" +
         "<td>" + asThBadge(a.th) + "</td>" +
