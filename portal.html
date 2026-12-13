@@ -697,6 +697,12 @@
     .pt-cmp-col + .pt-cmp-col { border-left: 0; border-top: 1px solid var(--line); }
   }
   @media (max-width: 620px) {
+    #panePatents .portal-head > div { min-width: 0; }
+    #panePatents .portal-head .eyebrow { white-space: normal; line-height: 1.9; }
+    #ptViews, #ptDealViews { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 10px; }
+    #ptViews button, #ptDealViews button { border-radius: 8px; text-align: center; }
+    #panePatents .pt-bar { display: block; }
+    #panePatents .pt-hint { margin-top: 10px; }
     .pt-cards { grid-template-columns: 1fr; }
     .pt-tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .pt-tbl table { min-width: 620px; }
