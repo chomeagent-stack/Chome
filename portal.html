@@ -728,7 +728,7 @@
   .rm-now { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
   .rm-now-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 26px; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
   .rm-now-head > div:first-child { min-width: 220px; }
-  .rm-now-val { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); margin-top: 4px; }
+  .rm-now-val { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.2; letter-spacing: -.03em; color: var(--ink); margin-top: 4px; }
   .rm-now-val small { display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0; color: var(--muted); margin-top: 6px; }
   .rm-now-head > p { flex: 1 1 340px; font-size: 13px; line-height: 1.65; color: var(--body); max-width: 620px; }
   .rm-now-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
@@ -741,8 +741,8 @@
   .rm-now-why { margin-top: 16px; padding: 12px 14px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; font-size: 12.6px; line-height: 1.65; color: var(--body); }
 
   /* ---- B. stage ladder ---- */
-  .rm-ladder { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(258px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
-  .rm-step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px 14px; scroll-snap-align: start; display: flex; flex-direction: column; min-height: 100%; }
+  .rm-ladder { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(258px, 1fr); align-items: start; gap: 12px; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scroll-snap-type: x proximity; }
+  .rm-step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px 14px; scroll-snap-align: start; display: flex; flex-direction: column; }
   .rm-step.is-current { border-color: var(--ink); box-shadow: 0 14px 30px -26px rgba(11,31,51,.75); }
   .rm-step.is-next { border-color: var(--teal); background: linear-gradient(180deg, rgba(15,122,108,.05), #fff 40%); }
   .rm-step-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -750,7 +750,7 @@
   .rm-step.is-current .rm-step-key { color: var(--ink); }
   .rm-step.is-next .rm-step-key { color: var(--teal-deep); }
   .rm-step-when { font-family: var(--font-mono); font-size: 9.6px; color: var(--muted); letter-spacing: .02em; text-align: right; }
-  .rm-step-val { font-family: var(--font-display); font-size: 1.34rem; letter-spacing: -.02em; color: var(--ink); margin: 9px 0 1px; }
+  .rm-step-val { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); margin: 9px 0 2px; }
   .rm-step-ko { font-size: 12.6px; color: var(--body); font-weight: 500; }
   .rm-step-gate-lbl { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted-2); margin: 12px 0 5px; }
   .rm-step-gates { display: grid; gap: 5px; }
@@ -760,7 +760,7 @@
   .rm-step-gates li em { font-style: normal; font-family: var(--font-mono); font-size: 10px; color: var(--muted); display: block; }
   .rm-step-how { display: grid; gap: 3px; margin-top: 10px; }
   .rm-step-how li { font-size: 11.4px; line-height: 1.45; color: var(--muted); }
-  .rm-step-how li b { font-family: var(--font-mono); font-size: 9.6px; font-weight: 500; color: var(--teal-deep); letter-spacing: .04em; margin-right: 4px; }
+  .rm-step-how li b { font-family: var(--font-mono); font-size: 9.6px; font-weight: 500; color: var(--teal-deep); letter-spacing: .04em; margin-right: 6px; }
   .rm-step-note { margin-top: auto; padding-top: 10px; font-size: 10.8px; color: var(--muted-2); line-height: 1.5; }
   .rm-step-flag { display: inline-block; font-family: var(--font-mono); font-size: 8.8px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--teal); border-radius: 3px; padding: 2px 6px; margin-bottom: 7px; align-self: flex-start; }
   .rm-step.is-current .rm-step-flag { background: var(--ink); }
@@ -792,7 +792,7 @@
   /* ---- D. gauge + chart ---- */
   .rm-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; margin-top: 22px; }
   .rm-gauge-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-  .rm-gauge-val { margin-top: 8px; font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1; letter-spacing: -.03em; color: var(--ink); }
+  .rm-gauge-val { margin-top: 8px; font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.15; letter-spacing: -.03em; color: var(--ink); }
   .rm-gauge-val small { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; color: var(--muted); margin-left: 8px; }
   .rm-pct { font-family: var(--font-display); font-size: 1.5rem; color: var(--teal-deep); line-height: 1; padding-bottom: 4px; }
   .rm-gatebar { margin-top: 18px; }
@@ -7019,7 +7019,7 @@
              '<li class="on">홈페이지 · 포털 · 유튜브</li>'].join("");
         var how = (st_.steps || []).length
           ? '<span class="rm-step-gate-lbl">어떻게</span><ol class="rm-step-how">' + st_.steps.map(function (x) {
-              return '<li><b>' + esc(x.k.replace("Step ", "S")) + '</b>' + esc(x.t) + '</li>';
+              return '<li><b>' + esc(x.k.replace("Step ", "S")) + '</b> ' + esc(x.t) + '</li>';
             }).join("") + '</ol>'
           : '';
         return '<div class="rm-step' + (isCur ? " is-current" : isNext ? " is-next" : "") + '">' + flag +
