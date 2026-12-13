@@ -3,12 +3,13 @@
 <body><div class="lab">390 x 2400 RENDER OF /portal.html#patents</div><iframe class="f" id="fr" src="/portal.html" title="390px render"></iframe>
 <script>
 var fr=document.getElementById('fr'),n=0;
+setTimeout(function(){try{fr.contentWindow.location.hash='#patents';}catch(e){}},2000);
 var t=setInterval(function(){
   n++;
   try{
     var d=fr.contentWindow.document, p=d.getElementById('panePatents');
     if(p && !p.hidden && d.getElementById('ptBody').children.length){ p.scrollIntoView({block:'start'}); clearInterval(t); }
   }catch(e){}
-  if(n>25) clearInterval(t);
-},700);
+  if(n>30) clearInterval(t);
+},800);
 </script></body></html>
