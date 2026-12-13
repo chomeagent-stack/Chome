@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>preview frame</title>
+<style>
+  html,body{margin:0;background:#DCE7DD}
+  body{display:flex;justify-content:center;padding:20px 0}
+  iframe{width:390px;border:0;background:#F4F7F4;border-radius:28px}
+</style>
+</head>
+<body>
+<iframe id="f" src="mushim.html" title="mushim phone preview"></iframe>
+<script>
+  var f = document.getElementById('f');
+  f.addEventListener('load', function () {
+    try { f.style.height = f.contentWindow.document.documentElement.scrollHeight + 'px'; } catch (e) {}
+  });
+</script>
+</body>
+</html>
