@@ -1944,7 +1944,7 @@
       <div id="panePatents" role="tabpanel" aria-labelledby="tabPatents" hidden>
         <div class="portal-head">
           <div>
-            <p class="eyebrow"><span class="idx">07</span> <span id="ptHeadA">—</span> patents · <span id="ptHeadB">—</span> commercial IP ideas · <span id="ptHeadC">—</span> benchmark deals</p>
+            <p class="eyebrow"><span class="idx">07</span> <span id="ptHeadA">—</span> patents · <span id="ptHeadB">—</span> ideas · <span id="ptHeadC">—</span> records</p>
             <h1>SLC Patents &amp; IP Strategy</h1>
             <p>Every SLC patent we could verify, and the patent we would file next. One screen switches between the existing estate (granted patents read live from Google Patents), a commercial idea set built on Alteogen’s three-layer model — substance/variant, process, co-formulation add-on — and a side-by-side view of each idea against the patent it has to beat. A fourth view ranks the real platform and patent deals that monetised this way, so a deal size can be argued from evidence rather than optimism.</p>
           </div>
@@ -1952,7 +1952,7 @@
             <div class="kpi"><b id="ptKpiP">—</b><span>Verified patents</span></div>
             <div class="kpi"><b id="ptKpiT">—</b><span>SLC targets</span></div>
             <div class="kpi"><b id="ptKpiI">—</b><span>Commercial ideas</span></div>
-            <div class="kpi"><b id="ptKpiD">—</b><span>Benchmark deals</span></div>
+            <div class="kpi"><b id="ptKpiD">—</b><span>Benchmark records</span></div>
           </div>
         </div>
 
@@ -6262,7 +6262,7 @@
     $("ptKpiP").textContent = String(PAT.length);
     $("ptKpiT").textContent = String(targets().length);
     $("ptKpiI").textContent = String(IDEAS.length);
-    $("ptKpiD").textContent = String(DEALS.summary.deals);
+    $("ptKpiD").textContent = String(DEALS.summary.deals + DEALS.summary.platforms + DEALS.summary.patents + DEALS.summary.settlements);
     $("ptAlteBody").innerHTML = ALTE.map(function (a) {
       var layer = a.axis.indexOf("Substance") >= 0 ? "① Substance" : a.axis.indexOf("Process") >= 0 ? "② Process" : "③ Add-on";
       return "<tr><td><span class='badge'>" + esc(layer) + "</span></td>" +
