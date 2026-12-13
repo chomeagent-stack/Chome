@@ -6926,6 +6926,15 @@
                terminal: DATA.model.total };
     }
 
+    // ---- A: cold diagnosis ----
+    function renderNow() {
+      var s0 = STAGES[0];
+      $("rmNowHead").textContent = s0.headline;
+      $("rmHave").innerHTML = s0.have.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+      $("rmMiss").innerHTML = s0.miss.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+      $("rmWhy").innerHTML = "<b style=\"font-weight:600;color:var(--ink)\">왜 ₩1억인가.</b> " + esc(s0.why);
+    }
+
     // ---- top: KPI + gauge ----
     function renderTop(s) {
       $("rmEv").textContent = won(s.value);
@@ -7249,7 +7258,7 @@
     // ---- paint ----
     function render() {
       var s = snapshot();
-      renderTop(s); chart(s); renderLadder(s); renderNext(s); renderTracks(s); renderChips(s); renderList(s); renderSim(s);
+      renderNow(); renderTop(s); chart(s); renderLadder(s); renderNext(s); renderTracks(s); renderChips(s); renderList(s); renderSim(s);
     }
 
     // ---- events ----
