@@ -6898,7 +6898,7 @@
       var reached = 0, i;
       var value = BASE;
       for (i = 1; i < STAGES.length; i++) {
-        var gs = gatesOf(STAGES[i - 1]);
+        var gs = gatesOf(STAGES[i]);            // a stage's own gates are what it takes to be AT that stage
         var all = gs.length > 0 && gs.every(function (x) { return x.done; });
         if (!all) break;
         value = STAGES[i].value;
