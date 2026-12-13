@@ -641,7 +641,7 @@
   @media (max-width: 960px) { .ag-qs { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 760px) {
     #paneAssays .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    #paneAssays table.jt { min-width: 460px; }
+
     #paneAssays .as-sm-layer { display: inline; }
   }
   @media (max-width: 620px) { #paneAssays .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; } }
@@ -1868,8 +1868,8 @@
               <tr>
                 <th>Assay</th>
                 <th class="hide-sm" style="width:168px">Layer</th>
-                <th style="width:112px">Readout</th>
-                <th style="width:104px">Throughput</th>
+                <th class="hide-sm" style="width:112px">Readout</th>
+                <th class="hide-sm" style="width:104px">Throughput</th>
                 <th class="hide-sm">Best for</th>
                 <th class="hide-sm" style="width:190px">Cell / system</th>
               </tr>
@@ -4321,10 +4321,10 @@
     $("asmBody").innerHTML = list.map(function (a) {
       var m = a.md.length > 98 ? a.md.slice(0, 96) + "…" : a.md;
       return '<tr class="row" data-ax="' + ASM.indexOf(a) + '" tabindex="0" role="button">' +
-        '<td class="gname">' + esc(a.n) + "<small>" + esc(a.ab) + " · <span class=\"as-sm-layer\">" + a.cat + " · " + esc(AS_CAT[a.cat]) + " · </span>" + esc(a.ro) + " assay</small></td>" +
+        '<td class="gname">' + esc(a.n) + "<small>" + esc(a.ab) + " · <span class=\"as-sm-layer\">" + a.cat + " · " + esc(AS_CAT[a.cat]) + " · " + esc(a.lb) + " · " + esc(a.th) + " · </span>" + esc(a.ro) + " assay</small></td>" +
         '<td class="hide-sm">' + asCatBadge(a.cat) + "</td>" +
-        "<td>" + asLbBadge(a.lb) + "</td>" +
-        "<td>" + asThBadge(a.th) + "</td>" +
+        '<td class="hide-sm">' + asLbBadge(a.lb) + "</td>" +
+        '<td class="hide-sm">' + asThBadge(a.th) + "</td>" +
         '<td class="hide-sm">' + esc(m) + "</td>" +
         '<td class="hide-sm">' + esc(a.sy) + "</td>" +
         "</tr>";
