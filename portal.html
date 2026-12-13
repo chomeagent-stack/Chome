@@ -6955,6 +6955,10 @@
     });
     $("rmStage").addEventListener("change", function () { P.stage = +this.value; save(); render(); });
     $("rmReset").addEventListener("click", function () {
+      var changed = ITEMS.some(function (it) { return statusOf(it) !== it.status; });
+      if (changed && window.confirm("Reset every item to its plan status and restore the default levers?")) { /* proceed */ }
+      else if (changed) return;
+      st = {};
       P.deals = PLAN.deals; P.upfront = PLAN.upfront; P.roy = PLAN.roy; P.peak = PLAN.peak; P.subs = PLAN.subs; P.stage = PLAN.stage;
       save(); render();
     });
