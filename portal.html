@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Portal — Target Journals · SLC Therapeutics · Gene Therapy Landscape · Regen &amp; TF Trials · Omics &amp; Cell DBs · CHOMEDICINE</title>
+<title>Team Portal — Target Journals · SLC Therapeutics · SLC DB · Gene Therapy · Regen &amp; TF Trials · Omics &amp; Cell DBs · SLC Assays · CHOMEDICINE</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape, approved / clinical gene therapies, and a launcher for every free omics and cell database.">
+<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape and master database, approved / clinical gene therapies, a launcher for every free omics and cell database, and the SLC assay method survey.">
 <meta name="theme-color" content="#0B1F33">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -609,6 +609,36 @@
   .cam-chip .n { margin-left: 7px; font-size: 9px; color: var(--muted-2); }
   .cam-chips-k { font-size: 11px; color: var(--muted-2); }
   /* CAM-END */
+  /* ---------- SLC assay methods ---------- */
+  .ag { border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; padding: 16px 18px 16px; margin: 0 0 16px; }
+  .ag-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ag-top h2 { font-size: 1.04rem; letter-spacing: -.015em; }
+  .ag-top p { font-size: 12.4px; color: var(--muted); margin-top: 4px; max-width: 72ch; line-height: 1.5; }
+  .ag-qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .ag-q .k { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 5px; }
+  .ag-q select { width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; background: #fff; font: inherit; font-size: 13px; color: var(--ink); }
+  .ag-q select:focus { border-color: var(--teal); outline: none; }
+  .ag-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 10px; margin-top: 13px; }
+  .ag-card { border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); padding: 11px 13px 12px; }
+  .ag-card .t { font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 7px; }
+  .ag-card .v { font-size: 13px; color: var(--ink); line-height: 1.75; }
+  .ag-card .v a { color: var(--teal-deep); cursor: pointer; border-bottom: 1px solid rgba(15,118,110,.28); }
+  .ag-card .v a:hover { border-bottom-color: var(--teal); }
+  .ag-note { margin-top: 11px; font-size: 12.2px; color: var(--muted); line-height: 1.55; }
+  .ag-note b { color: var(--ink); font-weight: 600; }
+  .as-cat--A { border-color: #BFE3DA; background: var(--teal-tint); color: var(--teal-deep); }
+  .as-cat--B { border-color: #C9D8EA; background: #EEF4FC; color: #1E4C7A; }
+  .as-cat--C { border-color: #E7D8BC; background: #FBF6EC; color: #7A5B1E; }
+  .as-cat--D { border-color: #DCD6EA; background: #F5F2FB; color: #4C3B7A; }
+  .as-cat--E { border-color: #F2CCC4; background: #FDF3F0; color: #8C3A2A; }
+  .as-cat--F { border-color: #CFE0CE; background: #F1F8F0; color: #35603A; }
+  .as-cat--G { border-color: #D8DEE8; background: #F4F7FB; color: #37506C; }
+  .as-kv { grid-template-columns: 118px 1fr; gap: 10px 14px; font-size: 12.8px; }
+  .as-kv dt { font-size: 9px; }
+  .as-kv dd { line-height: 1.55; }
+  .as-kv dd a { color: var(--teal-deep); }
+  @media (max-width: 960px) { .ag-qs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ag-qs { grid-template-columns: 1fr; } .as-kv { grid-template-columns: 1fr; gap: 3px 0; } }
 </style>
 </head>
 <body>
@@ -747,6 +777,7 @@
       <button type="button" role="tab" id="tabGenes" aria-selected="false" aria-controls="paneGenes">Gene Therapy Landscape<span class="count" id="tabCountG">—</span></button>
       <button type="button" role="tab" id="tabRegen" aria-selected="false" aria-controls="paneRegen">Regen &amp; TF Trials<span class="count" id="tabCountR">—</span></button>
       <button type="button" role="tab" id="tabOmics" aria-selected="false" aria-controls="paneOmics">Omics &amp; Cell DBs<span class="count" id="tabCountO">—</span></button>
+      <button type="button" role="tab" id="tabAssays" aria-selected="false" aria-controls="paneAssays">SLC Assays<span class="count" id="tabCountA">49</span></button>
     </div>
 
     <div id="paneJournals" role="tabpanel" aria-labelledby="tabJournals">
@@ -1735,6 +1766,114 @@
           </p>
         </div><!-- /omCam -->
       </div>
+
+      <div id="paneAssays" role="tabpanel" aria-labelledby="tabAssays" hidden>
+        <div class="portal-head">
+          <div>
+            <p class="eyebrow"><span class="idx">06</span> Assay methods · 49 ways to measure a transporter</p>
+            <h1>SLC Assay Methods</h1>
+            <p>Every assay family used to characterise a solute carrier — radiolabelled flux, electrophysiology, optical and luminescent biosensors, target engagement, CRISPR dependency, barrier models and human DDI — with its readout, throughput, label requirement, system, equipment, cost and failure modes. Open any method for the protocol logic, the representative SLCs and its references.</p>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b id="asmKpiN">49</b><span>Methods</span></div>
+            <div class="kpi"><b id="asmKpiH">—</b><span>HTS-capable</span></div>
+            <div class="kpi"><b id="asmKpiL">—</b><span>Label-free</span></div>
+            <div class="kpi"><b id="asmKpiR">—</b><span>PubMed refs</span></div>
+          </div>
+        </div>
+
+        <section class="ag" id="asmGuide" aria-label="Choose an assay for your SLC">
+          <div class="ag-top">
+            <div>
+              <h2>Which assay for my SLC?</h2>
+              <p>Three answers narrow the 49 methods to a defensible first experiment and the confirmation that makes the result publishable.</p>
+            </div>
+            <span class="badge">Decision guide</span>
+          </div>
+          <div class="ag-qs">
+            <label class="ag-q"><span class="k">1 · What does it transport?</span>
+              <select id="agSub">
+                <option value="">Choose a substrate class</option>
+                <option value="nutrient">Small nutrient — glucose, nucleoside, vitamin</option>
+                <option value="ion">Ion or metal</option>
+                <option value="amino">Amino acid or peptide</option>
+                <option value="drug">Drug or organic ion</option>
+                <option value="orphan">Unknown — orphan SLC</option>
+              </select>
+            </label>
+            <label class="ag-q"><span class="k">2 · Is transport electrogenic?</span>
+              <select id="agEl">
+                <option value="">Not sure</option>
+                <option value="yes">Yes — a current is expected</option>
+                <option value="no">No — electroneutral</option>
+              </select>
+            </label>
+            <label class="ag-q"><span class="k">3 · How many compounds?</span>
+              <select id="agN">
+                <option value="">A handful — mechanism</option>
+                <option value="hts">Hundreds to thousands — HTS</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-out" id="agOut"></div>
+          <p class="ag-note" id="agNote"></p>
+        </section>
+
+        <div class="controls">
+          <label><span class="k">Search</span>
+            <input id="asmQ" type="search" placeholder="Method, readout, SLC, equipment…" autocomplete="off">
+          </label>
+          <label><span class="k">Layer</span>
+            <select id="asmCat"><option value="">All seven layers</option></select>
+          </label>
+          <label><span class="k">Readout</span>
+            <select id="asmLb">
+              <option value="">Label-free and labeled</option>
+              <option value="Label-free">Label-free</option>
+              <option value="Labeled">Labeled</option>
+              <option value="Both">Both</option>
+            </select>
+          </label>
+          <label><span class="k">Throughput</span>
+            <select id="asmTh">
+              <option value="">Any throughput</option>
+              <option value="HTS">HTS — 384/1536-well, automated</option>
+              <option value="Medium">Medium — 96-well</option>
+              <option value="Low">Low — manual, mechanism</option>
+            </select>
+          </label>
+          <label><span class="k">Scale</span>
+            <select id="asmSc"><option value="">Any scale</option></select>
+          </label>
+        </div>
+
+        <div class="results-meta">
+          <span><span class="mono" id="asmShown">—</span> of <span class="mono" id="asmTotal">—</span> methods</span>
+          <span class="meta-actions">
+            <button type="button" id="asmCsvBtn">Export this list (CSV)</button>
+            <button type="button" id="asmResetBtn">Reset filters</button>
+          </span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="jt" id="asmTable">
+            <thead>
+              <tr>
+                <th>Assay</th>
+                <th style="width:168px">Layer</th>
+                <th style="width:112px">Readout</th>
+                <th style="width:104px">Throughput</th>
+                <th class="hide-sm">Best for</th>
+                <th class="hide-sm" style="width:190px">Cell / system</th>
+              </tr>
+            </thead>
+            <tbody id="asmBody"></tbody>
+          </table>
+          <div class="empty" id="asmEmpty" hidden>No method matches those filters.</div>
+        </div>
+
+        <p class="portal-foot-note">Compiled 2026-12-13 from 96 PubMed records (every PMID and DOI verified against the record) and five official documents — ICH M12 (Step 4, May 2024) and manufacturer documentation for SURFE2R, NanoTemper, MicroCal PEAQ-ITC and Nano-Glo HiBiT — on top of the RESOLUTE consortium output for the SLC superfamily (2021–2025). Throughput: <b>Low</b> is manual work up to tens of samples a day, <b>Medium</b> is 96-well batches, <b>HTS</b> is 384/1536-well or automated at hundreds to thousands of wells a day. Cost is a relative planning grade, not a quote. ABC efflux transporters appear only as comparators inside shared platforms; in silico docking, MD and PBPK are excluded as analysis rather than bench assays. Research-stage information — not medical advice.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -1785,6 +1924,19 @@
     </div>
   </div>
 </footer>
+
+<div class="gt-modal" id="asModal" hidden>
+  <div class="gt-modal-bg" data-close="1"></div>
+  <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="asModalTitle">
+    <button class="d-close" type="button" aria-label="Close" data-close="1">×</button>
+    <p class="eyebrow" id="asModalKind">—</p>
+    <h2 id="asModalTitle">—</h2>
+    <p class="d-sub" id="asModalSub"></p>
+    <div class="d-badges" id="asModalBadges"></div>
+    <dl class="gt-kv as-kv" id="asModalKv"></dl>
+    <div class="gt-flag" id="asModalFlag" hidden></div>
+  </aside>
+</div>
 
 <div class="gt-modal" id="slcModal" hidden>
   <div class="gt-modal-bg" data-close="1"></div>
@@ -1881,7 +2033,7 @@
     $("whoEmail").textContent = user && user.email ? user.email : "—";
     loadRows();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays") showTab(h.slice(1));
     if (h === "#korea") { showTab("omics"); kScope("korea"); }
     if (h === "#genome") { showTab("omics"); kScope("genome"); }
     if (h === "#cam" || h === "#integrative") { showTab("omics"); kScope("cam"); }
@@ -4112,27 +4264,237 @@
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
 
+  var ASM = [ { "id": "A01", "n": "Radiolabelled substrate uptake (3H / 14C)", "ab": "Radiolabelled uptake", "cat": "A", "sc": "cell", "p": "Cells expressing the SLC are incubated with a tritiated or 14C substrate; uptake is stopped by cold buffer or lysis, cells are washed, and radioactivity is counted. This is the direct, quantitative definition of a transport rate (pmol/min/mg protein) and the reference against which every surrogate is validated.", "lb": "Labeled", "th": "Medium", "md": "Any solute with a commercially available radiolabel - amino acids, glucose analogues, nucleosides, organic cations and anions, metal ions. Uniporter, symporter and antiporter; electrogenic and electroneutral.", "sy": "HEK293 / CHO / COS-7 / HeLa / MDCK transfection; primary cells; Xenopus oocytes; also membrane vesicles", "eq": "Liquid scintillation counter (MicroBeta2, Tri-Carb), cell harvester (Tomtec), 96-well filter plates (Millipore); 3H/14C substrates (PerkinElmer, ARC, Moravek)", "c": "$", "cx": "Low-medium (radiation licence, waste)", "s": "Gold-standard kinetics (Km, Vmax, IC50), no surrogate ambiguity, works for electroneutral and non-electrogenic transporters, cheap per well", "l": "Radiolabel availability and cost; radiation licence and waste; low throughput; washing can miss fast efflux; passive diffusion and intracellular metabolism confound the rate", "ex": "SLC1A2 EAAT2 (D-[3H]aspartate); SLC7A5 LAT1 ([3H]leucine); SLC2A1 GLUT1 ([3H]2-deoxyglucose); SLC22A2 OCT2 ([3H]MPP+)", "ro": "Primary", "rf": [ "34447313", "25910050", "26111766", "20190787" ] }, { "id": "A02", "n": "Radiolabelled efflux and trans-stimulation (counterflow)", "ab": "Efflux / trans-stimulation", "cat": "A", "sc": "cell", "p": "Cells or vesicles are preloaded with labelled substrate, then diluted into substrate-free or substrate-containing buffer. Efflux, or exchange with extracellular substrate (trans-stimulation), is measured over seconds to minutes. Obligatory exchange produces trans-stimulation; facilitated diffusion does not.", "lb": "Labeled", "th": "Low", "md": "Antiporters and exchangers (SLC7 xCT, SLC9 NHE, SLC22 OCT/OAT, SLC25 carriers); also the efflux direction of uniporters.", "sy": "Preloaded cells, plasma-membrane vesicles, proteoliposomes; stopped-flow or quench-flow for millisecond resolution", "eq": "Rapid-mixing apparatus (stopped-flow, quench-flow), filtration manifold, scintillation counter", "c": "$", "cx": "High (timing)", "s": "The only way to prove exchange stoichiometry, affinity asymmetry (cis vs trans Km) and directionality; distinguishes a true exchanger from a channel-like leak", "l": "Preload leaks and compartmentalises; fast efflux needs rapid mixing; intracellular metabolism changes the labelled pool; very low throughput", "ex": "SLC7A11 xCT cystine/glutamate exchange; SLC9A1 NHE1 Na+/H+ exchange; SLC22A1 OCT1 trans-stimulation by intracellular substrate", "ro": "Mechanism", "rf": [ "34447313", "2141764", "2145425" ] }, { "id": "A03", "n": "Plasma-membrane vesicle uptake (BBMV, renal BLM, placental BBMV)", "ab": "Membrane vesicles", "cat": "A", "sc": "cellfree", "p": "Native membrane vesicles are prepared from tissue or overexpressing cells and uptake into the vesicle lumen is measured under defined ion gradients with labelled substrate (or by LC-MS/MS). Inside-out and right-side-out vesicles expose different faces, which is used to separate uptake from efflux.", "lb": "Both", "th": "Medium", "md": "Apical and basolateral epithelial transporters - SLC5, SLC15, SLC22, SLC16, SLC7; gradient-driven symport and antiport.", "sy": "Brush-border membrane vesicles (jejunum, kidney), basolateral membrane vesicles, placental BBMV", "eq": "Ultracentrifuge, rapid filtration (Millipore), scintillation counting; LC-MS/MS for label-free detection", "c": "$", "cx": "High (vesicle prep, leak, orientation)", "s": "Keeps native lipid and accessory proteins; clean control of ion gradients; separates apical from basolateral transport without cell culture", "l": "Vesicle yield and leak vary; mixed orientation; no ATP unless added; limited to tissues available in quantity", "ex": "SLC15A1 PepT1 (jejunal BBMV); SLC22A4/5 OCTN1/2 (placental BBMV); SLC5A1 SGLT1 (renal BBMV)", "ro": "Orthogonal", "rf": [ "42731662", "2141764", "6725262", "23169269", "28325716" ] }, { "id": "A04", "n": "Proteoliposome reconstitution of a purified transporter", "ab": "Proteoliposome", "cat": "A", "sc": "cellfree", "p": "The transporter is expressed (cell-free, insect or E. coli), purified, and reconstituted into liposomes of defined lipid and internal buffer. Transport starts when substrate is added and stops by filtration, so the protein is the only variable.", "lb": "Both", "th": "Low", "md": "Mitochondrial carriers (SLC25), lysosomal and organellar transporters, any SLC that tolerates detergent; counterflow and electrogenic transport", "sy": "Cell-free wheat-germ or insect-cell expression, detergent solubilisation (DDM, LMNG), liposome reconstitution", "eq": "Liposome extruder, affinity purification, filtration; SSM sensors for the electrogenic readout", "c": "$$$", "cx": "Very high", "s": "Definitive proof that the protein itself transports; defines lipid dependence, stoichiometry and uncoupled currents; the only practical route for SLC25 carriers", "l": "Function is often lost on reconstitution; random orientation; low yield; no cellular regulation, trafficking or partner subunits", "ex": "SLC25A10 dicarboxylate carrier; SLC25A1 citrate carrier; SLC15A4 peptide/histidine transporter", "ro": "Mechanism", "rf": [ "42929279", "6725262", "39062485", "38810322" ] }, { "id": "A05", "n": "LC-MS/MS native-substrate flux", "ab": "LC-MS/MS flux", "cat": "A", "sc": "cell", "p": "Cells are incubated with the unlabelled substrate and the intracellular or transported amount is quantified by targeted LC-MS/MS (MRM) against a stable-isotope internal standard. No radiolabel and no fluorescent analogue are involved.", "lb": "Label-free", "th": "Medium", "md": "Any substrate with a good MS transition - amino acids, nucleosides, organic anions and cations, folate, thyroid hormones.", "sy": "Adherent or suspension cells in 24/96-well; also vesicles, organoids and cell lysates", "eq": "Triple-quadrupole LC-MS/MS (Sciex 6500/7500, Agilent 6495, Thermo TSQ Altis); automated SPE", "c": "$$", "cx": "Medium-high (method development, matrix effects)", "s": "Measures the real substrate rather than an analogue; multiplexes several analytes; separates parent from metabolite; no radiation", "l": "Throughput limited by chromatography (1-3 min per sample); ion suppression; needs intracellular volume correction; expensive instruments", "ex": "SLC19A1 folate uptake; SLC22A6 OAT1 methotrexate; SLC16A2 MCT8 thyroid hormone (T3/T4)", "ro": "Orthogonal", "rf": [ "38823222", "34469746", "29727671" ] }, { "id": "A06", "n": "RapidFire solid-phase-extraction MS flux", "ab": "RapidFire SPE-MS", "cat": "A", "sc": "cell", "p": "Samples are cleaned up on a microfluidic SPE cartridge and injected into the MS without HPLC, at roughly one sample every 6-10 seconds, giving thousands of wells per day.", "lb": "Label-free", "th": "HTS", "md": "The same analytes as LC-MS/MS flux, with speed; especially transporter inhibition and substrate screens.", "sy": "96/384-well cell plates; vesicle and proteoliposome reactions", "eq": "Agilent RapidFire 400/600 coupled to a Sciex QTRAP; plate hotel and robot for automation", "c": "$$$", "cx": "High", "s": "10-100x faster than LC-MS/MS; label-free; robust for IC50 curves and HTS triage", "l": "Carryover and matrix effects; little chromatographic separation, so isobars interfere; method-specific and few SLC assays are published in full", "ex": "BSEP/MRP2 vesicle inhibition (ABC benchmark); amino-acid and nucleoside transporter flux; SLC22 OAT/OCT inhibition", "ro": "Primary", "rf": [ "40684946", "39291028", "24062352" ] }, { "id": "A07", "n": "Acoustic ejection / mist ionisation MS (Echo MS, ADE-OPI-MS)", "ab": "Acoustic MS (Echo MS)", "cat": "A", "sc": "cell", "p": "Nanolitre droplets are ejected from microplates by sound and ionised directly into the MS, removing liquid handling and chromatography and reaching about one second per well.", "lb": "Label-free", "th": "HTS", "md": "Any MS-detectable substrate or inhibitor; designed for 384/1536-well SLC campaigns.", "sy": "384/1536-well plates; cells, vesicles, proteoliposomes", "eq": "SCIEX Echo MS+; ADE-OPI-MS platforms; acoustic transfer (Labcyte Echo)", "c": "$$$$", "cx": "Very high", "s": "Highest-throughput label-free readout; very low sample consumption; intact cells and vesicles can be sampled with no separation step", "l": "Ion suppression by salts and media; one analyte at a time; very few instruments and expensive; new, so SLC validation is still thin", "ex": "SLC target-family ADE-MS screening (2026); CYP3A4 inhibitor HTS as method benchmark; metabolomics screening", "ro": "Primary", "rf": [ "41833605", "34156839", "41997578" ] }, { "id": "A08", "n": "Stable-isotope tracing (13C / 15N)", "ab": "Isotope tracing", "cat": "A", "sc": "cell", "p": "Cells receive a 13C- or 15N-labelled substrate and isotope incorporation into downstream metabolites is measured by high-resolution MS, then converted to flux with isotopomer analysis.", "lb": "Label-free", "th": "Medium", "md": "Metabolic substrates - glucose, glutamine, lactate, serine, fatty acids - entering through SLC2, SLC1, SLC16, SLC7 and SLC27.", "sy": "Cells, organoids, perfused organs and in vivo infusion", "eq": "Orbitrap or timsTOF (Thermo, Bruker), GC-MS; flux software (IsoCor, INCA)", "c": "$$$", "cx": "High (flux modelling)", "s": "Separates transport from downstream metabolism; shows which pathway a substrate feeds; works in vivo", "l": "Flux deconvolution needs a model; label cost; slow; indirect for the transport rate itself", "ex": "13C-glutamine via SLC1A5/SLC7A5 in cancer cells; 13C-lactate via SLC16A1 MCT1; 15N-amino acids", "ro": "Mechanism", "rf": [ "29727671", "32791100", "40355754" ] }, { "id": "A09", "n": "Metabolomic phenotyping of transporter perturbation", "ab": "Metabolomic phenotyping", "cat": "A", "sc": "cell", "p": "A transporter is overexpressed, knocked out or inhibited and the intracellular and secreted metabolome is profiled untargeted; the metabolites that move identify its substrates, which is how orphan SLCs are deorphanised.", "lb": "Label-free", "th": "Medium", "md": "Orphan and poorly characterised SLCs; nutrient transporters; lysosomal exporters", "sy": "Isogenic knockout / knock-in lines in 96-well culture; spent medium and cell extracts", "eq": "LC-HRMS (Thermo Q Exactive, Bruker timsTOF), GC-MS; MetaboAnalyst and in-house pipelines", "c": "$$$", "cx": "High", "s": "Unbiased substrate discovery; finds unexpected substrates and metabolic coupling; parallelisable at RESOLUTE scale", "l": "Indirect - a changed metabolite is not proof of transport; needs genetic controls and rescue; batch effects; annotation gaps", "ex": "RESOLUTE metabolic map of the SLC superfamily (2025); SLC7A11 cystine dependence; SLC38A9 arginine sensing", "ro": "Primary", "rf": [ "40355754", "40355757", "34447313", "26232220" ] }, { "id": "A10", "n": "Scintillation proximity assay (SPA)", "ab": "SPA", "cat": "A", "sc": "cellfree", "p": "Radiolabelled substrate or ligand binds close to a scintillant bead coated with the transporter or membrane; only bound radioactivity excites the bead, so no washing step is needed.", "lb": "Labeled", "th": "HTS", "md": "Binding and uptake at purified or membrane-embedded SLCs; amino-acid exchangers (4F2hc-LAT1), SLC22, SLC6.", "sy": "Purified protein on beads, membrane fragments, or whole cells", "eq": "MicroBeta2 / ViewLux; PVT and FlashPlate beads (Revvity, PerkinElmer)", "c": "$$", "cx": "Medium", "s": "Homogeneous, no wash, 384/1536-well; separates bound from free in real time", "l": "Requires a tritiated ligand of high specific activity; bead-protein coupling can distort kinetics; measures proximity, not the direction of transport", "ex": "4F2hc-LAT1 substrate and inhibitor characterisation with purified protein; SLC6 neurotransmitter transporter binding", "ro": "Orthogonal", "rf": [ "36895635", "24062352" ] }, { "id": "A11", "n": "Yeast heterologous uptake assay", "ab": "Yeast uptake", "cat": "A", "sc": "cell", "p": "The human SLC, with its obligatory subunit, is expressed in S. cerevisiae and uptake of labelled substrate into yeast cells is measured. Yeast has low background transport for most mammalian solutes.", "lb": "Labeled", "th": "Medium", "md": "Amino-acid transporters and heterodimers (SLC7/SLC3), nucleoside and vitamin transporters; any SLC that traffics to the yeast plasma membrane.", "sy": "Engineered S. cerevisiae strains (gap1-delta, put4-delta) with inducible expression", "eq": "Shaker, filtration manifold, scintillation counter; fluorescent substrates also possible", "c": "$", "cx": "Medium (strain engineering)", "s": "Cheap, no mammalian background transport, easy genetics; strong for substrate specificity of LAT1/LAT2", "l": "Many human SLCs express or traffic poorly; no mammalian regulation; cell-wall permeability; unsuitable for large or hydrophobic substrates", "ex": "4F2hc-LAT1 and LAT2 substrate and inhibitor profiling", "ro": "Orthogonal", "rf": [ "34124158" ] }, { "id": "B01", "n": "Two-electrode voltage clamp in Xenopus oocytes (TEVC)", "ab": "TEVC oocytes", "cat": "B", "sc": "cell", "p": "The SLC is expressed in oocytes and the membrane is held at set voltages with two intracellular electrodes; substrate-induced currents give real-time charge movement, stoichiometry and voltage dependence.", "lb": "Label-free", "th": "Low", "md": "Electrogenic transporters only - SLC1, SLC6, SLC5 (SGLT), SLC7, SLC9 and some SLC22; symport and exchange currents.", "sy": "Xenopus laevis oocytes, 1-5 days after cRNA injection", "eq": "TEVC amplifier (Warner OC-725, Axon GeneClamp), perfusion system, micromanipulators", "c": "$$", "cx": "High (electrophysiology skill)", "s": "Full control of membrane voltage and intracellular ion composition; resolves uncoupled or anion currents that flux assays miss; single-cell measurement", "l": "Only electrogenic steps are seen; low throughput; oocyte endogenous transporters; expression variability; requires electrophysiology skill", "ex": "SLC1A2 EAAT2 substrate-gated anion current; SLC6A2 NET; SLC5A1 SGLT1 Na+ current", "ro": "Mechanism", "rf": [ "23451896", "8794089" ] }, { "id": "B02", "n": "Patch clamp (whole-cell, excised, inside-out)", "ab": "Patch clamp", "cat": "B", "sc": "cell", "p": "A giga-seal pipette isolates a whole cell or a membrane patch; transporter currents are recorded with independently defined intra- and extracellular solutions.", "lb": "Label-free", "th": "Low", "md": "Electrogenic SLCs; uncoupled single-channel-like conductance; lysosomal SLCs after vacuole enlargement.", "sy": "Transfected HEK/CHO, primary neurons, lysosome-enlarged cells, nuclear and plasma-membrane patches", "eq": "Axopatch 200B / MultiClamp, micromanipulator, perfusion; full patch-clamp rig", "c": "$$$", "cx": "Very high", "s": "Best time resolution (microseconds to milliseconds); independent control of both faces; captures uncoupled currents and single-molecule behaviour", "l": "Very low throughput; fragile; intracellular dialysis washes out regulators; only SLCs that reach the patched membrane work", "ex": "SLC1 glutamate transporter anion conductance; SLC26 anion channels; SLC15A4 lysosomal transport", "ro": "Mechanism", "rf": [ "23451896", "8794089", "37628970" ] }, { "id": "B03", "n": "Automated patch clamp (SyncroPatch, QPatch, Patchliner)", "ab": "Automated patch", "cat": "B", "sc": "cell", "p": "Planar-array chips form seals with many cells at once and run population patch clamp with automated liquid handling, recording 48-384 cells per run.", "lb": "Label-free", "th": "HTS", "md": "Electrogenic SLCs and SLC-channels; compound profiling and SAR for transporter inhibitors.", "sy": "Suspension-adapted HEK/CHO cells expressing the SLC", "eq": "Nanion SyncroPatch 384/768i, Sophion QPatch 48, Nanion Patchliner", "c": "$$$$", "cx": "High", "s": "Tens to hundreds of cells per day with voltage control; suited to IC50 and state-dependence; less skill-dependent than manual patch", "l": "Low success rate for small transporter currents; seal quality varies; only electrogenic events; expensive consumables", "ex": "TMEM175 lysosomal cation channel compared across automated patch, lysosomal patch and SSM; SLC26 anion currents", "ro": "Orthogonal", "rf": [ "37628970", "40335709" ] }, { "id": "B04", "n": "Solid-supported membrane electrophysiology (SURFE2R N1 / 96SE)", "ab": "SSM electrophysiology", "cat": "B", "sc": "cellfree", "p": "Membrane vesicles, proteoliposomes or organelles are adsorbed on a gold sensor; a substrate pulse drives charge movement that is detected capacitively as a transient current, with no electrode inside the protein.", "lb": "Label-free", "th": "HTS", "md": "Any electrogenic transporter or pump - symporters, antiporters, uniporters with net charge; lysosomal and mitochondrial carriers too.", "sy": "Native plasma-membrane vesicles, purified proteoliposomes, lysosomes and organelle membranes", "eq": "Nanion SURFE2R N1 (one sensor) and SURFE2R 96SE (96-well, up to 10,000 data points/day); gold sensors", "c": "$$$", "cx": "Medium-high (sensor preparation)", "s": "Real-time currents on the transporter in its native membrane; label- and radioactivity-free; resolves fast pre-steady-state and substrate-binding steps; the 96SE reaches HTS scale", "l": "Requires a charge-moving step, so electroneutral transport is invisible; sample preparation and orientation matter; only surface-adsorbed protein is measured; slow transporters give small currents", "ex": "SLC15A4 PHT1 lysosomal peptide/histidine transport; SLC15A1 PepT1 kinetics; SLC6A19 B0AT1 inhibitor screening; vSGLT", "ro": "Primary", "rf": [ "42681351", "33955247", "37748262", "39062485", "33999018", "NANION-96SE" ] }, { "id": "B05", "n": "Voltage-clamp fluorometry (VCF) / patch-clamp fluorometry", "ab": "Voltage-clamp fluorometry", "cat": "B", "sc": "cell", "p": "A fluorophore is attached to a site that moves during transport and fluorescence is recorded while voltage or substrate is stepped, linking conformational change to current.", "lb": "Labeled", "th": "Low", "md": "Electrogenic SLCs where gating and conformational transitions matter - SLC6, SLC1, SLC26.", "sy": "Oocytes (VCF) or patched cells (patch-clamp fluorometry)", "eq": "TEVC or patch rig with photodiode or camera; site-directed cysteine labelling", "c": "$$$", "cx": "Very high", "s": "Separates voltage-sensor movement from pore opening; reports state transitions that currents cannot resolve", "l": "Needs a labelling site that does not disrupt function; low throughput; photobleaching; highly specialised", "ex": "SLC6 serotonin transporter conformational states; SLC26 anion exchanger gating", "ro": "Mechanism", "rf": [ "18998096", "24655500" ] }, { "id": "B06", "n": "Membrane-potential-sensitive dye (oxonol / DiBAC, FLIPR MP dye)", "ab": "Membrane-potential dye", "cat": "B", "sc": "cell", "p": "Cells are loaded with a potential-sensitive dye whose partition or fluorescence changes with membrane voltage; substrate addition that depolarises the cell is read in a plate reader.", "lb": "Labeled", "th": "HTS", "md": "Electrogenic SLCs - Na+-coupled symporters, cation uniporters (SLC22 OCT), anion exchangers.", "sy": "HEK/CHO cells in 96/384/1536-well; FLIPR or plate reader", "eq": "FLIPR Tetra/Penta, Envision, SpectraMax; Membrane Potential dye kits (Molecular Devices, Thermo)", "c": "$$", "cx": "Low-medium", "s": "Cheap, fast, 384/1536-well; no radioactivity; good for primary HTS of electrogenic transporters", "l": "Indirect and slow (seconds); the dye itself can be an organic-cation transporter substrate; membrane potential is buffered by endogenous channels; cytotoxicity gives false positives", "ex": "SLC22A2 OCT2 depolarisation by cations; SLC5A2 SGLT2 Na+ cotransport; SLC6 reuptake", "ro": "Primary", "rf": [ "14567780", "42648491" ] }, { "id": "C01", "n": "Fluorescent substrate analogues (ASP+, 2-NBDG, fLG, BODIPY-fatty acid)", "ab": "Fluorescent analogues", "cat": "C", "sc": "cell", "p": "A fluorescent mimic of the substrate is taken up and quantified by plate reader, flow cytometry or imaging; inhibitors are scored as loss of fluorescence.", "lb": "Labeled", "th": "HTS", "md": "Transporters with a validated fluorescent analogue - organic cations (SLC22), glucose (SLC2), fatty acids (SLC27/CD36), bile acids.", "sy": "HEK/CHO/HeLa cells in 96/384-well; flow cytometry or imaging", "eq": "FLIPR, plate reader, flow cytometer, confocal; ASP+, 2-NBDG, BODIPY-C16, NBD-cholesterol (Thermo, Molecular Probes)", "c": "$", "cx": "Low", "s": "Cheap, fast, no radiation; strong for inhibitor SAR and 384-well HTS; works in live cells", "l": "An analogue is not the native substrate, so affinity and mechanism can differ; the analogue may be a substrate of several SLCs; fluorescence quenching and pH sensitivity; intracellular trapping", "ex": "SLC22A2 OCT2 with ASP+; SLC2A1 GLUT1 with 2-NBDG; SLC27A1 fatty-acid uptake with BODIPY-C16", "ro": "Primary", "rf": [ "12110607", "16182371", "33454890", "42648491", "20448812", "26415544" ] }, { "id": "C02", "n": "pH-sensitive dyes (BCECF, pHrodo, LysoSensor)", "ab": "pH dyes", "cat": "C", "sc": "cell", "p": "Intracellular or extracellular pH is read with a ratiometric dye while substrate is added; proton-coupled transport (MCT, NHE, SLC4, SLC26) shifts pH.", "lb": "Labeled", "th": "Medium", "md": "Proton-coupled and pH-regulating SLCs - SLC16 MCT, SLC9 NHE, SLC4, SLC26, SLC5A8.", "sy": "Cells in 96/384-well; also extracellular pH sensors and microphysiometry", "eq": "Ratiometric fluorescence plate reader (440/535 nm), FLIPR, imaging; BCECF-AM, pHrodo", "c": "$", "cx": "Low-medium", "s": "Direct readout of the transported ion; cheap; ratiometric and quantitative after calibration", "l": "Bicarbonate and carbonic anhydrase buffer the pH change; dye leakage and compartmentalisation; low throughput for kinetic detail; calibration needed per plate", "ex": "SLC16A1 MCT1 lactate/proton cotransport; SLC9A1 NHE1; SLC4A2 anion exchange", "ro": "Orthogonal", "rf": [ "12204343", "35076190" ] }, { "id": "C03", "n": "Genetically encoded FRET metabolite sensors (FLIPglu, Laconic, Pyronic, ATeam)", "ab": "FRET sensors", "cat": "C", "sc": "cell", "p": "A sensor protein with a ligand-binding domain between CFP and YFP is expressed in the cell; substrate binding changes FRET, reported as a ratio in real time.", "lb": "Label-free", "th": "Medium", "md": "Substrates with an engineered sensor - glucose (SLC2), lactate (SLC16), pyruvate, ATP and some amino acids.", "sy": "Transfected cells, neurons and organoids; imaging or plate reader", "eq": "FRET imaging (CFP/YFP), plate reader with ratio optics; sensor plasmids (Addgene)", "c": "$$", "cx": "Medium", "s": "Measures intracellular substrate in living cells with sub-second resolution; no dye loading; can be targeted to compartments", "l": "The sensor buffers the pool it measures; needs transfection; available for only a handful of substrates; pH-sensitive", "ex": "FLIPglu in COS-7 for GLUT-mediated glucose flux; Laconic for MCT1/MCT4 lactate transport; Pyronic for mitochondrial pyruvate", "ro": "Orthogonal", "rf": [ "12649277", "23469056", "15667328" ] }, { "id": "C04", "n": "Genetically encoded cpGFP sensors (iGluSnFR, iLACT, pHluorin)", "ab": "cpGFP sensors", "cat": "C", "sc": "cell", "p": "A circularly permuted GFP inserted into a binding protein reports substrate binding as a fluorescence increase, fast and bright enough to image release and uptake.", "lb": "Label-free", "th": "Low", "md": "Glutamate (SLC1), GABA, lactate and glucose; extracellular or intracellular sensing depending on targeting.", "sy": "Cultured neurons, slices and in vivo; HEK cells for transporter assays", "eq": "Widefield, confocal or two-photon microscopy; iGluSnFR variants (Addgene)", "c": "$$", "cx": "Medium-high", "s": "Millisecond kinetics with high spatial resolution; placed on the extracellular face it watches transporter-mediated clearance directly", "l": "The sensor buffers local substrate; expression level matters; limited substrate repertoire; photobleaching", "ex": "iGluSnFR to measure EAAT-mediated glutamate clearance; iLACT for lactate; pHluorin for vesicular transport", "ro": "Mechanism", "rf": [ "35183616", "37142767", "31787209" ] }, { "id": "C05", "n": "Ion-sensitive fluorescent dyes (Ca2+, Na+, K+, Cl-)", "ab": "Ion dyes", "cat": "C", "sc": "cell", "p": "Cells are loaded with an ion-indicating dye; substrate-driven ion entry or intracellular ion change is read as fluorescence.", "lb": "Labeled", "th": "HTS", "md": "Ion-coupled SLCs - Na+ symporters (SLC5, SLC6, SLC1), Ca2+ and K+ transport, Cl- channels and exchangers.", "sy": "96/384/1536-well cell plates; FLIPR", "eq": "FLIPR Tetra, plate readers; Fluo-4/Cal-520, Asante NaTRIUM, SBFI, PBFI, MQAE, ION Potassium", "c": "$", "cx": "Low-medium", "s": "Very high throughput; no radioactivity; multiplexable with membrane-potential dyes", "l": "Loading variability and compartmentalisation; ion gradients are buffered by channels and pumps; cytotoxicity at high dye; indirect", "ex": "SLC5A1 SGLT1 Na+ influx; SLC6A4 SERT Na+ cotransport; SLC8 NCX Ca2+", "ro": "Primary", "rf": [ "42648491", "14567780" ] }, { "id": "C06", "n": "Luminescent / luminogenic transporter assays (luciferin-luciferase)", "ab": "Luminescent probes", "cat": "C", "sc": "cell", "p": "A pro-luciferin substrate is carried in by the transporter and converted by intracellular luciferase to light, so uptake is read as luminescence in a no-wash format.", "lb": "Labeled", "th": "HTS", "md": "Transporters that accept luciferin or pro-luciferin analogues - SLC22 OAT/OCT, SLC7, SLC16, bile-acid and peptide transporters.", "sy": "Luciferase-expressing cells in 96/384-well, no wash", "eq": "Plate luminometer (Envision, SpectraMax, Clariostar); Promega and PerkinElmer luminogenic probes", "c": "$$", "cx": "Low", "s": "Extremely sensitive and fast; no wash steps; wide HTS window; multiplexable with viability", "l": "Requires a luciferase reporter line; the probe is a surrogate; light output depends on ATP, pH and cell health; transporter-independent probe uptake possible", "ex": "SLC22A6 OAT1 (D-luciferin uptake); OATP1B1/1B3; SLC10A1 NTCP bile-acid probes", "ro": "Primary", "rf": [ "26684581", "29273507" ] }, { "id": "C07", "n": "NanoBiT / NanoBRET conformational and interaction biosensors", "ab": "NanoBiT / NanoBRET", "cat": "C", "sc": "cell", "p": "Split NanoLuc fragments are attached to two domains of the transporter, or to transporter and partner; complementation or BRET reports conformational change, oligomerisation or ligand-induced proximity in live cells.", "lb": "Label-free", "th": "Medium", "md": "Any SLC that tolerates a split insertion; used for trafficking, dimerisation (SLC7/SLC3) and conformational states.", "sy": "HEK293 cells in 96/384-well; NanoBiT vectors (Promega)", "eq": "Plate luminometer or BRET reader; NanoBiT and NanoBRET reagents", "c": "$$", "cx": "Medium", "s": "Live-cell, homogeneous and quantitative; reports conformation without purified protein; very sensitive", "l": "The tag can change function or trafficking; complementation is irreversible; readout is indirect for transport", "ex": "SLC7A5/SLC3A2 heterodimer assembly; SLC6A4 conformational biosensors; SLC trafficking", "ro": "Engagement", "rf": [ "26569370" ] }, { "id": "C08", "n": "Split-luciferase surface-expression QC (HiBiT)", "ab": "HiBiT surface QC", "cat": "C", "sc": "cell", "p": "An 11-amino-acid HiBiT tag on an extracellular loop is detected with LgBiT; luminescence reports how much protein reached the surface, separating a transport defect from a trafficking defect.", "lb": "Label-free", "th": "HTS", "md": "All SLCs - the control assay every transport result should be normalised to.", "sy": "HEK293/CHO cells in 96/384-well, no wash", "eq": "Plate luminometer; Nano-Glo HiBiT Extracellular (Promega)", "c": "$", "cx": "Low", "s": "Simple and quantitative surface expression; distinguishes a trafficking mutant or a folding inhibitor from a transport inhibitor; no antibody needed", "l": "Reports abundance, not activity; the tag may affect trafficking; an extracellular tag is required; still a surrogate", "ex": "SLC4A11 folding correctors; SLC26A4 trafficking; mutant SLC characterisation", "ro": "Orthogonal", "rf": [ "26569370", "PROMEGA-HIBIT" ] }, { "id": "C09", "n": "High-content imaging of localisation and internalisation", "ab": "High-content imaging", "cat": "C", "sc": "cell", "p": "Transporter-GFP or antibody-labelled transporter is imaged per cell and segmentation quantifies plasma-membrane versus intracellular signal, including substrate-induced internalisation.", "lb": "Labeled", "th": "Medium", "md": "All SLCs - membrane targeting, endocytosis, lysosomal routing (SLC15A4, SLC38A9), cell-type expression.", "sy": "96/384-well imaging plates; primary cells, organoids, co-cultures", "eq": "ImageXpress Confocal, Opera Phenix, Cellinsight; anti-tag antibodies", "c": "$$", "cx": "Medium", "s": "Single-cell spatial information; multiplex with uptake dyes and organelle markers; good for screening trafficking correctors", "l": "Fixation and permeabilisation artefacts; antibody specificity; not a transport measurement; analysis pipeline effort", "ex": "SLC15A4 endolysosomal localisation; SLC2A4 GLUT4 translocation; SLC4A11 cell-surface rescue", "ro": "Orthogonal", "rf": [ "42648491", "34447313" ] }, { "id": "D01", "n": "Cellular thermal shift assay (CETSA, ITDRF-CETSA)", "ab": "CETSA", "cat": "D", "sc": "cell", "p": "Cells are heated across a gradient with or without compound and the remaining soluble protein is quantified by Western blot, AlphaLISA or MS. Ligand binding stabilises the target.", "lb": "Label-free", "th": "Medium", "md": "Any SLC with a specific antibody or tagged line; intracellular engagement without purification.", "sy": "Intact cells, lysates and tissues; 96-well PCR plates", "eq": "Gradient PCR thermocycler plus Western blot or AlphaLISA; or MS-CETSA with TMT on an Orbitrap", "c": "$$", "cx": "Medium-high", "s": "Engages the target in its cellular context including membranes; can be proteome-wide; works for compounds that do not inhibit transport", "l": "Needs a specific antibody or tag; membrane proteins aggregate and are hard to quantify; stabilisation does not equal inhibition; the compound must enter cells", "ex": "SLC7A11 xCT engagement by erastin analogues; SLC22 inhibitor CETSA; proteome-wide CETSA for SLC binders", "ro": "Engagement", "rf": [ "23828940", "30939043" ] }, { "id": "D02", "n": "nanoDSF / differential scanning fluorimetry", "ab": "nanoDSF / DSF", "cat": "D", "sc": "cellfree", "p": "Intrinsic tryptophan fluorescence (nanoDSF) or an extrinsic dye tracks thermal unfolding of the purified, detergent-solubilised transporter; ligands and lipids shift the melting temperature.", "lb": "Label-free", "th": "Medium", "md": "Purified or detergent-solubilised SLCs and proteoliposomes; detergent and lipid screening for stability.", "sy": "Purified protein in DDM or LMNG, nanodiscs, liposomes", "eq": "NanoTemper Prometheus NT.48 / Panta, Tycho; RT-PCR instruments for Sypro Orange", "c": "$$", "cx": "Medium", "s": "Small sample, no labelling; identifies stabilising detergents and lipids as well as binders; good for construct and buffer screening", "l": "Membrane proteins unfold irreversibly and aggregate; detergents distort Tm; weak binders give small shifts; not a functional assay", "ex": "SLC transporter construct screening; lipid and detergent stabilisation of SLC25 carriers; ligand Tm shifts", "ro": "Engagement", "rf": [ "42972853", "42562974", "NANOTEMPER" ] }, { "id": "D03", "n": "GFP-based thermal shift assay (GFP-TS) for SLCs", "ab": "GFP thermal shift", "cat": "D", "sc": "cellfree", "p": "A GFP fusion of the SLC is expressed in membranes; after heating, GFP fluorescence in the soluble fraction reports how much transporter stayed folded, with no purification and no antibody.", "lb": "Label-free", "th": "Medium", "md": "Membrane-embedded SLCs that tolerate a GFP tag; ligand, lipid and detergent screening.", "sy": "Yeast or HEK membranes expressing SLC-GFP", "eq": "PCR thermocycler plus fluorescence plate reader; SLC-GFP vectors", "c": "$", "cx": "Low-medium", "s": "Native membrane environment without purification; antibody-free; scalable; designed specifically for SLC ligand screening", "l": "The GFP tag may alter function; membranes are crude; only thermal stabilisation, not activity; aggregation gives false shifts", "ex": "SLC7A11, SLC1A2 and SLC22A members screened against ligand libraries (Nat Protoc 2021)", "ro": "Engagement", "rf": [ "34707255" ] }, { "id": "D04", "n": "Surface plasmon resonance (SPR) and bio-layer interferometry (BLI)", "ab": "SPR / BLI", "cat": "D", "sc": "cellfree", "p": "The transporter is immobilised on a sensor surface and binding of substrate or inhibitor changes the refractive index (SPR) or layer thickness (BLI), giving kon, koff and Kd without labelling.", "lb": "Label-free", "th": "Medium", "md": "Purified, nanodisc or liposome-reconstituted SLCs; inhibitor and substrate binding; competition experiments.", "sy": "Detergent-solubilised protein, proteoliposomes, nanodiscs, membrane fragments", "eq": "Biacore 8K/T200 (Cytiva), Octet RED96e (Sartorius), Nicoya; L1 and SA sensor chips", "c": "$$$", "cx": "High", "s": "Real-time kinetics; no label; detects low-affinity substrate binding; can distinguish competitive from allosteric", "l": "Keeping a membrane protein functional on the surface is hard; avidity and non-specific lipid binding; mass-transport limits; detergents interfere", "ex": "SLC transporter-inhibitor kinetics; SLC7A11 ligand binding; antibody binding to SLC surface loops", "ro": "Engagement", "rf": [ "10679342", "36895635", "37355450" ] }, { "id": "D05", "n": "Microscale thermophoresis (MST) and isothermal titration calorimetry (ITC)", "ab": "MST / ITC", "cat": "D", "sc": "cellfree", "p": "MST tracks thermophoretic movement of a fluorescently labelled protein or ligand; ITC measures the heat released on binding. Both give Kd in solution without immobilisation.", "lb": "Label-free", "th": "Medium", "md": "Purified SLCs or domains in detergent; inhibitor and substrate affinity; stoichiometry from ITC.", "sy": "Detergent micelles, nanodiscs, liposomes", "eq": "NanoTemper Monolith NT.115 / Pico; Malvern MicroCal PEAQ-ITC", "c": "$$$", "cx": "Medium-high", "s": "Solution phase, no surface; MST needs tiny amounts of material; ITC gives enthalpy and stoichiometry in one experiment", "l": "Detergent micelles dominate the MST signal; ITC needs large amounts of active protein and reasonably tight binding; membrane proteins aggregate", "ex": "SLC inhibitor Kd ranking; substrate binding to purified SLC25 carriers", "ro": "Engagement", "rf": [ "NANOTEMPER", "MALVERN-ITC" ] }, { "id": "D06", "n": "Hydrogen-deuterium exchange mass spectrometry (HDX-MS)", "ab": "HDX-MS", "cat": "D", "sc": "cellfree", "p": "The protein is incubated in D2O; backbone amides exchange at rates set by solvent accessibility and dynamics, and MS after quench maps where ligand binding changes conformation.", "lb": "Label-free", "th": "Low", "md": "Purified SLCs in detergent or nanodiscs; mapping substrate- and inhibitor-induced conformational change and allostery.", "sy": "Detergent-solubilised or nanodisc-reconstituted protein", "eq": "LEAP HDX robotics with LC-MS (Waters, Bruker timsTOF); HDExaminer", "c": "$$$", "cx": "Very high", "s": "No labelling or crystallisation; reveals dynamics and allosteric coupling; works on difficult membrane proteins", "l": "Needs milligram-scale pure protein; detergents interfere; low per-residue resolution without MS/MS; slow", "ex": "SUC1 proton-coupled transporter dynamics; SLC7A11 conformational change on inhibition; SLC26 gating", "ro": "Mechanism", "rf": [ "43042099" ] }, { "id": "D07", "n": "Cryo-EM / X-ray co-structure with substrate or inhibitor", "ab": "Cryo-EM / X-ray", "cat": "D", "sc": "cellfree", "p": "The transporter is purified in detergent or nanodiscs with ligand and imaged by cryo-EM, or crystallised; the density defines the binding site and the transport intermediate.", "lb": "Label-free", "th": "Low", "md": "Any SLC that can be purified and stabilised; substrate-bound and inhibitor-bound states; structure-based design.", "sy": "Detergent or nanodisc protein, liposomes, amphipol", "eq": "Titan Krios / Glacios with K3 detector; synchrotron beamlines; RELION and cryoSPARC", "c": "$$$$", "cx": "Very high", "s": "Atomic definition of the binding pocket and gating; guides medicinal chemistry; explains selectivity", "l": "A static snapshot; needs stable protein and milligram quantities; conformational ensembles can be missed; months per structure", "ex": "SLC7A5-4F2hc LAT1 (Nature 2019); SLC2A1 GLUT1 (Nature 2014); SLC15A3/A4 (2025); SLC26A2 (2024)", "ro": "Mechanism", "rf": [ "30867591", "24847886", "39719710", "38684689", "37563933" ] }, { "id": "E01", "n": "Genome-wide CRISPR knockout dependency (DepMap)", "ab": "CRISPR dependency (DepMap)", "cat": "E", "sc": "cell", "p": "A pooled sgRNA library knocks out each gene and sgRNA abundance after days of growth reports which transporters a cell line needs; public DepMap data cover more than 1,000 lines.", "lb": "Label-free", "th": "HTS", "md": "Essential nutrient transporters and their redundancy - SLC7A5, SLC1A5, SLC7A11, SLC3A2; context-dependent dependencies.", "sy": "A375, HeLa, K562 and 1,000+ cancer lines; pooled screens", "eq": "Illumina sequencer; DepMap portal (free); Broad sgRNA and ORF libraries", "c": "$$$", "cx": "Medium (public data) / high (wet lab)", "s": "Unbiased and genome-wide; links a transporter to lineage and genotype; free public data answers many questions in silico", "l": "Knockout can be compensated; essentiality is not druggability; sgRNA library artefacts; cell-line specific", "ex": "SLC7A11 dependency in KEAP1-mutant lines; SLC3A2/SLC7A5 in MYC-driven tumours; SLC1A5 glutamine dependence", "ro": "Primary", "rf": [ "28753430", "32152546" ] }, { "id": "E02", "n": "SLC-focused CRISPR genetic interaction map (RESOLUTE)", "ab": "SLC genetic interaction map", "cat": "E", "sc": "cell", "p": "Every SLC is knocked out singly and in pairs, or combined with a second perturbation, and fitness is measured, mapping synthetic lethality and redundancy across the transportome.", "lb": "Label-free", "th": "HTS", "md": "The whole SLC superfamily; identifies which transporter loss is buffered by which other transporter.", "sy": "HeLa, K562 and RPE1; SLC-focused sgRNA libraries", "eq": "Sequencer; RESOLUTE resources and data portal", "c": "$$$", "cx": "High", "s": "Transportome-scale and systematic; reveals redundancy that single knockout screens miss; public data reusable", "l": "Fitness readout only, no substrate information; combinatorial libraries are large; cell-type bias", "ex": "SLC genetic interaction map (Mol Syst Biol 2025); SLC-SLC buffering under nutrient stress", "ro": "Primary", "rf": [ "40355755", "40355756", "39050757" ] }, { "id": "E03", "n": "CRISPR activation / overexpression gain-of-function screens", "ab": "CRISPRa / ORF screen", "cat": "E", "sc": "cell", "p": "A genome-wide CRISPRa library or an SLC ORF library is introduced, cells are placed under nutrient restriction, and outgrowing clones identify transporters that rescue growth.", "lb": "Label-free", "th": "HTS", "md": "Nutrient-restriction rescue; SLCs that increase uptake of a limiting nutrient or detoxify a compound.", "sy": "K562, HeLa, HepG2; CRISPRa (SAM) or ORF libraries", "eq": "Sequencer; pooled libraries", "c": "$$$", "cx": "High", "s": "Finds transporters that improve uptake without a prior hypothesis; selects directly for function; complements knockout screens", "l": "Overexpression artefacts and mislocalisation; the selection condition decides the answer; library coverage of 464 SLCs is uneven", "ex": "SLC transporters overcoming environmental nutrient restriction (2022); SLC7A11 overexpression and cystine", "ro": "Primary", "rf": [ "36114003" ] }, { "id": "E04", "n": "Ferroptosis / xCT (SLC7A11) survival assay", "ab": "Ferroptosis survival (xCT)", "cat": "E", "sc": "cell", "p": "Cystine uptake through SLC7A11 gates glutathione synthesis; blocking it with erastin or cystine deprivation triggers lipid peroxidation and ferroptotic death, read by viability and C11-BODIPY.", "lb": "Label-free", "th": "HTS", "md": "SLC7A11/SLC3A2 cystine-glutamate antiporter; SLC1A5 and SLC38A1 as indirect modulators.", "sy": "A549, HT-1080, pancreatic and glioma lines in 96/384-well, 72 h", "eq": "Plate reader (CellTiter-Glo, Incucyte), flow cytometer for C11-BODIPY; erastin, RSL3, ferrostatin-1", "c": "$", "cx": "Low-medium", "s": "Cheap, robust and disease-relevant; excellent HTS window; the canonical proof that SLC7A11 function matters", "l": "Indirect - death is many steps downstream; cystine in the medium dominates; ferroptosis must be distinguished from apoptosis with rescue controls", "ex": "SLC7A11 inhibition by erastin (2012); SLC7A11 in KEAP1-mutant lung cancer; SLC3A2", "ro": "Primary", "rf": [ "22632970", "24844246", "37578696", "33000412" ] }, { "id": "E05", "n": "Extracellular flux analysis (Seahorse ECAR / OCR)", "ab": "Seahorse flux", "cat": "E", "sc": "cell", "p": "A sensor cartridge measures extracellular acidification (glycolysis) and oxygen consumption (oxidation) in real time while substrates or inhibitors are injected; transport modulation appears as a metabolic shift.", "lb": "Label-free", "th": "Medium", "md": "Glucose, glutamine, fatty-acid and lactate transporters (SLC2, SLC1A5, SLC7A11, SLC16); mitochondrial carriers indirectly.", "sy": "Adherent cells in Seahorse plates; organoids and spheroids with limitations", "eq": "Agilent Seahorse XFe96 / XF Pro; XF substrate and inhibitor kits", "c": "$$", "cx": "Medium", "s": "Live, kinetic and multiplexed; quantifies glycolysis versus oxidation; standard in cancer metabolism", "l": "Indirect and sensitive to medium composition; not a transport rate; one well per condition; sensitive to cell number and confluency", "ex": "SLC2A1 GLUT1 inhibition; SLC16A1 MCT1 lactate export; SLC7A11 loss and metabolic rewiring", "ro": "Orthogonal", "rf": [ "28270511", "40355754" ] }, { "id": "E06", "n": "96/384-well cystine uptake HTS for the xc- antiporter", "ab": "Cystine-uptake HTS", "cat": "E", "sc": "cell", "p": "Cells are incubated with labelled or fluorescent cystine in 96/384-well and uptake is measured after wash, giving a dedicated HTS for the cystine-glutamate antiporter.", "lb": "Both", "th": "HTS", "md": "SLC7A11 (xCT)-SLC3A2; amino-acid antiporters generally.", "sy": "Glioma and carcinoma lines in 96/384-well", "eq": "Plate reader or scintillation counter; 14C-cystine or cystine-selective detection", "c": "$$", "cx": "Medium", "s": "Direct functional HTS for the transporter; resolves uptake versus release; supports IC50 curves", "l": "14C waste; cystine solubility and pH; identical conditions for glutamate release are needed to prove exchange", "ex": "xc- HTS showing faster cystine uptake than glutamate release in glioma (2015)", "ro": "Primary", "rf": [ "26252954" ] }, { "id": "E07", "n": "Nutrient-restriction growth / rescue assay", "ab": "Nutrient-restriction rescue", "cat": "E", "sc": "cell", "p": "Cells are grown in medium lacking or limiting one nutrient; growth, or rescue by that nutrient, reports whether the transporter in question supplies it.", "lb": "Label-free", "th": "Medium", "md": "Essential nutrient transporters - amino acids (SLC7, SLC1, SLC38, SLC3), glucose (SLC2), nucleosides (SLC28/29), vitamins.", "sy": "96/384-well; isogenic knockout / knock-in pairs; organoids", "eq": "Plate reader (CellTiter-Glo, SRB), Incucyte", "c": "$", "cx": "Low", "s": "Simple, physiological and cheap; genetic rescue gives causal proof; good first filter before mechanistic work", "l": "Dialysed serum varies; slow (3-7 days); many transporters compensate; growth is far from transport kinetics", "ex": "SLC7A5 rescue of leucine deprivation; SLC1A5 glutamine dependence; SLC19A1 folate rescue", "ro": "Primary", "rf": [ "36114003", "40355755" ] }, { "id": "F01", "n": "Caco-2 Transwell permeability (Papp, efflux ratio)", "ab": "Caco-2 Transwell", "cat": "F", "sc": "barrier", "p": "Caco-2 monolayers on permeable inserts are dosed apically or basolaterally; appearance in the opposite chamber gives Papp, and dosing both directions gives the efflux ratio.", "lb": "Label-free", "th": "Medium", "md": "Apical uptake and efflux transporters of the intestine - SLC15A1 PepT1, SLC5A1, SLC22A1, SLCO2B1, SLC16A1.", "sy": "Caco-2 clone (ATCC HTB-37) 21-day monolayers on Transwell, TEER above 400 ohm.cm2", "eq": "Transwell or ThinCerts inserts (Corning, Greiner), TEER meter, LC-MS/MS", "c": "$$", "cx": "Medium (21-day culture)", "s": "Regulatory-standard absorption model; directionality separates uptake from efflux; well validated against human fraction absorbed", "l": "Low SLC expression relative to enterocytes; 21 days; transporter expression drifts with passage; static, no mucus or microbiome", "ex": "PepT1-mediated cephalexin absorption; OATP2B1 estrone-3-sulfate; P-gp efflux ratio benchmark", "ro": "Model", "rf": [ "17853866", "39886939", "25433164" ] }, { "id": "F02", "n": "MDCK / MDCK-MDR1 Transwell permeability", "ab": "MDCK Transwell", "cat": "F", "sc": "barrier", "p": "MDCK monolayers, often transfected with MDR1 or a human SLC, are used like Caco-2 but form tighter, faster monolayers with lower background transporter levels.", "lb": "Label-free", "th": "Medium", "md": "Efflux and uptake transporters studied in a polarised epithelium - SLC22, SLCO, SLC16; P-gp comparisons.", "sy": "MDCK II, MDCK-MDR1, MDCK-OATP1B1; 3-5 day monolayers", "eq": "Transwell, TEER meter, LC-MS/MS", "c": "$$", "cx": "Medium", "s": "Faster than Caco-2, low background, easy to transfect a single transporter; standard for efflux ratio and BBB-like assays", "l": "Dog kidney origin differs from human intestine; single-transporter overexpression overstates its contribution; tightness varies", "ex": "MDCK-MDR1 digoxin efflux ratio; MDCK-OATP1B1 uptake; SLC16A1 lactate transport", "ro": "Model", "rf": [ "25433164", "41763018", "17853866" ] }, { "id": "F03", "n": "Blood-brain barrier Transwell (hCMEC/D3, iPSC-BMEC)", "ab": "BBB Transwell", "cat": "F", "sc": "barrier", "p": "Brain microvascular endothelial cells are grown on inserts, often with astrocytes or pericytes, and permeability plus transporter-mediated flux are measured across the barrier.", "lb": "Label-free", "th": "Medium", "md": "BBB SLCs - SLC2A1 GLUT1, SLC7A5 LAT1, SLC16A1 MCT1, SLC22A8 OAT3, SLCO1A2/1C1; efflux ABC transporters.", "sy": "hCMEC/D3, primary HBMEC, iPSC-derived BMEC; co-culture with pericytes and astrocytes", "eq": "Transwell, TEER meter, LC-MS/MS, fluorescent tracers", "c": "$$$", "cx": "High", "s": "Human BBB with tight junctions and transporter polarity; supports CNS drug design", "l": "Transporter expression is lost in culture; TEER below in vivo; batch variability; 2D lacks flow and astrocyte contact", "ex": "GLUT1 and LAT1 transport at the BBB; iPSC-BMEC MDR1 model; SLC22A8 OAT3", "ro": "Model", "rf": [ "38115090", "37690777", "31197168" ] }, { "id": "F04", "n": "Blood-brain barrier / organ-on-chip", "ab": "BBB-on-chip", "cat": "F", "sc": "barrier", "p": "Endothelial cells are cultured in a microfluidic channel under flow and shear stress next to astrocytes and pericytes, and barrier formation and transport are measured across the chip.", "lb": "Label-free", "th": "Low", "md": "BBB SLCs and efflux pumps; also gut-liver and kidney chips; transporter-mediated permeability with realistic flow.", "sy": "Emulate Brain-Chip, CN Bio, OrganoPlate; iPSC or primary cells", "eq": "Microfluidic chips, syringe pumps, TEER electrodes, imaging", "c": "$$$$", "cx": "Very high", "s": "Shear stress and 3D geometry restore transporter expression and barrier tightness; human-specific; perfusable and reversible", "l": "Low throughput; expensive; protocol-heavy; chip-to-chip variability; validation still limited", "ex": "Hypoxia-enhanced BBB Chip (2019); BBB transport with engineered microparticle interfaces (2026)", "ro": "Model", "rf": [ "31197168" ] }, { "id": "F05", "n": "Intestinal organoid / enteroid monolayers", "ab": "Enteroid monolayer", "cat": "F", "sc": "barrier", "p": "Human duodenal or jejunal enteroids are differentiated on inserts into a polarised monolayer with real enterocyte transporter expression, and permeability and uptake are measured like Caco-2.", "lb": "Label-free", "th": "Low", "md": "Intestinal SLCs at physiological expression - PepT1, SLC5A1, SLC22A1, SLCO2B1, SLC16A1.", "sy": "Human enteroid monolayers (duodenal, jejunal), 2D differentiation on Transwell", "eq": "Transwell, TEER meter, LC-MS/MS, imaging", "c": "$$$", "cx": "High", "s": "Physiological transporter expression and mucus; patient-specific; more predictive than Caco-2 for some SLCs", "l": "Limited expansion and lot variability; no luminal flow; expensive and slow; scarce human tissue", "ex": "Caco-2 versus jejunal and duodenal enteroid comparison (2025); ileal spheroid-derived cells for absorption prediction", "ro": "Model", "rf": [ "39886939", "40319556" ] }, { "id": "F06", "n": "Kidney proximal tubule models (2D, 3D, OrganoPlate, organoid-on-chip)", "ab": "Kidney PT models", "cat": "F", "sc": "barrier", "p": "Proximal tubule cells or hiPSC-derived organoids are grown as polarised 2D, 3D spheroids or in microfluidic channels, and basolateral uptake plus apical secretion of transporter substrates are measured.", "lb": "Label-free", "th": "Low", "md": "Renal SLCs - OAT1/3 (SLC22A6/8), OCT2 (SLC22A2), MATE1/2K (SLC47A1/2), URAT1 (SLC22A12), SGLT2 (SLC5A2).", "sy": "RPTEC or hiPSC-PT cells, kidney organoids, OrganoPlate 3-lane, PT-on-chip", "eq": "OrganoPlate (MIMETAS), TEER, LC-MS/MS, imaging", "c": "$$$", "cx": "High", "s": "Polarised secretion and nephrotoxicity in one model; human; captures basolateral uptake with apical efflux", "l": "Transporter expression changes with differentiation; low throughput; albumin and flow requirements; variability", "ex": "OCT2 in 3D polarised epithelium; OAT1/3 secretion in OrganoPlate; hiPSC organoid PT cells (2026)", "ro": "Model", "rf": [ "40266846", "37555834", "29744639", "42693236" ] }, { "id": "F07", "n": "Hepatocyte 2D/3D spheroid uptake (OATP, OCT, NTCP)", "ab": "Hepatocyte spheroids", "cat": "F", "sc": "barrier", "p": "Primary human hepatocytes or HepaRG spheroids are incubated with substrate and intracellular accumulation plus biliary excretion report hepatic uptake and efflux transporter activity.", "lb": "Label-free", "th": "Medium", "md": "Hepatic SLCs - OATP1B1/1B3 (SLCO1B1/1B3), OCT1 (SLC22A1), NTCP (SLC10A1), OAT2/7.", "sy": "Sandwich-cultured primary hepatocytes, HepaRG, 3D spheroids", "eq": "LC-MS/MS, imaging, plate reader", "c": "$$$", "cx": "High", "s": "Full hepatic transport machinery and metabolism; the reference system for OATP-mediated DDI", "l": "Batch and donor variability; transporter expression declines in culture; bile canaliculi must form; expensive", "ex": "OCT1 kinetics in primary hepatocyte 3D spheroids (2024); OATP1B1 rosuvastatin uptake; NTCP bile-acid uptake", "ro": "Model", "rf": [ "39068198", "34502566", "41763018" ] }, { "id": "G01", "n": "Transporter knockout versus wild-type tissue exposure", "ab": "KO vs WT exposure", "cat": "G", "sc": "vivo", "p": "A substrate is dosed to wild-type and transporter-knockout animals and plasma plus tissue concentrations over time show which transporter governs absorption, distribution or clearance.", "lb": "Label-free", "th": "Low", "md": "All SLCs with a knockout or humanised model; in vivo extrapolation of tissue partitioning and clearance.", "sy": "Knockout, humanised or conditional mouse lines; plasma and tissue pharmacokinetics", "eq": "LC-MS/MS, animal PK facility", "c": "$$$$", "cx": "Very high", "s": "The only definitive in vivo proof of transporter function; anchors PBPK models; captures redundancy and organ context", "l": "Species differences in substrate specificity; developmental compensation; cost and ethics; low throughput", "ex": "Oatp1b2 knockout and pravastatin liver exposure; Oct1/Oct2 knockout and metformin; Slc7a11 knockout and cystine", "ro": "Translate", "rf": [ "20190787", "41763018" ] }, { "id": "G02", "n": "Clinical DDI study with probe substrates (transporter phenotyping)", "ab": "Clinical DDI", "cat": "G", "sc": "vivo", "p": "A sensitive index substrate is dosed with and without the investigational drug in humans; the AUC and Cmax change defines the clinical DDI magnitude and the labelling language.", "lb": "Label-free", "th": "Low", "md": "Regulatory transporters - OATP1B1/1B3, OAT1/3, OCT2, MATE1/2K, P-gp/BCRP, with SLCs often forming the uptake step.", "sy": "Healthy volunteers or patients; crossover design", "eq": "LC-MS/MS bioanalysis; clinical research unit", "c": "$$$$", "cx": "Very high (regulatory)", "s": "Definitive human answer; required by ICH M12 when in vitro risk crosses the threshold; supports labelling", "l": "Expensive and slow; one transporter at a time; probe specificity is imperfect; ethical and recruitment burden", "ex": "Rosuvastatin (OATP1B1/3) DDI; metformin (OCT2/MATE) DDI; digoxin (P-gp)", "ro": "Translate", "rf": [ "41763018", "41894930", "ICH-M12" ] } ];
+  var ASM_REF = {"26232220": {"p": "26232220", "t": "Cell 2015"}, "26111766": {"p": "26111766", "t": "Nat Rev Drug Discov 2015"}, "20190787": {"p": "20190787", "t": "Nat Rev Drug Discov 2010"}, "34447313": {"p": "34447313", "t": "Front Pharmacol 2021"}, "39050757": {"p": "39050757", "t": "Front Pharmacol 2024"}, "40355754": {"p": "40355754", "t": "Mol Syst Biol 2025"}, "40355755": {"p": "40355755", "t": "Mol Syst Biol 2025"}, "40355756": {"p": "40355756", "t": "Mol Syst Biol 2025"}, "40355757": {"p": "40355757", "t": "Mol Syst Biol 2025"}, "42648491": {"p": "42648491", "t": "SLAS Discov 2026"}, "41833605": {"p": "41833605", "t": "SLAS Discov 2026"}, "40684946": {"p": "40684946", "t": "SLAS Discov 2025"}, "39291028": {"p": "39291028", "t": "ACS Med Chem Lett 2024"}, "34156839": {"p": "34156839", "t": "Anal Chem 2021"}, "41997578": {"p": "41997578", "t": "Anal Chem 2026"}, "38823222": {"p": "38823222", "t": "J Pharm Biomed Anal 2024"}, "34469746": {"p": "34469746", "t": "Anal Biochem 2021"}, "29727671": {"p": "29727671", "t": "Cell 2018"}, "32791100": {"p": "32791100", "t": "Cell Metab 2020"}, "36895635": {"p": "36895635", "t": "Front Physiol 2023"}, "25910050": {"p": "25910050", "t": "Endocrinology 2015"}, "42731662": {"p": "42731662", "t": "Chem Biol Interact 2026"}, "2141764": {"p": "2141764", "t": "Am J Physiol 1990"}, "2145425": {"p": "2145425", "t": "J Pharmacol Exp Ther 1990"}, "42929279": {"p": "42929279", "t": "Curr Protoc 2026"}, "6725262": {"p": "6725262", "t": "J Biol Chem 1984"}, "38810322": {"p": "38810322", "t": "Bioelectrochemistry 2024"}, "34124158": {"p": "34124158", "t": "Front Mol Biosci 2021"}, "23451896": {"p": "23451896", "t": "Annu Rev Biophys 2013"}, "8794089": {"p": "8794089", "t": "Curr Opin Neurobiol 1996"}, "37628970": {"p": "37628970", "t": "Int J Mol Sci 2023"}, "40335709": {"p": "40335709", "t": "Pflugers Arch 2025"}, "42681351": {"p": "42681351", "t": "Methods Mol Biol 2026"}, "33955247": {"p": "33955247", "t": "SLAS Discov 2021"}, "37748262": {"p": "37748262", "t": "Bioelectrochemistry 2024"}, "39062485": {"p": "39062485", "t": "Biomolecules 2024"}, "33999018": {"p": "33999018", "t": "J Vis Exp 2021"}, "18998096": {"p": "18998096", "t": "Methods Mol Biol 2008"}, "24655500": {"p": "24655500", "t": "Biophys J 2014"}, "14567780": {"p": "14567780", "t": "J Biomol Screen 2003"}, "12110607": {"p": "12110607", "t": "Br J Pharmacol 2002"}, "16182371": {"p": "16182371", "t": "J Biochem Biophys Methods 2005"}, "33454890": {"p": "33454890", "t": "Hum Cell 2021"}, "12204343": {"p": "12204343", "t": "Biochim Biophys Acta 2002"}, "35076190": {"p": "35076190", "t": "Cell Physiol Biochem 2022"}, "12649277": {"p": "12649277", "t": "J Biol Chem 2003"}, "23469056": {"p": "23469056", "t": "PLoS One 2013"}, "15667328": {"p": "15667328", "t": "Biochem Soc Trans 2005"}, "35183616": {"p": "35183616", "t": "J Neurosci Methods 2022"}, "37142767": {"p": "37142767", "t": "Nat Methods 2023"}, "31787209": {"p": "31787209", "t": "Biophys J 2020"}, "26684581": {"p": "26684581", "t": "Bioconjug Chem 2016"}, "29273507": {"p": "29273507", "t": "Biochem Biophys Res Commun 2018"}, "26569370": {"p": "26569370", "t": "ACS Chem Biol 2016"}, "23828940": {"p": "23828940", "t": "Science 2013"}, "30939043": {"p": "30939043", "t": "Annu Rev Biochem 2019"}, "42972853": {"p": "42972853", "t": "Expert Opin Drug Discov 2026"}, "42562974": {"p": "42562974", "t": "Methods Mol Biol 2026"}, "34707255": {"p": "34707255", "t": "Nat Protoc 2021"}, "10679342": {"p": "10679342", "t": "Curr Opin Biotechnol 2000"}, "43042099": {"p": "43042099", "t": "Chem Sci 2026"}, "30867591": {"p": "30867591", "t": "Nature 2019"}, "24847886": {"p": "24847886", "t": "Nature 2014"}, "39719710": {"p": "39719710", "t": "Structure 2025"}, "38684689": {"p": "38684689", "t": "Nat Commun 2024"}, "28753430": {"p": "28753430", "t": "Cell 2017"}, "32152546": {"p": "32152546", "t": "Nat Chem Biol 2020"}, "36114003": {"p": "36114003", "t": "Life Sci Alliance 2022"}, "22632970": {"p": "22632970", "t": "Cell 2012"}, "24844246": {"p": "24844246", "t": "Elife 2014"}, "37578696": {"p": "37578696", "t": "Methods Mol Biol 2023"}, "33000412": {"p": "33000412", "t": "Protein Cell 2021"}, "26252954": {"p": "26252954", "t": "PLoS One 2015"}, "28270511": {"p": "28270511", "t": "J Biol Chem 2017"}, "17853866": {"p": "17853866", "t": "Nat Protoc 2007"}, "25433164": {"p": "25433164", "t": "J Pharmacol Toxicol Methods 2015"}, "39886939": {"p": "39886939", "t": "Toxicol Sci 2025"}, "40319556": {"p": "40319556", "t": "Drug Metab Dispos 2025"}, "38115090": {"p": "38115090", "t": "Fluids Barriers CNS 2023"}, "37690777": {"p": "37690777", "t": "J Pharm Sci 2023"}, "31197168": {"p": "31197168", "t": "Nat Commun 2019"}, "40266846": {"p": "40266846", "t": "STAR Protoc 2025"}, "37555834": {"p": "37555834", "t": "Toxicol Sci 2023"}, "29744639": {"p": "29744639", "t": "Pflugers Arch 2018"}, "42693236": {"p": "42693236", "t": "Exp Mol Med 2026"}, "39068198": {"p": "39068198", "t": "Sci Rep 2024"}, "34502566": {"p": "34502566", "t": "Int J Mol Sci 2021"}, "41763018": {"p": "41763018", "t": "Drug Metab Pharmacokinet 2026"}, "41894930": {"p": "41894930", "t": "Drug Metab Dispos 2026"}, "20448812": {"p": "20448812", "t": "Curr Chem Genomics 2010"}, "26415544": {"p": "26415544", "t": "Biochem Pharmacol 2015"}, "24062352": {"p": "24062352", "t": "J Biomol Screen 2013"}, "23169269": {"p": "23169269", "t": "Curr Protoc Toxicol 2012"}, "28325716": {"p": "28325716", "t": "Drug Metab Dispos 2017"}, "37563933": {"p": "37563933", "t": "Expert Opin Drug Discov 2023"}, "37355450": {"p": "37355450", "t": "Trends Biochem Sci 2023"}, "ICH-M12": {"u": "https://ich.org/guidelines/m12/", "t": "ICH M12 (2024)"}, "NANION-96SE": {"u": "https://www.nanion.de/en/products/surfe2r-96se.html", "t": "Nanion SURFE2R 96SE"}, "NANOTEMPER": {"u": "https://nanotempertech.com/", "t": "NanoTemper"}, "MALVERN-ITC": {"u": "https://www.malvernpanalytical.com/en/products/product-range/microcal-range/microcal-itc-range", "t": "MicroCal PEAQ-ITC"}, "PROMEGA-HIBIT": {"u": "https://www.promega.com/products/protein-analysis/protein-tagging/hibit-extracellular/", "t": "Promega HiBiT"}};
+  // =====================================================
+  //  SLC ASSAY METHODS  (compiled 2026-12-13)
+  // =====================================================
+  var AS_CAT = { A: "Direct flux", B: "Electrophysiology", C: "Optical & luminescent", D: "Engagement & biophysics", E: "Phenotypic & genomics", F: "Barrier & organoid", G: "Translational & in vivo" };
+  var AS_SC = { cellfree: "Cell-free & purified", cell: "Cell-based", barrier: "Barrier & organoid", vivo: "In vivo & clinical" };
+__ASM_DATA__
+  var ASM_BY = {};
+  ASM.forEach(function (a) { ASM_BY[a.id] = a; });
+  var asmS = { q: "", cat: "", lb: "", th: "", sc: "" };
+  var asmCur = null;
+  var ASM_TH_ORDER = { HTS: 0, Medium: 1, Low: 2 };
+
+  function asCatBadge(c) { return '<span class="badge as-cat--' + c + '">' + c + " · " + esc(AS_CAT[c]) + "</span>"; }
+  function asThBadge(t) {
+    var cls = t === "HTS" ? "badge--p3" : (t === "Medium" ? "badge--p2" : "");
+    return '<span class="badge ' + cls + '">' + esc(t) + "</span>";
+  }
+  function asLbBadge(l) {
+    var cls = l === "Label-free" ? "badge--mkt" : (l === "Both" ? "badge--p1" : "");
+    return '<span class="badge ' + cls + '">' + esc(l) + "</span>";
+  }
+  function asRefLinks(list) {
+    return (list || []).map(function (k) {
+      var m = ASM_REF[k];
+      if (!m) return "";
+      return m.p
+        ? '<a href="https://pubmed.ncbi.nlm.nih.gov/' + m.p + '/" target="_blank" rel="noopener" title="' + esc(m.t) + '">PMID ' + m.p + "</a>"
+        : '<a href="' + m.u + '" target="_blank" rel="noopener">' + esc(m.t) + "</a>";
+    }).filter(Boolean).join(" · ");
+  }
+  function asMatch(a) {
+    if (asmS.cat && a.cat !== asmS.cat) return false;
+    if (asmS.lb && a.lb !== asmS.lb) return false;
+    if (asmS.th && a.th !== asmS.th) return false;
+    if (asmS.sc && a.sc !== asmS.sc) return false;
+    if (!asmS.q) return true;
+    var q = asmS.q.toLowerCase();
+    return [a.n, a.ab, a.p, a.md, a.sy, a.eq, a.ex, a.s, a.l, a.cx, AS_CAT[a.cat]].join(" ").toLowerCase().indexOf(q) >= 0;
+  }
+  function asSorted() { return ASM.filter(asMatch).sort(function (a, b) { return a.id.localeCompare(b.id); }); }
+
+  function asRender() {
+    var list = asSorted();
+    $("asmShown").textContent = list.length;
+    $("asmTotal").textContent = ASM.length;
+    $("asmEmpty").hidden = list.length > 0;
+    $("asmBody").innerHTML = list.map(function (a) {
+      var m = a.md.length > 98 ? a.md.slice(0, 96) + "…" : a.md;
+      return '<tr class="row" data-ax="' + ASM.indexOf(a) + '" tabindex="0" role="button">' +
+        '<td class="gname">' + esc(a.n) + "<small>" + esc(a.ab) + " · " + esc(a.ro) + " assay</small></td>" +
+        "<td>" + asCatBadge(a.cat) + "</td>" +
+        "<td>" + asLbBadge(a.lb) + "</td>" +
+        "<td>" + asThBadge(a.th) + "</td>" +
+        '<td class="hide-sm">' + esc(m) + "</td>" +
+        '<td class="hide-sm">' + esc(a.sy) + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  var AS_ROLE_TEXT = {
+    Primary: "This can be the primary screen: it reports enough of the transported amount to build a hit list, with the confirmation step named on the right.",
+    Orthogonal: "Confirmation: run it to prove a primary hit is transport and not the probe itself.",
+    Mechanism: "Mechanism: run it after a hit to establish Km, stoichiometry, directionality or the conformational cycle.",
+    Engagement: "Engagement: it reports binding or stabilisation, not transport — always pair it with a functional assay.",
+    Model: "Model: it reports transport across a physiological barrier, so normalise to a marker substrate and to surface expression.",
+    Translate: "Translation: this is the in vivo or human anchor that the in vitro numbers are extrapolated to."
+  };
+
+  function asOpen(a) {
+    if (!a) return;
+    asmCur = a;
+    $("asModalKind").textContent = "Layer " + a.cat + " · " + AS_CAT[a.cat];
+    $("asModalTitle").textContent = a.n;
+    $("asModalSub").textContent = a.ab + " — " + a.ro + " assay · " + AS_SC[a.sc];
+    $("asModalBadges").innerHTML = asLbBadge(a.lb) + asThBadge(a.th) +
+      '<span class="badge">' + esc(a.c) + " · " + esc(a.cx) + "</span>";
+    var kv = [];
+    function add(k, v) { if (v != null && String(v).trim() !== "") kv.push("<dt>" + k + "</dt><dd>" + v + "</dd>"); }
+    add("Principle", esc(a.p));
+    add("Transport mode", esc(a.md));
+    add("Cell / system", esc(a.sy));
+    add("Equipment", esc(a.eq));
+    add("Strengths", esc(a.s));
+    add("Limitations", esc(a.l));
+    add("Representative SLCs", esc(a.ex));
+    add("Cost · complexity", esc(a.c) + " · " + esc(a.cx));
+    add("References", asRefLinks(a.rf));
+    $("asModalKv").innerHTML = kv.join("");
+    var flag = $("asModalFlag");
+    flag.hidden = false;
+    flag.innerHTML = "<b>Where this sits in the line.</b> " + (AS_ROLE_TEXT[a.ro] || "");
+    $("asModal").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("asModal").querySelector(".d-close").focus();
+  }
+  function asClose() { $("asModal").hidden = true; document.body.style.overflow = ""; asmCur = null; }
+
+  var AG = {
+    nutrient: { p: ["A01", "C01"], o: ["A05", "A03"], m: ["C03", "A08"], f: ["F01", "F05"],
+      note: "A small nutrient can be labelled, so radiolabelled uptake (A01) is the reference and a fluorescent analogue (C01) scales it to 384-well." },
+    ion: { p: ["C05", "B06"], o: ["A01", "B01"], m: ["B04"], f: ["F05"],
+      note: "Ion and metal flux is read with ion-sensitive dyes (C05) and confirmed with the radioisotope (A01); when the transport is electrogenic, B04 or B01 is the cleanest confirmation." },
+    amino: { p: ["A01", "C04"], o: ["A05", "A11"], m: ["B04", "D07"], f: ["E07", "E04"],
+      note: "Amino-acid transporters are often electrogenic and heterodimeric: co-express the subunit (SLC3A2 for LAT1 and xCT) or surface expression, not transport, becomes the limiting step." },
+    drug: { p: ["C01", "C06"], o: ["A05", "A03"], m: ["D01", "D04"], f: ["F07", "F06"],
+      note: "A drug transporter is screened with a fluorescent or luminogenic probe (C01, C06) but the regulatory answer needs the real compound by LC-MS/MS (A05)." },
+    orphan: { p: ["A09", "E01"], o: ["E02", "C09"], m: ["D03", "A04"], f: ["E07"],
+      note: "Without a known substrate there is no uptake assay to design: profile the metabolome (A09), read the dependency (E01/E02), then confirm the candidate substrate in proteoliposomes (A04)." }
+  };
+
+  function asPick(ids) {
+    return ids.map(function (id) { var a = ASM_BY[id]; return a ? '<a data-as="' + id + '">' + esc(a.ab) + "</a>" : ""; }).filter(Boolean).join(" · ");
+  }
+
+  function asGuide() {
+    var sub = $("agSub").value, el = $("agEl").value, n = $("agN").value;
+    var base = AG[sub] || { p: ["A01", "C01", "A09"], o: ["A05", "B04"], m: ["D01", "D03"], f: ["F01", "F07"],
+      note: "Pick a substrate class to narrow this. The default line runs from a direct flux measurement (A01) through confirmation (A05) to engagement (D01) and a physiological model (F01)." };
+    var p = base.p.slice(), o = base.o.slice(), m = base.m.slice(), f = base.f.slice(), notes = [base.note];
+    function uniq(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }); }
+    if (el === "yes") {
+      p = uniq(["B04"].concat(p));
+      m = uniq(["B01", "B05"].concat(m));
+      notes.push("A charge moves, so solid-supported-membrane electrophysiology (B04) gives a real-time current on the native membrane and B01 resolves stoichiometry.");
+    } else if (el === "no") {
+      var noEl = ["B04", "B01", "B05", "B06"];
+      p = uniq(p.concat(o).filter(function (v) { return noEl.indexOf(v) === -1; })).slice(0, 3);
+      m = m.filter(function (v) { return ["B04", "B01", "B05"].indexOf(v) === -1; });
+      notes.push("Electroneutral transport moves no net charge: SSM (B04) and patch clamp cannot see it, so flux or a pH/ion readout has to carry the primary measurement.");
+    } else {
+      notes.push("If a current does appear, B04 is the fastest orthogonal confirmation; if not, A05 stays the reference.");
+    }
+    if (n === "hts") {
+      notes.push("At HTS scale A06/A07 (mass spectrometry) or C01/C06 (optical) carry the volume — keep A05 or A03 for the confirmation so the series does not rest on a surrogate.");
+    }
+    $("agOut").innerHTML =
+      '<div class="ag-card"><div class="t">Tier 1 · primary</div><div class="v">' + asPick(p) + "</div></div>" +
+      '<div class="ag-card"><div class="t">Tier 2 · orthogonal</div><div class="v">' + asPick(o) + "</div></div>" +
+      '<div class="ag-card"><div class="t">Mechanism &amp; engagement</div><div class="v">' + asPick(m) + "</div></div>" +
+      '<div class="ag-card"><div class="t">Physiology &amp; translation</div><div class="v">' + asPick(f) + "</div></div>";
+    $("agNote").innerHTML = notes.join(" ");
+  }
+
+  $("asmQ").addEventListener("input", function () { asmS.q = this.value.trim(); asRender(); });
+  $("asmCat").addEventListener("change", function () { asmS.cat = this.value; asRender(); });
+  $("asmLb").addEventListener("change", function () { asmS.lb = this.value; asRender(); });
+  $("asmTh").addEventListener("change", function () { asmS.th = this.value; asRender(); });
+  $("asmSc").addEventListener("change", function () { asmS.sc = this.value; asRender(); });
+  $("asmResetBtn").addEventListener("click", function () {
+    asmS = { q: "", cat: "", lb: "", th: "", sc: "" };
+    $("asmQ").value = ""; $("asmCat").value = ""; $("asmLb").value = ""; $("asmTh").value = ""; $("asmSc").value = "";
+    asRender();
+  });
+  $("asmCsvBtn").addEventListener("click", function () {
+    var out = asSorted();
+    var cols = ["id", "name", "layer", "readout", "throughput", "scale", "transport_mode", "cell_or_system", "equipment", "cost", "complexity", "strengths", "limitations", "examples", "role", "references"];
+    var lines = [cols.join(",")];
+    out.forEach(function (a) {
+      var v = [a.id, a.n, a.cat + " \u00b7 " + AS_CAT[a.cat], a.lb, a.th, AS_SC[a.sc], a.md, a.sy, a.eq, a.c, a.cx, a.s, a.l, a.ex, a.ro, (a.rf || []).join("; ")];
+      lines.push(v.map(function (x) { return '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chomedicine_slc_assay_methods.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  $("asmBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    asOpen(ASM[Number(tr.getAttribute("data-ax"))]);
+  });
+  $("asmBody").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest("tr.row");
+    if (!tr) return;
+    e.preventDefault();
+    asOpen(ASM[Number(tr.getAttribute("data-ax"))]);
+  });
+  $("asmGuide").addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-as]");
+    if (!a) return;
+    e.preventDefault();
+    asOpen(ASM_BY[a.getAttribute("data-as")]);
+  });
+  $("agSub").addEventListener("change", asGuide);
+  $("agEl").addEventListener("change", asGuide);
+  $("agN").addEventListener("change", asGuide);
+  $("asModal").addEventListener("click", function (e) {
+    if (e.target.getAttribute && e.target.getAttribute("data-close")) asClose();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("asModal").hidden) asClose(); });
+
+  (function asInit() {
+    $("asmCat").innerHTML = '<option value="">All seven layers</option>' +
+      Object.keys(AS_CAT).map(function (c) { return '<option value="' + c + '">' + c + " \u00b7 " + esc(AS_CAT[c]) + "</option>"; }).join("");
+    $("asmSc").innerHTML = '<option value="">Any scale</option>' +
+      Object.keys(AS_SC).map(function (k) { return '<option value="' + k + '">' + esc(AS_SC[k]) + "</option>"; }).join("");
+    $("asmKpiH").textContent = String(ASM.filter(function (a) { return a.th === "HTS"; }).length);
+    $("asmKpiL").textContent = String(ASM.filter(function (a) { return a.lb === "Label-free"; }).length);
+    $("asmKpiR").textContent = String(Object.keys(ASM_REF).filter(function (k) { return ASM_REF[k].p; }).length);
+    asRender();
+    asGuide();
+  })();
+
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
     $("paneSldb").hidden = !sldb;
     $("paneRegen").hidden = !regen;
     $("paneOmics").hidden = !omics;
-    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics;
+    $("paneAssays").hidden = !assays;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
     $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
     $("tabRegen").setAttribute("aria-selected", regen ? "true" : "false");
     $("tabOmics").setAttribute("aria-selected", omics ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics) ? "false" : "true");
+    $("tabAssays").setAttribute("aria-selected", assays ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
     if (sldb) dLoad();
     if (regen) rgLoad();
+    if (assays) asRender();
     if (omics) { if (kS.scope === "korea") kRender(); else if (kS.scope === "genome") gmRender(); else omRenderTable(); }
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : (omics ? (kS.scope === "korea" ? "#korea" : (kS.scope === "genome" ? "#genome" : "#omics")) : window.location.pathname)))));
+      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : (omics ? (kS.scope === "korea" ? "#korea" : (kS.scope === "genome" ? "#genome" : "#omics")) : (assays ? "#assays" : window.location.pathname))))));
     }
   }
   $("tabGenes").addEventListener("click", function () { showTab("genes"); });
@@ -4141,6 +4503,7 @@
   $("tabRegen").addEventListener("click", function () { showTab("regen"); });
   $("tabJournals").addEventListener("click", function () { showTab("journals"); });
   $("tabOmics").addEventListener("click", function () { showTab("omics"); });
+  $("tabAssays").addEventListener("click", function () { showTab("assays"); });
 
   // deep links: #genome / #korea / #omics also work on a hash change, not only on load
   window.addEventListener("hashchange", function () {
@@ -4149,6 +4512,7 @@
     else if (h === "#korea") { showTab("omics"); kScope("korea"); }
     else if (h === "#cam" || h === "#integrative") { showTab("omics"); kScope("cam"); }
     else if (h === "#omics") { showTab("omics"); kScope("global"); }
+    else if (h === "#assays") { showTab("assays"); }
   });
 
   $("gCsvBtn").addEventListener("click", function () {
