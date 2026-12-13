@@ -2088,6 +2088,132 @@
         <p class="portal-foot-note">Compiled 2026-12-13 from 96 PubMed records (every PMID and DOI verified against the record) and five official documents — ICH M12 (Step 4, May 2024) and manufacturer documentation for SURFE2R, NanoTemper, MicroCal PEAQ-ITC and Nano-Glo HiBiT — on top of the RESOLUTE consortium output for the SLC superfamily (2021–2025). Throughput: <b>Low</b> is manual work up to tens of samples a day, <b>Medium</b> is 96-well batches, <b>HTS</b> is 384/1536-well or automated at hundreds to thousands of wells a day. Cost is a relative planning grade, not a quote. ABC efflux transporters appear only as comparators inside shared platforms; in silico docking, MD and PBPK are excluded as analysis rather than bench assays. Research-stage information — not medical advice.</p>
       </div>
 
+      <div id="paneRoadmap" role="tabpanel" aria-labelledby="tabRoadmap" hidden>
+        <div class="portal-head">
+          <div>
+            <p class="eyebrow"><span class="idx">08</span> Growth roadmap · live model</p>
+            <h1>3T Roadmap</h1>
+            <p>Every asset the company already owns, turned into the work still owed before a ₩3.0T valuation — 7 tracks, 59 items, each with a value, a phase, a status you can change, and the exact steps to execute it. The gauge and the trajectory are a model, not a valuation opinion: complete an item and its share of the terminal value moves into today's number. Five levers below set the terms the plan assumes.</p>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><b>₩3.0T</b><span>Target · 2033</span></div>
+            <div class="kpi"><b id="rmEvKpi">—</b><span>Modeled value today</span></div>
+            <div class="kpi"><b id="rmPctKpi">—</b><span>Of target</span></div>
+            <div class="kpi"><b id="rmDoneKpi">—</b><span>Items complete</span></div>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <div class="rm-card">
+            <div class="rm-gauge-top">
+              <div>
+                <span class="rm-lbl">Modeled enterprise value <span id="rmStageTag">· seed stage</span></span>
+                <div class="rm-gauge-val"><span id="rmEv">—</span><small id="rmEvOf">of ₩3.0T</small></div>
+              </div>
+              <div class="rm-pct" id="rmPct">—</div>
+            </div>
+            <div class="rm-bar"><div class="rm-bar-fill" id="rmFill"></div></div>
+            <div class="rm-bar-ticks"><span>0</span><span>₩0.75T</span><span>₩1.5T</span><span>₩2.25T</span><span>₩3.0T</span></div>
+            <div class="rm-split">
+              <div><span class="rm-lbl">Asset value</span><b id="rmAsset">—</b><div class="rm-hint">Σ item value × progress</div></div>
+              <div><span class="rm-lbl">Stage discount</span><b id="rmDisc">—</b><div class="rm-hint">private-market haircut</div></div>
+              <div><span class="rm-lbl">Terminal projection</span><b id="rmTerm">—</b><div class="rm-hint" id="rmTermHint">if every item ships</div></div>
+            </div>
+          </div>
+
+          <div class="rm-card rm-chart-card">
+            <span class="rm-lbl">Trajectory to ₩3.0T</span>
+            <svg id="rmChart" viewBox="0 0 480 246" role="img" aria-label="Modeled enterprise value by phase"></svg>
+            <div class="rm-chart-legend">
+              <span><i style="background:#0F7A6C"></i>model (plan)</span>
+              <span><i class="dash"></i>target band</span>
+              <span><i style="background:#0B1F33"></i>today</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-sim">
+          <div class="rm-sim-head">
+            <h2>Valuation simulator</h2>
+            <p>The plan reaches ₩3.0T only above a certain deal count. Drag to test it.</p>
+          </div>
+          <div class="rm-sliders">
+            <label class="rm-sl">
+              <span class="rm-sl-top"><span class="rm-sl-k">Platform deals closed</span><span class="rm-sl-v" id="rmVDeals">5</span></span>
+              <input type="range" id="rmDeals" min="0" max="6" step="1" value="5">
+            </label>
+            <label class="rm-sl">
+              <span class="rm-sl-top"><span class="rm-sl-k">Upfront per deal</span><span class="rm-sl-v" id="rmVUpfront">₩400억</span></span>
+              <input type="range" id="rmUpfront" min="100" max="900" step="25" value="400">
+            </label>
+            <label class="rm-sl">
+              <span class="rm-sl-top"><span class="rm-sl-k">Royalty rate</span><span class="rm-sl-v" id="rmVRoy">3.5%</span></span>
+              <input type="range" id="rmRoy" min="1" max="8" step="0.5" value="3.5">
+            </label>
+            <label class="rm-sl">
+              <span class="rm-sl-top"><span class="rm-sl-k">Partner peak sales</span><span class="rm-sl-v" id="rmVPeak">₩4,000억</span></span>
+              <input type="range" id="rmPeak" min="500" max="8000" step="250" value="4000">
+            </label>
+            <label class="rm-sl">
+              <span class="rm-sl-top"><span class="rm-sl-k">Digital subscribers</span><span class="rm-sl-v" id="rmVSubs">640,000</span></span>
+              <input type="range" id="rmSubs" min="0" max="2000000" step="20000" value="640000">
+            </label>
+          </div>
+          <div class="rm-sim-foot">
+            <label class="rm-stage">Valuation stage
+              <select id="rmStage">
+                <option value="0.45" selected>Seed / Series A · 45%</option>
+                <option value="0.6">Pre-IPO private · 60%</option>
+                <option value="0.8">KOSDAQ listed · 80%</option>
+                <option value="1">Commercial · 100%</option>
+              </select>
+            </label>
+            <button class="rm-btn" type="button" id="rmReset">Reset to plan</button>
+            <button class="rm-btn rm-btn--solid" type="button" id="rmExport">Export JSON</button>
+            <span class="rm-saved" id="rmSaved">saved in this browser</span>
+          </div>
+        </div>
+
+        <div class="rm-tracks" id="rmTracks"></div>
+
+        <div class="rm-bar2">
+          <div class="rm-chips" id="rmTrackChips"></div>
+          <div class="rm-chips" id="rmPhaseChips"></div>
+          <div class="rm-chips" id="rmStatChips"></div>
+          <div class="rm-search"><input id="rmQ" type="search" placeholder="Search item, asset, partner…" autocomplete="off"></div>
+        </div>
+
+        <div class="rm-meta">
+          <span><b class="mono" id="rmShown">—</b> of <span class="mono" id="rmTotal">—</span> items · <span id="rmValShown">—</span></span>
+          <span class="rm-meta-actions"><button type="button" id="rmClear">Clear filters</button><button type="button" id="rmCsv">Export this list (CSV)</button></span>
+        </div>
+
+        <div class="rm-list" id="rmList"></div>
+        <div class="rm-empty" id="rmEmpty" hidden>No item matches those filters.</div>
+
+        <div class="rm-90">
+          <h2>Next 90 days</h2>
+          <p class="sub">Ten actions that make the first licence possible — in the order they have to happen.</p>
+          <div class="rm-90-list" id="rm90"></div>
+        </div>
+
+        <p class="rm-foot">Model: asset value = Σ (item value × progress: complete 1.0, in progress 0.5, planned 0); enterprise value = asset value × stage discount. A platform deal is worth upfront + 35% × milestones + partner peak sales × royalty × 6 years. The digital track is subscribers × ₩11,200/month × 12 × 4.5 + ₩213bn of quantum/AI value. Item values are the terminal (2033) contribution apportioned by evidence, not an appraisal; the terminal total is ₩3.0T when every item is complete. Status changes stay in this browser (localStorage) — export the JSON to keep or share a scenario. Source files: documents/CHOMEDICINE_3T_Growth_Roadmap_2026-12-13.xlsx · Dropbox 5.피클/24_3T_Growth_Roadmap.</p>
+      </div>
+
+      <div class="gt-modal" id="rmModal" hidden>
+        <div class="gt-modal-bg" data-rmclose="1"></div>
+        <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle">
+          <button class="d-close" type="button" data-rmclose="1" aria-label="Close">×</button>
+          <p class="eyebrow" id="rmModalKind">—</p>
+          <h2 id="rmModalTitle">—</h2>
+          <p class="d-sub" id="rmModalSub"></p>
+          <div class="d-badges" id="rmModalBadges"></div>
+          <div class="rm-why" id="rmModalWhy"></div>
+          <dl class="gt-kv" id="rmModalKv" style="margin-top:18px"></dl>
+          <div class="rm-drawer-acts" id="rmModalActs"></div>
+        </aside>
+      </div>
+
       <div id="panePatents" role="tabpanel" aria-labelledby="tabPatents" hidden>
         <div class="portal-head">
           <div>
@@ -2224,131 +2350,6 @@
       </div>
     </div>
 
-      <div id="paneRoadmap" role="tabpanel" aria-labelledby="tabRoadmap" hidden>
-        <div class="portal-head">
-          <div>
-            <p class="eyebrow"><span class="idx">08</span> Growth roadmap · live model</p>
-            <h1>3T Roadmap</h1>
-            <p>Every asset the company already owns, turned into the work still owed before a ₩3.0T valuation — 7 tracks, 59 items, each with a value, a phase, a status you can change, and the exact steps to execute it. The gauge and the trajectory are a model, not a valuation opinion: complete an item and its share of the terminal value moves into today's number. Five levers below set the terms the plan assumes.</p>
-          </div>
-          <div class="kpis">
-            <div class="kpi"><b>₩3.0T</b><span>Target · 2033</span></div>
-            <div class="kpi"><b id="rmEvKpi">—</b><span>Modeled value today</span></div>
-            <div class="kpi"><b id="rmPctKpi">—</b><span>Of target</span></div>
-            <div class="kpi"><b id="rmDoneKpi">—</b><span>Items complete</span></div>
-          </div>
-        </div>
-
-        <div class="rm-hero">
-          <div class="rm-card">
-            <div class="rm-gauge-top">
-              <div>
-                <span class="rm-lbl">Modeled enterprise value <span id="rmStageTag">· seed stage</span></span>
-                <div class="rm-gauge-val"><span id="rmEv">—</span><small id="rmEvOf">of ₩3.0T</small></div>
-              </div>
-              <div class="rm-pct" id="rmPct">—</div>
-            </div>
-            <div class="rm-bar"><div class="rm-bar-fill" id="rmFill"></div></div>
-            <div class="rm-bar-ticks"><span>0</span><span>₩0.75T</span><span>₩1.5T</span><span>₩2.25T</span><span>₩3.0T</span></div>
-            <div class="rm-split">
-              <div><span class="rm-lbl">Asset value</span><b id="rmAsset">—</b><div class="rm-hint">Σ item value × progress</div></div>
-              <div><span class="rm-lbl">Stage discount</span><b id="rmDisc">—</b><div class="rm-hint">private-market haircut</div></div>
-              <div><span class="rm-lbl">Terminal projection</span><b id="rmTerm">—</b><div class="rm-hint" id="rmTermHint">if every item ships</div></div>
-            </div>
-          </div>
-
-          <div class="rm-card rm-chart-card">
-            <span class="rm-lbl">Trajectory to ₩3.0T</span>
-            <svg id="rmChart" viewBox="0 0 480 246" role="img" aria-label="Modeled enterprise value by phase"></svg>
-            <div class="rm-chart-legend">
-              <span><i style="background:#0F7A6C"></i>model (plan)</span>
-              <span><i class="dash"></i>target band</span>
-              <span><i style="background:#0B1F33"></i>today</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="rm-sim">
-          <div class="rm-sim-head">
-            <h2>Valuation simulator</h2>
-            <p>The plan reaches ₩3.0T only above a certain deal count. Drag to test it.</p>
-          </div>
-          <div class="rm-sliders">
-            <label class="rm-sl">
-              <span class="rm-sl-top"><span class="rm-sl-k">Platform deals closed</span><span class="rm-sl-v" id="rmVDeals">5</span></span>
-              <input type="range" id="rmDeals" min="0" max="6" step="1" value="5">
-            </label>
-            <label class="rm-sl">
-              <span class="rm-sl-top"><span class="rm-sl-k">Upfront per deal</span><span class="rm-sl-v" id="rmVUpfront">₩400억</span></span>
-              <input type="range" id="rmUpfront" min="100" max="900" step="25" value="400">
-            </label>
-            <label class="rm-sl">
-              <span class="rm-sl-top"><span class="rm-sl-k">Royalty rate</span><span class="rm-sl-v" id="rmVRoy">3.5%</span></span>
-              <input type="range" id="rmRoy" min="1" max="8" step="0.5" value="3.5">
-            </label>
-            <label class="rm-sl">
-              <span class="rm-sl-top"><span class="rm-sl-k">Partner peak sales</span><span class="rm-sl-v" id="rmVPeak">₩4,000억</span></span>
-              <input type="range" id="rmPeak" min="500" max="8000" step="250" value="4000">
-            </label>
-            <label class="rm-sl">
-              <span class="rm-sl-top"><span class="rm-sl-k">Digital subscribers</span><span class="rm-sl-v" id="rmVSubs">640,000</span></span>
-              <input type="range" id="rmSubs" min="0" max="2000000" step="20000" value="640000">
-            </label>
-          </div>
-          <div class="rm-sim-foot">
-            <label class="rm-stage">Valuation stage
-              <select id="rmStage">
-                <option value="0.45" selected>Seed / Series A · 45%</option>
-                <option value="0.6">Pre-IPO private · 60%</option>
-                <option value="0.8">KOSDAQ listed · 80%</option>
-                <option value="1">Commercial · 100%</option>
-              </select>
-            </label>
-            <button class="rm-btn" type="button" id="rmReset">Reset to plan</button>
-            <button class="rm-btn rm-btn--solid" type="button" id="rmExport">Export JSON</button>
-            <span class="rm-saved" id="rmSaved">saved in this browser</span>
-          </div>
-        </div>
-
-        <div class="rm-tracks" id="rmTracks"></div>
-
-        <div class="rm-bar2">
-          <div class="rm-chips" id="rmTrackChips"></div>
-          <div class="rm-chips" id="rmPhaseChips"></div>
-          <div class="rm-chips" id="rmStatChips"></div>
-          <div class="rm-search"><input id="rmQ" type="search" placeholder="Search item, asset, partner…" autocomplete="off"></div>
-        </div>
-
-        <div class="rm-meta">
-          <span><b class="mono" id="rmShown">—</b> of <span class="mono" id="rmTotal">—</span> items · <span id="rmValShown">—</span></span>
-          <span class="rm-meta-actions"><button type="button" id="rmClear">Clear filters</button><button type="button" id="rmCsv">Export this list (CSV)</button></span>
-        </div>
-
-        <div class="rm-list" id="rmList"></div>
-        <div class="rm-empty" id="rmEmpty" hidden>No item matches those filters.</div>
-
-        <div class="rm-90">
-          <h2>Next 90 days</h2>
-          <p class="sub">Ten actions that make the first licence possible — in the order they have to happen.</p>
-          <div class="rm-90-list" id="rm90"></div>
-        </div>
-
-        <p class="rm-foot">Model: asset value = Σ (item value × progress: complete 1.0, in progress 0.5, planned 0); enterprise value = asset value × stage discount. A platform deal is worth upfront + 35% × milestones + partner peak sales × royalty × 6 years. The digital track is subscribers × ₩11,200/month × 12 × 4.5 + ₩213bn of quantum/AI value. Item values are the terminal (2033) contribution apportioned by evidence, not an appraisal; the terminal total is ₩3.0T when every item is complete. Status changes stay in this browser (localStorage) — export the JSON to keep or share a scenario. Source files: documents/CHOMEDICINE_3T_Growth_Roadmap_2026-12-13.xlsx · Dropbox 5.피클/24_3T_Growth_Roadmap.</p>
-      </div>
-
-      <div class="gt-modal" id="rmModal" hidden>
-        <div class="gt-modal-bg" data-rmclose="1"></div>
-        <aside class="gt-drawer" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle">
-          <button class="d-close" type="button" data-rmclose="1" aria-label="Close">×</button>
-          <p class="eyebrow" id="rmModalKind">—</p>
-          <h2 id="rmModalTitle">—</h2>
-          <p class="d-sub" id="rmModalSub"></p>
-          <div class="d-badges" id="rmModalBadges"></div>
-          <div class="rm-why" id="rmModalWhy"></div>
-          <dl class="gt-kv" id="rmModalKv" style="margin-top:18px"></dl>
-          <div class="rm-drawer-acts" id="rmModalActs"></div>
-        </aside>
-      </div>
 
   </section>
 </main>
