@@ -6014,6 +6014,12 @@
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
   var AX = { A: "① Substance / variant", B: "② Process / formulation", C: "③ Co-formulation add-on" };
+  var ALL = {};
+  PAT.forEach(function (p) { ALL[p.id] = p; });
+  ALTE.forEach(function (a) { ALL[a.id] = { id: a.id, num: a.num, assignee: a.assignee, priority: a.priority, modality: a.axis, url: a.url }; });
+  IDEAS.forEach(function (d) {
+    d.cmpNums = d.cmp.map(function (c, i) { return d.cmpNums[i] || (ALL[c] ? ALL[c].num : ""); });
+  });
   var AXKR = { A: "물질·변이체", B: "공정·제형", C: "공동제형·Add-on" };
 
   var S = { view: "existing", q: "", target: "", mod: "", sort: "target", iq: "", iaxis: "", itarget: "", cq: "", caxis: "", deal: "rank" };
@@ -6032,7 +6038,9 @@
   function fillSelects() {
     $("ptTarget").innerHTML = '<option value="">All targets</option>' + targets().map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("");
     $("ptMod").innerHTML = '<option value="">All modalities</option>' + mods().map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("");
-    $("piTarget").innerHTML = '<option value="">All targets</option>' + targets().map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("");
+    var its = {};
+    IDEAS.forEach(function (d) { its[d.target] = 1; });
+    $("piTarget").innerHTML = '<option value="">All targets</option>' + Object.keys(its).sort().map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("");
   }
 
   // ---------------- existing patents
@@ -6103,7 +6111,7 @@
     });
     $("pcWrap").innerHTML = out.map(function (d) {
       var cmp = d.cmp.length ? d.cmp.map(function (cid) {
-        var p = PAT.filter(function (x) { return x.id === cid; })[0];
+        var p = ALL[cid];
         if (!p) return "";
         return '<a class="pt-num" href="' + p.url + '" target="_blank" rel="noopener">' + esc(p.num) + "</a> · " + esc(p.assignee) + " · priority " + esc(p.priority) + " · " + esc(p.modality) + "<br>" + esc(d.cmp_limit_en);
       }).join("<hr style='border:0;border-top:1px solid #EDF1F5;margin:10px 0'>") : "No granted patent found for this target — composition space is open.";
@@ -6221,7 +6229,7 @@
       "<dt>Claim (EN)</dt><dd>" + esc(d.claim_en) + "</dd>" +
       "<dt>청구 설계</dt><dd>" + esc(d.claim_kr) + "</dd>" +
       "<dt>Comparator</dt><dd>" + (d.cmpNums.length ? d.cmp.map(function (c, i) {
-        var p = PAT.filter(function (x) { return x.id === c; })[0];
+        var p = ALL[c];
         return p ? "<a href='" + p.url + "' target='_blank' rel='noopener'>" + esc(p.num) + "</a>" + (i < d.cmp.length - 1 ? " · " : "") : "";
       }).join("") : "none — open space") + "</dd>" +
       "<dt>Their limit</dt><dd>" + esc(d.cmp_limit_kr) + "</dd>" +
