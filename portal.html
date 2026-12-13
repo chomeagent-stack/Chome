@@ -4319,7 +4319,7 @@
     $("asmBody").innerHTML = list.map(function (a) {
       var m = a.md.length > 98 ? a.md.slice(0, 96) + "…" : a.md;
       return '<tr class="row" data-ax="' + ASM.indexOf(a) + '" tabindex="0" role="button">' +
-        '<td class="gname">' + esc(a.n) + "<small>" + esc(a.ab) + " · " + a.cat + " " + esc(AS_CAT[a.cat]) + " · " + esc(a.ro) + " assay</small></td>" +
+        '<td class="gname">' + esc(a.n) + "<small>" + esc(a.ab) + " · " + a.cat + " \u00b7 " + esc(AS_CAT[a.cat]) + " \u00b7 " + esc(a.ro) + " assay</small></td>" +
         '<td class="hide-sm">' + asCatBadge(a.cat) + "</td>" +
         "<td>" + asLbBadge(a.lb) + "</td>" +
         "<td>" + asThBadge(a.th) + "</td>" +
