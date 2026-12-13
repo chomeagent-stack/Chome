@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Portal — Target Journals · SLC Therapeutics · SLC DB · Gene Therapy · Regen &amp; TF Trials · Omics &amp; Cell DBs · SLC Assays · SLC Patents &amp; IP · CHOMEDICINE</title>
+<title>Team Portal — Target Journals · SLC Therapeutics · SLC DB · Gene Therapy · Regen &amp; TF Trials · Omics &amp; Cell DBs · SLC Assays · SLC Patents &amp; IP · 3T Roadmap · CHOMEDICINE</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape and master database, approved / clinical gene therapies, a launcher for every free omics and cell database, and the SLC assay method survey.">
+<meta name="description" content="CHOMEDICINE Research Factory — private team portal. Target journals, the SLC transporter-targeted therapeutic landscape and master database, approved / clinical gene therapies, a launcher for every free omics and cell database, the SLC assay method survey, the SLC patent and IP estate, and the live ₩3T growth roadmap.">
 <meta name="theme-color" content="#0B1F33">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6668,7 +6668,7 @@
     // ---- valuation engine ----
     function values() {
       var P_ = P;
-      return ITEMS.map(function (it) {
+      var out = ITEMS.map(function (it) {
         if (it.track === "BD") {
           var per = P_.upfront + P_.pom * P_.milestone + P_.peak * (P_.roy / 100) * P_.years;
           return (it.share || 0) * P_.deals * per;
@@ -6676,6 +6676,18 @@
         if (it.grp === "app") return (it.share || 0) * P_.subs * P_.arppu * 12 * P_.mult / 1e8;
         return it.value || 0;
       });
+      // each dynamic group must add up exactly to its formula total
+      ["BD", "app"].forEach(function (g) {
+        var idx = [], s = 0;
+        ITEMS.forEach(function (it, i) { if (it.track === g || it.grp === g) { idx.push(i); s += out[i]; } });
+        if (!idx.length) return;
+        var formula = g === "BD"
+          ? P_.deals * (P_.upfront + P_.pom * P_.milestone + P_.peak * (P_.roy / 100) * P_.years)
+          : P_.subs * P_.arppu * 12 * P_.mult / 1e8;
+        var scale = s > 0 ? formula / s : 0;
+        idx.forEach(function (i) { out[i] = out[i] * scale; });
+      });
+      return out;
     }
     function snapshot() {
       var v = values();
@@ -6712,8 +6724,9 @@
       $("rmDisc").textContent = Math.round(P.stage * 100) + "%";
       $("rmTerm").textContent = won(s.terminal);
       var gap = s.terminal - TARGET;
-      $("rmTermHint").textContent = gap >= 0
+      $("rmTermHint").textContent = gap > 200
         ? "plan clears ₩3.0T by " + won(gap)
+        : gap >= -200 ? "plan meets ₩3.0T"
         : "plan falls " + won(-gap) + " short";
       $("rmTermHint").style.color = gap >= 0 ? "var(--teal-deep)" : "#A3382E";
       var tag = P.stage <= 0.45 ? "· seed stage" : P.stage <= 0.6 ? "· pre-IPO" : P.stage <= 0.8 ? "· listed" : "· commercial";
@@ -6734,7 +6747,9 @@
       PHASES.forEach(function (p) {
         var a = 0;
         s.v.forEach(function (v, i) { if (ITEMS[i].phase <= p.n) a += v; });
-        pts.push({ label: "Phase " + p.n, year: p.years.split("–")[0], ev: a * p.disc, lo: p.target_lo, hi: p.target_hi });
+        var yrs = p.years.split("–");
+        var endYear = (yrs.length > 1 ? yrs[yrs.length - 1] : yrs[0]).replace(/\+/g, "").trim();
+        pts.push({ label: "Phase " + p.n, year: endYear, ev: a * p.disc, lo: p.target_lo, hi: p.target_hi });
       });
       var n = pts.length;
       var x = function (i) { return L + (i * (W - L - R) / (n - 1)); };
