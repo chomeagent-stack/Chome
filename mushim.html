@@ -194,6 +194,30 @@ img,svg{display:block;max-width:100%}
 .step-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .step-meta span{font-size:11.5px;color:var(--forest);background:rgba(45,82,64,.06);border-radius:6px;padding:4px 8px}
 
+/* roadmap */
+.build-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(24px,3vw,34px);padding:14px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.build-strip .live{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:#E4F1E6;color:#2F6B45;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em}
+.build-strip .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#4E8B62}
+.build-strip b{font-size:14px;color:var(--forest-3);letter-spacing:-.01em}
+.build-strip small{font-size:12.5px;color:var(--muted)}
+.road-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.road{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,2.4vw,30px);transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.road.now{border-color:#C3D8C8;background:linear-gradient(180deg,#FCFEFC,#F6FAF6)}
+.road-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.road-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.road-status{font-size:11px;font-weight:650;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:var(--sage-2);color:var(--forest);white-space:nowrap}
+.road-status.live{background:#E4F1E6;color:#2F6B45}
+.road-ver{margin-top:16px;font-family:var(--mono);font-size:clamp(21px,2vw,25px);letter-spacing:-.02em;color:var(--forest-3)}
+.road h3{margin:8px 0 10px;font-size:clamp(16px,1.5vw,18.5px);line-height:1.4;letter-spacing:-.025em;color:var(--forest-3);font-weight:650}
+.road>p{font-size:13.5px;line-height:1.75;color:var(--body)}
+.road ul{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);display:grid;gap:11px}
+.road li{position:relative;padding-left:13px;font-size:13px;line-height:1.6;color:var(--body)}
+.road li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#A7C0AD}
+.road li b{display:block;font-size:13px;font-weight:650;color:var(--forest-3)}
+.road li.done b{color:var(--forest)}
+.road li.done b::after{content:"LIVE";font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#3F7B54;margin-left:7px;vertical-align:1px}
+.road li small{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
 /* compare */
 .cmp{margin-top:clamp(30px,4vw,44px);background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .cmp-row{display:grid;grid-template-columns:minmax(120px,190px) repeat(4,1fr)}
@@ -250,6 +274,7 @@ img,svg{display:block;max-width:100%}
   .hdr-nav{display:none}
   .hdr-chip{display:inline-flex}
   .why-grid,.how-grid,.stat-grid{grid-template-columns:1fr 1fr}
+  .road-grid{grid-template-columns:1fr}
   .stat-grid .stat:last-child{grid-column:1/-1}
 }
 @media (max-width:900px){
@@ -421,6 +446,19 @@ img,svg{display:block;max-width:100%}
           <p class="lede" id="howLead"></p>
         </div>
         <div class="how-grid" id="howGrid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="roadmap">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow" id="rmEyebrow"></span>
+          <h2 id="rmTitle"></h2>
+          <p class="lede" id="rmLead"></p>
+        </div>
+        <div class="build-strip" id="rmBuild"></div>
+        <div class="road-grid" id="roadGrid"></div>
+        <p class="cmp-note" id="rmNote"></p>
       </div>
     </section>
 
@@ -734,6 +772,40 @@ img,svg{display:block;max-width:100%}
       card.appendChild(meta);
       hg.appendChild(card);
     });
+
+    // roadmap
+    T("rmEyebrow", c.roadmap.eyebrow);
+    T("rmTitle", c.roadmap.title);
+    T("rmLead", c.roadmap.lead);
+    var bstrip = $("rmBuild");
+    clear(bstrip);
+    if (c.roadmap.build) {
+      bstrip.appendChild(el("span", "live", c.roadmap.build.live));
+      bstrip.appendChild(el("b", null, c.roadmap.build.label));
+      if (c.roadmap.build.note) bstrip.appendChild(el("small", null, c.roadmap.build.note));
+    }
+    var rg = $("roadGrid");
+    clear(rg);
+    (c.roadmap.stages || []).forEach(function (s) {
+      var card = el("article", "road" + (s.now ? " now" : ""));
+      var top = el("div", "road-top");
+      top.appendChild(el("span", "road-tag", s.tag));
+      top.appendChild(el("span", "road-status" + (s.now ? " live" : ""), s.status));
+      card.appendChild(top);
+      card.appendChild(el("div", "road-ver", s.version));
+      card.appendChild(el("h3", null, s.title));
+      card.appendChild(el("p", null, s.body));
+      var ul = el("ul");
+      (s.items || []).forEach(function (it) {
+        var li = el("li", it.done ? "done" : null);
+        li.appendChild(el("b", null, it.name));
+        if (it.note) li.appendChild(el("small", null, it.note));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      rg.appendChild(card);
+    });
+    T("rmNote", c.roadmap.note);
 
     // compare
     T("cmpEyebrow", c.compare.eyebrow);
