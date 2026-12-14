@@ -17,8 +17,9 @@
   var target = new URLSearchParams(location.search).get('to') || '';
   var sel = {axes: '.qx-axes', table: '.qx-table', note: '.qx-note', intro: '.qx-intro'}[target];
   var f = document.getElementById('f');
-  if (sel) {
-    f.addEventListener('load', function () {
+  function go() {
+    if (sel) {
+      (function () {
       try {
         var el = f.contentDocument.querySelector(sel);
         if (el) { f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 8); }
@@ -26,8 +27,11 @@
         document.querySelector('.bar').textContent =
           'TEMP PREVIEW · 390 × 844 · ' + target + ' · scrollWidth ' + doc.scrollWidth + ' / clientWidth ' + doc.clientWidth;
       } catch (e) { document.querySelector('.bar').textContent = 'ERR ' + e.message; }
-    });
+      })();
+    }
   }
+  f.addEventListener('load', go);
+  setTimeout(go, 300); setTimeout(go, 1500);
 </script>
 </body>
 </html>
