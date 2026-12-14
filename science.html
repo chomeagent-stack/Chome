@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Science — CHOMEDICINE Research Factory</title>
-<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, mRNA-LNP assembly for intrathecal, intramuscular and intra-articular dosing, a 464-gene SLC atlas read across 33 TCGA tumour types, 54 GTEx tissues and 747,000 All of Us participants, and a quantum-classical hybrid track aimed at the non-viral vector's membrane-delivery bottleneck, surveyed as a portfolio of 14 research topics graded for 156 programmable qubits.">
+<meta name="description" content="How CHOMEDICINE builds non-viral gene therapy: genotype-agnostic modifier therapy for HSP, mitochondrial and TF–SLC substrate-supply engineering, mRNA-LNP assembly for intrathecal, intramuscular and intra-articular dosing, a 464-gene SLC atlas read across 33 TCGA tumour types, 54 GTEx tissues and 747,000 All of Us participants, and a quantum-classical hybrid chemistry track aimed at the non-viral vector's membrane-delivery bottleneck.">
 <meta name="theme-color" content="#0B1F33">
 <meta property="og:title" content="Our Science — CHOMEDICINE">
 <meta property="og:description" content="The Research Factory: screening, mechanism engineering, non-viral assembly, therapeutic output.">
@@ -14,81 +14,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=10">
-
-  <!-- Quantum portfolio (section 05) -->
-  <style>
-  .qx-platform { display:flex; flex-wrap:wrap; gap:9px; margin: 30px 0 0; }
-  .qx-intro { margin-top: 34px; }
-  .qx-intro .h3 { margin-bottom: 12px; }
-  .qx-intro p { font-size:14.4px; line-height:1.7; color:var(--body); max-width:80ch; }
-  .qx-axes { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
-             border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin:26px 0 0; }
-  .qx-axis { background:#fff; padding:18px 18px 16px; display:flex; flex-direction:column; }
-  .qx-axis p { flex:1 1 auto; }
-  .qx-axis__no { font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-deep); }
-  .qx-axis h3 { font-size:.94rem; line-height:1.36; letter-spacing:-.012em; margin:9px 0 8px; }
-  .qx-axis p { font-size:12.3px; line-height:1.56; color:var(--muted); margin:0 0 12px; }
-  .qx-axis__meta { font-family:var(--font-mono); font-size:8.8px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); }
-  .qx-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
-                margin-top:30px; padding:0 0 16px; }
-  .qx-filters { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .qx-chip { font-family:var(--font-mono); font-size:9.6px; letter-spacing:.1em; text-transform:uppercase;
-             color:var(--body); border:1px solid var(--line); background:#fff; border-radius:999px;
-             padding:7px 12px; transition:color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease); }
-  .qx-chip:hover { border-color:var(--ink); color:var(--ink); }
-  .qx-chip.is-on { background:var(--ink); border-color:var(--ink); color:#fff; }
-  .qx-chip:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
-  .qx-sep { width:1px; height:18px; background:var(--line); margin:0 4px; }
-  .qx-count { font-family:var(--font-mono); font-size:9.4px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); margin:0; }
-  .qx-table { border-top:1px solid var(--ink); }
-  .qx-thead, .qx-row { display:grid; grid-template-columns:52px minmax(0,1.45fr) minmax(0,1.35fr) 92px 76px 60px;
-                       gap:16px; align-items:start; }
-  .qx-thead { padding:10px 0; border-bottom:1px solid var(--line); font-family:var(--font-mono); font-size:8.8px;
-              letter-spacing:.12em; text-transform:uppercase; color:var(--muted-2); }
-  .qx-row { padding:15px 0; border-bottom:1px solid var(--line-soft); transition:background .2s var(--ease); }
-  .qx-row:hover { background:var(--bg-2); }
-  .qx-row.is-hidden { display:none; }
-  .qx-id { font-family:var(--font-mono); font-size:10.4px; letter-spacing:.05em; color:var(--teal-deep); padding-top:2px; }
-  .qx-topic b { display:block; font-size:13.4px; line-height:1.46; color:var(--ink); font-weight:500; letter-spacing:-.008em; }
-  .qx-topic em { display:block; margin-top:5px; font-style:normal; font-family:var(--font-mono); font-size:8.8px;
-                 letter-spacing:.09em; text-transform:uppercase; color:var(--muted-2); }
-  .qx-method { font-size:11.7px; line-height:1.5; color:var(--body); padding-top:1px; }
-  .qx-method em { display:block; margin-top:5px; font-style:normal; font-size:11px; line-height:1.45; color:var(--muted-2); }
-  .qx-q, .qx-ru { font-family:var(--font-mono); font-size:10.3px; line-height:1.5; color:var(--body); padding-top:2px; }
-  .qx-tier { font-family:var(--font-mono); font-size:9px; letter-spacing:.08em; text-transform:uppercase; padding-top:2px; }
-  .qx-tier b { display:block; font-weight:500; }
-  .qx-tier b::before { content:""; display:inline-block; width:5px; height:5px; border-radius:50%; margin-right:6px;
-                       vertical-align:1px; background:var(--muted-2); }
-  .qx-tier em { display:block; font-style:normal; font-size:8.4px; letter-spacing:.06em; color:var(--muted-2); margin-top:3px; }
-  .qx-tier.t1 b { color:var(--teal-deep); }
-  .qx-tier.t1 b::before { background:var(--teal); }
-  .qx-tier.t2 b { color:var(--ink); }
-  .qx-tier.t2 b::before { background:#94A3B8; }
-  .qx-tier.t3 b { color:var(--muted); }
-  .qx-tier.t3 b::before { background:#CBD5E1; }
-  .qx-note { margin-top:18px; font-size:12.2px; line-height:1.62; color:var(--muted); max-width:82ch; }
-  @media (max-width: 980px) {
-    .qx-thead, .qx-row { grid-template-columns:44px minmax(0,1.4fr) minmax(0,1.2fr) 78px 70px 54px; gap:12px; }
-  }
-  @media (max-width: 900px) { .qx-axes { grid-template-columns:repeat(2,1fr); } }
-  @media (max-width: 860px) {
-    .qx-thead { display:none; }
-    .qx-row { grid-template-columns:minmax(0,1fr) auto; gap:8px 14px; padding:18px 0; }
-    .qx-id { grid-column:1; order:1; }
-    .qx-tier { grid-column:2; order:2; justify-self:end; text-align:right; }
-    .qx-topic { grid-column:1 / -1; order:3; }
-    .qx-method { grid-column:1 / -1; order:4; margin-top:2px; }
-    .qx-q { grid-column:1; order:5; margin-top:6px; }
-    .qx-ru { grid-column:2; order:6; text-align:right; margin-top:6px; }
-    .qx-q::before, .qx-ru::before { font-family:var(--font-mono); font-size:8.4px; letter-spacing:.1em;
-                                    text-transform:uppercase; color:var(--muted-2); }
-    .qx-q::before { content:attr(data-l) " · "; }
-    .qx-ru::before { content:attr(data-l) " · "; }
-  }
-  @media (max-width: 560px) { .qx-axes { grid-template-columns:1fr; } }
-  @media (prefers-reduced-motion: reduce) { .qx-chip, .qx-row { transition:none; } }
-  </style>
-
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -536,16 +461,15 @@
       <div class="sec-head sec-head--row reveal">
         <div>
           <p class="eyebrow"><span class="idx">05</span> Quantum-classical track</p>
-          <h2 class="h2">The membrane first &mdash; four axes behind it.</h2>
+          <h2 class="h2">Quantum-classical chemistry for the non-viral vector.</h2>
         </div>
         <p class="lede">
           Our quantum work starts where the lipid meets the membrane. Classical MD already follows a bilayer through
-          its motions and its fusion, and DFT gives the electronic structure &mdash; but neither closes the one place that
+          its motions and its fusion, and DFT gives the electronic structure — but neither closes the one place that
           decides delivery: a lipid headgroup protonating inside an acidifying endosome. Protonation, the pKa it
-          shifts to, local lipid&ndash;headgroup binding and the barrier to endosomal escape are electron-level events, and
+          shifts to, local lipid–headgroup binding and the barrier to endosomal escape are electron-level events, and
           the classical cost of getting them right grows faster than the hardware does. That is the bottleneck we put
-          a quantum-classical hybrid on &mdash; and the same grading test, applied to the rest of the portfolio, is what
-          follows.
+          a quantum-classical hybrid on.
         </p>
       </div>
 
@@ -578,193 +502,6 @@
         </article>
       </div>
 
-      <div class="qx-platform reveal">
-        <span class="chip"><span class="d"></span>Portfolio &middot; 14 topics &middot; 4 axes &middot; Tier 1&ndash;3</span>
-        <span class="chip"><span class="d"></span>IBM Heron r3 &middot; 156 programmable qubits</span>
-        <span class="chip"><span class="d"></span>SKKU instance &middot; 0_2026_SKKU</span>
-        <span class="chip"><span class="d"></span>1 RU = 1 minute of QPU time</span>
-      </div>
-
-      <div class="qx-intro reveal">
-        <h3 class="h3">A surveyed portfolio, not a wish list.</h3>
-        <p>
-          Every quantum topic inside the company is graded the same way: the classical baseline it has to match at the
-          same budget, the number of qubits the reduced instance really needs, and a tier that says whether it fits
-          156 programmable qubits this cycle. Where an exact classical solver already wins &mdash; MILP, CP-SAT, max-flow,
-          Leiden &mdash; the deliverable is a benchmark paper and a stated crossover, not a claim of advantage.
-        </p>
-      </div>
-
-      <div class="qx-axes reveal">
-        <article class="qx-axis">
-          <span class="qx-axis__no">Axis 1</span>
-          <h3>Non-viral vectors &amp; membrane escape</h3>
-          <p>Ionizable-lipid electronics, headgroup pKa, bilayer binding, endosomal escape, LNP formulation ratios.</p>
-          <span class="qx-axis__meta">4 topics · T1 2 · T2 1 · T3 1</span>
-        </article>
-        <article class="qx-axis">
-          <span class="qx-axis__no">Axis 2</span>
-          <h3>Pan-cancer × 464 SLC transporters &amp; drug discovery</h3>
-          <p>SLC pocket chemistry, 464-gene structure and panel selection, quantum-kernel subtype classification, SLC×TF master regulators, 144-drug combinations.</p>
-          <span class="qx-axis__meta">5 topics · T1 2 · T2 2 · T3 1</span>
-        </article>
-        <article class="qx-axis">
-          <span class="qx-axis__no">Axis 3</span>
-          <h3>HSP &amp; neuroregeneration (96 / 179 genes · axon regrowth)</h3>
-          <p>Regeneration gene-network partitioning and constrained cuts, vector sequence design.</p>
-          <span class="qx-axis__meta">3 topics · T1 0 · T2 2 · T3 1</span>
-        </article>
-        <article class="qx-axis">
-          <span class="qx-axis__no">Axis 4</span>
-          <h3>Rehabilitation, digital biomarkers &amp; consciousness tech</h3>
-          <p>Breath / HRV signal classification, multi-intervention scheduling under capacity constraints.</p>
-          <span class="qx-axis__meta">2 topics · T1 1 · T2 0 · T3 1</span>
-        </article>
-      </div>
-      <div class="qx-toolbar reveal">
-        <div class="qx-filters" role="group" aria-label="Filter the quantum research portfolio">
-          <button type="button" class="qx-chip is-on" data-qx="all" aria-pressed="true">All 14</button>
-          <button type="button" class="qx-chip" data-qx="axis-1" aria-pressed="false">Axis 1 · vectors</button>
-          <button type="button" class="qx-chip" data-qx="axis-2" aria-pressed="false">Axis 2 · SLC</button>
-          <button type="button" class="qx-chip" data-qx="axis-3" aria-pressed="false">Axis 3 · HSP</button>
-          <button type="button" class="qx-chip" data-qx="axis-4" aria-pressed="false">Axis 4 · rehab</button>
-          <span class="qx-sep" aria-hidden="true"></span>
-          <button type="button" class="qx-chip" data-qx="tier-1" aria-pressed="false">Tier 1</button>
-          <button type="button" class="qx-chip" data-qx="tier-2" aria-pressed="false">Tier 2</button>
-          <button type="button" class="qx-chip" data-qx="tier-3" aria-pressed="false">Tier 3</button>
-        </div>
-        <p class="qx-count" id="qx-count">14 of 14 topics</p>
-      </div>
-      <div class="qx-table" role="table" aria-label="Quantum research portfolio, 14 topics across four axes">
-        <div class="qx-thead" role="row">
-          <span role="columnheader">ID</span>
-          <span role="columnheader">Research topic</span>
-          <span role="columnheader">Method · classical baseline</span>
-          <span role="columnheader">Qubits</span>
-          <span role="columnheader">Heron r3</span>
-          <span role="columnheader">RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="1" data-tier="1">
-          <span class="qx-id" role="cell">QTM-01</span>
-          <span class="qx-topic" role="cell"><b>Ionizable-lipid headgroup protonation and apparent pKa shift (ALC-0315, DLin-MC3-DMA, SM-102)</b><em>CM-102 · delivery shell (shared platform)</em></span>
-          <span class="qx-method" role="cell">VQE · UCCSD / HEA on a DFT-embedded active space (4e,4o)<em>DFT B3LYP-D3(BJ)/def2-TZVP + SMD surrogate pKa; CpHMD apparent pKa (MAE 0.32)</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">8 (4e,4o) · 4 (2e,2o) screening</span>
-          <span class="qx-tier t1" role="cell" data-l="Tier"><b>Tier 1</b><em>Immediate</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">3–8 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="1" data-tier="2">
-          <span class="qx-id" role="cell">QTM-02</span>
-          <span class="qx-topic" role="cell"><b>Headgroup–phosphate hydrogen-bond network and local lipid–nucleic-acid binding energy</b><em>CM-102 · delivery shell (shared platform)</em></span>
-          <span class="qx-method" role="cell">SQD / Ext-SQD (LUCJ sampling + classical diagonalisation), fragment embedding<em>QM/MM (DFT region + MM bilayer); umbrella-sampling free energy on GPU-MD</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">28–40</span>
-          <span class="qx-tier t2" role="cell" data-l="Tier"><b>Tier 2</b><em>Near-term</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">15–35 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="1" data-tier="3">
-          <span class="qx-id" role="cell">QTM-03</span>
-          <span class="qx-topic" role="cell"><b>Endosomal escape barrier — protonated-lipid flip-flop and fusion energetics via quantum embedding</b><em>CM-102 · delivery shell (shared platform)</em></span>
-          <span class="qx-method" role="cell">SQD / Ext-SQD on a density-difference selected active space<em>CpHMD + free-energy MD (the current published standard)</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">60–80</span>
-          <span class="qx-tier t3" role="cell" data-l="Tier"><b>Tier 3</b><em>Exploratory</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">25–60 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="1" data-tier="1">
-          <span class="qx-id" role="cell">QTM-04</span>
-          <span class="qx-topic" role="cell"><b>Four-component LNP ratio design (ionizable lipid : phospholipid : cholesterol : PEG-lipid) as a constrained QUBO</b><em>CM-102 · delivery shell (shared platform)</em></span>
-          <span class="qx-method" role="cell">QUBO → QAOA (p≤3) with simulated-annealing warm start; one-hot ratio grid<em>MILP (exact) and Bayesian optimisation on DOE response surfaces</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">12–24 (reduced grid) · 40–60 (full DOE grid)</span>
-          <span class="qx-tier t1" role="cell" data-l="Tier"><b>Tier 1</b><em>Immediate</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">1–4 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="2" data-tier="1">
-          <span class="qx-id" role="cell">QTM-05</span>
-          <span class="qx-topic" role="cell"><b>SLC–ligand binding-pocket contact selection and pose ranking (SLC5A2–empagliflozin, SLC10A2–elobixibat, SLC3A2 ligands)</b><em>CM-201 · Pan-cancer 464 SLC</em></span>
-          <span class="qx-method" role="cell">DC-QAOA on maximum-weight clique (pharmacophore compatibility graph) + VQE fragment refinement<em>AutoDock Vina / GNINA / Glide, then MM-GBSA rescoring</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">10–20</span>
-          <span class="qx-tier t1" role="cell" data-l="Tier"><b>Tier 1</b><em>Immediate</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">2–6 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="2" data-tier="2">
-          <span class="qx-id" role="cell">QTM-06</span>
-          <span class="qx-topic" role="cell"><b>464-SLC fold-clade similarity and multi-target panel selection (diversity-constrained QUBO)</b><em>CM-201 · Pan-cancer 464 SLC</em></span>
-          <span class="qx-method" role="cell">QUBO (maximum coverage + diversity penalty) → SQA / QAOA warm start on a clade-pruned graph<em>Greedy maximum coverage, ILP, hierarchical clustering on the 35-clade tree</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">50–100</span>
-          <span class="qx-tier t2" role="cell" data-l="Tier"><b>Tier 2</b><em>Near-term</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">8–20 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="2" data-tier="1">
-          <span class="qx-id" role="cell">QTM-07</span>
-          <span class="qx-topic" role="cell"><b>Pan-cancer subtype classification with a quantum kernel (QSVM) on public TCGA/GTEx features</b><em>CM-201 · Pan-cancer 464 SLC</em></span>
-          <span class="qx-method" role="cell">QSVM · ZZ feature map (linear and full entanglement), fidelity kernel<em>RBF-SVM, XGBoost, logistic regression on identical splits and feature budget</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">8–12 features → 8–12 qubits</span>
-          <span class="qx-tier t1" role="cell" data-l="Tier"><b>Tier 1</b><em>Immediate</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">0.3–1 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="2" data-tier="2">
-          <span class="qx-id" role="cell">QTM-08</span>
-          <span class="qx-topic" role="cell"><b>Master-regulator minimal set cover over the SLC × TF regulatory matrix</b><em>CM-201 / CM-101 · SLC×TF matrix</em></span>
-          <span class="qx-method" role="cell">QUBO set cover with penalty terms; Max-Cut relaxation, QAOA / warm-start SQA<em>ILP set cover, greedy, network controllability analysis</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">60–100 TF nodes</span>
-          <span class="qx-tier t2" role="cell" data-l="Tier"><b>Tier 2</b><em>Near-term</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">10–25 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="2" data-tier="3">
-          <span class="qx-id" role="cell">QTM-09</span>
-          <span class="qx-topic" role="cell"><b>Complementary-exposure drug combination search across 144 SLC therapeutics</b><em>CM-201 · 144 SLC therapeutics</em></span>
-          <span class="qx-method" role="cell">QUBO (proximity-linear + pairwise-penalty) → annealing / SQA; one qubit per drug<em>Network proximity + exhaustive pairs + ILP combination search</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">100–144</span>
-          <span class="qx-tier t3" role="cell" data-l="Tier"><b>Tier 3</b><em>Exploratory</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">30–60 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="3" data-tier="2">
-          <span class="qx-id" role="cell">QTM-10</span>
-          <span class="qx-topic" role="cell"><b>Co-expression module partitioning of the 96 / 179 HSP–axon-regeneration gene set with its SLC substrates</b><em>CM-101 · HSP (lead programme)</em></span>
-          <span class="qx-method" role="cell">QAOA Max-Cut / balanced graph partitioning (QUBO modularity)<em>Leiden / Louvain, spectral partitioning, consensus clustering</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">60–100 nodes</span>
-          <span class="qx-tier t2" role="cell" data-l="Tier"><b>Tier 2</b><em>Near-term</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">12–30 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="3" data-tier="2">
-          <span class="qx-id" role="cell">QTM-11</span>
-          <span class="qx-topic" role="cell"><b>Constrained k-cut design for the regeneration network — survivable substrate-supply routes</b><em>CM-101 · HSP (lead programme)</em></span>
-          <span class="qx-method" role="cell">QUBO multi-commodity k-cut with cardinality constraint; QAOA / SQA<em>Exact max-flow / min-cut (unconstrained), ILP for the constrained k-cut</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">40–80</span>
-          <span class="qx-tier t2" role="cell" data-l="Tier"><b>Tier 2</b><em>Near-term</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">10–25 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="3" data-tier="3">
-          <span class="qx-id" role="cell">QTM-12</span>
-          <span class="qx-topic" role="cell"><b>Capsid-variant and 5′/3′ cassette sequence design as a multi-objective QUBO (AAV peptide insertion + non-viral UTR)</b><em>CM-101 · gene-therapy vector design</em></span>
-          <span class="qx-method" role="cell">QUBO with GC / codon-usage / immune-motif penalties; QAOA with warm-start SQA on sliding windows<em>ILP / genetic algorithms / DNAChisel-style codon optimisation</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">30–60 per window</span>
-          <span class="qx-tier t3" role="cell" data-l="Tier"><b>Tier 3</b><em>Exploratory</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">10–30 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="4" data-tier="1">
-          <span class="qx-id" role="cell">QTM-13</span>
-          <span class="qx-topic" role="cell"><b>Breath / HRV time-series feature-space classification with a quantum kernel (synthetic + public signals)</b><em>CM-102 · cancer rehabilitation &amp; digital biomarkers</em></span>
-          <span class="qx-method" role="cell">QSVM / VQC (data re-uploading) on 8–12 HRV features<em>XGBoost, 1D-CNN, classical SVM on the same HRV feature table</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">8–12</span>
-          <span class="qx-tier t1" role="cell" data-l="Tier"><b>Tier 1</b><em>Immediate</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">0.2–0.8 RU</span>
-        </div>
-        <div class="qx-row" role="row" data-axis="4" data-tier="3">
-          <span class="qx-id" role="cell">QTM-14</span>
-          <span class="qx-topic" role="cell"><b>Multi-intervention scheduling and dose combination for cancer rehabilitation (PT/OT · breathing · pharmacotherapy)</b><em>CM-102 · cancer rehabilitation &amp; digital biomarkers</em></span>
-          <span class="qx-method" role="cell">QUBO / QAOA on a time-indexed schedule with precedence and capacity constraints<em>MILP / CP-SAT (exact) with rolling re-optimisation</em></span>
-          <span class="qx-q" role="cell" data-l="Qubits">30–60 per planning horizon</span>
-          <span class="qx-tier t3" role="cell" data-l="Tier"><b>Tier 3</b><em>Exploratory</em></span>
-          <span class="qx-ru" role="cell" data-l="RU">5–15 RU</span>
-        </div>
-      </div>
-      <p class="qx-note">
-        Qubits are the requirement of the reduced instance after classical embedding, not the device width. RU is the
-        estimated QPU time for one pass including mitigation, at 1 RU = 1 minute of QPU compute time; the SKKU instance
-        held 65.95 of 70 RU on 2026-12-14, which funds five of these fourteen in the current cycle &mdash; capacity, not
-        ambition, sets the order. Data governance is unchanged: restricted individual-level records never reach an
-        external processor, so every benchmark runs on public or synthetic inputs.
-      </p>
-
       <div class="sci-block reveal">
         <div class="sci-copy">
           <h3 class="h3">Built for the membrane-chemistry bottleneck.</h3>
@@ -784,9 +521,7 @@
           <ul class="spec-list">
             <li><span>Status</span><span>Exploratory R&amp;D · reported as benchmarks</span></li>
             <li><span>Lead problem</span><span>Ionizable-lipid headgroup pKa and endosomal escape at the membrane interface</span></li>
-            <li><span>Portfolio</span><span>14 topics across four research axes &middot; graded Tier 1&ndash;3 for 156 qubits</span></li>
-            <li><span>Quantum side</span><span>VQE and SQD on truncated active spaces &middot; QAOA/QUBO, quantum kernels where the instance fits</span></li>
-            <li><span>Platform</span><span>IBM Heron r3 &middot; 156 programmable qubits &middot; SKKU instance 0_2026_SKKU</span></li>
+            <li><span>Quantum side</span><span>VQE on truncated active spaces · QSVM and QUBO as secondary methods</span></li>
             <li><span>Classical side</span><span>GPU molecular dynamics · DFT · ML across the SLC atlas</span></li>
             <li><span>Compared on</span><span>Measured pKa and delivery · calibration · wall-clock · QPU cost</span></li>
             <li><span>Data</span><span>Open data and de-identified summary structures only</span></li>
@@ -953,38 +688,6 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var bar = document.querySelector('.qx-filters');
-  if (!bar) return;
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.qx-row'));
-  var count = document.getElementById('qx-count');
-  var total = rows.length;
-  function apply(f) {
-    var shown = 0;
-    rows.forEach(function (r) {
-      var hit;
-      if (f === 'all') hit = true;
-      else if (f.indexOf('axis-') === 0) hit = r.getAttribute('data-axis') === f.slice(5);
-      else hit = r.getAttribute('data-tier') === f.slice(5);
-      r.classList.toggle('is-hidden', !hit);
-      if (hit) shown++;
-    });
-    if (count) count.textContent = shown + ' of ' + total + ' topics';
-  }
-  bar.addEventListener('click', function (e) {
-    var btn = e.target.closest('.qx-chip');
-    if (!btn) return;
-    bar.querySelectorAll('.qx-chip').forEach(function (b) {
-      b.classList.remove('is-on');
-      b.setAttribute('aria-pressed', 'false');
-    });
-    btn.classList.add('is-on');
-    btn.setAttribute('aria-pressed', 'true');
-    apply(btn.getAttribute('data-qx'));
-  });
-})();
-</script>
 <script src="assets/site.js?v=6"></script>
 </body>
 </html>

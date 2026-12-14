@@ -717,6 +717,116 @@
   #paneRoadmap .portal-head { margin-bottom: 18px; }
   #paneRoadmap .kpis { gap: 30px; }
 
+  /* ================= Quantum Survey pane — body served from private_pages ================= */
+  #paneQuantum .portal-head { margin-bottom: 10px; }
+  #paneQuantum .kpis { gap: 28px; }
+  .qxs-status { font-size: 13px; color: var(--muted); padding: 24px 0; }
+  .qxs-status.is-err { color: #B4483A; }
+  .qxs-flag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 9.4px;
+              letter-spacing: .13em; text-transform: uppercase; color: var(--teal-deep); background: var(--teal-tint-2);
+              border: 1px solid #CDE9E2; border-radius: 999px; padding: 6px 11px; margin-bottom: 18px; }
+  .qxs-sec { margin-top: 32px; }
+  .qxs-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 18px; margin-bottom: 12px; }
+  .qxs-sec-head h2 { font-size: 1.08rem; letter-spacing: -.02em; color: var(--ink); }
+  .qxs-sec-head p { font-size: 12.4px; color: var(--muted); max-width: 780px; line-height: 1.6; }
+  .qxs-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .qxs-kv > div { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+  .qxs-kv > div:last-child { border-bottom: 0; }
+  .qxs-kv .k { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); padding-top: 2px; }
+  .qxs-kv .v { font-size: 12.9px; line-height: 1.55; color: var(--ink); }
+  .qxs-intro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .qxs-intro > div { background: #fff; padding: 16px 18px 18px; }
+  .qxs-intro h3 { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-deep); margin-bottom: 8px; }
+  .qxs-intro p { font-size: 12.4px; line-height: 1.62; color: var(--body); }
+  .qxs-budget { margin-top: 14px; padding: 13px 16px; background: var(--teal-tint-2); border: 1px solid #CDE9E2; border-radius: 8px;
+                font-size: 12.6px; line-height: 1.62; color: var(--ink); }
+  .qxs-budget b { font-weight: 600; }
+  .qx-axes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .qx-axis { background: #fff; padding: 16px 16px 14px; display: flex; flex-direction: column; }
+  .qx-axis__no { font-family: var(--font-mono); font-size: 8.8px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-deep); }
+  .qx-axis h3 { font-size: .9rem; line-height: 1.36; letter-spacing: -.012em; margin: 8px 0 7px; color: var(--ink); }
+  .qx-axis p { flex: 1 1 auto; font-size: 12px; line-height: 1.55; color: var(--muted); margin: 0 0 11px; }
+  .qx-axis__meta { font-family: var(--font-mono); font-size: 8.6px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); }
+  .qx-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 22px 0 0; padding: 0 0 14px; }
+  .qx-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .qx-chip { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .1em; text-transform: uppercase; color: var(--body);
+             border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; cursor: pointer;
+             transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease); }
+  .qx-chip:hover { border-color: var(--ink); color: var(--ink); }
+  .qx-chip.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .qx-chip:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .qx-sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+  .qx-count { font-family: var(--font-mono); font-size: 9.4px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); margin: 0; }
+  .qx-table { border-top: 1px solid var(--ink); background: #fff; border-radius: 0 0 12px 12px; overflow: hidden; }
+  .qx-thead, .qx-row { display: grid; grid-template-columns: 56px minmax(0,1.45fr) minmax(0,1.3fr) 88px 74px 60px 20px;
+                       gap: 14px; align-items: start; }
+  .qx-thead { padding: 10px 16px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 8.8px;
+              letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); }
+  .qx-row { padding: 14px 16px; border-bottom: 1px solid var(--line-soft); cursor: pointer; transition: background .2s var(--ease); }
+  .qx-row:hover { background: var(--bg-2); }
+  .qx-row.is-open { background: var(--bg-2); }
+  .qx-row.is-hidden { display: none; }
+  .qx-id { font-family: var(--font-mono); font-size: 10.4px; letter-spacing: .05em; color: var(--teal-deep); padding-top: 2px; }
+  .qx-topic b { display: block; font-size: 13.2px; line-height: 1.46; color: var(--ink); font-weight: 500; letter-spacing: -.008em; }
+  .qx-topic em { display: block; margin-top: 5px; font-style: normal; font-family: var(--font-mono); font-size: 8.6px;
+                 letter-spacing: .09em; text-transform: uppercase; color: var(--muted-2); }
+  .qx-method { font-size: 11.7px; line-height: 1.5; color: var(--body); padding-top: 1px; }
+  .qx-method em { display: block; margin-top: 5px; font-style: normal; font-size: 11px; line-height: 1.45; color: var(--muted-2); }
+  .qx-q, .qx-ru { font-family: var(--font-mono); font-size: 10.3px; line-height: 1.5; color: var(--body); padding-top: 2px; }
+  .qx-tier { font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; }
+  .qx-tier b { display: block; font-weight: 500; }
+  .qx-tier b::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--muted-2); }
+  .qx-tier em { display: block; font-style: normal; font-size: 8.4px; letter-spacing: .06em; color: var(--muted-2); margin-top: 3px; }
+  .qx-tier.t1 b { color: var(--teal-deep); }
+  .qx-tier.t1 b::before { background: var(--teal); }
+  .qx-tier.t2 b { color: var(--ink); }
+  .qx-tier.t2 b::before { background: #94A3B8; }
+  .qx-tier.t3 b { color: var(--muted); }
+  .qx-tier.t3 b::before { background: #CBD5E1; }
+  .qx-caret { font-family: var(--font-mono); font-size: 12px; color: var(--muted-2); text-align: right; padding-top: 1px; }
+  .qx-detail { padding: 15px 16px 17px 70px; background: var(--bg-2); border-bottom: 1px solid var(--line-soft); }
+  .qx-detail[hidden] { display: none; }
+  .qxd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
+  .qxd-k { display: block; font-family: var(--font-mono); font-size: 8.6px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 4px; }
+  .qxd-grid p { font-size: 12.3px; line-height: 1.6; color: var(--body); }
+  .qx-note { margin-top: 16px; font-size: 12.2px; line-height: 1.62; color: var(--muted); max-width: 84ch; }
+  .qxs-tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .qxs-tbl th { text-align: left; padding: 10px 14px; background: var(--bg-2); border-bottom: 1px solid var(--line);
+                font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .qxs-tbl td { padding: 10px 14px; border-bottom: 1px solid var(--line-soft); font-size: 12.3px; line-height: 1.55; color: var(--body); vertical-align: top; }
+  .qxs-tbl td.num, .qxs-tbl th.num { text-align: right; font-family: var(--font-mono); font-size: 10.6px; white-space: nowrap; }
+  .qxs-tbl tbody tr:last-child td { border-bottom: 0; }
+  .qxs-tbl a { color: var(--teal-deep); border-bottom: 1px solid transparent; }
+  .qxs-tbl a:hover { border-bottom-color: var(--teal-deep); }
+  .qxs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .qxs-scroll .qxs-tbl { border: 0; border-radius: 0; min-width: 560px; }
+  .qxs-list { display: grid; gap: 9px; }
+  .qxs-list li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 12.5px; line-height: 1.58; color: var(--body); }
+  .qxs-list li:last-child { border-bottom: 0; }
+  .qxs-list .k { font-family: var(--font-mono); font-size: 9.4px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); padding-top: 2px; }
+  @media (max-width: 1080px) {
+    .qx-thead, .qx-row { grid-template-columns: 52px minmax(0,1.4fr) minmax(0,1.15fr) 78px 70px 56px 16px; gap: 12px; }
+    .qxs-intro { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .qx-axes { grid-template-columns: repeat(2, 1fr); }
+    .qxs-intro { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .qx-thead { display: none; }
+    .qx-row { grid-template-columns: minmax(0,1fr) auto; gap: 8px 14px; padding: 16px; }
+    .qx-id { grid-column: 1; order: 1; }
+    .qx-caret { grid-column: 2; order: 2; }
+    .qx-topic { grid-column: 1 / -1; order: 3; }
+    .qx-method { grid-column: 1 / -1; order: 4; }
+    .qx-q { grid-column: 1; order: 5; }
+    .qx-tier { grid-column: 2; order: 6; justify-self: end; text-align: right; }
+    .qx-ru { grid-column: 1 / -1; order: 7; color: var(--muted-2); }
+    .qx-detail { padding: 14px 16px 16px; }
+    .qxd-grid { grid-template-columns: 1fr; }
+    .qxs-kv > div, .qxs-list li { grid-template-columns: 1fr; gap: 3px; }
+  }
+
   .rm-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
   .rm-lbl { display: block; font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted-2); }
   .rm-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 18px; margin: 30px 0 10px; }
@@ -1125,6 +1235,7 @@
       <button type="button" role="tab" id="tabAssays" aria-selected="false" aria-controls="paneAssays">SLC Assays<span class="count" id="tabCountA">49</span></button>
       <button type="button" role="tab" id="tabPatents" aria-selected="false" aria-controls="panePatents">SLC Patents &amp; IP<span class="count" id="tabCountP">124</span></button>
       <button type="button" role="tab" id="tabRoadmap" aria-selected="false" aria-controls="paneRoadmap">3T Roadmap<span class="count" id="tabCountRM">59</span></button>
+      <button type="button" role="tab" id="tabQuantum" aria-selected="false" aria-controls="paneQuantum">⚛️ Quantum Survey<span class="count" id="tabCountQ">—</span></button>
     </div>
 
     <div id="paneJournals" role="tabpanel" aria-labelledby="tabJournals">
@@ -2574,8 +2685,13 @@
           <div class="gt-flag" id="ptModalFlag" hidden></div>
         </aside>
       </div>
-    </div>
 
+      <div id="paneQuantum" role="tabpanel" aria-labelledby="tabQuantum" hidden>
+        <div id="qxApp">
+          <p class="qxs-status" id="qxStatus">Loading the private dataset…</p>
+        </div>
+      </div>
+    </div>
 
   </section>
 </main>
@@ -2735,7 +2851,7 @@
     $("whoEmail").textContent = user && user.email ? user.email : "—";
     loadRows();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum") showTab(h.slice(1));
     if (h === "#korea") { showTab("omics"); kScope("korea"); }
     if (h === "#genome") { showTab("omics"); kScope("genome"); }
     if (h === "#cam" || h === "#integrative") { showTab("omics"); kScope("cam"); }
@@ -5172,8 +5288,251 @@
     asGuide();
   })();
 
+  // ---------- Quantum Survey (private_pages · slug 'quantum-survey') ----------
+  // The body of this pane is deliberately absent from this file: the public
+  // repository holds an empty container, and the survey is fetched from
+  // private_pages only while a signed-in session exists. RLS lets the three team
+  // accounts read it and returns zero rows to anon, so the HTML source, the JS
+  // and a signed-out visitor all carry none of it.
+  var qx = { data: null, loaded: false, busy: false, failed: "", axis: 0, tier: 0 };
+
+  function qxFetch() {
+    if (qx.loaded || qx.busy) return;
+    var host = $("qxApp");
+    if (!host) return;
+    qx.busy = true;
+    host.innerHTML = '<p class="qxs-status" id="qxStatus">Loading the private dataset…</p>';
+    sb.from("private_pages").select("content,updated_at").eq("slug", "quantum-survey").then(function (res) {
+      qx.busy = false;
+      if (res.error) { qx.failed = "Could not read the private dataset: " + res.error.message; qxShowError(); return; }
+      var row = (res.data || [])[0];
+      if (!row || !row.content || !row.content.topics) {
+        qx.failed = "This account cannot read the private dataset. The survey opens only for the team accounts allowed by the table's row-level security.";
+        qxShowError();
+        return;
+      }
+      qx.data = row.content;
+      qx.updated = row.updated_at;
+      qx.loaded = true;
+      qxRender();
+    });
+  }
+
+  function qxShowError() {
+    var host = $("qxApp");
+    if (host) host.innerHTML = '<p class="qxs-status is-err">' + esc(qx.failed) + '</p>';
+  }
+
+  function qxNum(v) {
+    if (v == null) return "—";
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function qxRender() {
+    var D = qx.data;
+    if (!D) { qxFetch(); return; }
+    var host = $("qxApp");
+    if (!host) return;
+    var k = D.kpi || {}, b = D.budget || {};
+    var h = [];
+
+    h.push('<div class="portal-head"><div>');
+    h.push('<p class="eyebrow"><span class="idx">' + esc(D.index || "10") + '</span> ' + esc(D.eyebrow || "Private · quantum research survey") + '</p>');
+    h.push('<h1>' + esc(D.title || "Quantum Survey") + '</h1>');
+    h.push('<p>' + esc(D.lede || "") + '</p>');
+    h.push('</div><div class="kpis">');
+    h.push('<div class="kpi"><b>' + qxNum(k.topics) + '</b><span>Topics</span></div>');
+    h.push('<div class="kpi"><b>' + qxNum(k.axes) + '</b><span>Axes</span></div>');
+    h.push('<div class="kpi"><b>' + qxNum(k.t1) + '</b><span>Tier 1 now</span></div>');
+    h.push('<div class="kpi"><b>' + qxNum(k.remaining_ru) + '</b><span>RU left</span></div>');
+    h.push('</div></div>');
+
+    h.push('<span class="qxs-flag"><span aria-hidden="true">🔒</span> Private · login only · survey of ' + esc(D.survey_date || "") + '</span>');
+
+    // platform card
+    if (D.platform && D.platform.length) {
+      h.push('<div class="qxs-sec"><div class="qxs-sec-head"><h2>Platform the portfolio is graded against</h2>');
+      h.push('<p>Read from the instance and IBM Quantum Platform documentation on the survey date.</p></div>');
+      h.push('<div class="qxs-card"><div class="qxs-kv">');
+      D.platform.forEach(function (p) { h.push('<div><span class="k">' + esc(p.k) + '</span><span class="v">' + esc(p.v) + '</span></div>'); });
+      h.push('</div></div></div>');
+    }
+
+    // intro
+    if (D.intro && D.intro.length) {
+      h.push('<div class="qxs-sec"><div class="qxs-intro">');
+      D.intro.forEach(function (it) { h.push('<div><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></div>'); });
+      h.push('</div>');
+      if (b.line) h.push('<div class="qxs-budget"><b>Budget reality.</b> ' + esc(b.line) + '</div>');
+      h.push('</div>');
+    }
+
+    // axes
+    if (D.axes && D.axes.length) {
+      h.push('<div class="qxs-sec"><div class="qxs-sec-head"><h2>Four research axes</h2>');
+      h.push('<p>Every topic belongs to one axis of the company&rsquo;s own programme structure.</p></div><div class="qx-axes">');
+      D.axes.forEach(function (a) {
+        h.push('<article class="qx-axis"><span class="qx-axis__no">Axis ' + esc(a.no) + '</span>');
+        h.push('<h3>' + esc(a.name) + '</h3><p>' + esc(a.scope) + '</p>');
+        h.push('<span class="qx-axis__meta">' + esc(a.count) + ' topics · T1 ' + esc(a.t1) + ' · T2 ' + esc(a.t2) + ' · T3 ' + esc(a.t3) + ' · ' + esc(a.ru_lo) + '–' + esc(a.ru_hi) + ' RU</span></article>');
+      });
+      h.push('</div></div>');
+    }
+
+    // filters + table
+    h.push('<div class="qxs-sec"><div class="qxs-sec-head"><h2>The 14 topics</h2>');
+    h.push('<p>Click a row for the success test, the boundary and the paper it would produce.</p></div>');
+    h.push('<div class="qx-toolbar"><div class="qx-filters" role="group" aria-label="Filter the survey">');
+    h.push('<button type="button" class="qx-chip is-on" data-qx="all" aria-pressed="true">All ' + esc(k.topics) + '</button>');
+    h.push('<button type="button" class="qx-chip" data-qx="axis-1" aria-pressed="false">Axis 1 · vectors</button>');
+    h.push('<button type="button" class="qx-chip" data-qx="axis-2" aria-pressed="false">Axis 2 · SLC</button>');
+    h.push('<button type="button" class="qx-chip" data-qx="axis-3" aria-pressed="false">Axis 3 · HSP</button>');
+    h.push('<button type="button" class="qx-chip" data-qx="axis-4" aria-pressed="false">Axis 4 · rehab</button>');
+    h.push('<span class="qx-sep" aria-hidden="true"></span>');
+    h.push('<button type="button" class="qx-chip" data-qx="tier-1" aria-pressed="false">Tier 1</button>');
+    h.push('<button type="button" class="qx-chip" data-qx="tier-2" aria-pressed="false">Tier 2</button>');
+    h.push('<button type="button" class="qx-chip" data-qx="tier-3" aria-pressed="false">Tier 3</button>');
+    h.push('</div><p class="qx-count" id="qxCount">' + esc(k.topics) + ' of ' + esc(k.topics) + ' topics</p></div>');
+
+    h.push('<div class="qx-table" role="table" aria-label="Quantum research survey">');
+    h.push('<div class="qx-thead" role="row"><span role="columnheader">ID</span><span role="columnheader">Research topic</span>');
+    h.push('<span role="columnheader">Method · classical baseline</span><span role="columnheader">Qubits</span>');
+    h.push('<span role="columnheader">Tier</span><span role="columnheader">RU</span><span></span></div>');
+
+    D.topics.forEach(function (t) {
+      var cls = t.tier.indexOf("Tier 1") === 0 ? "t1" : (t.tier.indexOf("Tier 2") === 0 ? "t2" : "t3");
+      var tnum = t.tier.split(" ")[1].toLowerCase();
+      var id = "qxd-" + t.id;
+      h.push('<div class="qx-row" role="row" tabindex="0" aria-expanded="false" aria-controls="' + id + '" data-axis="' + esc(t.axis) + '" data-tier="' + esc(tnum) + '">');
+      h.push('<span class="qx-id" role="cell">' + esc(t.id) + '</span>');
+      h.push('<span class="qx-topic" role="cell"><b>' + esc(t.title) + '</b><em>' + esc(t.program) + '</em></span>');
+      h.push('<span class="qx-method" role="cell">' + esc(t.algorithm) + '<em>' + esc(t.baseline) + '</em></span>');
+      h.push('<span class="qx-q" role="cell" data-l="Qubits">' + esc(t.qubits) + '</span>');
+      h.push('<span class="qx-tier ' + cls + '" role="cell" data-l="Tier"><b>Tier ' + esc(tnum) + '</b><em>' + esc(t.tier_short) + '</em></span>');
+      h.push('<span class="qx-ru" role="cell" data-l="RU">' + esc(t.ru) + '</span>');
+      h.push('<span class="qx-caret" aria-hidden="true">＋</span></div>');
+      h.push('<div class="qx-detail" id="' + id + '" hidden>');
+      h.push('<div class="qxd-grid">');
+      h.push('<div><span class="qxd-k">Success test</span><p>' + esc(t.success) + '</p></div>');
+      h.push('<div><span class="qxd-k">Boundary — what it is not</span><p>' + esc(t.boundary) + '</p></div>');
+      h.push('<div><span class="qxd-k">Deliverable</span><p>' + esc(t.deliverable) + '</p></div>');
+      h.push('<div><span class="qxd-k">Data it may touch</span><p>' + esc(t.governance) + '</p></div>');
+      h.push('<div><span class="qxd-k">Wall clock</span><p>' + esc(t.wall) + '</p></div>');
+      h.push('<div><span class="qxd-k">Anchors checked</span><p>' + esc(t.anchor) + '</p></div>');
+      h.push('</div></div>');
+    });
+    h.push('</div>');
+    if (D.note) h.push('<p class="qx-note">' + esc(D.note) + '</p>');
+    h.push('</div>');
+
+    // RU by axis
+    if (D.axes && D.axes.length) {
+      h.push('<div class="qxs-sec"><div class="qxs-sec-head"><h2>RU by axis</h2><p>Planning estimates at Premium list price, summed from the topics in each axis.</p></div>');
+      h.push('<div class="qxs-scroll"><table class="qxs-tbl"><thead><tr><th>Axis</th><th class="num">Topics</th><th class="num">T1</th><th class="num">T2</th><th class="num">T3</th><th class="num">RU</th></tr></thead><tbody>');
+      D.axes.forEach(function (a) {
+        h.push('<tr><td><b>' + esc(a.short) + '</b> · ' + esc(a.name) + '</td><td class="num">' + esc(a.count) + '</td><td class="num">' + esc(a.t1) + '</td><td class="num">' + esc(a.t2) + '</td><td class="num">' + esc(a.t3) + '</td><td class="num">' + esc(a.ru_lo) + '–' + esc(a.ru_hi) + '</td></tr>');
+      });
+      h.push('<tr><td><b>Whole portfolio</b></td><td class="num">' + esc(k.topics) + '</td><td class="num">' + esc(k.t1) + '</td><td class="num">' + esc(k.t2) + '</td><td class="num">' + esc(k.t3) + '</td><td class="num">' + esc(b.all_ru_lo) + '–' + esc(b.all_ru_hi) + '</td></tr>');
+      h.push('<tr><td>Tier 1 only · fits the remaining allocation</td><td class="num">' + esc(k.t1) + '</td><td class="num">' + esc(k.t1) + '</td><td class="num">—</td><td class="num">—</td><td class="num">' + esc(b.tier1_ru_lo) + '–' + esc(b.tier1_ru_hi) + '</td></tr>');
+      h.push('</tbody></table></div></div>');
+    }
+
+    // algorithm families
+    if (D.algo_families && D.algo_families.length) {
+      h.push('<div class="qxs-sec"><div class="qxs-sec-head"><h2>Algorithm families used</h2><p>What each family is asked to do here, and the qubit band it occupies.</p></div>');
+      h.push('<div class="qxs-scroll"><table class="qxs-tbl"><thead><tr><th>Family</th><th>Role in the portfolio</th><th class="num">Qubits</th></tr></thead><tbody>');
+      D.algo_families.forEach(function (f) { h.push('<tr><td><b>' + esc(f.name) + '</b></td><td>' + esc(f.note) + '</td><td class="num">' + esc(f.qubits) + '</td></tr>'); });
+      h.push('</tbody></table></div></div>');
+    }
+
+    // governance
+    if (D.governance && D.governance.length) {
+      h.push('<div class="qxs-sec"><div class="qxs-sec-head"><h2>Data governance</h2><p>What may and may not reach a QPU.</p></div>');
+      h.push('<div class="qxs-card"><ul class="qxs-list">');
+      D.governance.forEach(function (g) { h.push('<li><span class="k">' + esc(g.k) + '</span><span>' + esc(g.v) + '</span></li>'); });
+      h.push('</ul></div></div>');
+    }
+
+    // evidence
+    if (D.evidence && D.evidence.length) {
+      h.push('<div class="qxs-sec"><div class="qxs-sec-head"><h2>Sources checked</h2><p>Literature and platform records behind the grading, as read on ' + esc(D.survey_date || "") + '.</p></div>');
+      h.push('<div class="qxs-scroll"><table class="qxs-tbl"><thead><tr><th>Source</th><th>What it establishes</th><th>Link</th></tr></thead><tbody>');
+      D.evidence.forEach(function (e) {
+        h.push('<tr><td><b>' + esc(e.title) + '</b></td><td>' + esc(e.what) + '</td><td><a href="' + esc(e.url) + '" target="_blank" rel="noopener">Open ↗</a></td></tr>');
+      });
+      h.push('</tbody></table></div></div>');
+    }
+
+    host.innerHTML = h.join("");
+    $("tabCountQ").textContent = String((D.topics || []).length);
+
+    host.onclick = function (ev) {
+      var t = ev.target;
+      var chip = t.closest ? t.closest(".qx-chip") : null;
+      if (chip && chip.hasAttribute("data-qx")) { qxSetFilter(chip.getAttribute("data-qx")); return; }
+      var row = t.closest ? t.closest(".qx-row") : null;
+      if (row) qxToggle(row);
+    };
+    host.onkeydown = function (ev) {
+      var row = ev.target && ev.target.classList && ev.target.classList.contains("qx-row") ? ev.target : null;
+      if (row && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); qxToggle(row); }
+    };
+  }
+
+  function qxToggle(row) {
+    var d = row.nextElementSibling;
+    if (!d || !d.classList.contains("qx-detail")) return;
+    var open = d.hidden;
+    d.hidden = !open;
+    row.setAttribute("aria-expanded", open ? "true" : "false");
+    row.classList.toggle("is-open", open);
+    var c = row.querySelector(".qx-caret");
+    if (c) c.textContent = open ? "−" : "＋";
+  }
+
+  function qxSetFilter(key) {
+    if (key === "all") { qx.axis = 0; qx.tier = 0; }
+    else {
+      var m = /^(axis|tier)-(\d)$/.exec(key);
+      if (!m) return;
+      var n = parseInt(m[2], 10);
+      if (m[1] === "axis") qx.axis = (qx.axis === n ? 0 : n);
+      else qx.tier = (qx.tier === n ? 0 : n);
+    }
+    var chips = $("qxApp").querySelectorAll(".qx-chip[data-qx]");
+    Array.prototype.forEach.call(chips, function (c) {
+      var k2 = c.getAttribute("data-qx"), on;
+      if (k2 === "all") on = (qx.axis === 0 && qx.tier === 0);
+      else if (k2.indexOf("axis-") === 0) on = parseInt(k2.slice(5), 10) === qx.axis;
+      else on = parseInt(k2.slice(5), 10) === qx.tier;
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    qxApplyFilter();
+  }
+
+  function qxApplyFilter() {
+    var host = $("qxApp");
+    if (!host) return;
+    var rows = host.querySelectorAll(".qx-row"), shown = 0;
+    Array.prototype.forEach.call(rows, function (r) {
+      var ax = parseInt(r.getAttribute("data-axis"), 10);
+      var tr = parseInt(r.getAttribute("data-tier"), 10);
+      var ok = (!qx.axis || ax === qx.axis) && (!qx.tier || tr === qx.tier);
+      r.classList.toggle("is-hidden", !ok);
+      if (!ok) {
+        var d = r.nextElementSibling;
+        if (d && d.classList.contains("qx-detail")) { d.hidden = true; }
+        r.setAttribute("aria-expanded", "false");
+        r.classList.remove("is-open");
+      } else { shown++; }
+    });
+    var c = $("qxCount");
+    if (c) c.textContent = shown + " of " + rows.length + " topics";
+  }
+
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
     $("paneSldb").hidden = !sldb;
@@ -5181,8 +5540,9 @@
     $("paneOmics").hidden = !omics;
     $("paneAssays").hidden = !assays;
     $("paneRoadmap").hidden = !road;
+    $("paneQuantum").hidden = !qtx;
     if (window.PT_SHOW) window.PT_SHOW(pats);
-    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
     $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
@@ -5190,15 +5550,27 @@
     $("tabOmics").setAttribute("aria-selected", omics ? "true" : "false");
     $("tabAssays").setAttribute("aria-selected", assays ? "true" : "false");
     $("tabRoadmap").setAttribute("aria-selected", road ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road) ? "false" : "true");
+    $("tabQuantum").setAttribute("aria-selected", qtx ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
     if (sldb) dLoad();
     if (regen) rgLoad();
     if (assays) asRender();
     if (omics) { if (kS.scope === "korea") kRender(); else if (kS.scope === "genome") gmRender(); else omRenderTable(); }
+    if (qtx) qxRender();
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", slcTab ? "#slc" : (genes ? "#genes" : (regen ? "#regen" : (sldb ? "#slcdb" : (omics ? (kS.scope === "korea" ? "#korea" : (kS.scope === "genome" ? "#genome" : "#omics")) : (assays ? "#assays" : (pats ? "#patents" : (road ? "#roadmap" : window.location.pathname))))))));
+      var tabHash = window.location.pathname;
+      if (slcTab) tabHash = "#slc";
+      else if (genes) tabHash = "#genes";
+      else if (regen) tabHash = "#regen";
+      else if (sldb) tabHash = "#slcdb";
+      else if (omics) tabHash = (kS.scope === "korea" ? "#korea" : (kS.scope === "genome" ? "#genome" : "#omics"));
+      else if (assays) tabHash = "#assays";
+      else if (pats) tabHash = "#patents";
+      else if (road) tabHash = "#roadmap";
+      else if (qtx) tabHash = "#quantum";
+      window.history.replaceState(null, "", tabHash);
     }
   }
   $("tabGenes").addEventListener("click", function () { showTab("genes"); });
@@ -5210,6 +5582,7 @@
   $("tabAssays").addEventListener("click", function () { showTab("assays"); });
   $("tabPatents").addEventListener("click", function () { showTab("patents"); });
   $("tabRoadmap").addEventListener("click", function () { showTab("roadmap"); });
+  $("tabQuantum").addEventListener("click", function () { showTab("quantum"); });
 
   // deep links: #genome / #korea / #omics also work on a hash change, not only on load
   window.addEventListener("hashchange", function () {
@@ -5221,6 +5594,7 @@
     else if (h === "#assays") { showTab("assays"); }
     else if (h === "#patents") { showTab("patents"); }
     else if (h === "#roadmap") { showTab("roadmap"); }
+    else if (h === "#quantum") { showTab("quantum"); }
   });
 
   $("gCsvBtn").addEventListener("click", function () {
