@@ -12,6 +12,22 @@
 </head>
 <body>
 <div class="bar">TEMP PREVIEW · 390 × 844 · science.html#quantum</div>
-<div class="phone"><iframe src="science.html#quantum" title="phone preview"></iframe></div>
+<div class="phone"><iframe id="f" src="science.html#quantum" title="phone preview"></iframe></div>
+<script>
+  var target = new URLSearchParams(location.search).get('to') || '';
+  var sel = {axes: '.qx-axes', table: '.qx-table', note: '.qx-note', intro: '.qx-intro'}[target];
+  var f = document.getElementById('f');
+  if (sel) {
+    f.addEventListener('load', function () {
+      try {
+        var el = f.contentDocument.querySelector(sel);
+        if (el) { f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 8); }
+        var doc = f.contentDocument.documentElement;
+        document.querySelector('.bar').textContent =
+          'TEMP PREVIEW · 390 × 844 · ' + target + ' · scrollWidth ' + doc.scrollWidth + ' / clientWidth ' + doc.clientWidth;
+      } catch (e) { document.querySelector('.bar').textContent = 'ERR ' + e.message; }
+    });
+  }
+</script>
 </body>
 </html>
