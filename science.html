@@ -18,16 +18,19 @@
   <!-- Quantum portfolio (section 05) -->
   <style>
   .qx-platform { display:flex; flex-wrap:wrap; gap:9px; margin: 30px 0 0; }
-  .qx-intro { margin-top: 6px; }
+  .qx-intro { margin-top: 34px; }
+  .qx-intro .h3 { margin-bottom: 12px; }
+  .qx-intro p { font-size:14.4px; line-height:1.7; color:var(--body); max-width:80ch; }
   .qx-axes { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
              border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin:26px 0 0; }
-  .qx-axis { background:#fff; padding:18px 18px 16px; }
+  .qx-axis { background:#fff; padding:18px 18px 16px; display:flex; flex-direction:column; }
+  .qx-axis p { flex:1 1 auto; }
   .qx-axis__no { font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-deep); }
   .qx-axis h3 { font-size:.94rem; line-height:1.36; letter-spacing:-.012em; margin:9px 0 8px; }
   .qx-axis p { font-size:12.3px; line-height:1.56; color:var(--muted); margin:0 0 12px; }
   .qx-axis__meta { font-family:var(--font-mono); font-size:8.8px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); }
   .qx-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
-                margin-top:0; padding:16px 0 14px; border-top:1px solid var(--line); }
+                margin-top:30px; padding:0 0 16px; }
   .qx-filters { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .qx-chip { font-family:var(--font-mono); font-size:9.6px; letter-spacing:.1em; text-transform:uppercase;
              color:var(--body); border:1px solid var(--line); background:#fff; border-radius:999px;
