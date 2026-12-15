@@ -53,11 +53,9 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Terms of Service</span></nav>
       <p class="eyebrow">Legal</p>
-      <h1 class="display">Terms of Service</h1>
-      <p class="lede">
-        The agreement between you and Chomedicine Inc. for the MUSHIM app and this website — including what the app is not,
-        and the safety guidance that matters most.
-      </p>
+      <h1 class="display"><span data-lang="en">Terms of Service</span><span data-lang="ko" hidden>서비스 이용약관</span></h1>
+      <p class="lede"><span data-lang="en">The agreement between you and Chomedicine Inc. for the MUSHIM app and this website — including what the app is not,
+        and the safety guidance that matters most.</span><span data-lang="ko" hidden>무쉼 앱과 이 웹사이트에 관한 이용자와 주식회사 초메디신의 계약 — 앱이 무엇이 아닌지, 가장 중요한 안전 안내를 포함합니다.</span></p>
     </div>
   </section>
 
@@ -488,7 +486,7 @@
 <script>
 (function () {
   var buttons = document.querySelectorAll('[data-set-lang]');
-  var blocks = document.querySelectorAll('.legal[data-lang]');
+  var blocks = document.querySelectorAll('[data-lang]');
   function setLang(lang) {
     blocks.forEach(function (b) { b.hidden = b.getAttribute('data-lang') !== lang; });
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false'); });

@@ -53,11 +53,9 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Privacy Policy</span></nav>
       <p class="eyebrow">Legal</p>
-      <h1 class="display">Privacy Policy</h1>
-      <p class="lede">
-        What the MUSHIM app and this website do with personal data — in plain terms, with the actual fields,
-        the actual storage location, and how to have anything removed.
-      </p>
+      <h1 class="display"><span data-lang="en">Privacy Policy</span><span data-lang="ko" hidden>개인정보처리방침</span></h1>
+      <p class="lede"><span data-lang="en">What the MUSHIM app and this website do with personal data — in plain terms, with the actual fields,
+        the actual storage location, and how to have anything removed.</span><span data-lang="ko" hidden>무쉼 앱과 이 웹사이트가 개인정보를 어떻게 다루는지 — 실제 수집 항목, 실제 저장 위치, 삭제 방법까지 쉬운 말로 정리했습니다.</span></p>
     </div>
   </section>
 
@@ -532,7 +530,7 @@
 <script>
 (function () {
   var buttons = document.querySelectorAll('[data-set-lang]');
-  var blocks = document.querySelectorAll('.legal[data-lang]');
+  var blocks = document.querySelectorAll('[data-lang]');
   function setLang(lang) {
     blocks.forEach(function (b) { b.hidden = b.getAttribute('data-lang') !== lang; });
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false'); });
