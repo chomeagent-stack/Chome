@@ -5701,6 +5701,12 @@
     if (v == null) return "—";
     return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
+  function cmSizeText(r) {
+    var t = r.size || "";
+    if (!t) return "—";
+    if (/^\d[\d,]*$/.test(t)) return cmFull(Number(t.replace(/,/g, "")));
+    return t;
+  }
 
   function cmRows() {
     var list = (cm.data.rows || []).slice();
@@ -5743,7 +5749,7 @@
       if (r.topic) kv.push(["Focus", esc(r.topic)]);
       if (r.category && r.category !== r.topic) kv.push(["How it runs", esc(r.category)]);
       if (r.activity) kv.push(["Activity", esc(r.activity)]);
-      kv.push(["Size as reported", esc(r.size || "—") + (r.basis ? ' <br><span style="color:var(--muted-2)">basis: ' + esc(r.basis) + '</span>' : '') + (r.asof ? ' <br><span style="color:var(--muted-2)">read ' + esc(r.asof) + '</span>' : '')]);
+      kv.push(["Size as reported", esc(cmSizeText(r)) + (r.basis ? ' <br><span style="color:var(--muted-2)">basis: ' + esc(r.basis) + '</span>' : '') + (r.asof ? ' <br><span style="color:var(--muted-2)">read ' + esc(r.asof) + '</span>' : '')]);
       if (r.why) kv.push(["MUSHIM fit — " + (r.fitLabel || "why it is on the list"), esc(r.why)]);
       if (r.opened && r.opened !== "-") kv.push(["Opened", esc(r.opened) + (r.posts && r.posts !== "-" ? ' · ' + cmFull(Number(String(r.posts).replace(/,/g, ""))) + ' posts' : '')]);
       if (r.source) kv.push(["Source", esc(r.source) + '<br><a href="' + esc(r.url || "#") + '" target="_blank" rel="noopener">' + esc(r.url || "") + '</a>']);
