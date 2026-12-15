@@ -145,10 +145,8 @@ img,svg{display:block;max-width:100%}
 .orb-core{width:44%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 34% 28%,#7FA98D 0%,#3E6A52 46%,#233F31 100%);
   box-shadow:0 30px 60px -30px rgba(34,63,49,.85),inset 0 1px 12px rgba(255,255,255,.28);
-  animation:breathe 10s cubic-bezier(.42,0,.58,1) infinite;transform-origin:center}
-.orb-halo{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(110,155,126,.22),rgba(110,155,126,0) 70%);animation:halo 10s cubic-bezier(.42,0,.58,1) infinite;pointer-events:none}
-@keyframes breathe{0%{transform:scale(.8)}40%{transform:scale(1.06)}100%{transform:scale(.8)}}
-@keyframes halo{0%{opacity:.45;transform:scale(.9)}40%{opacity:1;transform:scale(1.12)}100%{opacity:.45;transform:scale(.9)}}
+  transform:scale(.8);transform-origin:center;will-change:transform}
+.orb-halo{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(110,155,126,.22),rgba(110,155,126,0) 70%);transform:scale(.9);transform-origin:center;opacity:.45;will-change:transform,opacity;pointer-events:none}
 @keyframes slowspin{to{transform:rotate(360deg)}}
 .orb-wrap{position:relative}
 .orb-cue{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:52px}
@@ -204,7 +202,7 @@ img,svg{display:block;max-width:100%}
 .pres-stage{border-radius:clamp(24px,3vw,36px);border:1px solid rgba(45,82,64,.07);background:radial-gradient(120% 100% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#EDF4ED,#F6F7F1);padding:clamp(26px,3.4vw,44px) clamp(20px,3vw,34px);display:flex;flex-direction:column;align-items:center}
 .pres-ring{position:relative;width:min(260px,74%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(45,82,64,.16);display:grid;place-items:center}
 .pres-ring::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid rgba(45,82,64,.1)}
-.pres-core{width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#7FA98D 0%,#3E6A52 52%,#233F31 100%);box-shadow:0 24px 48px -26px rgba(34,63,49,.8),inset 0 1px 10px rgba(255,255,255,.25);animation:breathe 10s cubic-bezier(.42,0,.58,1) infinite}
+.pres-core{width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#7FA98D 0%,#3E6A52 52%,#233F31 100%);box-shadow:0 24px 48px -26px rgba(34,63,49,.8),inset 0 1px 10px rgba(255,255,255,.25);transform:scale(.8);transform-origin:center;will-change:transform}
 .pres-dot{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#6E9B7E;box-shadow:0 0 0 3px rgba(110,155,126,.16);animation:dotpulse 4.8s ease-in-out infinite}
 @keyframes dotpulse{0%,100%{opacity:.4}50%{opacity:1}}
 .pres-count{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--forest-2)}
@@ -486,8 +484,8 @@ img,svg{display:block;max-width:100%}
                 <span class="orb-ring r2" aria-hidden="true"></span>
                 <span class="orb-ring r3" aria-hidden="true"></span>
                 <span class="orb-ring r4" aria-hidden="true"></span>
-                <span class="orb-halo" aria-hidden="true"></span>
-                <span class="orb-core" aria-hidden="true"></span>
+                <span class="orb-halo" id="orbHalo" aria-hidden="true"></span>
+                <span class="orb-core" id="orbCore" aria-hidden="true"></span>
               </button>
             </div>
             <div class="orb-cue">
@@ -575,7 +573,7 @@ img,svg{display:block;max-width:100%}
         <div class="pres">
           <div class="pres-stage">
             <div class="pres-ring" id="presRing" aria-hidden="true">
-              <span class="pres-core"></span>
+              <span class="pres-core" id="presCore"></span>
             </div>
             <p class="pres-count" id="presCount"></p>
             <p class="pres-cap" id="presCap"></p>
@@ -719,14 +717,17 @@ img,svg{display:block;max-width:100%}
 
   var $ = function (id) { return document.getElementById(id); };
   var T = function (id, text) { var el = $(id); if (el && text != null) el.textContent = text; };
+  var orbCore = $("orbCore"), orbHalo = $("orbHalo"), presCore = $("presCore");
 
   var state = {
     content: null,
     lang: (localStorage.getItem("mushim.lang") === "en") ? "en" : "ko",
     opening: false,
     entered: false,
-    cueTimer: null,
-    cueInhale: true
+    cueInhale: null,
+    phase: 0,
+    raf: 0,
+    lastFrame: 0
   };
 
   /* ---------------- helpers ---------------- */
@@ -1253,23 +1254,74 @@ img,svg{display:block;max-width:100%}
     var c = state.content[state.lang] || state.content.ko;
     return c.hero.orb;
   }
-  function setCue(inhale) {
-    if (state.entered) { T("cueText", cueWords().entered); return; }
-    T("cueText", inhale ? cueWords().inhale : cueWords().exhale);
+
+  // One clock for the shape and the word. paintBreath() is the only place that
+  // moves either, so the scale can never disagree with the cue text: the width
+  // of each half is fixed here and the words are read off the same phase.
+  var INHALE_MS = 4000, EXHALE_MS = 6000, CYCLE_MS = INHALE_MS + EXHALE_MS;
+  var SCALE_MIN = 0.8, SCALE_MAX = 1.06;
+  var HALO_SCALE_MIN = 0.9, HALO_SCALE_MAX = 1.12;
+  var HALO_OP_MIN = 0.45, HALO_OP_MAX = 1;
+
+  function bezX(u) { var v = 1 - u; return 3 * v * v * u * 0.42 + 3 * v * u * u * 0.58 + u * u * u; }
+  function bezY(u) { var v = 1 - u; return 3 * v * u * u + u * u * u; }
+
+  // cubic-bezier(.42,0,.58,1) — the ease-in-out the orb used in CSS.
+  function easeInOut(x) {
+    var lo = 0, hi = 1, u = x, i;
+    for (i = 0; i < 18; i++) { u = (lo + hi) / 2; if (bezX(u) < x) lo = u; else hi = u; }
+    return bezY(u);
   }
+
+  function setCue(inhale) {
+    var w = cueWords();
+    if (state.entered) { T("cueText", w.entered); return; }
+    T("cueText", inhale ? w.inhale : w.exhale);
+  }
+
+  // The page already turns motion off for readers who ask for that; the words
+  // keep guiding them, and the orb stays at its still point.
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function motionOff() { return !!(motionQuery && motionQuery.matches); }
+
+  function paintBreath(t) {
+    var inhale = t < INHALE_MS;
+    // 0 at the still point, 1 at the far end of whichever half we are in.
+    var k = easeInOut(inhale ? t / INHALE_MS : (t - INHALE_MS) / EXHALE_MS);
+    if (!inhale) k = 1 - k;
+    var scale = SCALE_MIN + (SCALE_MAX - SCALE_MIN) * k;
+    if (!motionOff()) {
+      if (orbCore) orbCore.style.transform = "scale(" + scale.toFixed(4) + ")";
+      if (orbHalo) {
+        orbHalo.style.transform = "scale(" + (HALO_SCALE_MIN + (HALO_SCALE_MAX - HALO_SCALE_MIN) * k).toFixed(4) + ")";
+        orbHalo.style.opacity = (HALO_OP_MIN + (HALO_OP_MAX - HALO_OP_MIN) * k).toFixed(3);
+      }
+      if (presCore) presCore.style.transform = "scale(" + scale.toFixed(4) + ")";
+    }
+    if (inhale !== state.cueInhale) {
+      state.cueInhale = inhale;
+      if (state.content) setCue(inhale);
+    }
+  }
+
+  function frame(now) {
+    state.raf = requestAnimationFrame(frame);
+    var dt = state.lastFrame ? now - state.lastFrame : 0;
+    state.lastFrame = now;
+    // A hidden or backgrounded tab holds the phase instead of jumping ahead,
+    // so the shape and the word are still together when it comes back.
+    if (dt < 0 || dt > 250) dt = 0;
+    state.phase = (state.phase + dt) % CYCLE_MS;
+    paintBreath(state.phase);
+  }
+
   function startCue() {
-    clearTimeout(state.cueTimer);
-    if (state.entered) { setCue(false); return; }
-    state.cueInhale = true;
-    setCue(true);
-    (function tick() {
-      state.cueTimer = setTimeout(function () {
-        if (state.entered) return;
-        state.cueInhale = !state.cueInhale;
-        setCue(state.cueInhale);
-        tick();
-      }, state.cueInhale ? 4000 : 6000);
-    })();
+    if (!state.raf) { state.lastFrame = 0; state.raf = requestAnimationFrame(frame); }
+    // The words catch up to the shape already on screen; nothing is reset, so
+    // pressing stay/again or switching language never leaves the two apart.
+    state.cueInhale = state.phase < INHALE_MS;
+    paintBreath(state.phase);
+    if (state.content) setCue(state.cueInhale);
   }
 
   /* ---------------- orb prompt ---------------- */
@@ -1285,7 +1337,6 @@ img,svg{display:block;max-width:100%}
     stay.type = "button";
     go.addEventListener("click", function () {
       state.entered = true;
-      clearTimeout(state.cueTimer);
       setCue(false);
       T("promptText", o.entered);
       clear(row);
@@ -1296,7 +1347,6 @@ img,svg{display:block;max-width:100%}
         resetPrompt();
         $("prompt").classList.add("on");
         startCue();
-        setCue(true);
       });
       row.appendChild(again);
     });
