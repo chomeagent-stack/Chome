@@ -953,7 +953,7 @@ img,svg{display:block;max-width:100%}
       T("goalNote", c.goals.note);
     } else { $("goals").hidden = true; }
 
-    // pace: the breathing pace chosen per session
+    // pace: the pace chosen per session
     if (c.pace && (c.pace.items || []).length) {
       $("pace").hidden = false;
       T("paceEyebrow", c.pace.eyebrow);
@@ -1022,7 +1022,7 @@ img,svg{display:block;max-width:100%}
       T("presNote", c.together.note);
     } else { $("together").hidden = true; }
 
-    // forest: six-stage nature level and the friend's forest
+    // forest: six-stage progression and the shared forest view
     if (c.forest) {
       $("forest").hidden = false;
       T("forestEyebrow", c.forest.eyebrow);
