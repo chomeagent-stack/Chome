@@ -834,7 +834,7 @@ img,svg{display:block;max-width:100%}
     });
     T("sciNote", c.science.note);
 
-    // goals (v0.7.12)
+    // goals: six goal cards (copy arrives from private_pages)
     if (c.goals && (c.goals.items || []).length) {
       $("goals").hidden = false;
       T("goalEyebrow", c.goals.eyebrow);
@@ -879,7 +879,7 @@ img,svg{display:block;max-width:100%}
       hg.appendChild(card);
     });
 
-    // together (v0.7.12)
+    // together: quiet co-breathing band
     if (c.together) {
       $("together").hidden = false;
       T("presEyebrow", c.together.eyebrow);
