@@ -66,22 +66,22 @@ $$;
 
 drop trigger if exists mushim_forest_members_banned on public.mushim_forest_members;
 create trigger mushim_forest_members_banned
-  before insert or update on public.mushim_forest_members
+  before insert on public.mushim_forest_members
   for each row execute function public.mushim_banned_guard();
 
 drop trigger if exists mushim_breath_points_banned on public.mushim_breath_points;
 create trigger mushim_breath_points_banned
-  before insert or update on public.mushim_breath_points
+  before insert on public.mushim_breath_points
   for each row execute function public.mushim_banned_guard();
 
 drop trigger if exists mushim_forest_reports_banned on public.mushim_forest_reports;
 create trigger mushim_forest_reports_banned
-  before insert or update on public.mushim_forest_reports
+  before insert on public.mushim_forest_reports
   for each row execute function public.mushim_banned_guard();
 
 drop trigger if exists mushim_forest_blocks_banned on public.mushim_forest_blocks;
 create trigger mushim_forest_blocks_banned
-  before insert or update on public.mushim_forest_blocks
+  before insert on public.mushim_forest_blocks
   for each row execute function public.mushim_banned_guard();
 
 -- ------------------------------------------------------------ metrics ------
