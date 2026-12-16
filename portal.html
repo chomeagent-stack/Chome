@@ -163,6 +163,10 @@
   .ma-meter { display: inline-flex; align-items: center; gap: 8px; }
   .ma-meter i { width: 56px; height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; display: inline-block; }
   .ma-meter i b { display: block; height: 100%; background: var(--teal); }
+  .ma-uses-ctl { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ma-num { width: 78px; min-height: 30px; padding: 0 7px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 12.5px; color: var(--ink); background: #fff; text-align: right; }
+  .ma-num:focus { border-color: var(--teal); outline: none; }
+  .ma-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 400; }
   .ma-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 14px; }
   .ma-form .k { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 5px; }
   .ma-form input { min-height: 36px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; }
@@ -2919,13 +2923,14 @@
 
           <div id="maViewCodes" hidden>
             <form class="ma-form" id="maCodeForm" autocomplete="off">
+              <label><span class="k">Code</span><input id="maCodeCode" type="text" maxlength="64" placeholder="MUSHIM-… (blank = auto)" style="width:190px;text-transform:uppercase" spellcheck="false" autocapitalize="characters"></label>
               <label class="ma-grow"><span class="k">Label</span><input id="maCodeLabel" type="text" maxlength="80" placeholder="Tester 6 · launch week…"></label>
-              <label><span class="k">Uses</span><input id="maCodeUses" type="number" min="1" max="100000" step="1" value="1" style="width:88px"></label>
+              <label><span class="k">Max uses</span><input id="maCodeUses" type="number" min="1" max="100000" step="1" value="1" style="width:88px"></label>
               <label><span class="k">Expires in (days)</span><input id="maCodeDays" type="number" min="0" max="3650" step="1" placeholder="never" style="width:118px"></label>
-              <button class="ma-btn ma-btn--ok" type="submit" id="maCodeGo">Generate code</button>
+              <button class="ma-btn ma-btn--ok" type="submit" id="maCodeGo">Create code</button>
             </form>
             <div id="maCodeList"><p class="empty">Loading invite codes…</p></div>
-            <p class="ma-note">The app checks a code once per device through <span class="ma-code">verify_mushim_invite_code</span>, so a new code works immediately in the shipped app — no update needed. Switching a code off also re-locks devices that already used it.</p>
+            <p class="ma-note">Change a code's <b>Max uses</b> and press <b>Save</b> (or <b>+10</b>) to raise its limit immediately — the change applies to the shipped app at once. <b>Turn off</b> stops new devices and re-locks devices that already used it. The app checks a code once per device through <span class="ma-code">verify_mushim_invite_code</span>.</p>
           </div>
 
           <p class="portal-foot-note" id="maFoot">Live from Supabase.</p>
@@ -6293,26 +6298,31 @@
     var host = $("maCodeList");
     var list = MA.codes || [];
     if (!list.length) {
-      host.innerHTML = '<p class="empty">No invite code yet — generate the first one above.</p>';
+      host.innerHTML = '<p class="empty">No invite code yet — create the first one above.</p>';
       return;
     }
     var h = ['<div class="tbl-wrap"><table class="jt ma-table"><thead><tr>',
-      "<th>Code</th><th>Label</th><th>Uses</th><th>Devices</th><th>Created</th><th>Expires</th><th>State</th><th style=\"text-align:right\">Actions</th>",
+      "<th>Code</th><th>Label</th><th>Uses</th><th>Max uses</th><th>State</th><th style=\"text-align:right\">Actions</th>",
       "</tr></thead><tbody>"];
     list.forEach(function (c) {
       var pct = c.maxUses ? Math.min(100, Math.round((c.usedCount / c.maxUses) * 100)) : 0;
+      var meta = maNum(c.devices) + (c.devices === 1 ? " device" : " devices") + " · created " + maDay(c.createdAt) +
+        " · " + (c.expiresAt ? "expires " + maDay(c.expiresAt) : "no expiry");
       h.push("<tr>");
-      h.push('<td class="jname"><span class="ma-code">' + maEsc(c.code) + "</span></td>");
+      h.push('<td class="jname"><span class="ma-code">' + maEsc(c.code) + '</span><small class="ma-sub">' + meta + "</small></td>");
       h.push("<td>" + (c.label ? maEsc(c.label) : '<span style="color:var(--muted-2)">—</span>') + "</td>");
       h.push('<td><span class="ma-meter"><i><b style="width:' + pct + '%"></b></i><span class="ma-code">' + maNum(c.usedCount) + " / " + maNum(c.maxUses) + "</span></span></td>");
-      h.push('<td class="num">' + maNum(c.devices) + "</td>");
-      h.push("<td>" + maDate(c.createdAt) + "</td>");
-      h.push("<td>" + (c.expiresAt ? maDay(c.expiresAt) : '<span style="color:var(--muted-2)">never</span>') + "</td>");
+      h.push('<td><div class="ma-uses-ctl">' +
+        '<input class="ma-num" type="number" min="1" max="100000" step="1" value="' + maEsc(c.maxUses) + '" data-uses="' + maEsc(c.id) + '" aria-label="Max uses for ' + maEsc(c.code) + '">' +
+        '<button type="button" class="ma-btn ma-btn--ok" data-act="code-save" data-id="' + maEsc(c.id) + '" data-code="' + maEsc(c.code) + '">Save</button>' +
+        '<button type="button" class="ma-btn" data-act="code-add" data-id="' + maEsc(c.id) + '" data-code="' + maEsc(c.code) + '">+10</button>' +
+        "</div></td>");
       h.push("<td>" + (c.active ? '<span class="ma-pill ma-pill--resolved">active</span>' : '<span class="ma-pill">off</span>') + "</td>");
       h.push('<td><div class="ma-actions">' +
+        '<button type="button" class="ma-btn" data-act="code-label" data-id="' + maEsc(c.id) + '" data-code="' + maEsc(c.code) + '" data-label="' + maEsc(c.label || "") + '">Edit label</button>' +
         (c.active
-          ? '<button type="button" class="ma-btn ma-btn--danger" data-act="code-off" data-id="' + maEsc(c.id) + '" data-code="' + maEsc(c.code) + '">Switch off</button>'
-          : '<button type="button" class="ma-btn ma-btn--ok" data-act="code-on" data-id="' + maEsc(c.id) + '" data-code="' + maEsc(c.code) + '">Switch on</button>') +
+          ? '<button type="button" class="ma-btn ma-btn--danger" data-act="code-off" data-id="' + maEsc(c.id) + '" data-code="' + maEsc(c.code) + '">Turn off</button>'
+          : '<button type="button" class="ma-btn ma-btn--ok" data-act="code-on" data-id="' + maEsc(c.id) + '" data-code="' + maEsc(c.code) + '">Turn on</button>') +
         "</div></td></tr>");
     });
     h.push("</tbody></table></div>");
@@ -6379,26 +6389,39 @@
 
     $("maCodeForm").addEventListener("submit", function (e) {
       e.preventDefault();
+      var code = ($("maCodeCode").value || "").trim().toUpperCase();
       var label = $("maCodeLabel").value.trim();
       var uses = parseInt($("maCodeUses").value, 10);
       var days = parseInt($("maCodeDays").value, 10);
+      var expiresAt = (!isNaN(days) && days > 0) ? new Date(Date.now() + days * 86400000).toISOString() : null;
       var btn = $("maCodeGo");
       btn.disabled = true;
-      maMsg("Generating a code…");
-      maRpc("mushim_admin_create_code", {
+      maMsg("Saving the code…");
+      maRpc("mushim_admin_upsert_code", {
+        p_code: code || null,
         p_label: label || null,
         p_max_uses: isNaN(uses) ? 1 : uses,
-        p_expires_days: isNaN(days) || days <= 0 ? null : days
+        p_expires_at: expiresAt
       }).then(function (d) {
-        if (!d || d.ok === false) { maMsg("Could not create the code — " + ((d && d.reason) || "rejected") + ".", "err"); return; }
+        if (!d || d.ok === false) {
+          var why = d && d.reason === "code-format"
+            ? "a code needs 3–64 characters of A–Z, 0–9, hyphen or underscore."
+            : ((d && d.reason) || "rejected");
+          maMsg("Could not save the code — " + why, "err");
+          return;
+        }
+        $("maCodeCode").value = "";
         $("maCodeLabel").value = "";
         $("maCodeDays").value = "";
         $("maCodeUses").value = "1";
-        maMsg("New code " + d.code + " created — it works in the shipped app right away.", "ok");
+        var note = d.created === false
+          ? "Code " + d.code + " already existed — its max uses is now " + maNum(d.maxUses) + "."
+          : "New code " + d.code + " created — it works in the shipped app right away.";
+        MA.note = { text: note, kind: "ok" };
         MA.loaded = false; MA.busy = false;
         maLoad();
       }).catch(function (err) {
-        maMsg("Could not create the code — " + err.message, "err");
+        maMsg("Could not save the code — " + err.message, "err");
       }).then(function () { btn.disabled = false; });
     });
 
@@ -6442,8 +6465,31 @@
       if (act === "rep-open") {
         return maRun("mushim_admin_set_report_status", { p_id: Number(rid), p_status: "open" }, "Report reopened.", btn);
       }
+      if (act === "code-save" || act === "code-add") {
+        var tr = btn.closest ? btn.closest("tr") : null;
+        var numEl = tr ? tr.querySelector("input.ma-num") : null;
+        var args = { p_id: rid };
+        if (act === "code-add") {
+          args.p_add_uses = 10;
+        } else {
+          var n = parseInt(numEl ? numEl.value : "", 10);
+          if (isNaN(n) || n < 1) { maMsg("Enter a max uses of at least 1.", "err"); return; }
+          args.p_max_uses = Math.min(100000, n);
+        }
+        return maRun("mushim_admin_update_code", args,
+          act === "code-add"
+            ? "Added 10 uses to " + btn.getAttribute("data-code") + "."
+            : "Max uses for " + btn.getAttribute("data-code") + " saved.",
+          btn);
+      }
+      if (act === "code-label") {
+        var curLabel = btn.getAttribute("data-label") || "";
+        var nextLabel = prompt("Label for " + btn.getAttribute("data-code") + " (leave empty to clear):", curLabel);
+        if (nextLabel === null) return;
+        return maRun("mushim_admin_update_code", { p_id: rid, p_label: nextLabel.trim() }, "Label updated.", btn);
+      }
       if (act === "code-off") {
-        if (!confirm("Switch " + btn.getAttribute("data-code") + " off?\n\nNew devices cannot enter, and devices that already used it are locked again on their next check.")) return;
+        if (!confirm("Turn " + btn.getAttribute("data-code") + " off?\n\nNew devices cannot enter, and devices that already used it are locked again on their next check.")) return;
         return maRun("mushim_admin_set_code_active", { p_id: btn.getAttribute("data-id"), p_active: false }, "Code switched off.", btn);
       }
       if (act === "code-on") {

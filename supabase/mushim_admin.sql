@@ -473,7 +473,7 @@ begin
                'createdAt', c.created_at,
                'devices',   (select count(*) from public.mushim_invite_redemptions r where r.code_id = c.id),
                'lastSeen',  (select max(r.last_seen_at) from public.mushim_invite_redemptions r where r.code_id = c.id)
-             ) order by c.created_at asc)
+             ) order by c.created_at desc, c.code asc)
         from public.mushim_invite_codes c
     ), '[]'::jsonb)
   );
@@ -548,6 +548,140 @@ begin
 end;
 $$;
 
+-- 관리자 UI의 새 코드 폼: 코드를 직접 넣거나(비우면 자동 생성) 같은 코드가 이미 있으면
+-- 사용 한도만 새 값으로 올립니다(라벨·만료는 비어 있을 때만 채우고, active/used_count는 건드리지 않음).
+create or replace function public.mushim_admin_upsert_code(
+  p_code       text default null,
+  p_label      text default null,
+  p_max_uses   integer default 1,
+  p_active     boolean default null,
+  p_expires_at timestamptz default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_alphabet constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  v_code   text := upper(btrim(coalesce(p_code, '')));
+  v_try    integer := 0;
+  v_uses   integer := greatest(1, least(100000, coalesce(p_max_uses, 1)));
+  v_label  text := left(nullif(btrim(coalesce(p_label, '')), ''), 80);
+  v_row    public.mushim_invite_codes;
+begin
+  if not public.is_chomedicine_team() then
+    raise exception 'mushim admin: not a CHOMEDICINE team account' using errcode = '42501';
+  end if;
+
+  if v_code = '' then
+    loop
+      v_try := v_try + 1;
+      v_code := 'MUSHIM-'
+        || substr(v_alphabet, 1 + floor(random() * 32)::int, 1)
+        || substr(v_alphabet, 1 + floor(random() * 32)::int, 1)
+        || substr(v_alphabet, 1 + floor(random() * 32)::int, 1)
+        || substr(v_alphabet, 1 + floor(random() * 32)::int, 1)
+        || substr(v_alphabet, 1 + floor(random() * 32)::int, 1)
+        || substr(v_alphabet, 1 + floor(random() * 32)::int, 1);
+      exit when not exists (select 1 from public.mushim_invite_codes where upper(btrim(code)) = v_code);
+      if v_try >= 12 then
+        return jsonb_build_object('ok', false, 'reason', 'code');
+      end if;
+    end loop;
+  elsif length(v_code) < 3 or length(v_code) > 64 or v_code !~ '^[A-Z0-9][A-Z0-9_-]*$' then
+    return jsonb_build_object('ok', false, 'reason', 'code-format');
+  end if;
+
+  select * into v_row
+    from public.mushim_invite_codes
+   where upper(btrim(code)) = v_code
+   for update;
+
+  if found then
+    update public.mushim_invite_codes
+       set label      = coalesce(v_label, label),
+           max_uses   = v_uses,
+           active     = coalesce(p_active, active),
+           expires_at = coalesce(p_expires_at, expires_at)
+     where id = v_row.id
+     returning * into v_row;
+    return jsonb_build_object('ok', true, 'created', false, 'id', v_row.id, 'code', v_row.code,
+                              'label', v_row.label, 'maxUses', v_row.max_uses, 'usedCount', v_row.used_count,
+                              'active', v_row.active, 'expiresAt', v_row.expires_at);
+  end if;
+
+  insert into public.mushim_invite_codes (code, label, max_uses, active, expires_at)
+  values (v_code, v_label, v_uses, coalesce(p_active, true), p_expires_at)
+  returning * into v_row;
+
+  return jsonb_build_object('ok', true, 'created', true, 'id', v_row.id, 'code', v_row.code,
+                            'label', v_row.label, 'maxUses', v_row.max_uses, 'usedCount', v_row.used_count,
+                            'active', v_row.active, 'expiresAt', v_row.expires_at);
+end;
+$$;
+
+-- 기존 코드 조정: max_uses 직접 지정(p_max_uses) 또는 더하기(p_add_uses), active, label(''=지우기),
+-- 만료일(p_expires_at / p_clear_expires). 넘기지 않은(NULL) 값은 그대로 둡니다.
+create or replace function public.mushim_admin_update_code(
+  p_id            uuid,
+  p_max_uses      integer default null,
+  p_add_uses      integer default null,
+  p_active        boolean default null,
+  p_label         text default null,
+  p_expires_at    timestamptz default null,
+  p_clear_expires boolean default false
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_row   public.mushim_invite_codes;
+  v_max   integer;
+  v_label text;
+  v_exp   timestamptz;
+begin
+  if not public.is_chomedicine_team() then
+    raise exception 'mushim admin: not a CHOMEDICINE team account' using errcode = '42501';
+  end if;
+
+  select * into v_row from public.mushim_invite_codes where id = p_id for update;
+  if not found then
+    return jsonb_build_object('ok', false, 'reason', 'not-found');
+  end if;
+
+  v_max := v_row.max_uses;
+  if p_add_uses is not null then
+    v_max := v_max + p_add_uses;
+  end if;
+  if p_max_uses is not null then
+    v_max := p_max_uses;
+  end if;
+  v_max := greatest(1, least(100000, v_max));
+
+  v_label := case when p_label is null then v_row.label
+                  else nullif(left(btrim(p_label), 80), '') end;
+
+  v_exp := case when coalesce(p_clear_expires, false) then null
+                when p_expires_at is not null then p_expires_at
+                else v_row.expires_at end;
+
+  update public.mushim_invite_codes
+     set max_uses   = v_max,
+         active     = coalesce(p_active, active),
+         label      = v_label,
+         expires_at = v_exp
+   where id = p_id
+   returning * into v_row;
+
+  return jsonb_build_object('ok', true, 'id', v_row.id, 'code', v_row.code, 'label', v_row.label,
+                            'maxUses', v_row.max_uses, 'usedCount', v_row.used_count,
+                            'active', v_row.active, 'expiresAt', v_row.expires_at);
+end;
+$$;
+
 -- ------------------------------------------------------------- grants ------
 -- Staff only: the browser key is anon, so nothing here is reachable without a team JWT.
 do $$
@@ -564,7 +698,8 @@ begin
                          'mushim_admin_close_forest', 'mushim_admin_set_forest_active',
                          'mushim_admin_ban_user', 'mushim_admin_unban_user',
                          'mushim_admin_codes', 'mushim_admin_create_code',
-                         'mushim_admin_set_code_active')
+                         'mushim_admin_set_code_active', 'mushim_admin_upsert_code',
+                         'mushim_admin_update_code')
   loop
     execute format('revoke all on function public.%s from public, anon', v_fn);
     execute format('grant execute on function public.%s to authenticated', v_fn);
