@@ -2888,6 +2888,7 @@
             <button type="button" role="tab" id="maTabForests" aria-selected="true">Friend forests<b id="maCountForests">—</b></button>
             <button type="button" role="tab" id="maTabReports" aria-selected="false">Reports<b id="maCountReports">—</b></button>
             <button type="button" role="tab" id="maTabCodes" aria-selected="false">Invite codes<b id="maCountCodes">—</b></button>
+            <button type="button" class="ma-btn" id="maRefresh" style="margin-left:auto">Refresh</button>
           </div>
           <p class="ma-msg" id="maMsg" role="status" aria-live="polite"></p>
 
@@ -6059,7 +6060,8 @@
     metrics: null,
     forests: [],
     reports: null,
-    codes: []
+    codes: [],
+    note: null
   };
 
   function maEsc(v) {
@@ -6123,7 +6125,7 @@
   function maLoad() {
     if (MA.busy) return;
     MA.busy = true;
-    maMsg("Reading live MUSHIM data…");
+    if (!MA.note) maMsg("Reading live MUSHIM data…");
     Promise.all([
       maRpc("mushim_admin_metrics"),
       maRpc("mushim_admin_forests", { p_query: MA.q || null, p_include_closed: MA.closed }),
@@ -6139,7 +6141,7 @@
       MA.team = true;
       $("maLocked").hidden = true;
       $("maBody").hidden = false;
-      maMsg("");
+      if (MA.note) { maMsg(MA.note.text, MA.note.kind); MA.note = null; } else { maMsg(""); }
       maRender();
     }).catch(function (e) {
       MA.busy = false;
@@ -6327,6 +6329,7 @@
         return;
       }
       maMsg(okText, "ok");
+      MA.note = { text: okText, kind: "ok" };
       MA.loaded = false;
       MA.busy = false;
       maLoad();
@@ -6344,6 +6347,11 @@
     $("maTabForests").addEventListener("click", function () { maView("forests"); });
     $("maTabReports").addEventListener("click", function () { maView("reports"); });
     $("maTabCodes").addEventListener("click", function () { maView("codes"); });
+    $("maRefresh").addEventListener("click", function () {
+      MA.note = null;
+      MA.busy = false;
+      maLoad();
+    });
 
     ["open", "resolved", "dismissed", "all"].forEach(function (k) {
       var id = "maRep" + k.charAt(0).toUpperCase() + k.slice(1);
