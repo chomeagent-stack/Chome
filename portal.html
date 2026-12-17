@@ -176,6 +176,29 @@
   .ma-locked b { display: block; font-size: 15px; color: var(--ink); margin-bottom: 8px; }
   .ma-locked p { font-size: 13.5px; color: var(--muted); max-width: 52ch; margin: 0 auto; line-height: 1.6; }
   .ma-note { font-size: 12px; color: var(--muted-2); line-height: 1.6; margin: 14px 0 0; }
+  /* 2026-12-17 — 🌱 씨앗(Seed) 문장 DB 관리 */
+  .ma-select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; }
+  .ma-select:focus { border-color: var(--teal); outline: none; }
+  .ma-seed-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ma-seed-stat { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; min-width: 104px; }
+  .ma-seed-stat b { display: block; font-family: var(--font-mono); font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.2; }
+  .ma-seed-stat span { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
+  .ma-seed-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 14px; }
+  .ma-seed-form label { display: block; min-width: 0; }
+  .ma-seed-form .k { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 5px; }
+  .ma-seed-form input, .ma-seed-form select { width: 100%; min-height: 36px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; }
+  .ma-seed-form input:focus, .ma-seed-form select:focus { border-color: var(--teal); outline: none; }
+  .ma-seed-form .w2 { grid-column: span 2; }
+  .ma-seed-form .full { grid-column: 1 / -1; }
+  .ma-seed-form .hint { grid-column: 1 / -1; font-size: 12px; color: var(--muted); min-height: 17px; line-height: 1.45; }
+  .ma-seed-form .hint.is-err { color: #A3382E; }
+  .ma-seed-form .hint.is-ok { color: var(--teal-deep); }
+  .ma-seed-form .row-end { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+  .ma-seed-edit td { background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 12px 12px 16px; }
+  .ma-seed-edit .ma-seed-form { margin: 0; border: 0; padding: 0; background: transparent; }
+  .ma-quote { font-size: 14.5px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+  .ma-quote small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 4px; font-weight: 400; }
+  @media (max-width: 860px) { .ma-seed-form { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- Portal: tabs + gene therapy landscape ---------- */
   .portal-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 24px; flex-wrap: wrap; }
@@ -2892,6 +2915,7 @@
             <button type="button" role="tab" id="maTabForests" aria-selected="true">Friend forests<b id="maCountForests">—</b></button>
             <button type="button" role="tab" id="maTabReports" aria-selected="false">Reports<b id="maCountReports">—</b></button>
             <button type="button" role="tab" id="maTabCodes" aria-selected="false">Invite codes<b id="maCountCodes">—</b></button>
+            <button type="button" role="tab" id="maTabSeed" aria-selected="false">🌱 씨앗 DB<b id="maCountSeed">—</b></button>
             <button type="button" class="ma-btn" id="maRefresh" style="margin-left:auto">Refresh</button>
           </div>
           <p class="ma-msg" id="maMsg" role="status" aria-live="polite"></p>
@@ -2931,6 +2955,89 @@
             </form>
             <div id="maCodeList"><p class="empty">Loading invite codes…</p></div>
             <p class="ma-note">Change a code's <b>Max uses</b> and press <b>Save</b> (or <b>+10</b>) to raise its limit immediately — the change applies to the shipped app at once. <b>Turn off</b> stops new devices and re-locks devices that already used it. The app checks a code once per device through <span class="ma-code">verify_mushim_invite_code</span>.</p>
+          </div>
+
+          <div id="maViewSeed" hidden>
+            <div class="ma-seed-stats" id="maSeedStats"><div class="ma-seed-stat"><b>—</b><span>Loading</span></div></div>
+
+            <div class="ma-bar">
+              <form class="ma-search" id="maSeedForm" autocomplete="off">
+                <span aria-hidden="true">⌕</span>
+                <input id="maSeedQ" type="search" placeholder="문장 · 작가 · 출처 검색 (Korean or English)…" aria-label="Search seed quotes">
+              </form>
+              <div class="ma-seed-filters" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <select class="ma-select" id="maSeedGoal" aria-label="Filter by goal">
+                  <option value="">전체 결 · All goals</option>
+                  <option value="focus">집중 Focus</option>
+                  <option value="calm">고요 Calm</option>
+                  <option value="energy">활력 Energy</option>
+                  <option value="action">실행 Action</option>
+                  <option value="bliss">환희 Bliss</option>
+                  <option value="sleep">수면 Sleep</option>
+                </select>
+                <select class="ma-select" id="maSeedCat" aria-label="Filter by category">
+                  <option value="">전체 분류 · All</option>
+                  <option value="고전·철학">고전·철학</option>
+                  <option value="마음챙김·호흡">마음챙김·호흡</option>
+                  <option value="뇌과학·심리">뇌과학·심리</option>
+                  <option value="현대·문학">현대·문학</option>
+                  <option value="자기암시">자기암시</option>
+                </select>
+                <select class="ma-select" id="maSeedAct" aria-label="Filter by state">
+                  <option value="all">전체 상태 · All states</option>
+                  <option value="active">활성 · Active</option>
+                  <option value="inactive">비활성 · Hidden</option>
+                </select>
+                <label class="ma-chk"><input type="checkbox" id="maSeedRec"> 추천만 · Recommended</label>
+              </div>
+            </div>
+
+            <form class="ma-seed-form" id="maSeedNew" autocomplete="off">
+              <label><span class="k">결 Goal</span>
+                <select id="maNewGoal">
+                  <option value="focus">집중 Focus</option>
+                  <option value="calm" selected>고요 Calm</option>
+                  <option value="energy">활력 Energy</option>
+                  <option value="action">실행 Action</option>
+                  <option value="bliss">환희 Bliss</option>
+                  <option value="sleep">수면 Sleep</option>
+                </select>
+              </label>
+              <label><span class="k">분류 Category</span>
+                <select id="maNewCat">
+                  <option value="자기암시" selected>자기암시 (MUSHIM)</option>
+                  <option value="고전·철학">고전·철학</option>
+                  <option value="마음챙김·호흡">마음챙김·호흡</option>
+                  <option value="뇌과학·심리">뇌과학·심리</option>
+                  <option value="현대·문학">현대·문학</option>
+                </select>
+              </label>
+              <label class="w2"><span class="k">작가 국문 Author (KO)</span>
+                <input id="maNewAuthorKo" type="text" maxlength="40" placeholder="MUSHIM 오리지널" value="MUSHIM 오리지널">
+              </label>
+              <label class="w2"><span class="k">국문 한 문장 Korean</span>
+                <input id="maNewKo" type="text" maxlength="80" placeholder="지금 이 한 가지에만 온전히 있어요." data-seed-field="ko">
+              </label>
+              <label class="w2"><span class="k">영문 One sentence English</span>
+                <input id="maNewEn" type="text" maxlength="80" placeholder="Only this one thing, right here, right now." data-seed-field="en">
+              </label>
+              <label class="w2"><span class="k">작가 영문 Author (EN)</span>
+                <input id="maNewAuthorEn" type="text" maxlength="60" placeholder="MUSHIM Original" value="MUSHIM Original">
+              </label>
+              <label class="w2"><span class="k">출처 Source note</span>
+                <input id="maNewSource" type="text" maxlength="120" placeholder="『도덕경』 8장 · Meditations 4">
+              </label>
+              <label class="w2" style="display:flex;align-items:flex-end;gap:16px">
+                <span class="ma-chk" style="margin-bottom:9px"><input type="checkbox" id="maNewRec"> 오늘의 추천 Recommended</span>
+              </label>
+              <p class="hint" id="maNewHint">한 문장 · 80자 이내 — 국문과 영문 모두. 입력하는 동안 바로 검사합니다.</p>
+              <div class="row-end">
+                <button class="ma-btn ma-btn--ok" type="submit" id="maNewGo">문장 추가 · Add quote</button>
+              </div>
+            </form>
+
+            <div id="maSeedList"><p class="empty">Loading the seed quotes…</p></div>
+            <p class="ma-note">앱 <b>씨앗 → 한 문장 골라보기</b> 가 이 표를 읽습니다(활성 문장만). <b>추천</b>은 `오늘의 추천`에 먼저 나오고, <b>비활성</b>은 앱에서 숨기되 기록은 남깁니다. 문장을 바꾸면 앱은 다음 실행에 받아 갑니다 — 같은 날의 내 문장(<span class="ma-code">mushim_seeds</span>)은 건드리지 않습니다.</p>
           </div>
 
           <p class="portal-foot-note" id="maFoot">Live from Supabase.</p>
@@ -6066,6 +6173,14 @@
     forests: [],
     reports: null,
     codes: [],
+    // 2026-12-17 — 🌱 씨앗 문장 DB
+    seed: null,
+    seedQ: "",
+    seedGoal: "",
+    seedCat: "",
+    seedAct: "all",
+    seedRec: false,
+    seedEdit: null,
     note: null
   };
 
@@ -6135,12 +6250,20 @@
       maRpc("mushim_admin_metrics"),
       maRpc("mushim_admin_forests", { p_query: MA.q || null, p_include_closed: MA.closed }),
       maRpc("mushim_admin_reports", { p_status: MA.filter, p_limit: 200 }),
-      maRpc("mushim_admin_codes")
+      maRpc("mushim_admin_codes"),
+      maRpc("mushim_admin_seed_quotes", {
+        p_query: MA.seedQ || null,
+        p_goal: MA.seedGoal || null,
+        p_category: MA.seedCat || null,
+        p_recommended: MA.seedRec ? true : null,
+        p_active: MA.seedAct || "all"
+      })
     ]).then(function (r) {
       MA.metrics = r[0] || {};
       MA.forests = (r[1] && r[1].forests) || [];
       MA.reports = r[2] || { counts: {}, reports: [] };
       MA.codes = (r[3] && r[3].codes) || [];
+      MA.seed = r[4] || { counts: {}, quotes: [] };
       MA.loaded = true;
       MA.busy = false;
       MA.team = true;
@@ -6172,6 +6295,8 @@
     var c = (MA.reports && MA.reports.counts) || {};
     $("maCountReports").textContent = maNum(c.open || 0);
     $("maCountCodes").textContent = maNum((MA.codes || []).length);
+    var sc = (MA.seed && MA.seed.counts) || {};
+    $("maCountSeed").textContent = maNum(sc.active || 0);
     $("tabCountMA").textContent = maNum(m.reportsOpen || 0);
     $("maFoot").textContent = "Live from Supabase · " + maNum(m.accounts) + " portal accounts · " +
       maNum(m.codesActive) + " active invite codes · " + maNum(m.members) + " forest members · " +
@@ -6179,6 +6304,7 @@
     maRenderForests();
     maRenderReports();
     maRenderCodes();
+    maRenderSeed();
     maView(MA.view);
   }
   function maView(view) {
@@ -6186,9 +6312,163 @@
     $("maViewForests").hidden = view !== "forests";
     $("maViewReports").hidden = view !== "reports";
     $("maViewCodes").hidden = view !== "codes";
+    $("maViewSeed").hidden = view !== "seed";
     $("maTabForests").setAttribute("aria-selected", view === "forests" ? "true" : "false");
     $("maTabReports").setAttribute("aria-selected", view === "reports" ? "true" : "false");
     $("maTabCodes").setAttribute("aria-selected", view === "codes" ? "true" : "false");
+    $("maTabSeed").setAttribute("aria-selected", view === "seed" ? "true" : "false");
+  }
+
+  // ---------- 🌱 씨앗 문장 DB (v0.7.27) ----------
+  // 앱 `씨앗 → 한 문장 골라보기` 가 읽는 문장 사전입니다. 읽기·쓰기 모두 팀 계정 RPC 를 지나고,
+  // 문장 규칙(한 문장 · 80자)은 화면과 서버(mushim_seed_quote_problem)가 **같은 선**으로 봅니다.
+  var MA_GOAL = { focus: "집중", calm: "고요", energy: "활력", action: "실행", bliss: "환희", sleep: "수면" };
+  var MA_GOAL_EN = { focus: "Focus", calm: "Calm", energy: "Energy", action: "Action", bliss: "Bliss", sleep: "Sleep" };
+  var MA_SEED_TERM = /[.!?…。！？]+(?=\s|$)/;
+
+  /** 앱 `validateSeed` 와 같은 판정 — 문장 부호 뒤에 공백이나 끝이 올 때만 새 문장으로 센다. */
+  function maSeedSentences(text) {
+    var clean = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!clean) return 0;
+    var parts = clean.split(/[.!?…。！？]+(?=\s|$)/).map(function (p) { return p.trim(); })
+      .filter(function (p) { return p !== ""; });
+    return Math.max(1, parts.length);
+  }
+  function maSeedProblem(text) {
+    var clean = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!clean) return "empty";
+    if (maSeedSentences(clean) > 1) return "multi";
+    if (clean.length > 80) return "long";
+    return null;
+  }
+  function maSeedWhy(reason) {
+    if (reason === "empty") return "문장이 비어 있어요.";
+    if (reason === "multi") return "한 문장만 쓸 수 있어요 — 마침표·물음표로 문장이 둘이 되었습니다.";
+    if (reason === "long") return "80자를 넘었어요.";
+    return "";
+  }
+
+  function maSeedStatus(ko, en) {
+    var a = maSeedProblem(ko), b = maSeedProblem(en);
+    var bits = [];
+    bits.push("국문 " + (ko ? ko.replace(/\s+/g, " ").trim().length : 0) + "/80");
+    bits.push("영문 " + (en ? en.replace(/\s+/g, " ").trim().length : 0) + "/80");
+    if (a && a !== "empty") return { ok: false, kind: "err", text: "국문 — " + maSeedWhy(a) + " (" + bits.join(" · ") + ")" };
+    if (b && b !== "empty") return { ok: false, kind: "err", text: "영문 — " + maSeedWhy(b) + " (" + bits.join(" · ") + ")" };
+    if (a === "empty" || b === "empty") return { ok: false, kind: "", text: "국문과 영문을 모두 채워 주세요 · " + bits.join(" · ") };
+    return { ok: true, kind: "ok", text: "한 문장 · 80자 이내 — 저장할 수 있어요 · " + bits.join(" · ") };
+  }
+
+  function maSeedFieldHtml(q, prefix) {
+    var goals = Object.keys(MA_GOAL).map(function (g) {
+      return '<option value="' + g + '"' + ((q && q.goal === g) ? " selected" : "") + ">" + MA_GOAL[g] + " " + MA_GOAL_EN[g] + "</option>";
+    }).join("");
+    var cats = ["자기억시", "고전·철학", "마음챙김·호흡", "뇌과학·심리", "현대·문학"].map(function (c) {
+      return '<option value="' + c + '"' + ((q && q.category === c) ? " selected" : "") + ">" + c + "</option>";
+    }).join("");
+    return '<div class="ma-seed-form">' +
+      '<label><span class="k">결 Goal</span><select data-s="goal">' + goals + "</select></label>" +
+      '<label><span class="k">분류 Category</span><select data-s="category">' + cats + "</select></label>" +
+      '<label class="w2"><span class="k">작가 국문 (KO)</span><input data-s="authorKo" type="text" maxlength="40" value="' + maEsc(q && q.authorKo || "MUSHIM 오리지널") + '"></label>' +
+      '<label class="w2"><span class="k">국문 한 문장 Korean</span><input data-s="textKo" type="text" maxlength="80" value="' + maEsc(q && q.textKo || "") + '" placeholder="한 문장으로"></label>' +
+      '<label class="w2"><span class="k">영문 One sentence English</span><input data-s="textEn" type="text" maxlength="80" value="' + maEsc(q && q.textEn || "") + '" placeholder="One sentence"></label>' +
+      '<label class="w2"><span class="k">작가 영문 (EN)</span><input data-s="authorEn" type="text" maxlength="60" value="' + maEsc(q && q.authorEn || "MUSHIM Original") + '"></label>' +
+      '<label class="w2"><span class="k">출처 Source note</span><input data-s="sourceNote" type="text" maxlength="120" value="' + maEsc(q && q.sourceNote || "") + '"></label>' +
+      '<label class="w2" style="display:flex;align-items:flex-end;gap:16px">' +
+        '<span class="ma-chk" style="margin-bottom:9px"><input data-s="isRecommended" type="checkbox"' + (q && q.isRecommended ? " checked" : "") + "> 오늘의 추천 Recommended</span>" +
+        '<span class="ma-chk" style="margin-bottom:9px"><input data-s="isActive" type="checkbox"' + ((!q || q.isActive) ? " checked" : "") + "> 활성 Active</span>" +
+      "</label>" +
+      '<p class="hint" data-s="hint"></p>' +
+      '<div class="row-end">' +
+        '<button type="button" class="ma-btn" data-act="seed-cancel">취소 Cancel</button>' +
+        '<button type="button" class="ma-btn ma-btn--ok" data-act="seed-save" data-id="' + maEsc(prefix) + '">저장 Save</button>' +
+      "</div></div>";
+  }
+
+  function maRenderSeed() {
+    var data = MA.seed || { counts: {}, quotes: [] };
+    var c = data.counts || {};
+    var byGoal = c.byGoal || {};
+    var byCat = c.byCategory || {};
+    var goalBits = Object.keys(MA_GOAL).map(function (g) {
+      var n = byGoal[g] || 0;
+      return '<div class="ma-seed-stat"><b>' + maNum(n) + '</b><span>' + MA_GOAL[g] + " " + MA_GOAL_EN[g] + "</span></div>";
+    }).join("");
+    $("maSeedStats").innerHTML =
+      '<div class="ma-seed-stat"><b>' + maNum(c.total) + '</b><span>전체 Total</span></div>' +
+      '<div class="ma-seed-stat"><b>' + maNum(c.active) + '</b><span>활성 Active</span></div>' +
+      '<div class="ma-seed-stat"><b>' + maNum(c.recommended) + '</b><span>추천 Recommended</span></div>' +
+      '<div class="ma-seed-stat"><b>' + maNum(c.shown) + '</b><span>지금 보이는 문장 Shown</span></div>' +
+      goalBits;
+    var catBits = Object.keys(byCat).map(function (k) { return k + " " + byCat[k]; }).join(" · ");
+    if (catBits) {
+      $("maSeedStats").insertAdjacentHTML("beforeend",
+        '<div class="ma-seed-stat" style="min-width:260px;flex:1"><b style="font-size:12.5px;font-family:inherit;font-weight:500;letter-spacing:0">' + maEsc(catBits) + '</b><span>분류별 Category</span></div>');
+    }
+
+    var host = $("maSeedList");
+    var list = data.quotes || [];
+    if (!list.length) {
+      host.innerHTML = '<p class="empty">' + ((MA.seedQ || MA.seedGoal || MA.seedCat || MA.seedRec)
+        ? "이 조건에 맞는 문장이 없습니다 — 검색어나 필터를 바꿔 보세요."
+        : "문장이 아직 없습니다 — 위에서 첫 문장을 더하세요.") + "</p>";
+      return;
+    }
+    var h = ['<div class="tbl-wrap"><table class="jt ma-table"><thead><tr>',
+      "<th>문장 Quote</th><th>결 Goal</th><th>분류</th><th>상태</th><th style=\"text-align:right\">Actions</th>",
+      "</tr></thead><tbody>"];
+    list.forEach(function (q) {
+      h.push('<tr class="row" data-seed="' + maEsc(q.id) + '">');
+      h.push('<td class="jname"><span class="ma-quote">' + maEsc(q.textKo) + "</span>" +
+        '<small>' + maEsc(q.textEn) + "</small>" +
+        '<small>' + maEsc(q.authorKo || "—") + (q.sourceNote ? " · " + maEsc(q.sourceNote) : "") + "</small></td>");
+      h.push("<td>" + MA_GOAL[q.goal] + '<small class="ma-sub">' + (MA_GOAL_EN[q.goal] || "") + "</small></td>");
+      h.push("<td>" + maEsc(q.category) + "</td>");
+      h.push("<td>" + (q.isRecommended ? '<span class="ma-pill ma-pill--resolved">추천 ★</span> ' : "") +
+        (q.isActive ? '<span class="ma-pill ma-pill--resolved">활성</span>' : '<span class="ma-pill">비활성</span>') + "</td>");
+      h.push('<td><div class="ma-actions">' +
+        '<button type="button" class="ma-btn' + (q.isRecommended ? "" : " ma-btn--ok") + '" data-act="seed-rec" data-id="' + maEsc(q.id) + '" data-on="' + (q.isRecommended ? "0" : "1") + '">' + (q.isRecommended ? "추천 해제" : "추천") + "</button>" +
+        '<button type="button" class="ma-btn' + (q.isActive ? " ma-btn--danger" : " ma-btn--ok") + '" data-act="seed-act" data-id="' + maEsc(q.id) + '" data-on="' + (q.isActive ? "0" : "1") + '">' + (q.isActive ? "숨기기" : "되살리기") + "</button>" +
+        '<button type="button" class="ma-btn" data-act="seed-edit" data-id="' + maEsc(q.id) + '">수정</button>' +
+        '<button type="button" class="ma-btn ma-btn--danger" data-act="seed-del" data-id="' + maEsc(q.id) + '" data-text="' + maEsc(q.textKo) + '">삭제</button>' +
+        "</div></td></tr>");
+      h.push('<tr class="ma-seed-edit" data-edit="' + maEsc(q.id) + '" hidden><td colspan="5">' + maSeedFieldHtml(q, q.id) + "</td></tr>");
+    });
+    h.push("</tbody></table></div>");
+    host.innerHTML = h.join("");
+    // 인라인 수정 폼의 검사 줄을 채웁니다(새 폼과 같은 규칙).
+    Array.prototype.forEach.call(host.querySelectorAll("tr.ma-seed-edit"), function (tr) {
+      maSeedRefreshHint(tr.querySelector("td"));
+    });
+  }
+
+  /** 폼 하나(.ma-seed-form) 안의 검사 줄만 갱신합니다 — 새 문장 폼과 인라인 수정 폼이 같은 함수를 씁니다. */
+  function maSeedRefreshHint(root) {
+    if (!root) return;
+    var koEl = root.querySelector('[data-s="textKo"], #maNewKo');
+    var enEl = root.querySelector('[data-s="textEn"], #maNewEn');
+    var hint = root.querySelector('[data-s="hint"], #maNewHint');
+    if (!koEl || !enEl || !hint) return;
+    var s = maSeedStatus(koEl.value, enEl.value);
+    hint.textContent = s.text;
+    hint.className = "hint" + (s.kind ? " is-" + s.kind : "");
+    return s;
+  }
+
+  function maSeedRead(root) {
+    var get = function (name) { var el = root.querySelector('[data-s="' + name + '"]'); return el ? el.value.trim() : ""; };
+    var chk = function (name) { var el = root.querySelector('[data-s="' + name + '"]'); return el ? !!el.checked : null; };
+    return {
+      goal: get("goal") || null,
+      category: get("category") || null,
+      textKo: get("textKo"),
+      textEn: get("textEn"),
+      authorKo: get("authorKo") || null,
+      authorEn: get("authorEn") || null,
+      sourceNote: get("sourceNote") || null,
+      isRecommended: chk("isRecommended"),
+      isActive: chk("isActive")
+    };
   }
 
   var MA_REASON = { name: "Nickname", spam: "Spam / ads", other: "Other" };
@@ -6357,6 +6637,7 @@
     $("maTabForests").addEventListener("click", function () { maView("forests"); });
     $("maTabReports").addEventListener("click", function () { maView("reports"); });
     $("maTabCodes").addEventListener("click", function () { maView("codes"); });
+    $("maTabSeed").addEventListener("click", function () { maView("seed"); });
     $("maRefresh").addEventListener("click", function () {
       MA.note = null;
       MA.busy = false;
@@ -6386,6 +6667,97 @@
       MA.loaded = false;
       maLoad();
     });
+
+    // ── 🌱 씨앗 문장 DB — 검색·필터·새 문장 ───────────────────────────
+    $("maSeedForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = $("maSeedQ").value.trim();
+      if (q === MA.seedQ) return;
+      MA.seedQ = q;
+      MA.loaded = false;
+      maLoad();
+    });
+    $("maSeedQ").addEventListener("search", function () {
+      if (this.value.trim() === MA.seedQ) return;
+      MA.seedQ = this.value.trim();
+      MA.loaded = false;
+      maLoad();
+    });
+    $("maSeedGoal").addEventListener("change", function () {
+      MA.seedGoal = this.value;
+      MA.loaded = false;
+      maLoad();
+    });
+    $("maSeedCat").addEventListener("change", function () {
+      MA.seedCat = this.value;
+      MA.loaded = false;
+      maLoad();
+    });
+    $("maSeedAct").addEventListener("change", function () {
+      MA.seedAct = this.value;
+      MA.loaded = false;
+      maLoad();
+    });
+    $("maSeedRec").addEventListener("change", function () {
+      MA.seedRec = this.checked;
+      MA.loaded = false;
+      maLoad();
+    });
+
+    // 입력하는 동안 바로 검사(새 폼·인라인 수정 폼 모두)
+    pane.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t || t.getAttribute === undefined) return;
+      var f = t.getAttribute("data-s");
+      if (!(f === "textKo" || f === "textEn" || t.id === "maNewKo" || t.id === "maNewEn")) return;
+      var form = t.closest ? (t.closest(".ma-seed-form") || t.closest("form")) : null;
+      maSeedRefreshHint(form || $("maSeedNew"));
+    });
+
+    $("maSeedNew").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var s = maSeedRefreshHint($("maSeedNew"));
+      var btn = $("maNewGo");
+      if (!s || !s.ok) {
+        maMsg("문장을 다시 확인해 주세요 — " + (s ? s.text : "한 문장 · 80자"), "err");
+        return;
+      }
+      btn.disabled = true;
+      maMsg("문장을 저장하는 중…");
+      maRpc("mushim_admin_seed_quote_save", {
+        p_goal: $("maNewGoal").value,
+        p_category: $("maNewCat").value,
+        p_text_ko: $("maNewKo").value.trim(),
+        p_text_en: $("maNewEn").value.trim(),
+        p_author_ko: $("maNewAuthorKo").value.trim() || null,
+        p_author_en: $("maNewAuthorEn").value.trim() || null,
+        p_source_note: $("maNewSource").value.trim() || null,
+        p_is_recommended: $("maNewRec").checked,
+        p_is_active: true
+      }).then(function (d) {
+        if (!d || d.ok === false) {
+          var reason = (d && d.reason) || "";
+          var why = /^ko-/.test(reason) ? "국문 — " + maSeedWhy(reason.slice(3))
+            : /^en-/.test(reason) ? "영문 — " + maSeedWhy(reason.slice(3))
+            : reason === "duplicate" ? "같은 국문 문장이 이미 있습니다."
+            : reason === "goal" ? "결(goal)을 골라 주세요."
+            : (reason || "rejected");
+          maMsg("저장하지 못했습니다 — " + why, "err");
+          return;
+        }
+        $("maNewKo").value = "";
+        $("maNewEn").value = "";
+        $("maNewSource").value = "";
+        $("maNewRec").checked = false;
+        maSeedRefreshHint($("maSeedNew"));
+        MA.note = { text: "새 문장을 더했습니다 — 앱은 다음 실행에 받아 갑니다.", kind: "ok" };
+        MA.loaded = false;
+        maLoad();
+      }).catch(function (err) {
+        maMsg("저장하지 못했습니다 — " + err.message, "err");
+      }).then(function () { btn.disabled = false; });
+    });
+    maSeedRefreshHint($("maSeedNew"));
 
     $("maCodeForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -6494,6 +6866,73 @@
       }
       if (act === "code-on") {
         return maRun("mushim_admin_set_code_active", { p_id: btn.getAttribute("data-id"), p_active: true }, "Code switched on.", btn);
+      }
+
+      // ── 🌱 씨앗 문장 DB ────────────────────────────────────────────
+      if (act === "seed-edit") {
+        var panel = document.querySelector('#maSeedList tr.ma-seed-edit[data-edit="' + rid + '"]');
+        if (!panel) return;
+        var opening = panel.hidden;
+        Array.prototype.forEach.call(document.querySelectorAll('#maSeedList tr.ma-seed-edit'), function (p) { p.hidden = true; });
+        panel.hidden = !opening;
+        if (!panel.hidden) {
+          maSeedRefreshHint(panel.querySelector("td"));
+          var first = panel.querySelector('[data-s="textKo"]');
+          if (first) first.focus();
+        }
+        return;
+      }
+      if (act === "seed-cancel") {
+        var tr0 = btn.closest ? btn.closest("tr.ma-seed-edit") : null;
+        if (tr0) tr0.hidden = true;
+        return;
+      }
+      if (act === "seed-save") {
+        var form = btn.closest ? btn.closest(".ma-seed-form") : null;
+        if (!form) return;
+        var vals = maSeedRead(form);
+        var bad = maSeedProblem(vals.textKo) || maSeedProblem(vals.textEn);
+        if (bad) {
+          maMsg("문장을 다시 확인해 주세요 — " + maSeedWhy(bad), "err");
+          maSeedRefreshHint(form);
+          return;
+        }
+        btn.disabled = true;
+        maMsg("문장을 저장하는 중…");
+        var args = { p_id: rid };
+        Object.keys(vals).forEach(function (k) { if (vals[k] !== null) args["p_" + k.replace(/[A-Z]/g, function (m) { return "_" + m.toLowerCase(); })] = vals[k]; });
+        maRpc("mushim_admin_seed_quote_save", args).then(function (d) {
+          if (!d || d.ok === false) {
+            var reason = (d && d.reason) || "";
+            var why = /^ko-/.test(reason) ? "국문 — " + maSeedWhy(reason.slice(3))
+              : /^en-/.test(reason) ? "영문 — " + maSeedWhy(reason.slice(3))
+              : reason === "duplicate" ? "같은 국문 문장이 이미 있습니다."
+              : (reason || "rejected");
+            maMsg("고치지 못했습니다 — " + why, "err");
+            return;
+          }
+          MA.note = { text: "문장을 고쳤습니다.", kind: "ok" };
+          MA.loaded = false;
+          maLoad();
+        }).catch(function (err) {
+          maMsg("고치지 못했습니다 — " + err.message, "err");
+        }).then(function () { btn.disabled = false; });
+        return;
+      }
+      if (act === "seed-rec") {
+        return maRun("mushim_admin_seed_quote_flag",
+          { p_id: rid, p_is_recommended: btn.getAttribute("data-on") === "1" },
+          btn.getAttribute("data-on") === "1" ? "오늘의 추천에 넣었습니다." : "추천에서 빼였습니다.", btn);
+      }
+      if (act === "seed-act") {
+        return maRun("mushim_admin_seed_quote_flag",
+          { p_id: rid, p_is_active: btn.getAttribute("data-on") === "1" },
+          btn.getAttribute("data-on") === "1" ? "문장을 되살렸습니다 — 앱에 다시 나옵니다." : "문장을 숨겼습니다 — 앱에 나오지 않습니다.", btn);
+      }
+      if (act === "seed-del") {
+        var text = btn.getAttribute("data-text") || "이 문장";
+        if (!confirm("문장을 지울까요?\n\n\"" + text + "\"\n\n지우면 되돌릴 수 없습니다. 앱에서 잠시 숨기려면 `숨기기` 를 쓰세요.")) return;
+        return maRun("mushim_admin_seed_quote_delete", { p_id: rid }, "문장을 지웠습니다.", btn);
       }
     });
   })();
