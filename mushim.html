@@ -124,6 +124,10 @@ img,svg{display:block;max-width:100%}
 .hero h1{margin:22px 0 0;font-size:clamp(40px,7.4vw,92px);line-height:1.03;letter-spacing:-.045em;font-weight:700;color:var(--forest-3)}
 .hero h1 span{display:block}
 .hero h1 span+span{color:var(--forest)}
+.hero-slogan{margin:clamp(20px,2.4vw,28px) auto 0;max-width:52ch;display:flex;flex-direction:column;align-items:center;gap:9px}
+.hero-slogan-main{white-space:pre-line;font-size:clamp(15px,1.7vw,19.5px);line-height:1.52;letter-spacing:.005em;font-weight:600;color:var(--forest)}
+.hero-slogan-rule{width:24px;height:1px;margin:3px 0 2px;background:rgba(45,82,64,.22)}
+.hero-slogan-sub{white-space:pre-line;font-size:clamp(12.5px,1.15vw,14px);line-height:1.62;letter-spacing:.015em;color:var(--muted)}
 .hero-name{margin:22px auto 0;max-width:58ch;display:flex;flex-direction:column;align-items:center;gap:7px}
 .hero-name-mark{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-indent:.22em;color:var(--forest)}
 .hero-name-line{font-size:clamp(13px,1.25vw,15px);line-height:1.7;letter-spacing:.005em;color:var(--body)}
@@ -476,6 +480,7 @@ img,svg{display:block;max-width:100%}
         <div class="hero-panel">
           <p class="hero-kicker" id="heroKicker"></p>
           <h1 id="heroTitle"></h1>
+          <p class="hero-slogan" id="heroSlogan" hidden><span class="hero-slogan-main" id="heroSloganMain"></span><span class="hero-slogan-rule" id="heroSloganRule" aria-hidden="true"></span><span class="hero-slogan-sub" id="heroSloganSub"></span></p>
           <p class="hero-name" id="heroNameRow" hidden><span class="hero-name-mark" id="heroNameMark"></span><span class="hero-name-line" id="heroNameLine"></span></p>
           <p class="hero-lede" id="heroLead"></p>
           <div class="hero-cta" id="heroCta"></div>
@@ -932,6 +937,15 @@ img,svg{display:block;max-width:100%}
     var h1 = $("heroTitle");
     clear(h1);
     (c.hero.title || []).forEach(function (line) { h1.appendChild(el("span", null, line)); });
+    var sl = c.hero.slogan;
+    if (sl && (sl.main || sl.sub)) {
+      T("heroSloganMain", sl.main || "");
+      T("heroSloganSub", sl.sub || "");
+      $("heroSloganMain").hidden = !sl.main;
+      $("heroSloganSub").hidden = !sl.sub;
+      $("heroSloganRule").hidden = !(sl.main && sl.sub);
+      $("heroSlogan").hidden = false;
+    } else { $("heroSlogan").hidden = true; }
     var bm = c.hero.meaning;
     if (bm && (bm.mark || bm.line)) { T("heroNameMark", bm.mark || ""); T("heroNameLine", bm.line || ""); $("heroNameRow").hidden = false; }
     else { $("heroNameRow").hidden = true; }
