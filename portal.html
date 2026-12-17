@@ -6363,7 +6363,7 @@
     var goals = Object.keys(MA_GOAL).map(function (g) {
       return '<option value="' + g + '"' + ((q && q.goal === g) ? " selected" : "") + ">" + MA_GOAL[g] + " " + MA_GOAL_EN[g] + "</option>";
     }).join("");
-    var cats = ["자기억시", "고전·철학", "마음챙김·호흡", "뇌과학·심리", "현대·문학"].map(function (c) {
+    var cats = ["자기암시", "고전·철학", "마음챙김·호흡", "뇌과학·심리", "현대·문학"].map(function (c) {
       return '<option value="' + c + '"' + ((q && q.category === c) ? " selected" : "") + ">" + c + "</option>";
     }).join("");
     return '<div class="ma-seed-form">' +
