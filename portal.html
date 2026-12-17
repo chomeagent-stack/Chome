@@ -2987,6 +2987,7 @@
                   <option value="고전·철학">고전·철학</option>
                   <option value="마음챙김·호흡">마음챙김·호흡</option>
                   <option value="뇌과학·심리">뇌과학·심리</option>
+                  <option value="인물·리더">인물·리더</option>
                   <option value="현대·문학">현대·문학</option>
                   <option value="자기암시">자기암시</option>
                 </select>
@@ -3016,6 +3017,7 @@
                   <option value="고전·철학">고전·철학</option>
                   <option value="마음챙김·호흡">마음챙김·호흡</option>
                   <option value="뇌과학·심리">뇌과학·심리</option>
+                  <option value="인물·리더">인물·리더</option>
                   <option value="현대·문학">현대·문학</option>
                 </select>
               </label>
@@ -6370,7 +6372,7 @@
     var goals = Object.keys(MA_GOAL).map(function (g) {
       return '<option value="' + g + '"' + ((q && q.goal === g) ? " selected" : "") + ">" + MA_GOAL[g] + " " + MA_GOAL_EN[g] + "</option>";
     }).join("");
-    var cats = ["자기암시", "고전·철학", "마음챙김·호흡", "뇌과학·심리", "현대·문학"].map(function (c) {
+    var cats = ["자기암시", "고전·철학", "마음챙김·호흡", "뇌과학·심리", "현대·문학", "인물·리더"].map(function (c) {
       return '<option value="' + c + '"' + ((q && q.category === c) ? " selected" : "") + ">" + c + "</option>";
     }).join("");
     return '<div class="ma-seed-form">' +
