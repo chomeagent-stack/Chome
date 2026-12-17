@@ -180,9 +180,16 @@
   .ma-select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; }
   .ma-select:focus { border-color: var(--teal); outline: none; }
   .ma-seed-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ma-seed-stats-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .ma-seed-stat { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; min-width: 104px; }
   .ma-seed-stat b { display: block; font-family: var(--font-mono); font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.2; }
   .ma-seed-stat span { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
+  .ma-seed-dist { margin: 0 0 6px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ma-seed-dist .k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); min-width: 92px; }
+  .ma-seed-chip { font-size: 11.5px; color: var(--ink); border: 1px solid var(--line); background: var(--teal-tint); border-radius: 2px; padding: 3px 8px; }
+  .ma-seed-chip b { font-family: var(--font-mono); font-weight: 500; color: var(--teal-deep); }
+  .ma-seed-chip--quiet { background: var(--bg-2); color: var(--muted); }
+  .ma-seed-chip--quiet b { color: var(--ink); }
   .ma-seed-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 14px; }
   .ma-seed-form label { display: block; min-width: 0; }
   .ma-seed-form .k { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 5px; }
@@ -2958,7 +2965,7 @@
           </div>
 
           <div id="maViewSeed" hidden>
-            <div class="ma-seed-stats" id="maSeedStats"><div class="ma-seed-stat"><b>—</b><span>Loading</span></div></div>
+            <div class="ma-seed-stats" id="maSeedStats"><div class="ma-seed-stats-row"><div class="ma-seed-stat"><b>—</b><span>Loading</span></div></div></div>
 
             <div class="ma-bar">
               <form class="ma-search" id="maSeedForm" autocomplete="off">
@@ -6390,21 +6397,22 @@
     var c = data.counts || {};
     var byGoal = c.byGoal || {};
     var byCat = c.byCategory || {};
-    var goalBits = Object.keys(MA_GOAL).map(function (g) {
-      var n = byGoal[g] || 0;
-      return '<div class="ma-seed-stat"><b>' + maNum(n) + '</b><span>' + MA_GOAL[g] + " " + MA_GOAL_EN[g] + "</span></div>";
+    var goals = Object.keys(MA_GOAL);
+    var goalBits = goals.map(function (g) {
+      return '<span class="ma-seed-chip">' + MA_GOAL[g] + " <b>" + maNum(byGoal[g] || 0) + "</b></span>";
+    }).join("");
+    var catBits = Object.keys(byCat).map(function (k) {
+      return '<span class="ma-seed-chip ma-seed-chip--quiet">' + maEsc(k) + " <b>" + maNum(byCat[k]) + "</b></span>";
     }).join("");
     $("maSeedStats").innerHTML =
-      '<div class="ma-seed-stat"><b>' + maNum(c.total) + '</b><span>전체 Total</span></div>' +
-      '<div class="ma-seed-stat"><b>' + maNum(c.active) + '</b><span>활성 Active</span></div>' +
-      '<div class="ma-seed-stat"><b>' + maNum(c.recommended) + '</b><span>추천 Recommended</span></div>' +
-      '<div class="ma-seed-stat"><b>' + maNum(c.shown) + '</b><span>지금 보이는 문장 Shown</span></div>' +
-      goalBits;
-    var catBits = Object.keys(byCat).map(function (k) { return k + " " + byCat[k]; }).join(" · ");
-    if (catBits) {
-      $("maSeedStats").insertAdjacentHTML("beforeend",
-        '<div class="ma-seed-stat" style="min-width:260px;flex:1"><b style="font-size:12.5px;font-family:inherit;font-weight:500;letter-spacing:0">' + maEsc(catBits) + '</b><span>분류별 Category</span></div>');
-    }
+      '<div class="ma-seed-stats-row">' +
+        '<div class="ma-seed-stat"><b>' + maNum(c.total) + '</b><span>전체 Total</span></div>' +
+        '<div class="ma-seed-stat"><b>' + maNum(c.active) + '</b><span>활성 Active</span></div>' +
+        '<div class="ma-seed-stat"><b>' + maNum(c.recommended) + '</b><span>추천 Recommended</span></div>' +
+        '<div class="ma-seed-stat"><b>' + maNum(c.shown) + '</b><span>지금 보이는 문장 Shown</span></div>' +
+      "</div>" +
+      '<p class="ma-seed-dist"><span class="k">결 Goal</span>' + goalBits + "</p>" +
+      (catBits ? '<p class="ma-seed-dist"><span class="k">분류 Category</span>' + catBits + "</p>" : "");
 
     var host = $("maSeedList");
     var list = data.quotes || [];
