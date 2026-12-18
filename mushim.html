@@ -436,6 +436,39 @@ img,svg{display:block;max-width:100%}
 
 <noscript><div style="padding:48px;text-align:center;font-family:system-ui">이 페이지는 JavaScript가 필요합니다.</div></noscript>
 
+<!--
+  v0.8.8 — 캘린더에서 오는 https 링크(...?open=reset60&goal=calm) 가드.
+  삼성·구글 캘린더는 mushim:// 커스텀 스킴을 링크로 만들지 않아, 앱이 일정 메모에 https 주소를 넣습니다.
+  이 페이지가 ?open= 을 받으면 ① 앱 스킴을 한 번 불러 보고 ② 그래도 남아 있으면 "앱으로 바로 열기" 단추를 띄웁니다.
+-->
+<div id="openApp" style="display:none;position:fixed;inset:0;z-index:9999;background:#F4F7F4;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:Pretendard,system-ui,sans-serif">
+  <div style="max-width:340px">
+    <div style="font-size:26px;font-weight:700;color:#2D5240;letter-spacing:-.4px">mu·shim</div>
+    <p style="margin:14px 0 22px;font-size:16px;line-height:1.5;color:#52645A">앱에서 마음 전환을 이어갑니다.<br>아래 단추를 누르면 앱이 열려요.</p>
+    <a id="openAppBtn" href="mushim://reset60" style="display:inline-block;padding:15px 26px;border-radius:999px;background:#2D5240;color:#F4F7F4;font-size:17px;font-weight:600;text-decoration:none">앱으로 바로 열기</a>
+    <p style="margin-top:18px;font-size:13px;color:#7E8E83">앱이 열리지 않으면 휴대폰에 mu·shim 이 설치되어 있는지 확인해 주세요.</p>
+  </div>
+</div>
+<script>
+/* v0.8.8 — 6줄 가드: ?open=... 이면 앱 스킴을 한 번 부르고, 남아 있으면 단추를 보여 줍니다. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var open = q.get('open');
+    if (!open) return;
+    var goal = q.get('goal') || '';
+    var scheme = 'mushim://' + open + (goal ? '?goal=' + encodeURIComponent(goal) : '');
+    window.addEventListener('DOMContentLoaded', function () {
+      var box = document.getElementById('openApp');
+      var btn = document.getElementById('openAppBtn');
+      if (btn) btn.setAttribute('href', scheme);
+      setTimeout(function () { if (box) box.style.display = 'flex'; }, 400);
+      try { location.href = scheme; } catch (e) {}
+    });
+  } catch (e) {}
+})();
+</script>
+
 <div id="boot" class="boot">
   <div class="boot-inner"><div class="spinner" aria-hidden="true"></div><span id="bootText">확인 중</span></div>
 </div>
