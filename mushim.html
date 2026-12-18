@@ -333,7 +333,7 @@ img,svg{display:block;max-width:100%}
 .pace.sleep{background:linear-gradient(180deg,#FBFCF8,#F3F7F1);border-color:#D7E3D6}
 
 /* forest */
-.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:clamp(32px,4vw,48px)}
+.ladder{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:clamp(32px,4vw,48px)}
 .lad{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px 12px 18px}
 .lad-art{display:block;width:56px;height:56px;margin:2px 0 12px;color:var(--forest)}
 .lad-art svg{width:100%;height:100%;overflow:visible}
@@ -371,7 +371,7 @@ img,svg{display:block;max-width:100%}
   .hdr-chip{display:inline-flex}
   .why-grid,.how-grid,.stat-grid,.goal-grid{grid-template-columns:1fr 1fr}
   .pace-grid{grid-template-columns:repeat(3,1fr)}
-  .ladder{grid-template-columns:repeat(3,1fr)}
+  .ladder{grid-template-columns:repeat(4,1fr)}
   .friend{grid-template-columns:1fr}
   .road-grid{grid-template-columns:1fr}
   .stat-grid .stat:last-child{grid-column:auto}
@@ -398,7 +398,9 @@ img,svg{display:block;max-width:100%}
   .why-grid,.how-grid,.goal-grid{grid-template-columns:1fr}
   .pace-grid{grid-template-columns:1fr 1fr}
   .friend-list li{grid-template-columns:1fr;gap:3px}
-  .ladder{gap:9px}
+  .ladder{grid-template-columns:repeat(2,1fr);gap:9px}
+  /* seven stages on two columns leaves the last card alone — centre it */
+  .ladder>.lad:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
   .lad{padding:16px 8px 14px}
   .lad-art{width:46px;height:46px;margin-bottom:10px}
   .pres-list li{grid-template-columns:1fr;gap:4px}
@@ -819,7 +821,19 @@ img,svg{display:block;max-width:100%}
       '<path d="M6.6 42.6 10.4 52.4H2.8z" fill="#55715E"/>' +
       '<path d="M57.4 44.8 60.8 52.4H54z" fill="#55715E"/>' +
       '<path d="M6.6 52.4v2.8M57.4 52.4v2.8" stroke="#2F4838" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<ellipse cx="32" cy="55.8" rx="17" ry="2" fill="#E9EFE9"/>'
+      '<ellipse cx="32" cy="55.8" rx="17" ry="2" fill="#E9EFE9"/>',
+    // 7 · Lv.7 자연 — 일월오봉도(둥근 다섯 봉우리 · 해와 달이 산 어깨에 붙음 · 아래 물결).
+    // 앱 src/components/NatureArt.tsx 의 v0.8.7 둥근 오봉도와 같은 좌표·팔레트다.
+    '<circle cx="14" cy="20.3" r="3.1" fill="#CFE0D4" stroke="#2D5240" stroke-width="1.9"/>' +
+      '<path d="M50.02 16.96 C48.6 17.2 46.3 18.5 46.3 20 C46.3 21.5 48.6 22.8 50.02 23.04 C48.4 22.8 47.3 21.5 47.3 20 C47.3 18.5 48.4 17.2 50.02 16.96 Z" fill="#B8D1C0" stroke="#2D5240" stroke-width="1.9" stroke-linejoin="round"/>' +
+      '<path d="M4.8 46.4C7.98 35.66 9.54 30.99 10.8 30.6C12.06 30.99 13.62 35.66 16.8 46.4Z" fill="#CFE0D4" fill-opacity=".62" stroke="#2D5240" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M47.2 46.4C50.38 35.66 51.94 30.99 53.2 30.6C54.46 30.99 56.02 35.66 59.2 46.4Z" fill="#CFE0D4" fill-opacity=".62" stroke="#2D5240" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M11.8 46.4C15.51 31.85 17.33 25.54 18.8 25.0C20.27 25.54 22.09 31.85 25.8 46.4Z" fill="#CFE0D4" stroke="#2D5240" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M38.2 46.4C41.91 31.85 43.73 25.54 45.2 25.0C46.67 25.54 48.49 31.85 52.2 46.4Z" fill="#CFE0D4" stroke="#2D5240" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M20.5 46.4C26.6 27.63 29.58 19.49 32.0 18.8C34.42 19.49 37.4 27.63 43.5 46.4Z" fill="#B8D1C0" stroke="#2D5240" stroke-width="2.1" stroke-linejoin="round"/>' +
+      '<path d="M4.4 46.4H59.6" stroke="#2D5240" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<path d="M7 52.2c3.2-2.2 6.4-2.2 9.6 0s6.4 2.2 9.6 0 6.4-2.2 9.6 0 6.4 2.2 9.6 0 6.4-2.2 9.6 0" stroke="#B8D1C0" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<path d="M13 58.2c3.2-2 6.4-2 9.6 0s6.4 2 9.6 0 6.4-2 9.6 0" stroke="#2D5240" stroke-width="1.8" stroke-linecap="round"/>'
   ];
 
   function natureArt(i) {
