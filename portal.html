@@ -8568,12 +8568,45 @@
     if (b <= 0) return 0;
     return Math.min(1, SC_CLEAR_MAX * Math.pow(b / SC_BLOOM_MAX, 0.45));
   }
+  // v6: 장면별 6결 좌표(row.gyeol_zones) — DB 의 실제 좌표를 실시간으로 쓴다(없으면 기본 SC_GYEOL).
+  function scZones(row) {
+    var gz = row && row.gyeol_zones;
+    if (Array.isArray(gz) && gz.length) {
+      var out = [];
+      SC_GYEOL.forEach(function (base, i) {
+        var z = null;
+        for (var j = 0; j < gz.length; j++) if (gz[j] && gz[j].key === base.key) z = gz[j];
+        if (!z) z = gz[i];
+        if (!z) { out.push({ key: base.key, ko: base.ko, el: base.el, cx: base.cx, cy: base.cy, rx: base.rx, ry: base.ry, gc: base.gc, note: "" }); return; }
+        out.push({ key: base.key, ko: z.ko || base.ko, el: z.el || base.el, cx: +z.cx, cy: +z.cy, rx: +z.rx, ry: +z.ry, gc: z.gc || base.gc, note: z.note || "" });
+      });
+      return out;
+    }
+    return SC_GYEOL.map(function (g) { return { key: g.key, ko: g.ko, el: g.el, cx: g.cx, cy: g.cy, rx: g.rx, ry: g.ry, gc: g.gc, note: "" }; });
+  }
+  function scApplyZones(row) {
+    var zs = scZones(row), VB_H = 177.78;
+    sc.zones = zs;
+    zs.forEach(function (z) {
+      var hole = $("scHole-" + z.key);
+      if (hole) {
+        hole.setAttribute("cx", z.cx);
+        hole.setAttribute("cy", (z.cy / 100 * VB_H).toFixed(1));
+        hole.setAttribute("rx", z.rx);
+        hole.setAttribute("ry", (z.ry / 100 * VB_H).toFixed(1));
+      }
+      var el = document.querySelector('.scs-g[data-g="' + z.key + '"] .scs-g__el');
+      if (el) el.textContent = z.el;
+      var card = document.querySelector('.scs-g[data-g="' + z.key + '"]');
+      if (card) card.setAttribute("title", z.note || z.el);
+    });
+  }
 
   var sc = {
     rows: [], loaded: false, busy: false, failed: "",
     urls: {}, blobs: {}, pending: {}, signedAt: 0, signing: false,
     sel: null, _fxSeason: "",
-    filter: { cat: "", tier: "", status: "", q: "" },
+    filter: { cat: "", tier: "", type: "", status: "", q: "" },
     sim: { lv: 4, color: 0.4, season: "winter", tod: "dawn", gyeol: { calm: 0, focus: 0, action: 0, energy: 0, bliss: 0, sleep: 0 } },
     cur: { status: "미결정", comment: "", dirty: false },
     saving: false, bound: false
@@ -8831,9 +8864,16 @@
     h.push('<div class="scs-lib__head"><div><h2>100종 풍경 목록</h2><p>카드를 누르면 스튜디오의 먹선·색감 두 겹이 실시간으로 바뀝니다. 카테고리·검색·무료/Pro·큐레이션 상태로 즉시 거릅니다.</p></div>');
     h.push('<p class="scs-count" id="scCount">' + sc.rows.length + ' of ' + sc.rows.length + ' 풍경</p></div>');
     h.push('<div class="scs-toolbar">');
+    var types = [], typeN = {};
+    sc.rows.forEach(function (r) { var t = r.hero_type_ko; if (!t || r.hero_type == null) return; if (types.indexOf(t) < 0) types.push(t); typeN[t] = (typeN[t] || 0) + 1; });
     h.push('<div class="scs-toolbar__row" role="group" aria-label="카테고리">');
     h.push('<button type="button" class="scs-chip" data-f="cat" data-v="" aria-pressed="true">전체<em>' + sc.rows.length + '</em></button>');
     cats.forEach(function (c) { h.push('<button type="button" class="scs-chip" data-f="cat" data-v="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<em>' + catN[c] + '</em></button>'); });
+    h.push('</div>');
+    h.push('<div class="scs-toolbar__row" role="group" aria-label="타입(주인공 요소)">');
+    h.push('<span class="scs-k" style="margin-right:2px">타입</span>');
+    h.push('<button type="button" class="scs-chip" data-f="type" data-v="" aria-pressed="true">전체</button>');
+    types.forEach(function (t) { h.push('<button type="button" class="scs-chip" data-f="type" data-v="' + esc(t) + '" aria-pressed="false">' + esc(t) + '<em>' + typeN[t] + '</em></button>'); });
     h.push('</div>');
     h.push('<div class="scs-toolbar__row">');
     h.push('<label class="scs-search"><span aria-hidden="true">⌕</span><input id="scQ" type="search" placeholder="검색 — 번호(026), 이름, 모티브, 화풍…" aria-label="100종 풍경 검색" autocomplete="off"></label>');
@@ -8851,9 +8891,9 @@
     h.push('</div></div>');
     h.push('<div class="scs-grid" id="scGrid">');
     sc.rows.forEach(function (r) {
-      var hay = [r.id, r.ko, r.en, r.cat_short, r.cat_name, r.motif, r.style, r.point, r.tier].join(" ").toLowerCase();
+      var hay = [r.id, r.ko, r.en, r.cat_short, r.cat_name, r.hero_type_ko || "", r.region_ko || "", (Array.isArray(r.elements) ? r.elements.join(" ") : ""), r.motif, r.style, r.point, r.tier].join(" ").toLowerCase();
       var st = r.curation_status || "미결정", tk = r.tier_key || "pro", tl = r.tier_short || "Pro";
-      h.push('<button type="button" class="scs-card" data-id="' + esc(r.id) + '" data-cat="' + esc(r.cat_short) + '" data-tier="' + esc(tk) + '" data-status="' + esc(st) + '" data-hay="' + esc(hay) + '" aria-pressed="false" aria-label="' + esc(r.id + " " + r.ko) + '">');
+      h.push('<button type="button" class="scs-card" data-id="' + esc(r.id) + '" data-cat="' + esc(r.cat_short) + '" data-tier="' + esc(tk) + '" data-type="' + esc(r.hero_type_ko || "") + '" data-status="' + esc(st) + '" data-hay="' + esc(hay) + '" aria-pressed="false" aria-label="' + esc(r.id + " " + r.ko) + '">');
       h.push('<span class="scs-card__art"><img data-thumb="' + esc(r.id) + '" loading="lazy" alt="' + esc(r.ko) + '" draggable="false">');
       h.push('<i class="scs-card__id">' + esc(r.id) + '</i><i class="scs-card__tier is-' + esc(tk) + '">' + esc(tl) + '</i>');
       h.push('<span class="scs-card__dot ' + scCurCls(st) + '" aria-hidden="true"></span></span>');
@@ -8980,6 +9020,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#scGrid .scs-card"), function (c) {
       var ok = (!f.cat || c.getAttribute("data-cat") === f.cat) &&
                (!f.tier || c.getAttribute("data-tier") === f.tier) &&
+               (!f.type || c.getAttribute("data-type") === f.type) &&
                (!f.status || c.getAttribute("data-status") === f.status) &&
                (!f.q || (c.getAttribute("data-hay") || "").indexOf(f.q) >= 0);
       c.hidden = !ok;
@@ -9035,11 +9076,15 @@
     if ($("scCapEn")) $("scCapEn").textContent = row.en;
     var mt = $("scMeta");
     if (mt) {
+      var els = Array.isArray(row.elements) ? row.elements.join(" · ") : (row.elements || "");
       mt.innerHTML = '<div class="scs-meta__row"><b>분류</b><div>' + esc(row.cat_name) + ' · ' + esc(row.tier) + '</div></div>' +
+        '<div class="scs-meta__row"><b>타입</b><div>' + esc(row.hero_type_ko || "기본 무대") + (row.region_ko ? ' · ' + esc(row.region_ko) : '') + '</div></div>' +
+        (els ? '<div class="scs-meta__row"><b>6요소</b><div>' + esc(els) + '</div></div>' : '') +
         '<div class="scs-meta__row"><b>모티브</b><div>' + esc(row.motif || "—") + '</div></div>' +
         '<div class="scs-meta__row"><b>화풍</b><div>' + esc(row.style || "—") + '</div></div>' +
         '<div class="scs-meta__row is-point"><b>한 줄</b><div>' + esc(row.point || "—") + '</div></div>';
     }
+    scApplyZones(row);
     sc.cur.status = row.curation_status || "미결정";
     sc.cur.comment = row.curation_comment || "";
     sc.cur.dirty = false;
