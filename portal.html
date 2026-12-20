@@ -1317,10 +1317,6 @@
   @keyframes scsWisp { from { transform: translateX(-2.4px); } to { transform: translateX(2.4px); } }
   .scs-stars { animation: scsTwinkle 4.6s ease-in-out infinite alternate; }
   @keyframes scsTwinkle { from { opacity: .55; } to { opacity: 1; } }
-  .scs-bfly { animation: scsBflyA 7.5s ease-in-out infinite alternate; }
-  .scs-bfly--b { animation: scsBflyB 9.5s ease-in-out infinite alternate; }
-  @keyframes scsBflyA { 0% { transform: translate(0,0) rotate(-6deg); } 50% { transform: translate(2.6px,-2.2px) rotate(8deg); } 100% { transform: translate(-1.4px,1.6px) rotate(-4deg); } }
-  @keyframes scsBflyB { 0% { transform: translate(0,0) rotate(5deg) scale(.82); } 50% { transform: translate(-2.4px,1.8px) rotate(-8deg) scale(.82); } 100% { transform: translate(1.6px,-1.2px) rotate(4deg) scale(.82); } }
   .scs-wash { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
               background: linear-gradient(to top, #C78748 0%, rgba(199,135,72,.35) 16%, rgba(199,135,72,0) 36%); }
   .scs-nightveil { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
@@ -8731,11 +8727,7 @@
     // 해 · 달
     h.push('<g id="scSunG" opacity="0"><circle cx="70" cy="26" r="20" fill="url(#scSunGlow)"/><circle cx="70" cy="26" r="4" fill="#FFF7DF" opacity=".85"/></g>');
     h.push('<g id="scMoonG" opacity="0"><circle cx="28" cy="22" r="15" fill="url(#scMoonGlow)"/><path d="M28.2 17.2a5 5 0 1 0 4.3 7.5 4.2 4.2 0 0 1-4.3-7.5z" fill="#FFFDF4"/></g>');
-    // 나비 (활력)
-    h.push('<g id="scBflyG" opacity="0">');
-    h.push('<g transform="translate(50 104)"><g class="scs-bfly"><path d="M0 0c-3.4-4.8-7.8-4.2-7.2-.4.5 3.3 4 4 7.2.4zm0 0c3.4-4.8 7.8-4.2 7.2-.4-.5 3.3-4 4-7.2.4z" fill="#1D4A36"/></g></g>');
-    h.push('<g transform="translate(59 113)"><g class="scs-bfly scs-bfly--b"><path d="M0 0c-3.4-4.8-7.8-4.2-7.2-.4.5 3.3 4 4 7.2.4zm0 0c3.4-4.8 7.8-4.2 7.2-.4-.5 3.3-4 4-7.2.4z" fill="#1D4A36"/></g></g>');
-    h.push('</g></svg>');
+    h.push('</svg>');
     return h.join("");
   }
 
@@ -9160,15 +9152,13 @@
 
     var bnBliss = scBloom(sim.gyeol.bliss || 0) / SC_BLOOM_MAX;
     var bnSleep = scBloom(sim.gyeol.sleep || 0) / SC_BLOOM_MAX;
-    var bnEnergy = scBloom(sim.gyeol.energy || 0) / SC_BLOOM_MAX;
-    var sunG = $("scSunG"), moonG = $("scMoonG"), starsG = $("scStarsG"), bflyG = $("scBflyG");
+    var sunG = $("scSunG"), moonG = $("scMoonG"), starsG = $("scStarsG");
     if (sunG) {
       sunG.setAttribute("opacity", (tod.sun * (0.25 + 0.75 * bnBliss)).toFixed(3));
       sunG.setAttribute("transform", "translate(0 " + (tod.drop * 177.78).toFixed(2) + ")");
     }
     if (moonG) moonG.setAttribute("opacity", (tod.moon * (0.25 + 0.75 * bnSleep)).toFixed(3));
     if (starsG) starsG.setAttribute("opacity", tod.stars.toFixed(3));
-    if (bflyG) bflyG.setAttribute("opacity", Math.min(1, bnEnergy * 1.15).toFixed(3));
 
     if ($("scWash")) $("scWash").style.opacity = sim.season === "autumn" ? "0.22" : "0";
     if ($("scNightVeil")) $("scNightVeil").style.opacity = sim.tod === "night" ? "1" : "0";
