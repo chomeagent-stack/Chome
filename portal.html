@@ -1303,7 +1303,8 @@
   .scs-studio::-webkit-scrollbar { width: 8px; }
   .scs-studio::-webkit-scrollbar-thumb { background: #C9D4CC; border-radius: 8px; }
 
-  .scs-stagebox { max-width: 276px; margin: 0 auto; }
+  .scs-stagepin { position: sticky; top: -14px; z-index: 5; background: #fff; margin: -14px 0 0; padding: 14px 0 10px; }
+  .scs-stagebox { max-width: 252px; margin: 0 auto; }
   .scs-stage { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden;
                background: var(--sc-paper); box-shadow: 0 20px 44px -28px rgba(22,60,43,.55), 0 0 0 1px #E7E0CF; isolation: isolate; }
   .scs-stage img.scs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
@@ -1458,7 +1459,8 @@
   @media (max-width: 1120px) {
     .scs-layout { grid-template-columns: minmax(0, 1fr); }
     .scs-studio { position: static; max-height: none; overflow: visible; order: -1; }
-    .scs-stagebox { max-width: 300px; }
+    .scs-stagepin { position: static; margin-top: 0; padding-top: 0; }
+    .scs-stagebox { max-width: 292px; }
     .scs-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
   }
   @media (max-width: 560px) {
@@ -8569,7 +8571,7 @@
 
   var sc = {
     rows: [], loaded: false, busy: false, failed: "",
-    urls: {}, signedAt: 0, signing: false,
+    urls: {}, blobs: {}, pending: {}, signedAt: 0, signing: false,
     sel: null, _fxSeason: "",
     filter: { cat: "", tier: "", status: "", q: "" },
     sim: { lv: 4, color: 0.4, season: "winter", tod: "dawn", gyeol: { calm: 0, focus: 0, action: 0, energy: 0, bliss: 0, sleep: 0 } },
@@ -8655,15 +8657,43 @@
       scSignUrls(function (ok) {
         sc.signing = false;
         if (!ok) return;
-        Array.prototype.forEach.call(document.querySelectorAll("#scGrid .scs-card"), function (c) {
-          var img = c.querySelector("img");
-          if (img) { var u = scUrl(c.getAttribute("data-id"), "thumb"); if (u) img.src = u; }
-        });
+        scLoadThumbs();
         scSelect(sc.sel, true);
       });
     } else {
       scPaintStage();
     }
+  }
+
+  // 서명 URL 은 fetch → Blob(objectURL) 으로만 읽는다 — <img src> 직접 로드 시 Firefox 가
+  // 저장소의 Cloudflare 쿠키(__cf_bm) 거부 메시지를 console.error 로 남기지 않도록.
+  function scFetchBlob(id, kind, cb) {
+    var key = kind + "/" + id + ".webp";
+    if (sc.blobs[key]) { cb(sc.blobs[key]); return; }
+    var url = sc.urls[key];
+    if (!url) { cb(""); return; }
+    if (sc.pending[key]) { sc.pending[key].push(cb); return; }
+    sc.pending[key] = [cb];
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.blob();
+    }).then(function (b) {
+      var o = URL.createObjectURL(b);
+      sc.blobs[key] = o;
+      var cbs = sc.pending[key] || []; delete sc.pending[key];
+      cbs.forEach(function (f) { try { f(o); } catch (e) {} });
+    }).catch(function () {
+      var cbs = sc.pending[key] || []; delete sc.pending[key];
+      cbs.forEach(function (f) { try { f(url); } catch (e) {} });
+    });
+  }
+
+  function scLoadThumbs() {
+    Array.prototype.forEach.call(document.querySelectorAll("#scGrid .scs-card"), function (c) {
+      var id = c.getAttribute("data-id"), img = c.querySelector("img[data-thumb]");
+      if (!img || img.getAttribute("src")) return;
+      scFetchBlob(id, "thumb", function (u) { if (u) img.src = u; });
+    });
   }
 
   function scStageSvgHtml() {
@@ -8708,6 +8738,7 @@
   function scStudioHtml() {
     var h = [];
     h.push('<aside class="scs-studio" id="scStudio" aria-label="풍경 시뮬레이터와 큐레이션">');
+    h.push('<div class="scs-stagepin">');
     h.push('<div class="scs-stagebox">');
     h.push('<div class="scs-stage" id="scStage" data-season="winter" data-tod="dawn">');
     h.push('<img class="scs-img scs-ink" id="scInk" alt="" draggable="false">');
@@ -8717,7 +8748,8 @@
     h.push('<div class="scs-wash" id="scWash" aria-hidden="true"></div>');
     h.push('<div class="scs-fx" id="scFx" aria-hidden="true"></div>');
     h.push('</div>');
-    h.push('<div class="scs-stagecap"><b id="scCapId">SCN-001</b><span id="scCapKo">—</span><em id="scCapSim">—</em></div>');
+    h.push('<div class="scs-stagecap"><b id="scCapId">—</b><span id="scCapKo">—</span><em id="scCapSim">—</em></div>');
+    h.push('</div>');
     h.push('</div>');
     h.push('<div class="scs-meta" id="scMeta"></div>');
 
@@ -8807,7 +8839,7 @@
     cats.forEach(function (c) { h.push('<button type="button" class="scs-chip" data-f="cat" data-v="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<em>' + catN[c] + '</em></button>'); });
     h.push('</div>');
     h.push('<div class="scs-toolbar__row">');
-    h.push('<label class="scs-search"><span aria-hidden="true">⌕</span><input id="scQ" type="search" placeholder="검색 — 번호(SCN-026), 이름, 모티브, 화풍…" aria-label="100종 풍경 검색" autocomplete="off"></label>');
+    h.push('<label class="scs-search"><span aria-hidden="true">⌕</span><input id="scQ" type="search" placeholder="검색 — 번호(026), 이름, 모티브, 화풍…" aria-label="100종 풍경 검색" autocomplete="off"></label>');
     h.push('<span class="scs-sep" aria-hidden="true"></span>');
     h.push('<button type="button" class="scs-chip" data-f="tier" data-v="" aria-pressed="true">전체 등급</button>');
     h.push('<button type="button" class="scs-chip" data-f="tier" data-v="free" aria-pressed="false">무료<em>' + k.free + '</em></button>');
@@ -8825,7 +8857,7 @@
       var hay = [r.id, r.ko, r.en, r.cat_short, r.cat_name, r.motif, r.style, r.point, r.tier].join(" ").toLowerCase();
       var st = r.curation_status || "미결정", tk = r.tier_key || "pro", tl = r.tier_short || "Pro";
       h.push('<button type="button" class="scs-card" data-id="' + esc(r.id) + '" data-cat="' + esc(r.cat_short) + '" data-tier="' + esc(tk) + '" data-status="' + esc(st) + '" data-hay="' + esc(hay) + '" aria-pressed="false" aria-label="' + esc(r.id + " " + r.ko) + '">');
-      h.push('<span class="scs-card__art"><img src="' + esc(scUrl(r.id, "thumb")) + '" loading="lazy" alt="' + esc(r.ko) + '" draggable="false">');
+      h.push('<span class="scs-card__art"><img data-thumb="' + esc(r.id) + '" loading="lazy" alt="' + esc(r.ko) + '" draggable="false">');
       h.push('<i class="scs-card__id">' + esc(r.id) + '</i><i class="scs-card__tier is-' + esc(tk) + '">' + esc(tl) + '</i>');
       h.push('<span class="scs-card__dot ' + scCurCls(st) + '" aria-hidden="true"></span></span>');
       h.push('<span class="scs-card__body"><b>' + esc(r.ko) + '</b><em>' + esc(r.en) + '</em>');
@@ -8844,7 +8876,7 @@
     h.push('<div class="portal-head"><div>');
     h.push('<p class="eyebrow"><span class="idx">13</span> MUSHIM scenery studio · 100 landscapes</p>');
     h.push('<h1>무쉼 100종 풍경 스튜디오</h1>');
-    h.push('<p>한국 실경 산수·수묵 변주·동아시아 선·세계 명화/자연·빛과 기상 100종(SCN-001~100)을 불러와 <b>안개 Lv.1→7 · 6결 구역별 안개·색감 · 색감 피어남 · 4계절 · 4시간대</b>를 실시간으로 시뮬레이션하고, 포털에서 큐레이션(유지·제거·재생성 + 코멘트)을 기록합니다.</p>');
+    h.push('<p>한국 실경 산수·수묵 변주·동아시아 선·세계 명화/자연·빛과 기상 100종(번호 001~100)을 불러와 <b>안개 Lv.1→7 · 6결 구역별 안개·색감 · 색감 피어남 · 4계절 · 4시간대</b>를 실시간으로 시뮬레이션하고, 포털에서 큐레이션(유지·제거·재생성 + 코멘트)을 기록합니다.</p>');
     h.push('</div><div class="kpis">');
     h.push('<div class="kpi"><b>' + sc.rows.length + '</b><span>Scenery</span></div>');
     h.push('<div class="kpi"><b>' + k.free + '</b><span>Free 기본</span></div>');
@@ -8860,6 +8892,7 @@
     h.push('<p class="scs-note">풍경 100종과 이미지 300장(먹선·색감·썸네일)은 공개 저장소에 없고, 로그인한 CHOMEDICINE 팀 계정의 Supabase 세션에서만 읽습니다(테이블 RLS + 비공개 Storage 서명 URL). 안개 곡선은 앱 v0.9.10~v0.9.14와 같은 값입니다 — Lv.1 짙은 안개 92% → Lv.7 16%, 6결 완료 횟수 0~30회를 앱과 같은 로그 곡선(색 최대 0.88 · 구역 걷힘 0.90)으로 계산합니다. 큐레이션 저장은 팀 계정만 UPDATE 할 수 있고 anon 은 0건입니다.</p>');
     host.innerHTML = h.join("");
     scBind();
+    scLoadThumbs();
     scFilter();
     scSelect(sc.sel, true);
   }
@@ -8991,12 +9024,14 @@
       c.setAttribute("aria-pressed", c.getAttribute("data-id") === id ? "true" : "false");
     });
     var ink = $("scInk"), col = $("scColor");
-    if (ink) ink.src = scUrl(id, "ink");
-    if (col) col.src = scUrl(id, "color");
-    var cu = scUrl(id, "color");
-    SC_GYEOL.forEach(function (g) {
-      var z = $("scZ-" + g.key);
-      if (z) z.style.backgroundImage = cu ? 'url("' + cu + '")' : "";
+    scFetchBlob(id, "ink", function (u) { if (u && sc.sel === id && ink) ink.src = u; });
+    scFetchBlob(id, "color", function (cu) {
+      if (!cu || sc.sel !== id) return;
+      if (col) col.src = cu;
+      SC_GYEOL.forEach(function (g) {
+        var z = $("scZ-" + g.key);
+        if (z) z.style.backgroundImage = 'url("' + cu + '")';
+      });
     });
     if ($("scCapId")) $("scCapId").textContent = row.id;
     if ($("scCapKo")) $("scCapKo").textContent = row.ko + " · " + row.en;
