@@ -1422,6 +1422,7 @@
   .scs-count { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); white-space: nowrap; }
   .scs-toolbar { display: grid; gap: 8px; margin-bottom: 12px; }
   .scs-toolbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .scs-toolbar__row[hidden] { display: none; }
   .scs-search { display: flex; align-items: center; gap: 7px; flex: 1 1 220px; min-width: 180px; border: 1px solid var(--line); border-radius: 999px;
                 padding: 0 11px; background: #fff; height: 32px; }
   .scs-search input { border: 0; outline: 0; font-size: 12.4px; width: 100%; color: var(--ink); background: transparent; }
@@ -1618,7 +1619,7 @@
       <button type="button" role="tab" id="tabRoadmap" aria-selected="false" aria-controls="paneRoadmap">3T Roadmap<span class="count" id="tabCountRM">59</span></button>
       <button type="button" role="tab" id="tabQuantum" aria-selected="false" aria-controls="paneQuantum">⚛️ Quantum Survey<span class="count" id="tabCountQ">—</span></button>
       <button type="button" role="tab" id="tabCom" aria-selected="false" aria-controls="paneCom">🧘 MUSHIM Communities<span class="count" id="tabCountC">—</span></button>
-      <button type="button" role="tab" id="tabScenery" aria-selected="false" aria-controls="paneScenery">🎨 MUSHIM Scenery 100<span class="count" id="tabCountSc">—</span></button>
+      <button type="button" role="tab" id="tabScenery" aria-selected="false" aria-controls="paneScenery">🎨 MUSHIM Scenery<span class="count" id="tabCountSc">—</span></button>
       <button type="button" role="tab" id="tabMushimAdmin" aria-selected="false" aria-controls="paneMushimAdmin" hidden>🛡️ MUSHIM Admin<span class="count" id="tabCountMA">—</span></button>
     </div>
 
@@ -8606,13 +8607,27 @@
     rows: [], loaded: false, busy: false, failed: "",
     urls: {}, blobs: {}, pending: {}, signedAt: 0, signing: false,
     sel: null, _fxSeason: "",
-    filter: { cat: "", tier: "", type: "", status: "", q: "" },
+    filter: { ver: "", cat: "", tier: "", type: "", status: "", q: "" },
     sim: { lv: 4, color: 0.4, season: "winter", tod: "dawn", gyeol: { calm: 0, focus: 0, action: 0, energy: 0, bliss: 0, sleep: 0 } },
     cur: { status: "미결정", comment: "", dirty: false },
     saving: false, bound: false
   };
 
   function scRow(id) { for (var i = 0; i < sc.rows.length; i++) if (sc.rows[i].id === id) return sc.rows[i]; return null; }
+  // 196종 체제: base(SCN-001~004 기본 4무대) · v6(SCN-005~100 v6 신규 96종) · v5(SCN-101~196 v5 기존 96종)
+  // DB scenery_version(scenery_version / 101~196) 우선, 없으면 id 범위로 판별.
+  function scVer(r) {
+    var v = r && r.scenery_version;
+    if (v === "base" || v === "v6" || v === "v5") return v;
+    var n = parseInt(String((r && r.id) || "").replace(/\D/g, ""), 10) || 0;
+    return n <= 4 ? "base" : n <= 100 ? "v6" : "v5";
+  }
+  var SC_VER_LABEL = {
+    base: "기본 4무대 · SCN-001~004",
+    v6: "v6 신규 96종 · 여백 6요소 (SCN-005~100)",
+    v5: "v5 기존 96종 · 보관 에디션 (SCN-101~196)"
+  };
+  function scVerLabel(r) { return SC_VER_LABEL[scVer(r)] || ""; }
   function scUrl(id, kind) { return sc.urls[kind + "/" + id + ".webp"] || ""; }
   function scCurCls(s) { return s === "유지" ? "is-keep" : s === "제거" ? "is-drop" : s === "재생성" ? "is-regen" : ""; }
   function scTime(iso) {
@@ -8626,12 +8641,13 @@
     sc.sim.tod = (hr >= 5 && hr < 11) ? "dawn" : (hr >= 11 && hr < 17) ? "day" : (hr >= 17 && hr < 20) ? "dusk" : "night";
   }
   function scKpi() {
-    var free = 0, fe = 0, pro = 0, cur = 0;
+    var free = 0, fe = 0, pro = 0, cur = 0, base = 0, v6 = 0, v5 = 0;
     sc.rows.forEach(function (r) {
       if (r.tier_key === "free") free++; else if (r.tier_key === "free_ext") fe++; else pro++;
       if ((r.curation_status || "미결정") !== "미결정") cur++;
+      var v = scVer(r); if (v === "base") base++; else if (v === "v6") v6++; else v5++;
     });
-    return { free: free, free_ext: fe, pro: pro, curated: cur };
+    return { free: free, free_ext: fe, pro: pro, curated: cur, base: base, v6: v6, v5: v5 };
   }
   function scStatusCounts() {
     var m = { "": sc.rows.length, "미결정": 0, "유지": 0, "제거": 0, "재생성": 0 };
@@ -8653,7 +8669,7 @@
       if (res.error) { sc.busy = false; scFail("Could not read the scenery catalog: " + res.error.message); return; }
       if (!res.data || !res.data.length) {
         sc.busy = false;
-        scFail("This account cannot read the scenery catalog. The 100 landscapes open only for the CHOMEDICINE team accounts allowed by the table's row-level security.");
+        scFail("This account cannot read the scenery catalog. The 196 landscapes open only for the CHOMEDICINE team accounts allowed by the table's row-level security.");
         return;
       }
       sc.rows = res.data;
@@ -8856,31 +8872,60 @@
     return h.join("");
   }
 
+  // 196종: 버전 필터 스코프(전체/기본/v6/v5) 안에서만 지역·카테고리/타입 칩을 만들어 충돌을 없앤다.
+  function scScopeRows() {
+    var ver = sc.filter.ver;
+    return sc.rows.filter(function (r) { return !ver || scVer(r) === ver; });
+  }
+  function scCatRowHtml() {
+    var scope = scScopeRows(), cats = [], catN = {}, cur = sc.filter.cat, h = [];
+    scope.forEach(function (r) { if (cats.indexOf(r.cat_short) < 0) cats.push(r.cat_short); catN[r.cat_short] = (catN[r.cat_short] || 0) + 1; });
+    var lab = sc.filter.ver === "v5" ? "카테고리" : sc.filter.ver === "base" ? "지역" : "지역 · 카테고리";
+    h.push('<span class="scs-k" style="margin-right:2px">' + lab + '</span>');
+    h.push('<button type="button" class="scs-chip" data-f="cat" data-v="" aria-pressed="' + (cur === "" ? "true" : "false") + '">전체<em>' + scope.length + '</em></button>');
+    cats.forEach(function (c) { h.push('<button type="button" class="scs-chip" data-f="cat" data-v="' + esc(c) + '" aria-pressed="' + (cur === c ? "true" : "false") + '">' + esc(c) + '<em>' + catN[c] + '</em></button>'); });
+    return h.join("");
+  }
+  function scTypeInfo() {
+    var scope = scScopeRows(), types = [], typeN = {};
+    scope.forEach(function (r) { var t = r.hero_type_ko; if (!t || r.hero_type == null) return; if (types.indexOf(t) < 0) types.push(t); typeN[t] = (typeN[t] || 0) + 1; });
+    return { types: types, typeN: typeN };
+  }
+  function scTypeRowHtml() {
+    var ti = scTypeInfo(), cur = sc.filter.type, h = [];
+    h.push('<span class="scs-k" style="margin-right:2px">타입</span>');
+    h.push('<button type="button" class="scs-chip" data-f="type" data-v="" aria-pressed="' + (cur === "" ? "true" : "false") + '">전체</button>');
+    ti.types.forEach(function (t) { h.push('<button type="button" class="scs-chip" data-f="type" data-v="' + esc(t) + '" aria-pressed="' + (cur === t ? "true" : "false") + '">' + esc(t) + '<em>' + ti.typeN[t] + '</em></button>'); });
+    return h.join("");
+  }
+  function scRefreshScopeRows() {
+    var c = $("scCatRow"), t = $("scTypeRow");
+    if (c) c.innerHTML = scCatRowHtml();
+    if (t) { t.innerHTML = scTypeRowHtml(); t.hidden = scTypeInfo().types.length <= 1; }
+  }
+
   function scLibraryHtml() {
-    var k = scKpi(), scm = scStatusCounts(), cats = [], catN = {};
-    sc.rows.forEach(function (r) { if (cats.indexOf(r.cat_short) < 0) cats.push(r.cat_short); catN[r.cat_short] = (catN[r.cat_short] || 0) + 1; });
+    var k = scKpi(), scm = scStatusCounts();
     var h = [];
     h.push('<section class="scs-lib" id="scLib">');
-    h.push('<div class="scs-lib__head"><div><h2>100종 풍경 목록</h2><p>카드를 누르면 스튜디오의 먹선·색감 두 겹이 실시간으로 바뀝니다. 카테고리·검색·무료/Pro·큐레이션 상태로 즉시 거릅니다.</p></div>');
+    h.push('<div class="scs-lib__head"><div><h2>196종 풍경 목록</h2><p>카드를 누르면 스튜디오의 먹선·색감 두 겹이 실시간으로 바뀝니다. 버전(기본·v6 신규·v5 기존) · 지역/카테고리 · 타입 · 검색 · 무료/Pro · 큐레이션 상태로 즉시 거릅니다.</p></div>');
     h.push('<p class="scs-count" id="scCount">' + sc.rows.length + ' of ' + sc.rows.length + ' 풍경</p></div>');
     h.push('<div class="scs-toolbar">');
-    var types = [], typeN = {};
-    sc.rows.forEach(function (r) { var t = r.hero_type_ko; if (!t || r.hero_type == null) return; if (types.indexOf(t) < 0) types.push(t); typeN[t] = (typeN[t] || 0) + 1; });
-    h.push('<div class="scs-toolbar__row" role="group" aria-label="카테고리">');
-    h.push('<button type="button" class="scs-chip" data-f="cat" data-v="" aria-pressed="true">전체<em>' + sc.rows.length + '</em></button>');
-    cats.forEach(function (c) { h.push('<button type="button" class="scs-chip" data-f="cat" data-v="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<em>' + catN[c] + '</em></button>'); });
+    h.push('<div class="scs-toolbar__row" role="group" aria-label="버전">');
+    h.push('<span class="scs-k" style="margin-right:2px">버전</span>');
+    [["", "전체"], ["base", "기본"], ["v6", "v6 신규"], ["v5", "v5 기존"]].forEach(function (p) {
+      var n = p[0] === "" ? sc.rows.length : p[0] === "base" ? k.base : p[0] === "v6" ? k.v6 : k.v5;
+      h.push('<button type="button" class="scs-chip" data-f="ver" data-v="' + p[0] + '" aria-pressed="' + (p[0] === "" ? "true" : "false") + '">' + p[1] + '<em>' + n + '</em></button>');
+    });
     h.push('</div>');
-    h.push('<div class="scs-toolbar__row" role="group" aria-label="타입(주인공 요소)">');
-    h.push('<span class="scs-k" style="margin-right:2px">타입</span>');
-    h.push('<button type="button" class="scs-chip" data-f="type" data-v="" aria-pressed="true">전체</button>');
-    types.forEach(function (t) { h.push('<button type="button" class="scs-chip" data-f="type" data-v="' + esc(t) + '" aria-pressed="false">' + esc(t) + '<em>' + typeN[t] + '</em></button>'); });
-    h.push('</div>');
+    h.push('<div class="scs-toolbar__row" role="group" aria-label="지역 · 카테고리" id="scCatRow">' + scCatRowHtml() + '</div>');
+    h.push('<div class="scs-toolbar__row" role="group" aria-label="타입(주인공 요소)" id="scTypeRow">' + scTypeRowHtml() + '</div>');
     h.push('<div class="scs-toolbar__row">');
-    h.push('<label class="scs-search"><span aria-hidden="true">⌕</span><input id="scQ" type="search" placeholder="검색 — 번호(026), 이름, 모티브, 화풍…" aria-label="100종 풍경 검색" autocomplete="off"></label>');
+    h.push('<label class="scs-search"><span aria-hidden="true">⌕</span><input id="scQ" type="search" placeholder="검색 — 번호(101), 이름, 모티브, 화풍…" aria-label="196종 풍경 검색" autocomplete="off"></label>');
     h.push('<span class="scs-sep" aria-hidden="true"></span>');
     h.push('<button type="button" class="scs-chip" data-f="tier" data-v="" aria-pressed="true">전체 등급</button>');
     h.push('<button type="button" class="scs-chip" data-f="tier" data-v="free" aria-pressed="false">무료<em>' + k.free + '</em></button>');
-    h.push('<button type="button" class="scs-chip" data-f="tier" data-v="free_ext" aria-pressed="false">무료 확장<em>' + k.free_ext + '</em></button>');
+    if (k.free_ext > 0) h.push('<button type="button" class="scs-chip" data-f="tier" data-v="free_ext" aria-pressed="false">무료 확장<em>' + k.free_ext + '</em></button>');
     h.push('<button type="button" class="scs-chip" data-f="tier" data-v="pro" aria-pressed="false">Pro<em>' + k.pro + '</em></button>');
     h.push('</div>');
     h.push('<div class="scs-toolbar__row" role="group" aria-label="큐레이션 상태">');
@@ -8891,9 +8936,10 @@
     h.push('</div></div>');
     h.push('<div class="scs-grid" id="scGrid">');
     sc.rows.forEach(function (r) {
+      var ver = scVer(r);
       var hay = [r.id, r.ko, r.en, r.cat_short, r.cat_name, r.hero_type_ko || "", r.region_ko || "", (Array.isArray(r.elements) ? r.elements.join(" ") : ""), r.motif, r.style, r.point, r.tier].join(" ").toLowerCase();
       var st = r.curation_status || "미결정", tk = r.tier_key || "pro", tl = r.tier_short || "Pro";
-      h.push('<button type="button" class="scs-card" data-id="' + esc(r.id) + '" data-cat="' + esc(r.cat_short) + '" data-tier="' + esc(tk) + '" data-type="' + esc(r.hero_type_ko || "") + '" data-status="' + esc(st) + '" data-hay="' + esc(hay) + '" aria-pressed="false" aria-label="' + esc(r.id + " " + r.ko) + '">');
+      h.push('<button type="button" class="scs-card" data-id="' + esc(r.id) + '" data-ver="' + ver + '" data-cat="' + esc(r.cat_short) + '" data-tier="' + esc(tk) + '" data-type="' + esc(r.hero_type_ko || "") + '" data-status="' + esc(st) + '" data-hay="' + esc(hay) + '" aria-pressed="false" aria-label="' + esc(r.id + " " + r.ko) + '">');
       h.push('<span class="scs-card__art"><img data-thumb="' + esc(r.id) + '" loading="lazy" alt="' + esc(r.ko) + '" draggable="false">');
       h.push('<i class="scs-card__id">' + esc(r.id) + '</i><i class="scs-card__tier is-' + esc(tk) + '">' + esc(tl) + '</i>');
       h.push('<span class="scs-card__dot ' + scCurCls(st) + '" aria-hidden="true"></span></span>');
@@ -8911,22 +8957,22 @@
     var tc = $("tabCountSc"); if (tc) tc.textContent = String(sc.rows.length);
     var h = [];
     h.push('<div class="portal-head"><div>');
-    h.push('<p class="eyebrow"><span class="idx">13</span> MUSHIM scenery studio · 100 landscapes</p>');
-    h.push('<h1>무쉼 100종 풍경 스튜디오</h1>');
-    h.push('<p>한국 실경 산수·수묵 변주·동아시아 선·세계 명화/자연·빛과 기상 100종(번호 001~100)을 불러와 <b>안개 Lv.1→7 · 6결 구역별 안개·색감 · 색감 피어남 · 4계절 · 4시간대</b>를 실시간으로 시뮬레이션하고, 포털에서 큐레이션(유지·제거·재생성 + 코멘트)을 기록합니다.</p>');
+    h.push('<p class="eyebrow"><span class="idx">13</span> MUSHIM scenery studio · 196 landscapes</p>');
+    h.push('<h1>무쉼 196종 풍경 스튜디오</h1>');
+    h.push('<p>기본 4무대(001~004) · v6 신규 96종(005~100) · v5 기존 96종(101~196), 총 196종을 불러와 <b>안개 Lv.1→7 · 6결 구역별 안개·색감 · 색감 피어남 · 4계절 · 4시간대</b>를 실시간으로 시뮬레이션하고, 포털에서 큐레이션(유지·제거·재생성 + 코멘트)을 기록합니다.</p>');
     h.push('</div><div class="kpis">');
     h.push('<div class="kpi"><b>' + sc.rows.length + '</b><span>Scenery</span></div>');
     h.push('<div class="kpi"><b>' + k.free + '</b><span>Free 기본</span></div>');
-    h.push('<div class="kpi"><b>' + k.free_ext + '</b><span>Free 확장</span></div>');
-    h.push('<div class="kpi"><b>' + k.pro + '</b><span>Pro</span></div>');
+    h.push('<div class="kpi"><b>' + k.v6 + '</b><span>v6 신규</span></div>');
+    h.push('<div class="kpi"><b>' + k.v5 + '</b><span>v5 기존</span></div>');
     h.push('<div class="kpi"><b id="scKpiCur">' + k.curated + '</b><span>큐레이션됨</span></div>');
     h.push('</div></div>');
-    h.push('<span class="scs-flag"><span aria-hidden="true">🔒</span> Private · login only · 100종 · 먹선 #163C2B ↔ 고유 색감 2겹</span>');
+    h.push('<span class="scs-flag"><span aria-hidden="true">🔒</span> Private · login only · 196종 (기본 4 · v6 96 · v5 96) · 먹선 #163C2B ↔ 고유 색감 2겹</span>');
     h.push('<div class="scs-layout">');
     h.push(scLibraryHtml());
     h.push(scStudioHtml());
     h.push('</div>');
-    h.push('<p class="scs-note">풍경 100종과 이미지 300장(먹선·색감·썸네일)은 공개 저장소에 없고, 로그인한 CHOMEDICINE 팀 계정의 Supabase 세션에서만 읽습니다(테이블 RLS + 비공개 Storage 서명 URL). 안개 곡선은 앱 v0.9.10~v0.9.14와 같은 값입니다 — Lv.1 짙은 안개 92% → Lv.7 16%, 6결 완료 횟수 0~30회를 앱과 같은 로그 곡선(색 최대 0.88 · 구역 걷힘 0.90)으로 계산합니다. 큐레이션 저장은 팀 계정만 UPDATE 할 수 있고 anon 은 0건입니다.</p>');
+    h.push('<p class="scs-note">풍경 196종(기본 4무대 SCN-001~004 · v6 신규 96종 SCN-005~100 · v5 기존 96종 SCN-101~196)과 이미지 588장(먹선·색감·썸네일)은 공개 저장소에 없고, 로그인한 CHOMEDICINE 팀 계정의 Supabase 세션에서만 읽습니다(테이블 RLS + 비공개 Storage 서명 URL). 안개 곡선은 앱 v0.9.10~v0.9.14와 같은 값입니다 — Lv.1 짙은 안개 92% → Lv.7 16%, 6결 완료 횟수 0~30회를 앱과 같은 로그 곡선(색 최대 0.88 · 구역 걷힘 0.90)으로 계산합니다. v5 기존 96종은 장면별 6결 좌표가 없어 기본 6결 구역 좌표를 씁니다. 큐레이션 저장은 팀 계정만 UPDATE 할 수 있고 anon 은 0건입니다.</p>');
     host.innerHTML = h.join("");
     scBind();
     scLoadThumbs();
@@ -8946,15 +8992,18 @@
         if (st && st.scrollIntoView) st.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
-    Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-f]"), function (b) {
-      b.addEventListener("click", function () {
-        var k = b.getAttribute("data-f"), v = b.getAttribute("data-v") || "";
-        sc.filter[k] = v;
-        Array.prototype.forEach.call(host.querySelectorAll('.scs-chip[data-f="' + k + '"]'), function (x) {
-          x.setAttribute("aria-pressed", (x.getAttribute("data-v") || "") === v ? "true" : "false");
-        });
-        scFilter();
+    // 196종: 칩 클릭은 #scLib 위임 — 버전에 따라 다시 그리는 지역/타입 칩도 그대로 동작.
+    var lib = $("scLib");
+    if (lib) lib.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".scs-chip[data-f]") : null;
+      if (!b) return;
+      var k = b.getAttribute("data-f"), v = b.getAttribute("data-v") || "";
+      sc.filter[k] = v;
+      if (k === "ver") { sc.filter.cat = ""; sc.filter.type = ""; scRefreshScopeRows(); }
+      Array.prototype.forEach.call(host.querySelectorAll('.scs-chip[data-f="' + k + '"]'), function (x) {
+        x.setAttribute("aria-pressed", (x.getAttribute("data-v") || "") === v ? "true" : "false");
       });
+      scFilter();
     });
     var q = $("scQ");
     if (q) q.addEventListener("input", function () { sc.filter.q = q.value.trim().toLowerCase(); scFilter(); });
@@ -9018,7 +9067,8 @@
   function scFilter() {
     var f = sc.filter, shown = 0, total = sc.rows.length;
     Array.prototype.forEach.call(document.querySelectorAll("#scGrid .scs-card"), function (c) {
-      var ok = (!f.cat || c.getAttribute("data-cat") === f.cat) &&
+      var ok = (!f.ver || c.getAttribute("data-ver") === f.ver) &&
+               (!f.cat || c.getAttribute("data-cat") === f.cat) &&
                (!f.tier || c.getAttribute("data-tier") === f.tier) &&
                (!f.type || c.getAttribute("data-type") === f.type) &&
                (!f.status || c.getAttribute("data-status") === f.status) &&
@@ -9077,7 +9127,8 @@
     var mt = $("scMeta");
     if (mt) {
       var els = Array.isArray(row.elements) ? row.elements.join(" · ") : (row.elements || "");
-      mt.innerHTML = '<div class="scs-meta__row"><b>분류</b><div>' + esc(row.cat_name) + ' · ' + esc(row.tier) + '</div></div>' +
+      mt.innerHTML = '<div class="scs-meta__row"><b>버전</b><div>' + esc(scVerLabel(row)) + '</div></div>' +
+        '<div class="scs-meta__row"><b>분류</b><div>' + esc(row.cat_name) + ' · ' + esc(row.tier) + '</div></div>' +
         '<div class="scs-meta__row"><b>타입</b><div>' + esc(row.hero_type_ko || "기본 무대") + (row.region_ko ? ' · ' + esc(row.region_ko) : '') + '</div></div>' +
         (els ? '<div class="scs-meta__row"><b>6요소</b><div>' + esc(els) + '</div></div>' : '') +
         '<div class="scs-meta__row"><b>모티브</b><div>' + esc(row.motif || "—") + '</div></div>' +
