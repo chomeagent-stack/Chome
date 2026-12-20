@@ -1297,7 +1297,7 @@
   .scs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 456px; gap: 22px; align-items: start; }
 
   /* ---------- studio (sticky column) ---------- */
-  .scs-studio { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; overflow-x: hidden;
+  .scs-studio { position: sticky; top: calc(var(--header-h) + 8px); max-height: calc(100vh - var(--header-h) - 16px); overflow-y: auto; overflow-x: hidden;
                 background: #fff; border: 1px solid var(--sc-line); border-radius: var(--radius-lg); padding: 14px 14px 16px;
                 scrollbar-width: thin; scrollbar-color: #C9D4CC transparent; }
   .scs-studio::-webkit-scrollbar { width: 8px; }
@@ -1323,6 +1323,8 @@
   @keyframes scsBflyB { 0% { transform: translate(0,0) rotate(5deg) scale(.82); } 50% { transform: translate(-2.4px,1.8px) rotate(-8deg) scale(.82); } 100% { transform: translate(1.6px,-1.2px) rotate(4deg) scale(.82); } }
   .scs-wash { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
               background: linear-gradient(to top, #C78748 0%, rgba(199,135,72,.35) 16%, rgba(199,135,72,0) 36%); }
+  .scs-nightveil { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
+                   background: linear-gradient(to bottom, rgba(26,39,56,.34) 0%, rgba(34,50,68,.2) 55%, rgba(34,50,68,.14) 100%); }
 
   /* season particles */
   .scs-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -1339,10 +1341,12 @@
                         100% { top: 108%; transform: translateX(calc(var(--sw) * -1px)) rotate(var(--rot)); opacity: 0; } }
   @keyframes scsFly { 0% { transform: translate3d(0,0,0); opacity: .15; } 45% { opacity: .92; } 100% { transform: translate3d(calc(var(--sw) * 1px), calc(var(--dy) * 1px), 0); opacity: .25; } }
 
-  .scs-stagecap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 9px; padding: 0 2px; }
+  .scs-stagecap { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 0 2px; }
+  .scs-stagecap__t { min-width: 0; flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 6px; }
   .scs-stagecap b { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--sc-ink); }
-  .scs-stagecap span { font-size: 12.5px; color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
-  .scs-stagecap em { font-style: normal; font-family: var(--font-mono); font-size: 9.4px; color: var(--muted-2); letter-spacing: .04em; margin-left: auto; }
+  .scs-stagecap span { font-size: 12.4px; color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
+  .scs-stagecap i { flex-basis: 100%; font-style: normal; font-size: 10.4px; color: var(--muted-2); line-height: 1.35; }
+  .scs-stagecap em { font-style: normal; font-family: var(--font-mono); font-size: 9.2px; color: var(--muted-2); letter-spacing: .04em; white-space: nowrap; padding-top: 3px; }
 
   .scs-meta { margin-top: 10px; padding: 10px 11px; background: var(--sc-tint); border: 1px solid #DCE8DF; border-radius: 8px; }
   .scs-meta__row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; font-size: 11.8px; line-height: 1.5; color: var(--body); }
@@ -8536,7 +8540,7 @@
     dawn:  { ko: "새벽", tint: "#F5CFAE", to: 0.26, mid: "#F9E4D0", mo: 0.10, sun: 0.72, moon: 0,    drop: 0.02, stars: 0 },
     day:   { ko: "낮",   tint: "#D8E9F1", to: 0.18, mid: "#EAF3F6", mo: 0.06, sun: 1.0,  moon: 0,    drop: 0,    stars: 0 },
     dusk:  { ko: "노을", tint: "#E7B06B", to: 0.28, mid: "#F1CB98", mo: 0.10, sun: 0.86, moon: 0.16, drop: 0.10, stars: 0 },
-    night: { ko: "밤",   tint: "#1A2738", to: 0.22, mid: "#223244", mo: 0.10, sun: 0,    moon: 1.0,  drop: 0,    stars: 0.75 }
+    night: { ko: "밤",   tint: "#1A2738", to: 0.28, mid: "#223244", mo: 0.14, sun: 0,    moon: 1.0,  drop: 0,    stars: 0.75 }
   };
   // 6결 ↔ 수묵 요소 1:1 (앱 v0.9.14 확정): 고요→산 · 집중→나무 · 실행→물 · 활력→나비·풀 · 환희→해 · 수면→달
   // cx/cy/rx/ry 는 무대(9:16) 기준 백분율.
@@ -8745,10 +8749,11 @@
     h.push('<img class="scs-img scs-color" id="scColor" alt="" draggable="false">');
     SC_GYEOL.forEach(function (g) { h.push('<div class="scs-zone" id="scZ-' + g.key + '"></div>'); });
     h.push(scStageSvgHtml());
+    h.push('<div class="scs-nightveil" id="scNightVeil" aria-hidden="true"></div>');
     h.push('<div class="scs-wash" id="scWash" aria-hidden="true"></div>');
     h.push('<div class="scs-fx" id="scFx" aria-hidden="true"></div>');
     h.push('</div>');
-    h.push('<div class="scs-stagecap"><b id="scCapId">—</b><span id="scCapKo">—</span><em id="scCapSim">—</em></div>');
+    h.push('<div class="scs-stagecap"><div class="scs-stagecap__t"><b id="scCapId">—</b><span id="scCapKo">—</span><i id="scCapEn">—</i></div><em id="scCapSim">—</em></div>');
     h.push('</div>');
     h.push('</div>');
     h.push('<div class="scs-meta" id="scMeta"></div>');
@@ -9034,7 +9039,8 @@
       });
     });
     if ($("scCapId")) $("scCapId").textContent = row.id;
-    if ($("scCapKo")) $("scCapKo").textContent = row.ko + " · " + row.en;
+    if ($("scCapKo")) $("scCapKo").textContent = row.ko;
+    if ($("scCapEn")) $("scCapEn").textContent = row.en;
     var mt = $("scMeta");
     if (mt) {
       mt.innerHTML = '<div class="scs-meta__row"><b>분류</b><div>' + esc(row.cat_name) + ' · ' + esc(row.tier) + '</div></div>' +
@@ -9165,6 +9171,7 @@
     if (bflyG) bflyG.setAttribute("opacity", Math.min(1, bnEnergy * 1.15).toFixed(3));
 
     if ($("scWash")) $("scWash").style.opacity = sim.season === "autumn" ? "0.22" : "0";
+    if ($("scNightVeil")) $("scNightVeil").style.opacity = sim.tod === "night" ? "1" : "0";
 
     if (sc._fxSeason !== sim.season) { sc._fxSeason = sim.season; scBuildFx(sim.season); }
 
