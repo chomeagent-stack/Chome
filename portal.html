@@ -1284,6 +1284,190 @@
     #paneCom .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
     .cms-search { flex: 1 1 100%; }
   }
+  /* ================= MUSHIM 100 Scenery Studio pane (#scenery-100) ================= */
+  #paneScenery .portal-head { margin-bottom: 10px; }
+  #paneScenery { --sc-ink: #163C2B; --sc-ink-2: #23553F; --sc-paper: #F6F2E7; --sc-paper-2: #EFEADD; --sc-line: #E4DFD1; --sc-tint: #F1F6F2; }
+  .scs-flag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 9.4px;
+              letter-spacing: .13em; text-transform: uppercase; color: var(--sc-ink); background: var(--sc-tint);
+              border: 1px solid #CDE0D3; border-radius: 999px; padding: 6px 11px; margin-bottom: 16px; }
+  .scs-status { font-size: 13px; color: var(--muted); padding: 24px 0; }
+  .scs-status.is-err { color: #B4483A; }
+  .scs-note { margin-top: 18px; font-size: 12px; color: var(--muted-2); line-height: 1.65; }
+
+  .scs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 456px; gap: 22px; align-items: start; }
+
+  /* ---------- studio (sticky column) ---------- */
+  .scs-studio { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; overflow-x: hidden;
+                background: #fff; border: 1px solid var(--sc-line); border-radius: var(--radius-lg); padding: 14px 14px 16px;
+                scrollbar-width: thin; scrollbar-color: #C9D4CC transparent; }
+  .scs-studio::-webkit-scrollbar { width: 8px; }
+  .scs-studio::-webkit-scrollbar-thumb { background: #C9D4CC; border-radius: 8px; }
+
+  .scs-stagebox { max-width: 276px; margin: 0 auto; }
+  .scs-stage { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden;
+               background: var(--sc-paper); box-shadow: 0 20px 44px -28px rgba(22,60,43,.55), 0 0 0 1px #E7E0CF; isolation: isolate; }
+  .scs-stage img.scs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+                           user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  .scs-img.scs-color { transition: opacity .5s var(--ease); will-change: opacity; }
+  .scs-zone { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0;
+              transition: opacity .6s var(--ease); pointer-events: none; will-change: opacity; }
+  .scs-stage svg.scs-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .scs-wisp { animation: scsWisp 32s ease-in-out infinite alternate; }
+  @keyframes scsWisp { from { transform: translateX(-2.4px); } to { transform: translateX(2.4px); } }
+  .scs-stars { animation: scsTwinkle 4.6s ease-in-out infinite alternate; }
+  @keyframes scsTwinkle { from { opacity: .55; } to { opacity: 1; } }
+  .scs-bfly { animation: scsBflyA 7.5s ease-in-out infinite alternate; }
+  .scs-bfly--b { animation: scsBflyB 9.5s ease-in-out infinite alternate; }
+  @keyframes scsBflyA { 0% { transform: translate(0,0) rotate(-6deg); } 50% { transform: translate(2.6px,-2.2px) rotate(8deg); } 100% { transform: translate(-1.4px,1.6px) rotate(-4deg); } }
+  @keyframes scsBflyB { 0% { transform: translate(0,0) rotate(5deg) scale(.82); } 50% { transform: translate(-2.4px,1.8px) rotate(-8deg) scale(.82); } 100% { transform: translate(1.6px,-1.2px) rotate(4deg) scale(.82); } }
+  .scs-wash { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
+              background: linear-gradient(to top, #C78748 0%, rgba(199,135,72,.35) 16%, rgba(199,135,72,0) 36%); }
+
+  /* season particles */
+  .scs-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .scs-p { position: absolute; top: -8%; left: var(--x); opacity: 0; animation: scsFall var(--dur) linear var(--delay) infinite; }
+  .scs-p i { display: block; width: var(--s); height: var(--s); border-radius: 50%; }
+  .scs-p.is-petal i { width: calc(var(--s) * 1.25); height: calc(var(--s) * .82); border-radius: 62% 38% 58% 42% / 60% 50% 50% 40%; background: #E39AA5; opacity: .85; }
+  .scs-p.is-leaf i { width: calc(var(--s) * 1.35); height: var(--s); border-radius: 0 70% 0 70%; background: var(--lc, #BC5532); opacity: .82; }
+  .scs-p.is-snow i { background: #FFFFFF; box-shadow: 0 0 3px rgba(255,255,255,.95); opacity: .92; }
+  .scs-p.is-fly { top: auto; left: var(--x); animation: scsFly var(--dur) ease-in-out var(--delay) infinite alternate; }
+  .scs-p.is-fly i { background: #E9F59B; box-shadow: 0 0 7px 2px rgba(233,245,155,.75); width: var(--s); height: var(--s); opacity: .9; }
+  @keyframes scsFall { 0% { top: -8%; transform: translateX(0) rotate(0deg); opacity: 0; } 9% { opacity: var(--o, .85); }
+                        50% { transform: translateX(calc(var(--sw) * 1px)) rotate(calc(var(--rot) * .5)); }
+                        91% { opacity: var(--o, .85); }
+                        100% { top: 108%; transform: translateX(calc(var(--sw) * -1px)) rotate(var(--rot)); opacity: 0; } }
+  @keyframes scsFly { 0% { transform: translate3d(0,0,0); opacity: .15; } 45% { opacity: .92; } 100% { transform: translate3d(calc(var(--sw) * 1px), calc(var(--dy) * 1px), 0); opacity: .25; } }
+
+  .scs-stagecap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 9px; padding: 0 2px; }
+  .scs-stagecap b { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--sc-ink); }
+  .scs-stagecap span { font-size: 12.5px; color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
+  .scs-stagecap em { font-style: normal; font-family: var(--font-mono); font-size: 9.4px; color: var(--muted-2); letter-spacing: .04em; margin-left: auto; }
+
+  .scs-meta { margin-top: 10px; padding: 10px 11px; background: var(--sc-tint); border: 1px solid #DCE8DF; border-radius: 8px; }
+  .scs-meta__row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; font-size: 11.8px; line-height: 1.5; color: var(--body); }
+  .scs-meta__row + .scs-meta__row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #D3E0D6; }
+  .scs-meta__row b { font-family: var(--font-mono); font-size: 8.8px; letter-spacing: .1em; text-transform: uppercase; color: var(--sc-ink-2); font-weight: 500; padding-top: 2px; }
+  .scs-meta__row.is-point { color: var(--sc-ink); font-weight: 500; }
+
+  /* ---------- blocks ---------- */
+  .scs-block { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+  .scs-block__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .scs-block__head h3 { font-size: .84rem; letter-spacing: -.015em; color: var(--ink); }
+  .scs-block__head .scs-val { font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; color: var(--sc-ink); }
+  .scs-sub { font-size: 11.4px; color: var(--muted); line-height: 1.5; margin: 0 0 8px; }
+
+  .scs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .scs-chip { font-family: var(--font-mono); font-size: 9.2px; letter-spacing: .08em; text-transform: uppercase; color: var(--body);
+              border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 10px; cursor: pointer; line-height: 1;
+              transition: color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease); }
+  .scs-chip:hover { border-color: var(--sc-ink); color: var(--sc-ink); }
+  .scs-chip[aria-pressed="true"] { background: var(--sc-ink); border-color: var(--sc-ink); color: #fff; }
+  .scs-chip:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .scs-chip em { font-style: normal; opacity: .62; margin-left: 4px; }
+  .scs-chip--plain { text-transform: none; letter-spacing: .01em; font-family: var(--font-sans); font-size: 11.6px; }
+  #paneScenery input[type=range] { width: 100%; height: 20px; margin: 0; accent-color: #163C2B; cursor: pointer; }
+
+  .scs-lvrow { display: flex; align-items: center; gap: 10px; }
+  .scs-lvrow .scs-lv { flex: 1 1 auto; min-width: 0; }
+  .scs-lvend { font-family: var(--font-mono); font-size: 9px; color: var(--muted-2); letter-spacing: .06em; }
+  .scs-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  /* 6결 cards */
+  .scs-gyeolgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .scs-g { border: 1px solid var(--line); border-radius: 8px; padding: 8px 9px 7px; background: #FBFCFA; min-width: 0;
+           transition: border-color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease); }
+  .scs-g.is-on { border-color: var(--sc-ink-2); background: #fff; box-shadow: 0 8px 18px -14px rgba(22,60,43,.45); }
+  .scs-g__top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .scs-g__ico { width: 20px; height: 20px; flex: 0 0 20px; color: var(--gc, #163C2B); }
+  .scs-g__name { font-size: 12.4px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
+  .scs-g__el { font-size: 10.4px; color: var(--muted); white-space: nowrap; }
+  .scs-g__step { margin-left: auto; display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+  .scs-g__btn { width: 20px; height: 20px; border-radius: 5px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+                font: 500 12px/1 var(--font-mono); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .scs-g__btn:hover { border-color: var(--sc-ink); color: var(--sc-ink); }
+  .scs-g__btn[disabled] { opacity: .35; cursor: default; }
+  .scs-g__n { min-width: 22px; text-align: center; font-family: var(--font-mono); font-size: 10.6px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scs-g__micro { margin-top: 3px; font-family: var(--font-mono); font-size: 8.4px; letter-spacing: .02em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scs-g.is-on .scs-g__micro { color: var(--sc-ink-2); }
+
+  /* curation */
+  .scs-cur { margin-top: 13px; padding: 11px 11px 10px; border: 1px solid var(--sc-line); border-radius: 9px; background: #FCFCF9; }
+  .scs-cur__top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .scs-cur__top h3 { font-size: .84rem; letter-spacing: -.015em; color: var(--ink); }
+  .scs-cur__top span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .06em; color: var(--muted-2); }
+  .scs-cur textarea { width: 100%; min-height: 58px; resize: vertical; border: 1px solid var(--line); border-radius: 6px; padding: 8px 9px;
+                      font: inherit; font-size: 12.2px; line-height: 1.5; color: var(--ink); background: #fff; margin-top: 8px; }
+  .scs-cur textarea:focus { border-color: var(--sc-ink); outline: none; box-shadow: 0 0 0 3px rgba(22,60,43,.1); }
+  .scs-cur__foot { display: flex; align-items: center; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+  .scs-save { font: inherit; font-size: 11.8px; font-weight: 600; letter-spacing: .01em; height: 30px; padding: 0 13px; border-radius: 6px;
+              border: 1px solid var(--sc-ink); background: var(--sc-ink); color: #fff; cursor: pointer; }
+  .scs-save:hover { background: #0F2E20; }
+  .scs-save[disabled] { opacity: .45; cursor: default; }
+  .scs-cur__msg { font-size: 11.2px; color: var(--muted); line-height: 1.4; flex: 1 1 120px; min-width: 0; }
+  .scs-cur__msg.is-ok { color: var(--sc-ink-2); }
+  .scs-cur__msg.is-err { color: #B4483A; }
+  .scs-dirty { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #C98A2E; margin-right: 5px; vertical-align: 1px; }
+  .scs-curstat { font-family: var(--font-mono); font-size: 8.6px; letter-spacing: .06em; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .scs-curstat.is-keep { border-color: #BFDCC9; background: #EDF7F0; color: #1F6A44; }
+  .scs-curstat.is-drop { border-color: #EBC7C2; background: #FDF1EF; color: #A53A2C; }
+  .scs-curstat.is-regen { border-color: #EAD9B8; background: #FBF5E8; color: #8A6524; }
+  .scs-curstat.is-none { background: var(--bg-2); color: var(--muted); }
+
+  /* ---------- library (left column) ---------- */
+  .scs-lib { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 15px 16px 18px; }
+  .scs-lib__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .scs-lib__head h2 { font-size: 1.04rem; letter-spacing: -.02em; color: var(--ink); }
+  .scs-lib__head p { font-size: 12.2px; color: var(--muted); line-height: 1.55; margin-top: 3px; max-width: 680px; }
+  .scs-count { font-family: var(--font-mono); font-size: 9.6px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); white-space: nowrap; }
+  .scs-toolbar { display: grid; gap: 8px; margin-bottom: 12px; }
+  .scs-toolbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .scs-search { display: flex; align-items: center; gap: 7px; flex: 1 1 220px; min-width: 180px; border: 1px solid var(--line); border-radius: 999px;
+                padding: 0 11px; background: #fff; height: 32px; }
+  .scs-search input { border: 0; outline: 0; font-size: 12.4px; width: 100%; color: var(--ink); background: transparent; }
+  .scs-search span { color: var(--muted-2); font-size: 12px; }
+  .scs-sep { width: 1px; height: 18px; background: var(--line); margin: 0 3px; }
+  .scs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 11px; }
+  .scs-card { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: #fff;
+              overflow: hidden; cursor: pointer; transition: border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease); }
+  .scs-card:hover { border-color: #B9CBBF; box-shadow: 0 10px 22px -18px rgba(22,60,43,.45); }
+  .scs-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .scs-card[aria-pressed="true"] { border-color: var(--sc-ink); box-shadow: 0 0 0 1px var(--sc-ink), 0 12px 26px -18px rgba(22,60,43,.55); }
+  .scs-card[hidden] { display: none; }
+  .scs-card__art { position: relative; display: block; aspect-ratio: 9 / 16; background: var(--sc-paper); overflow: hidden; }
+  .scs-card__art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+  .scs-card:hover .scs-card__art img { transform: scale(1.025); }
+  .scs-card__id { position: absolute; left: 6px; top: 6px; font-family: var(--font-mono); font-size: 8.6px; font-style: normal; letter-spacing: .06em;
+                  background: rgba(22,60,43,.82); color: #fff; border-radius: 4px; padding: 2px 5px; }
+  .scs-card__tier { position: absolute; right: 6px; top: 6px; font-family: var(--font-mono); font-size: 8.2px; font-style: normal; letter-spacing: .05em;
+                    background: rgba(255,255,255,.9); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; }
+  .scs-card__tier.is-free { background: #EAF5EC; color: #1F6A44; border-color: #BFDCC9; }
+  .scs-card__tier.is-free_ext { background: #EFF6F4; color: #196B5E; border-color: #BFE0D9; }
+  .scs-card__tier.is-pro { background: rgba(255,255,255,.9); color: #8A6524; border-color: #E6D6B6; }
+  .scs-card__dot { position: absolute; left: 6px; bottom: 6px; width: 9px; height: 9px; border-radius: 50%; background: #C8D2CC; border: 1.5px solid rgba(255,255,255,.92);
+                   box-shadow: 0 1px 3px rgba(11,31,51,.28); }
+  .scs-card__dot.is-keep { background: #2F8F5B; } .scs-card__dot.is-drop { background: #C2493A; } .scs-card__dot.is-regen { background: #C9962E; }
+  .scs-card__body { display: block; padding: 7px 8px 8px; min-width: 0; }
+  .scs-card__body b { display: block; font-size: 12.3px; font-weight: 600; color: var(--ink); letter-spacing: -.012em; line-height: 1.3;
+                      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scs-card__body em { display: block; font-style: normal; font-size: 10px; color: var(--muted-2); margin-top: 2px; line-height: 1.3;
+                       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scs-card__cur { display: inline-block; margin-top: 5px; font-family: var(--font-mono); font-size: 8.2px; letter-spacing: .05em; color: var(--muted); }
+  .scs-card__cur.is-keep { color: #1F6A44; } .scs-card__cur.is-drop { color: #A53A2C; } .scs-card__cur.is-regen { color: #8A6524; }
+  .scs-empty { padding: 34px 10px; text-align: center; color: var(--muted); font-size: 13px; grid-column: 1 / -1; }
+
+  @media (max-width: 1120px) {
+    .scs-layout { grid-template-columns: minmax(0, 1fr); }
+    .scs-studio { position: static; max-height: none; overflow: visible; order: -1; }
+    .scs-stagebox { max-width: 300px; }
+    .scs-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .scs-gyeolgrid { grid-template-columns: 1fr; }
+    .scs-studio { padding: 12px 11px 14px; }
+    .scs-lib { padding: 13px 12px 15px; }
+    .scs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1432,6 +1616,7 @@
       <button type="button" role="tab" id="tabRoadmap" aria-selected="false" aria-controls="paneRoadmap">3T Roadmap<span class="count" id="tabCountRM">59</span></button>
       <button type="button" role="tab" id="tabQuantum" aria-selected="false" aria-controls="paneQuantum">⚛️ Quantum Survey<span class="count" id="tabCountQ">—</span></button>
       <button type="button" role="tab" id="tabCom" aria-selected="false" aria-controls="paneCom">🧘 MUSHIM Communities<span class="count" id="tabCountC">—</span></button>
+      <button type="button" role="tab" id="tabScenery" aria-selected="false" aria-controls="paneScenery">🎨 MUSHIM Scenery 100<span class="count" id="tabCountSc">—</span></button>
       <button type="button" role="tab" id="tabMushimAdmin" aria-selected="false" aria-controls="paneMushimAdmin" hidden>🛡️ MUSHIM Admin<span class="count" id="tabCountMA">—</span></button>
     </div>
 
@@ -2895,6 +3080,12 @@
         </div>
       </div>
 
+      <div id="paneScenery" role="tabpanel" aria-labelledby="tabScenery" hidden>
+        <div id="scApp">
+          <p class="scs-status" id="scStatus">Loading the private dataset…</p>
+        </div>
+      </div>
+
       <div id="paneMushimAdmin" role="tabpanel" aria-labelledby="tabMushimAdmin" hidden>
         <div class="portal-head">
           <div>
@@ -3213,7 +3404,7 @@
     loadRows();
     maCheckTeam();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin" || h === "#scenery-100") showTab(h.slice(1));
     if (h === "#korea") { showTab("omics"); kScope("korea"); }
     if (h === "#genome") { showTab("omics"); kScope("genome"); }
     if (h === "#cam" || h === "#integrative") { showTab("omics"); kScope("cam"); }
@@ -6960,7 +7151,7 @@
   }
 
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin", scn = which === "scenery-100";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
     $("paneSldb").hidden = !sldb;
@@ -6971,8 +7162,9 @@
     $("paneQuantum").hidden = !qtx;
     $("paneCom").hidden = !com;
     $("paneMushimAdmin").hidden = !madm;
+    $("paneScenery").hidden = !scn;
     if (window.PT_SHOW) window.PT_SHOW(pats);
-    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
     $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
@@ -6983,7 +7175,8 @@
     $("tabQuantum").setAttribute("aria-selected", qtx ? "true" : "false");
     $("tabCom").setAttribute("aria-selected", com ? "true" : "false");
     $("tabMushimAdmin").setAttribute("aria-selected", madm ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm) ? "false" : "true");
+    $("tabScenery").setAttribute("aria-selected", scn ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
     if (sldb) dLoad();
@@ -6993,6 +7186,7 @@
     if (qtx) qxRender();
     if (com) cmRender();
     if (madm) maShow();
+    if (scn) scShow();
     if (window.history && window.history.replaceState) {
       var tabHash = window.location.pathname;
       if (slcTab) tabHash = "#slc";
@@ -7006,6 +7200,7 @@
       else if (qtx) tabHash = "#quantum";
       else if (com) tabHash = "#communities";
       else if (madm) tabHash = "#mushim-admin";
+      else if (scn) tabHash = "#scenery-100";
       window.history.replaceState(null, "", tabHash);
     }
   }
@@ -7021,6 +7216,7 @@
   $("tabQuantum").addEventListener("click", function () { showTab("quantum"); });
   $("tabCom").addEventListener("click", function () { showTab("communities"); });
   $("tabMushimAdmin").addEventListener("click", function () { showTab("mushim-admin"); });
+  $("tabScenery").addEventListener("click", function () { showTab("scenery-100"); });
 
   // deep links: #genome / #korea / #omics also work on a hash change, not only on load
   window.addEventListener("hashchange", function () {
@@ -7035,6 +7231,7 @@
     else if (h === "#quantum") { showTab("quantum"); }
     else if (h === "#communities") { showTab("communities"); }
     else if (h === "#mushim-admin") { showTab("mushim-admin"); }
+    else if (h === "#scenery-100") { showTab("scenery-100"); }
   });
 
   $("gCsvBtn").addEventListener("click", function () {
@@ -8321,6 +8518,640 @@
     a.download = "chomedicine_target_journals.csv";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
+
+  // ---------- MUSHIM 100 Scenery Studio (portal.html#scenery-100) ----------
+  // 100종 풍경 카탈로그와 이미지 300장(먹선·색감·썸네일)은 로그인 세션에서만 읽는다.
+  //   · public.mushim_scenery_catalog — RLS: is_chomedicine_team() 만 SELECT / 큐레이션 컬럼 UPDATE
+  //   · Storage 버킷 'mushim-scenery' (private) — 로그인 후 createSignedUrls 로만 서명 URL 발급
+  // 공개 repo(portal.html)에는 카탈로그도 이미지 주소도 들어가지 않는다(빈 컨테이너만).
+  var SC_SEASON = {
+    spring: { ko: "봄", sub: "매화·꽃잎", accent: "#E39AA5" },
+    summer: { ko: "여름", sub: "청록·반딧불", accent: "#3E8378" },
+    autumn: { ko: "가을", sub: "단풍", accent: "#C25B36" },
+    winter: { ko: "겨울", sub: "눈송이", accent: "#8FA6B8" }
+  };
+  var SC_TOD = {
+    dawn:  { ko: "새벽", tint: "#F5CFAE", to: 0.26, mid: "#F9E4D0", mo: 0.10, sun: 0.72, moon: 0,    drop: 0.02, stars: 0 },
+    day:   { ko: "낮",   tint: "#D8E9F1", to: 0.18, mid: "#EAF3F6", mo: 0.06, sun: 1.0,  moon: 0,    drop: 0,    stars: 0 },
+    dusk:  { ko: "노을", tint: "#E7B06B", to: 0.28, mid: "#F1CB98", mo: 0.10, sun: 0.86, moon: 0.16, drop: 0.10, stars: 0 },
+    night: { ko: "밤",   tint: "#1A2738", to: 0.22, mid: "#223244", mo: 0.10, sun: 0,    moon: 1.0,  drop: 0,    stars: 0.75 }
+  };
+  // 6결 ↔ 수묵 요소 1:1 (앱 v0.9.14 확정): 고요→산 · 집중→나무 · 실행→물 · 활력→나비·풀 · 환희→해 · 수면→달
+  // cx/cy/rx/ry 는 무대(9:16) 기준 백분율.
+  var SC_GYEOL = [
+    { key: "calm",   ko: "고요", el: "산",      cx: 50, cy: 46, rx: 40, ry: 20, gc: "#3E6B58" },
+    { key: "focus",  ko: "집중", el: "나무",    cx: 30, cy: 66, rx: 30, ry: 20, gc: "#1E5A43" },
+    { key: "action", ko: "실행", el: "물",      cx: 62, cy: 82, rx: 36, ry: 15, gc: "#2F6F85" },
+    { key: "energy", ko: "활력", el: "나비·풀", cx: 52, cy: 60, rx: 28, ry: 16, gc: "#B46A26" },
+    { key: "bliss",  ko: "환희", el: "해",      cx: 68, cy: 22, rx: 26, ry: 15, gc: "#B8892F" },
+    { key: "sleep",  ko: "수면", el: "달",      cx: 30, cy: 20, rx: 24, ry: 14, gc: "#56648F" }
+  ];
+  var SC_ICONS = {
+    calm: '<path d="M2.5 18.5 9 7.5l4 6.2 2.8-4 5.7 8.8Z"/>',
+    focus: '<path d="M12 3.2 7.6 10h2.5L6.4 15h3L5 20h14l-4.4-5h3l-3.7-5h2.5Z"/>',
+    action: '<path d="M3 8c2-1.9 4-1.9 6 0s4 1.9 6 0 4-1.9 6 0M3 13c2-1.9 4-1.9 6 0s4 1.9 6 0 4-1.9 6 0M3 18c2-1.9 4-1.9 6 0s4 1.9 6 0 4-1.9 6 0"/>',
+    energy: '<path d="M12 11.5C9.2 6.6 4.4 6.8 4.7 10c.2 2.7 3.6 3.4 7.3 1.5Zm0 0c2.8-4.9 7.6-4.7 7.3-1.5-.2 2.7-3.6 3.4-7.3 1.5ZM12 11.5v8"/>',
+    bliss: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/>',
+    sleep: '<path d="M15.2 3.6a8.4 8.4 0 1 0 5.2 14.2 7.2 7.2 0 0 1-5.2-14.2Z"/>'
+  };
+  // 앱 `sumukOpacity.ts` 와 같은 곡선: 6결 완료 횟수(0~30) → 색감 피어남(0~0.88) · 구역 안개 걷힘(0~0.90)
+  var SC_BLOOM_MAX = 0.88, SC_FULL = 30, SC_K = 1.4, SC_CLEAR_MAX = 0.90;
+  function scBloom(n) {
+    var v = Math.max(0, Math.min(SC_FULL, Number(n) || 0));
+    if (v <= 0) return 0;
+    return Math.min(1, SC_BLOOM_MAX * Math.log(1 + SC_K * v) / Math.log(1 + SC_K * SC_FULL));
+  }
+  function scClear(n) {
+    var b = scBloom(n);
+    if (b <= 0) return 0;
+    return Math.min(1, SC_CLEAR_MAX * Math.pow(b / SC_BLOOM_MAX, 0.45));
+  }
+
+  var sc = {
+    rows: [], loaded: false, busy: false, failed: "",
+    urls: {}, signedAt: 0, signing: false,
+    sel: null, _fxSeason: "",
+    filter: { cat: "", tier: "", status: "", q: "" },
+    sim: { lv: 4, color: 0.4, season: "winter", tod: "dawn", gyeol: { calm: 0, focus: 0, action: 0, energy: 0, bliss: 0, sleep: 0 } },
+    cur: { status: "미결정", comment: "", dirty: false },
+    saving: false, bound: false
+  };
+
+  function scRow(id) { for (var i = 0; i < sc.rows.length; i++) if (sc.rows[i].id === id) return sc.rows[i]; return null; }
+  function scUrl(id, kind) { return sc.urls[kind + "/" + id + ".webp"] || ""; }
+  function scCurCls(s) { return s === "유지" ? "is-keep" : s === "제거" ? "is-drop" : s === "재생성" ? "is-regen" : ""; }
+  function scTime(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return String(iso || "—");
+    function p(n) { return n < 10 ? "0" + n : "" + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function scSetNow() {
+    var now = new Date(), m = now.getMonth() + 1, hr = now.getHours();
+    sc.sim.season = (m >= 3 && m <= 5) ? "spring" : (m >= 6 && m <= 8) ? "summer" : (m >= 9 && m <= 11) ? "autumn" : "winter";
+    sc.sim.tod = (hr >= 5 && hr < 11) ? "dawn" : (hr >= 11 && hr < 17) ? "day" : (hr >= 17 && hr < 20) ? "dusk" : "night";
+  }
+  function scKpi() {
+    var free = 0, fe = 0, pro = 0, cur = 0;
+    sc.rows.forEach(function (r) {
+      if (r.tier_key === "free") free++; else if (r.tier_key === "free_ext") fe++; else pro++;
+      if ((r.curation_status || "미결정") !== "미결정") cur++;
+    });
+    return { free: free, free_ext: fe, pro: pro, curated: cur };
+  }
+  function scStatusCounts() {
+    var m = { "": sc.rows.length, "미결정": 0, "유지": 0, "제거": 0, "재생성": 0 };
+    sc.rows.forEach(function (r) { var s = r.curation_status || "미결정"; m[s] = (m[s] || 0) + 1; });
+    return m;
+  }
+
+  function scFail(txt) {
+    var host = $("scApp");
+    if (host) host.innerHTML = '<p class="scs-status is-err">' + esc(txt) + '</p>';
+  }
+
+  function scFetch() {
+    if (sc.busy || sc.loaded) return;
+    var host = $("scApp"); if (!host) return;
+    sc.busy = true;
+    host.innerHTML = '<p class="scs-status" id="scStatus">Loading the private scenery dataset…</p>';
+    sb.from("mushim_scenery_catalog").select("*").order("sort_order", { ascending: true }).then(function (res) {
+      if (res.error) { sc.busy = false; scFail("Could not read the scenery catalog: " + res.error.message); return; }
+      if (!res.data || !res.data.length) {
+        sc.busy = false;
+        scFail("This account cannot read the scenery catalog. The 100 landscapes open only for the CHOMEDICINE team accounts allowed by the table's row-level security.");
+        return;
+      }
+      sc.rows = res.data;
+      scSetNow();
+      sc.sel = sc.rows[0].id;
+      scSignUrls(function (ok) {
+        sc.busy = false;
+        if (!ok) { scFail("The scenery images could not be signed for this session. Check the storage policy for the mushim-scenery bucket."); return; }
+        sc.loaded = true;
+        scRender();
+      });
+    });
+  }
+
+  function scSignUrls(cb) {
+    var paths = [];
+    sc.rows.forEach(function (r) { paths.push(r.color_path, r.ink_path, r.thumb_path); });
+    var chunks = [];
+    for (var i = 0; i < paths.length; i += 100) chunks.push(paths.slice(i, i + 100));
+    var left = chunks.length, out = {}, bad = 0;
+    chunks.forEach(function (ch) {
+      sb.storage.from("mushim-scenery").createSignedUrls(ch, 21600).then(function (res) {
+        if (res.error) bad++; else (res.data || []).forEach(function (x) { if (x && x.signedUrl) out[x.path] = x.signedUrl; });
+        left--;
+        if (left === 0) { sc.urls = out; sc.signedAt = Date.now(); cb(bad === 0 && Object.keys(out).length > 0); }
+      });
+    });
+  }
+
+  function scShow() {
+    if (!sc.loaded) { scFetch(); return; }
+    if (Date.now() - sc.signedAt > 5 * 3600 * 1000 && !sc.signing) {
+      sc.signing = true;
+      scSignUrls(function (ok) {
+        sc.signing = false;
+        if (!ok) return;
+        Array.prototype.forEach.call(document.querySelectorAll("#scGrid .scs-card"), function (c) {
+          var img = c.querySelector("img");
+          if (img) { var u = scUrl(c.getAttribute("data-id"), "thumb"); if (u) img.src = u; }
+        });
+        scSelect(sc.sel, true);
+      });
+    } else {
+      scPaintStage();
+    }
+  }
+
+  function scStageSvgHtml() {
+    var h = [], VB_H = 177.78;
+    h.push('<svg class="scs-svg" viewBox="0 0 100 177.78" preserveAspectRatio="none" aria-hidden="true">');
+    h.push('<defs>');
+    h.push('<filter id="scMistBlur" x="-35%" y="-30%" width="170%" height="160%"><feGaussianBlur stdDeviation="5.2"/></filter>');
+    h.push('<linearGradient id="scFogGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8F5EC"/><stop offset="55%" stop-color="#F2EEE2"/><stop offset="100%" stop-color="#ECE7D9"/></linearGradient>');
+    h.push('<radialGradient id="scWisp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCFBF6" stop-opacity=".9"/><stop offset="55%" stop-color="#F6F2E7" stop-opacity=".5"/><stop offset="100%" stop-color="#F6F2E7" stop-opacity="0"/></radialGradient>');
+    h.push('<linearGradient id="scSkyGrad" x1="0" y1="0" x2="0" y2="1"><stop id="scSky0" offset="0" stop-color="#F5CFAE" stop-opacity=".26"/><stop id="scSky1" offset=".55" stop-color="#F9E4D0" stop-opacity=".10"/><stop id="scSky2" offset="1" stop-color="#F9E4D0" stop-opacity="0"/></linearGradient>');
+    h.push('<radialGradient id="scSunGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6DD" stop-opacity=".95"/><stop offset="35%" stop-color="#F7DB9C" stop-opacity=".55"/><stop offset="100%" stop-color="#F7DB9C" stop-opacity="0"/></radialGradient>');
+    h.push('<radialGradient id="scMoonGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFEF6" stop-opacity=".8"/><stop offset="45%" stop-color="#E9EEF7" stop-opacity=".35"/><stop offset="100%" stop-color="#E9EEF7" stop-opacity="0"/></radialGradient>');
+    h.push('<mask id="scMistMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="177.78">');
+    h.push('<rect x="0" y="0" width="100" height="177.78" fill="#fff"/>');
+    h.push('<g filter="url(#scMistBlur)" fill="#000">');
+    SC_GYEOL.forEach(function (g) {
+      var cy = (g.cy / 100 * VB_H).toFixed(1), ry = (g.ry / 100 * VB_H).toFixed(1);
+      h.push('<ellipse id="scHole-' + g.key + '" cx="' + g.cx + '" cy="' + cy + '" rx="' + g.rx + '" ry="' + ry + '" opacity="0"/>');
+    });
+    h.push('</g></mask>');
+    h.push('</defs>');
+    // 안개 (마스크의 검은 타원 = 구역별 걷힘)
+    h.push('<g id="scMistG" opacity="0.541" mask="url(#scMistMask)">');
+    h.push('<rect x="0" y="0" width="100" height="177.78" fill="url(#scFogGrad)"/>');
+    h.push('<g class="scs-wisp"><ellipse cx="26" cy="42" rx="48" ry="22" fill="url(#scWisp)"/><ellipse cx="78" cy="84" rx="42" ry="20" fill="url(#scWisp)"/><ellipse cx="44" cy="128" rx="52" ry="22" fill="url(#scWisp)"/></g>');
+    h.push('</g>');
+    // 시간대 하늘 번짐 — 위쪽 0% → 48% 에서만 (앱 seasonClock 과 같은 높이)
+    h.push('<rect x="0" y="0" width="100" height="85.33" fill="url(#scSkyGrad)"/>');
+    // 별 (밤)
+    h.push('<g id="scStarsG" class="scs-stars" opacity="0"><circle cx="16" cy="13" r=".55" fill="#F6F8FF"/><circle cx="34" cy="8" r=".45" fill="#F6F8FF"/><circle cx="52" cy="17" r=".5" fill="#F6F8FF"/><circle cx="74" cy="10" r=".45" fill="#F6F8FF"/><circle cx="88" cy="20" r=".5" fill="#F6F8FF"/><circle cx="44" cy="27" r=".38" fill="#F6F8FF"/></g>');
+    // 해 · 달
+    h.push('<g id="scSunG" opacity="0"><circle cx="70" cy="26" r="20" fill="url(#scSunGlow)"/><circle cx="70" cy="26" r="4" fill="#FFF7DF" opacity=".85"/></g>');
+    h.push('<g id="scMoonG" opacity="0"><circle cx="28" cy="22" r="15" fill="url(#scMoonGlow)"/><path d="M28.2 17.2a5 5 0 1 0 4.3 7.5 4.2 4.2 0 0 1-4.3-7.5z" fill="#FFFDF4"/></g>');
+    // 나비 (활력)
+    h.push('<g id="scBflyG" opacity="0">');
+    h.push('<g transform="translate(50 104)"><g class="scs-bfly"><path d="M0 0c-3.4-4.8-7.8-4.2-7.2-.4.5 3.3 4 4 7.2.4zm0 0c3.4-4.8 7.8-4.2 7.2-.4-.5 3.3-4 4-7.2.4z" fill="#1D4A36"/></g></g>');
+    h.push('<g transform="translate(59 113)"><g class="scs-bfly scs-bfly--b"><path d="M0 0c-3.4-4.8-7.8-4.2-7.2-.4.5 3.3 4 4 7.2.4zm0 0c3.4-4.8 7.8-4.2 7.2-.4-.5 3.3-4 4-7.2.4z" fill="#1D4A36"/></g></g>');
+    h.push('</g></svg>');
+    return h.join("");
+  }
+
+  function scStudioHtml() {
+    var h = [];
+    h.push('<aside class="scs-studio" id="scStudio" aria-label="풍경 시뮬레이터와 큐레이션">');
+    h.push('<div class="scs-stagebox">');
+    h.push('<div class="scs-stage" id="scStage" data-season="winter" data-tod="dawn">');
+    h.push('<img class="scs-img scs-ink" id="scInk" alt="" draggable="false">');
+    h.push('<img class="scs-img scs-color" id="scColor" alt="" draggable="false">');
+    SC_GYEOL.forEach(function (g) { h.push('<div class="scs-zone" id="scZ-' + g.key + '"></div>'); });
+    h.push(scStageSvgHtml());
+    h.push('<div class="scs-wash" id="scWash" aria-hidden="true"></div>');
+    h.push('<div class="scs-fx" id="scFx" aria-hidden="true"></div>');
+    h.push('</div>');
+    h.push('<div class="scs-stagecap"><b id="scCapId">SCN-001</b><span id="scCapKo">—</span><em id="scCapSim">—</em></div>');
+    h.push('</div>');
+    h.push('<div class="scs-meta" id="scMeta"></div>');
+
+    // 큐레이션
+    h.push('<div class="scs-cur" id="scCur">');
+    h.push('<div class="scs-cur__top"><h3>큐레이션</h3><span id="scCurWhen">—</span></div>');
+    h.push('<div class="scs-row" role="group" aria-label="큐레이션 상태">');
+    ["미결정", "유지", "제거", "재생성"].forEach(function (s) {
+      h.push('<button type="button" class="scs-chip scs-chip--plain" data-cur="' + s + '" aria-pressed="false">' + s + '</button>');
+    });
+    h.push('</div>');
+    h.push('<textarea id="scComment" placeholder="코멘트 — 유지/제거/재생성 사유, 색감·먹선 보정 방향…" aria-label="큐레이션 코멘트"></textarea>');
+    h.push('<div class="scs-cur__foot"><button type="button" class="scs-save" id="scSave">저장</button><span class="scs-cur__msg" id="scCurMsg"></span></div>');
+    h.push('</div>');
+
+    // 전체 안개
+    h.push('<div class="scs-block">');
+    h.push('<div class="scs-block__head"><h3>전체 안개</h3><span class="scs-val" id="scLvVal">Lv.4.0 · 안개 54%</span></div>');
+    h.push('<div class="scs-lvrow"><span class="scs-lvend">Lv.1</span><input type="range" id="scLv" min="1" max="7" step="0.1" value="4" aria-label="전체 안개 레벨"><span class="scs-lvend">Lv.7</span></div>');
+    h.push('<div class="scs-presets" role="group" aria-label="안개 프리셋">');
+    for (var i = 1; i <= 7; i++) h.push('<button type="button" class="scs-chip" data-lv="' + i + '" aria-pressed="false">Lv.' + i + '</button>');
+    h.push('</div></div>');
+
+    // 6결
+    h.push('<div class="scs-block">');
+    h.push('<div class="scs-block__head"><h3>6결 구역별 안개·색감</h3><span class="scs-val" id="scGyeolVal">0 / 180회</span></div>');
+    h.push('<p class="scs-sub">결을 마친 횟수(0~30회)만큼 그 자리의 안개가 걷히고 고유 색감과 해·달·나비·풀이 살아납니다. 6결 ↔ 요소는 앱 v0.9.14와 같은 1:1 매핑.</p>');
+    h.push('<div class="scs-gyeolgrid">');
+    SC_GYEOL.forEach(function (g) {
+      h.push('<div class="scs-g" data-g="' + g.key + '" style="--gc:' + g.gc + '">');
+      h.push('<div class="scs-g__top">');
+      h.push('<svg class="scs-g__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SC_ICONS[g.key] + '</svg>');
+      h.push('<span class="scs-g__name">' + g.ko + '</span><span class="scs-g__el">' + g.el + '</span>');
+      h.push('<span class="scs-g__step"><button type="button" class="scs-g__btn" data-gstep="-1" data-g="' + g.key + '" aria-label="' + g.ko + ' 횟수 줄이기">−</button>');
+      h.push('<span class="scs-g__n" id="scN-' + g.key + '">0</span>');
+      h.push('<button type="button" class="scs-g__btn" data-gstep="1" data-g="' + g.key + '" aria-label="' + g.ko + ' 횟수 늘리기">＋</button></span></div>');
+      h.push('<input type="range" min="0" max="30" step="1" value="0" data-gr="' + g.key + '" aria-label="' + g.ko + ' 완료 횟수">');
+      h.push('<div class="scs-g__micro" id="scM-' + g.key + '">안개 걷힘 0% · 색 0%</div>');
+      h.push('</div>');
+    });
+    h.push('</div></div>');
+
+    // 색감 피어남
+    h.push('<div class="scs-block">');
+    h.push('<div class="scs-block__head"><h3>색감 피어남</h3><span class="scs-val" id="scColorVal">고유 색감 40%</span></div>');
+    h.push('<div class="scs-lvrow"><span class="scs-lvend">먹선</span><input type="range" id="scColorR" min="0" max="100" step="1" value="40" aria-label="색감 피어남"><span class="scs-lvend">색감</span></div>');
+    h.push('</div>');
+
+    // 4계절 · 4시간대
+    h.push('<div class="scs-block">');
+    h.push('<div class="scs-block__head"><h3>4계절 · 4시간대</h3><span class="scs-val" id="scSeasonVal">겨울 · 눈송이 · 새벽</span></div>');
+    h.push('<div class="scs-row" role="group" aria-label="계절" id="scSeasonRow">');
+    ["spring", "summer", "autumn", "winter"].forEach(function (s) {
+      h.push('<button type="button" class="scs-chip scs-chip--plain" data-season="' + s + '" aria-pressed="false">' + SC_SEASON[s].ko + ' <em>' + SC_SEASON[s].sub + '</em></button>');
+    });
+    h.push('</div>');
+    h.push('<div class="scs-row" role="group" aria-label="시간대" id="scTodRow" style="margin-top:6px">');
+    ["dawn", "day", "dusk", "night"].forEach(function (t) {
+      h.push('<button type="button" class="scs-chip scs-chip--plain" data-tod="' + t + '" aria-pressed="false">' + SC_TOD[t].ko + '</button>');
+    });
+    h.push('<button type="button" class="scs-chip scs-chip--plain" id="scNow" title="지금 날짜·시각의 계절과 시간대로">지금</button>');
+    h.push('</div></div>');
+
+    // 빠른 장면
+    h.push('<div class="scs-block">');
+    h.push('<div class="scs-block__head"><h3>빠른 장면</h3><span class="scs-val">preview</span></div>');
+    h.push('<div class="scs-presets">');
+    h.push('<button type="button" class="scs-chip scs-chip--plain" data-scene="first">처음 — Lv.1 · 0회</button>');
+    h.push('<button type="button" class="scs-chip scs-chip--plain" data-scene="half">반쯤 — Lv.4 · 3회</button>');
+    h.push('<button type="button" class="scs-chip scs-chip--plain" data-scene="full">완성 — Lv.7 · 30회</button>');
+    h.push('</div></div>');
+
+    h.push('</aside>');
+    return h.join("");
+  }
+
+  function scLibraryHtml() {
+    var k = scKpi(), scm = scStatusCounts(), cats = [], catN = {};
+    sc.rows.forEach(function (r) { if (cats.indexOf(r.cat_short) < 0) cats.push(r.cat_short); catN[r.cat_short] = (catN[r.cat_short] || 0) + 1; });
+    var h = [];
+    h.push('<section class="scs-lib" id="scLib">');
+    h.push('<div class="scs-lib__head"><div><h2>100종 풍경 목록</h2><p>카드를 누르면 스튜디오의 먹선·색감 두 겹이 실시간으로 바뀝니다. 카테고리·검색·무료/Pro·큐레이션 상태로 즉시 거릅니다.</p></div>');
+    h.push('<p class="scs-count" id="scCount">' + sc.rows.length + ' of ' + sc.rows.length + ' 풍경</p></div>');
+    h.push('<div class="scs-toolbar">');
+    h.push('<div class="scs-toolbar__row" role="group" aria-label="카테고리">');
+    h.push('<button type="button" class="scs-chip" data-f="cat" data-v="" aria-pressed="true">전체<em>' + sc.rows.length + '</em></button>');
+    cats.forEach(function (c) { h.push('<button type="button" class="scs-chip" data-f="cat" data-v="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<em>' + catN[c] + '</em></button>'); });
+    h.push('</div>');
+    h.push('<div class="scs-toolbar__row">');
+    h.push('<label class="scs-search"><span aria-hidden="true">⌕</span><input id="scQ" type="search" placeholder="검색 — 번호(SCN-026), 이름, 모티브, 화풍…" aria-label="100종 풍경 검색" autocomplete="off"></label>');
+    h.push('<span class="scs-sep" aria-hidden="true"></span>');
+    h.push('<button type="button" class="scs-chip" data-f="tier" data-v="" aria-pressed="true">전체 등급</button>');
+    h.push('<button type="button" class="scs-chip" data-f="tier" data-v="free" aria-pressed="false">무료<em>' + k.free + '</em></button>');
+    h.push('<button type="button" class="scs-chip" data-f="tier" data-v="free_ext" aria-pressed="false">무료 확장<em>' + k.free_ext + '</em></button>');
+    h.push('<button type="button" class="scs-chip" data-f="tier" data-v="pro" aria-pressed="false">Pro<em>' + k.pro + '</em></button>');
+    h.push('</div>');
+    h.push('<div class="scs-toolbar__row" role="group" aria-label="큐레이션 상태">');
+    h.push('<span class="scs-k" style="margin-right:2px">큐레이션</span>');
+    ["", "미결정", "유지", "제거", "재생성"].forEach(function (st) {
+      h.push('<button type="button" class="scs-chip" data-f="status" data-v="' + esc(st) + '" aria-pressed="' + (st === "" ? "true" : "false") + '">' + (st || "전체") + '<em>' + (scm[st] || 0) + '</em></button>');
+    });
+    h.push('</div></div>');
+    h.push('<div class="scs-grid" id="scGrid">');
+    sc.rows.forEach(function (r) {
+      var hay = [r.id, r.ko, r.en, r.cat_short, r.cat_name, r.motif, r.style, r.point, r.tier].join(" ").toLowerCase();
+      var st = r.curation_status || "미결정", tk = r.tier_key || "pro", tl = r.tier_short || "Pro";
+      h.push('<button type="button" class="scs-card" data-id="' + esc(r.id) + '" data-cat="' + esc(r.cat_short) + '" data-tier="' + esc(tk) + '" data-status="' + esc(st) + '" data-hay="' + esc(hay) + '" aria-pressed="false" aria-label="' + esc(r.id + " " + r.ko) + '">');
+      h.push('<span class="scs-card__art"><img src="' + esc(scUrl(r.id, "thumb")) + '" loading="lazy" alt="' + esc(r.ko) + '" draggable="false">');
+      h.push('<i class="scs-card__id">' + esc(r.id) + '</i><i class="scs-card__tier is-' + esc(tk) + '">' + esc(tl) + '</i>');
+      h.push('<span class="scs-card__dot ' + scCurCls(st) + '" aria-hidden="true"></span></span>');
+      h.push('<span class="scs-card__body"><b>' + esc(r.ko) + '</b><em>' + esc(r.en) + '</em>');
+      h.push('<i class="scs-card__cur ' + scCurCls(st) + '">' + esc(st) + '</i></span></button>');
+    });
+    h.push('<p class="scs-empty" id="scEmpty" hidden>조건에 맞는 풍경이 없습니다.</p>');
+    h.push('</div></section>');
+    return h.join("");
+  }
+
+  function scRender() {
+    var host = $("scApp"); if (!host) return;
+    var k = scKpi();
+    var tc = $("tabCountSc"); if (tc) tc.textContent = String(sc.rows.length);
+    var h = [];
+    h.push('<div class="portal-head"><div>');
+    h.push('<p class="eyebrow"><span class="idx">13</span> MUSHIM scenery studio · 100 landscapes</p>');
+    h.push('<h1>무쉼 100종 풍경 스튜디오</h1>');
+    h.push('<p>한국 실경 산수·수묵 변주·동아시아 선·세계 명화/자연·빛과 기상 100종(SCN-001~100)을 불러와 <b>안개 Lv.1→7 · 6결 구역별 안개·색감 · 색감 피어남 · 4계절 · 4시간대</b>를 실시간으로 시뮬레이션하고, 포털에서 큐레이션(유지·제거·재생성 + 코멘트)을 기록합니다.</p>');
+    h.push('</div><div class="kpis">');
+    h.push('<div class="kpi"><b>' + sc.rows.length + '</b><span>Scenery</span></div>');
+    h.push('<div class="kpi"><b>' + k.free + '</b><span>Free 기본</span></div>');
+    h.push('<div class="kpi"><b>' + k.free_ext + '</b><span>Free 확장</span></div>');
+    h.push('<div class="kpi"><b>' + k.pro + '</b><span>Pro</span></div>');
+    h.push('<div class="kpi"><b id="scKpiCur">' + k.curated + '</b><span>큐레이션됨</span></div>');
+    h.push('</div></div>');
+    h.push('<span class="scs-flag"><span aria-hidden="true">🔒</span> Private · login only · 100종 · 먹선 #163C2B ↔ 고유 색감 2겹</span>');
+    h.push('<div class="scs-layout">');
+    h.push(scLibraryHtml());
+    h.push(scStudioHtml());
+    h.push('</div>');
+    h.push('<p class="scs-note">풍경 100종과 이미지 300장(먹선·색감·썸네일)은 공개 저장소에 없고, 로그인한 CHOMEDICINE 팀 계정의 Supabase 세션에서만 읽습니다(테이블 RLS + 비공개 Storage 서명 URL). 안개 곡선은 앱 v0.9.10~v0.9.14와 같은 값입니다 — Lv.1 짙은 안개 92% → Lv.7 16%, 6결 완료 횟수 0~30회를 앱과 같은 로그 곡선(색 최대 0.88 · 구역 걷힘 0.90)으로 계산합니다. 큐레이션 저장은 팀 계정만 UPDATE 할 수 있고 anon 은 0건입니다.</p>');
+    host.innerHTML = h.join("");
+    scBind();
+    scFilter();
+    scSelect(sc.sel, true);
+  }
+
+  function scBind() {
+    var host = $("scApp"); if (!host || sc.bound) return;
+    sc.bound = true;
+    $("scGrid").addEventListener("click", function (e) {
+      var c = e.target.closest ? e.target.closest(".scs-card") : null;
+      if (!c) return;
+      scSelect(c.getAttribute("data-id"), false);
+      if (window.innerWidth <= 1120) {
+        var st = $("scStudio");
+        if (st && st.scrollIntoView) st.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-f]"), function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-f"), v = b.getAttribute("data-v") || "";
+        sc.filter[k] = v;
+        Array.prototype.forEach.call(host.querySelectorAll('.scs-chip[data-f="' + k + '"]'), function (x) {
+          x.setAttribute("aria-pressed", (x.getAttribute("data-v") || "") === v ? "true" : "false");
+        });
+        scFilter();
+      });
+    });
+    var q = $("scQ");
+    if (q) q.addEventListener("input", function () { sc.filter.q = q.value.trim().toLowerCase(); scFilter(); });
+
+    var lv = $("scLv");
+    if (lv) lv.addEventListener("input", function () { sc.sim.lv = +lv.value; scPaintStage(); });
+    Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-lv]"), function (b) {
+      b.addEventListener("click", function () {
+        sc.sim.lv = +b.getAttribute("data-lv");
+        if ($("scLv")) $("scLv").value = sc.sim.lv;
+        scPaintStage();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll(".scs-g__btn[data-gstep]"), function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-g"), d = +b.getAttribute("data-gstep");
+        sc.sim.gyeol[k] = Math.max(0, Math.min(SC_FULL, (sc.sim.gyeol[k] || 0) + d));
+        scPaintStage();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll("input[data-gr]"), function (r) {
+      r.addEventListener("input", function () { sc.sim.gyeol[r.getAttribute("data-gr")] = +r.value; scPaintStage(); });
+    });
+    var cr = $("scColorR");
+    if (cr) cr.addEventListener("input", function () { sc.sim.color = +cr.value / 100; scPaintStage(); });
+    Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-season]"), function (b) {
+      b.addEventListener("click", function () { sc.sim.season = b.getAttribute("data-season"); scPaintStage(); });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-tod]"), function (b) {
+      b.addEventListener("click", function () { sc.sim.tod = b.getAttribute("data-tod"); scPaintStage(); });
+    });
+    var nowBtn = $("scNow");
+    if (nowBtn) nowBtn.addEventListener("click", function () { scSetNow(); scPaintStage(); });
+    Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-scene]"), function (b) {
+      b.addEventListener("click", function () {
+        var s = b.getAttribute("data-scene");
+        if (s === "first") { sc.sim.lv = 1; sc.sim.color = 0; SC_GYEOL.forEach(function (g) { sc.sim.gyeol[g.key] = 0; }); }
+        else if (s === "half") { sc.sim.lv = 4; sc.sim.color = 0.25; SC_GYEOL.forEach(function (g) { sc.sim.gyeol[g.key] = 3; }); }
+        else { sc.sim.lv = 7; sc.sim.color = 1; SC_GYEOL.forEach(function (g) { sc.sim.gyeol[g.key] = SC_FULL; }); }
+        if ($("scLv")) $("scLv").value = sc.sim.lv;
+        if ($("scColorR")) $("scColorR").value = Math.round(sc.sim.color * 100);
+        scPaintStage();
+      });
+    });
+    Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-cur]"), function (b) {
+      b.addEventListener("click", function () {
+        sc.cur.status = b.getAttribute("data-cur");
+        sc.cur.dirty = true;
+        Array.prototype.forEach.call(host.querySelectorAll(".scs-chip[data-cur]"), function (x) {
+          x.setAttribute("aria-pressed", x.getAttribute("data-cur") === sc.cur.status ? "true" : "false");
+        });
+        scCurMsg("저장되지 않음 — 아래 저장을 눌러 이 풍경에 적용합니다.", "");
+      });
+    });
+    var cm = $("scComment");
+    if (cm) cm.addEventListener("input", function () { sc.cur.comment = cm.value; sc.cur.dirty = true; scCurMsg("저장되지 않음", ""); });
+    var sv = $("scSave");
+    if (sv) sv.addEventListener("click", scSaveCur);
+  }
+
+  function scFilter() {
+    var f = sc.filter, shown = 0, total = sc.rows.length;
+    Array.prototype.forEach.call(document.querySelectorAll("#scGrid .scs-card"), function (c) {
+      var ok = (!f.cat || c.getAttribute("data-cat") === f.cat) &&
+               (!f.tier || c.getAttribute("data-tier") === f.tier) &&
+               (!f.status || c.getAttribute("data-status") === f.status) &&
+               (!f.q || (c.getAttribute("data-hay") || "").indexOf(f.q) >= 0);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    if ($("scCount")) $("scCount").textContent = shown + " of " + total + " 풍경";
+    if ($("scEmpty")) $("scEmpty").hidden = shown !== 0;
+  }
+
+  function scCurMsg(txt, kind) {
+    var el = $("scCurMsg"); if (!el) return;
+    el.className = "scs-cur__msg" + (kind ? " is-" + kind : "");
+    el.textContent = txt;
+  }
+
+  function scUpdateStatusCounts() {
+    var m = scStatusCounts();
+    Array.prototype.forEach.call(document.querySelectorAll('#scApp .scs-chip[data-f="status"]'), function (b) {
+      var em = b.querySelector("em");
+      if (em) em.textContent = String(m[b.getAttribute("data-v") || ""] || 0);
+    });
+    if ($("scKpiCur")) $("scKpiCur").textContent = String(m["미결정"] != null ? (sc.rows.length - m["미결정"]) : 0);
+  }
+
+  function scUpdateCard(row) {
+    var c = document.querySelector('#scGrid .scs-card[data-id="' + row.id + '"]'); if (!c) return;
+    var st = row.curation_status || "미결정";
+    c.setAttribute("data-status", st);
+    var dot = c.querySelector(".scs-card__dot"); if (dot) dot.className = "scs-card__dot " + scCurCls(st);
+    var cur = c.querySelector(".scs-card__cur"); if (cur) { cur.className = "scs-card__cur " + scCurCls(st); cur.textContent = st; }
+    scUpdateStatusCounts();
+    if (sc.filter.status) scFilter();
+  }
+
+  function scSelect(id, isInit) {
+    var row = scRow(id); if (!row) return;
+    sc.sel = id;
+    Array.prototype.forEach.call(document.querySelectorAll("#scGrid .scs-card"), function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-id") === id ? "true" : "false");
+    });
+    var ink = $("scInk"), col = $("scColor");
+    if (ink) ink.src = scUrl(id, "ink");
+    if (col) col.src = scUrl(id, "color");
+    var cu = scUrl(id, "color");
+    SC_GYEOL.forEach(function (g) {
+      var z = $("scZ-" + g.key);
+      if (z) z.style.backgroundImage = cu ? 'url("' + cu + '")' : "";
+    });
+    if ($("scCapId")) $("scCapId").textContent = row.id;
+    if ($("scCapKo")) $("scCapKo").textContent = row.ko + " · " + row.en;
+    var mt = $("scMeta");
+    if (mt) {
+      mt.innerHTML = '<div class="scs-meta__row"><b>분류</b><div>' + esc(row.cat_name) + ' · ' + esc(row.tier) + '</div></div>' +
+        '<div class="scs-meta__row"><b>모티브</b><div>' + esc(row.motif || "—") + '</div></div>' +
+        '<div class="scs-meta__row"><b>화풍</b><div>' + esc(row.style || "—") + '</div></div>' +
+        '<div class="scs-meta__row is-point"><b>한 줄</b><div>' + esc(row.point || "—") + '</div></div>';
+    }
+    sc.cur.status = row.curation_status || "미결정";
+    sc.cur.comment = row.curation_comment || "";
+    sc.cur.dirty = false;
+    Array.prototype.forEach.call(document.querySelectorAll(".scs-chip[data-cur]"), function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-cur") === sc.cur.status ? "true" : "false");
+    });
+    if ($("scComment")) $("scComment").value = sc.cur.comment;
+    if ($("scCurWhen")) $("scCurWhen").textContent = row.curated_at
+      ? ("마지막 저장 " + scTime(row.curated_at) + (row.curated_by ? " · " + row.curated_by : ""))
+      : "아직 저장 기록 없음";
+    scCurMsg("", "");
+    if ($("scSave")) $("scSave").disabled = false;
+    scPaintStage();
+  }
+
+  function scSaveCur() {
+    var row = scRow(sc.sel); if (!row || sc.saving) return;
+    var btn = $("scSave"); if (btn) btn.disabled = true;
+    sc.saving = true;
+    scCurMsg("저장 중…", "");
+    var who = ($("whoEmail") && $("whoEmail").textContent) || "";
+    if (who === "—") who = "";
+    var now = new Date().toISOString();
+    var payload = {
+      curation_status: sc.cur.status,
+      curation_comment: sc.cur.comment.trim(),
+      curated_at: now,
+      curated_by: who,
+      updated_at: now
+    };
+    sb.from("mushim_scenery_catalog").update(payload).eq("id", row.id)
+      .select("id,curation_status,curation_comment,curated_at,curated_by,updated_at").then(function (res) {
+        sc.saving = false;
+        if (btn) btn.disabled = false;
+        if (res.error || !res.data || !res.data.length) {
+          scCurMsg("저장 실패 — " + (res.error ? res.error.message : "권한 또는 행을 확인하세요."), "err");
+          return;
+        }
+        var up = res.data[0];
+        row.curation_status = up.curation_status;
+        row.curation_comment = up.curation_comment;
+        row.curated_at = up.curated_at;
+        row.curated_by = up.curated_by;
+        row.updated_at = up.updated_at;
+        sc.cur.dirty = false;
+        scCurMsg("저장됨 ✓ · " + scTime(up.curated_at), "ok");
+        if ($("scCurWhen")) $("scCurWhen").textContent = "마지막 저장 " + scTime(up.curated_at) + (up.curated_by ? " · " + up.curated_by : "");
+        scUpdateCard(row);
+      });
+  }
+
+  function scBuildFx(season) {
+    var box = $("scFx"); if (!box) return;
+    var seed = { spring: 11, summer: 23, autumn: 37, winter: 53 }[season] || 7;
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    var h = [], i;
+    if (season === "spring") {
+      for (i = 0; i < 14; i++) {
+        h.push('<span class="scs-p is-petal" style="--x:' + (rnd() * 100).toFixed(1) + '%;--s:' + (5 + rnd() * 5).toFixed(1) + 'px;--dur:' + (9 + rnd() * 8).toFixed(1) + 's;--delay:-' + (rnd() * 14).toFixed(1) + 's;--sw:' + (14 + rnd() * 24).toFixed(0) + ';--rot:' + (120 + rnd() * 240).toFixed(0) + 'deg;--o:' + (0.55 + rnd() * 0.3).toFixed(2) + '"><i></i></span>');
+      }
+    } else if (season === "summer") {
+      for (i = 0; i < 12; i++) {
+        h.push('<span class="scs-p is-fly" style="--x:' + (8 + rnd() * 84).toFixed(1) + '%;top:' + (38 + rnd() * 52).toFixed(1) + '%;--s:' + (2.4 + rnd() * 2.2).toFixed(1) + 'px;--dur:' + (4.5 + rnd() * 4).toFixed(1) + 's;--delay:-' + (rnd() * 6).toFixed(1) + 's;--sw:' + (10 + rnd() * 26).toFixed(0) + ';--dy:' + (-6 - rnd() * 16).toFixed(0) + '"><i></i></span>');
+      }
+    } else if (season === "autumn") {
+      var lc = ["#BC5532", "#C78748", "#A8482B", "#C9963F"];
+      for (i = 0; i < 12; i++) {
+        h.push('<span class="scs-p is-leaf" style="--x:' + (rnd() * 96).toFixed(1) + '%;--s:' + (6 + rnd() * 5).toFixed(1) + 'px;--dur:' + (8 + rnd() * 7).toFixed(1) + 's;--delay:-' + (rnd() * 12).toFixed(1) + 's;--sw:' + (16 + rnd() * 26).toFixed(0) + ';--rot:' + (180 + rnd() * 260).toFixed(0) + 'deg;--o:' + (0.55 + rnd() * 0.3).toFixed(2) + ';--lc:' + lc[i % lc.length] + '"><i></i></span>');
+      }
+    } else {
+      for (i = 0; i < 18; i++) {
+        h.push('<span class="scs-p is-snow" style="--x:' + (rnd() * 100).toFixed(1) + '%;--s:' + (2.2 + rnd() * 3.2).toFixed(1) + 'px;--dur:' + (10 + rnd() * 10).toFixed(1) + 's;--delay:-' + (rnd() * 16).toFixed(1) + 's;--sw:' + (8 + rnd() * 18).toFixed(0) + ';--rot:' + (60 + rnd() * 120).toFixed(0) + 'deg;--o:' + (0.65 + rnd() * 0.3).toFixed(2) + '"><i></i></span>');
+      }
+    }
+    box.innerHTML = h.join("");
+  }
+
+  function scPaintStage() {
+    var sim = sc.sim, stage = $("scStage"); if (!stage) return;
+    var r = (sim.lv - 1) / 6;
+    var mist = Math.max(0.06, Math.min(0.95, 0.921 - 0.76 * r));
+    var tod = SC_TOD[sim.tod], se = SC_SEASON[sim.season];
+
+    if ($("scColor")) $("scColor").style.opacity = sim.color.toFixed(3);
+
+    SC_GYEOL.forEach(function (g) {
+      var n = sim.gyeol[g.key] || 0;
+      var b = scBloom(n), c = scClear(n), bn = b / SC_BLOOM_MAX;
+      var hole = $("scHole-" + g.key); if (hole) hole.setAttribute("opacity", c.toFixed(3));
+      var z = $("scZ-" + g.key); if (z) z.style.opacity = (b * (1 - sim.color)).toFixed(3);
+      if ($("scN-" + g.key)) $("scN-" + g.key).textContent = String(n);
+      if ($("scM-" + g.key)) $("scM-" + g.key).textContent = "안개 걷힘 " + Math.round(c * 100) + "% · 색 " + Math.round(bn * 100) + "%";
+      var card = document.querySelector('.scs-g[data-g="' + g.key + '"]');
+      if (card) {
+        card.classList.toggle("is-on", n > 0);
+        var rr = card.querySelector("input[data-gr]");
+        if (rr && +rr.value !== n) rr.value = n;
+      }
+    });
+
+    var mg = $("scMistG"); if (mg) mg.setAttribute("opacity", mist.toFixed(3));
+
+    stage.setAttribute("data-tod", sim.tod);
+    stage.setAttribute("data-season", sim.season);
+
+    var s0 = $("scSky0"), s1 = $("scSky1"), s2 = $("scSky2");
+    if (s0) { s0.setAttribute("stop-color", tod.tint); s0.setAttribute("stop-opacity", tod.to); }
+    if (s1) { s1.setAttribute("stop-color", tod.mid); s1.setAttribute("stop-opacity", tod.mo); }
+    if (s2) { s2.setAttribute("stop-color", tod.mid); s2.setAttribute("stop-opacity", 0); }
+
+    var bnBliss = scBloom(sim.gyeol.bliss || 0) / SC_BLOOM_MAX;
+    var bnSleep = scBloom(sim.gyeol.sleep || 0) / SC_BLOOM_MAX;
+    var bnEnergy = scBloom(sim.gyeol.energy || 0) / SC_BLOOM_MAX;
+    var sunG = $("scSunG"), moonG = $("scMoonG"), starsG = $("scStarsG"), bflyG = $("scBflyG");
+    if (sunG) {
+      sunG.setAttribute("opacity", (tod.sun * (0.25 + 0.75 * bnBliss)).toFixed(3));
+      sunG.setAttribute("transform", "translate(0 " + (tod.drop * 177.78).toFixed(2) + ")");
+    }
+    if (moonG) moonG.setAttribute("opacity", (tod.moon * (0.25 + 0.75 * bnSleep)).toFixed(3));
+    if (starsG) starsG.setAttribute("opacity", tod.stars.toFixed(3));
+    if (bflyG) bflyG.setAttribute("opacity", Math.min(1, bnEnergy * 1.15).toFixed(3));
+
+    if ($("scWash")) $("scWash").style.opacity = sim.season === "autumn" ? "0.22" : "0";
+
+    if (sc._fxSeason !== sim.season) { sc._fxSeason = sim.season; scBuildFx(sim.season); }
+
+    if ($("scLvVal")) $("scLvVal").textContent = "Lv." + sim.lv.toFixed(1) + " · 안개 " + Math.round(mist * 100) + "%";
+    if ($("scColorVal")) $("scColorVal").textContent = sim.color <= 0.001 ? "순수 먹선 0%" : (sim.color >= 0.999 ? "고유 색감 100%" : "고유 색감 " + Math.round(sim.color * 100) + "%");
+    if ($("scSeasonVal")) $("scSeasonVal").textContent = se.ko + " · " + se.sub + " · " + tod.ko;
+    if ($("scCapSim")) $("scCapSim").textContent = "Lv." + sim.lv.toFixed(1) + " · 안개 " + Math.round(mist * 100) + "%";
+
+    Array.prototype.forEach.call(document.querySelectorAll("#scApp .scs-chip[data-lv]"), function (x) {
+      x.setAttribute("aria-pressed", Math.abs(+x.getAttribute("data-lv") - sim.lv) < 0.05 ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#scApp .scs-chip[data-season]"), function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-season") === sim.season ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#scApp .scs-chip[data-tod]"), function (x) {
+      x.setAttribute("aria-pressed", x.getAttribute("data-tod") === sim.tod ? "true" : "false");
+    });
+
+    var tot = 0;
+    SC_GYEOL.forEach(function (g) { tot += (sim.gyeol[g.key] || 0); });
+    if ($("scGyeolVal")) $("scGyeolVal").textContent = tot + " / 180회";
+  }
 })();
 </script>
 
