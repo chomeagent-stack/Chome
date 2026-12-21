@@ -205,6 +205,44 @@
   .ma-seed-edit .ma-seed-form { margin: 0; border: 0; padding: 0; background: transparent; }
   .ma-quote { font-size: 14.5px; line-height: 1.45; color: var(--ink); font-weight: 500; }
   .ma-quote small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 4px; font-weight: 400; }
+  /* 2026-12-21 — 👥 Accounts (MUSHIM 가입자) 탭 */
+  .ma-acct-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ma-acct-stat { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; min-width: 104px; }
+  .ma-acct-stat b { display: block; font-family: var(--font-mono); font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.2; }
+  .ma-acct-stat span { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
+  .ma-acct-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ma-acct-filters button { font: inherit; font-size: 12.5px; line-height: 1; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .ma-acct-filters button b { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; color: var(--ink); }
+  .ma-acct-filters button:hover { border-color: #B9C6D6; }
+  .ma-acct-filters button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); color: var(--teal-deep); }
+  .ma-acct-filters button[aria-pressed="true"] b { color: var(--teal-deep); }
+  .ma-acct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .ma-acct-card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 13px 14px 12px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .ma-acct-card.is-hidden { display: none; }
+  .ma-acct-top { display: flex; align-items: flex-start; gap: 8px; }
+  .ma-acct-top .ma-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .ma-acct-mail { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.35; word-break: break-all; }
+  .ma-acct-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--body); }
+  .ma-acct-sub .nick { font-weight: 500; color: var(--ink); }
+  .ma-acct-rows { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 5px 10px; margin: 0; font-size: 12px; color: var(--body); border-top: 1px solid var(--line-soft); padding-top: 8px; }
+  .ma-acct-rows dt { font-family: var(--font-mono); font-size: 9.2px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); padding-top: 2px; }
+  .ma-acct-rows dd { margin: 0; min-width: 0; line-height: 1.5; }
+  .ma-acct-forests { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ma-acct-forest { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; border: 1px solid #BFE3DA; background: var(--teal-tint-2); color: var(--teal-deep); border-radius: 2px; padding: 3px 7px; }
+  .ma-acct-forest.is-closed { border-color: var(--line); background: var(--bg-2); color: var(--muted); }
+  .ma-acct-forest i { font-style: normal; font-family: var(--font-mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; opacity: .8; }
+  .ma-acct-forest .ma-code { font-size: 10.5px; color: inherit; }
+  .ma-acct-none { color: var(--muted-2); font-size: 11.5px; }
+  .ma-acct-pts b { font-family: var(--font-mono); font-weight: 500; color: var(--ink); }
+  .ma-acct-pts .today { color: var(--teal-deep); }
+  .ma-acct-pts small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .ma-acct-count { margin: 10px 0 0; font-size: 11.5px; color: var(--muted-2); }
+  @media (max-width: 560px) {
+    .ma-acct-grid { grid-template-columns: 1fr; }
+    .ma-acct-stat { flex: 1 1 calc(50% - 8px); }
+    .ma-acct-filters { width: 100%; }
+    .ma-acct-filters button { flex: 1 1 auto; justify-content: center; }
+  }
   @media (max-width: 860px) { .ma-seed-form { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- Portal: tabs + gene therapy landscape ---------- */
@@ -3113,7 +3151,8 @@
 
         <div id="maBody" hidden>
           <div class="ma-tabs" role="tablist" aria-label="MUSHIM admin sections">
-            <button type="button" role="tab" id="maTabForests" aria-selected="true">Friend forests<b id="maCountForests">—</b></button>
+            <button type="button" role="tab" id="maTabAccounts" aria-selected="true">👥 Accounts<b id="maCountAccounts">—</b></button>
+            <button type="button" role="tab" id="maTabForests" aria-selected="false">Friend forests<b id="maCountForests">—</b></button>
             <button type="button" role="tab" id="maTabReports" aria-selected="false">Reports<b id="maCountReports">—</b></button>
             <button type="button" role="tab" id="maTabCodes" aria-selected="false">Invite codes<b id="maCountCodes">—</b></button>
             <button type="button" role="tab" id="maTabSeed" aria-selected="false">🌱 씨앗 DB<b id="maCountSeed">—</b></button>
@@ -3121,7 +3160,29 @@
           </div>
           <p class="ma-msg" id="maMsg" role="status" aria-live="polite"></p>
 
-          <div id="maViewForests">
+          <div id="maViewAccounts">
+            <div class="ma-acct-stats" id="maAcctStats">
+              <div class="ma-acct-stat"><b id="maAcctStatAll">—</b><span>All accounts</span></div>
+              <div class="ma-acct-stat"><b id="maAcctStatForest">—</b><span>In a forest</span></div>
+              <div class="ma-acct-stat"><b id="maAcctStatNone">—</b><span>No forest yet</span></div>
+              <div class="ma-acct-stat"><b id="maAcctStatBanned">—</b><span>Restricted</span></div>
+            </div>
+            <div class="ma-bar">
+              <form class="ma-search" id="maAcctForm" autocomplete="off">
+                <span aria-hidden="true">⌕</span>
+                <input id="maAcctQ" type="search" placeholder="Email, nickname, friend code or forest…" aria-label="Search accounts">
+              </form>
+              <div class="ma-acct-filters" id="maAcctFilters" role="group" aria-label="Filter accounts">
+                <button type="button" data-af="all" aria-pressed="true">All<b id="maAcctCAll">—</b></button>
+                <button type="button" data-af="forest" aria-pressed="false">In a forest<b id="maAcctCForest">—</b></button>
+                <button type="button" data-af="none" aria-pressed="false">No forest yet<b id="maAcctCNone">—</b></button>
+              </div>
+            </div>
+            <div id="maAcctList"><p class="empty">Loading accounts…</p></div>
+            <p class="ma-note">Every account that has signed in with Google in MUSHIM — whether or not it has joined a friend forest. Nickname and friend code come from the shared account profile (<span class="ma-code">mushim_profiles</span>); points are the server ledger (<span class="ma-code">mushim_breath_points</span>). A forest name tagged <b>owner</b> is the one that account created. <b>Restricted</b> accounts are blocked on the server from joining forests and earning points.</p>
+          </div>
+
+          <div id="maViewForests" hidden>
             <div class="ma-bar">
               <form class="ma-search" id="maForestForm" autocomplete="off">
                 <span aria-hidden="true">⌕</span>
@@ -6368,11 +6429,14 @@
     team: null,            // null = not checked yet, false = not a team account
     loaded: false,
     busy: false,
-    view: "forests",
+    view: "accounts",
     filter: "open",
     q: "",
     closed: false,
     metrics: null,
+    accounts: null,
+    acctQ: "",
+    acctFilter: "all",
     forests: [],
     reports: null,
     codes: [],
@@ -6460,6 +6524,10 @@
         p_category: MA.seedCat || null,
         p_recommended: MA.seedRec ? true : null,
         p_active: MA.seedAct || "all"
+      }),
+      // 👥 Accounts — a missing function must not take the whole admin screen down.
+      maRpc("mushim_admin_accounts", { p_query: null, p_filter: "all" }).catch(function () {
+        return { counts: {}, accounts: [], unavailable: true };
       })
     ]).then(function (r) {
       MA.metrics = r[0] || {};
@@ -6467,6 +6535,7 @@
       MA.reports = r[2] || { counts: {}, reports: [] };
       MA.codes = (r[3] && r[3].codes) || [];
       MA.seed = r[4] || { counts: {}, quotes: [] };
+      MA.accounts = r[5] || { counts: {}, accounts: [] };
       MA.loaded = true;
       MA.busy = false;
       MA.team = true;
@@ -6495,6 +6564,8 @@
     $("maKpiSessions").textContent = maNum(m.sessions);
     $("maKpiPoints").textContent = maNum(m.points);
     $("maCountForests").textContent = maNum((MA.forests || []).length);
+    var ac = (MA.accounts && MA.accounts.counts) || {};
+    $("maCountAccounts").textContent = maNum(ac.total != null ? ac.total : ((MA.accounts && MA.accounts.accounts) || []).length);
     var c = (MA.reports && MA.reports.counts) || {};
     $("maCountReports").textContent = maNum(c.open || 0);
     $("maCountCodes").textContent = maNum((MA.codes || []).length);
@@ -6504,6 +6575,7 @@
     $("maFoot").textContent = "Live from Supabase · " + maNum(m.accounts) + " portal accounts · " +
       maNum(m.codesActive) + " active invite codes · " + maNum(m.members) + " forest members · " +
       maNum(m.pointsToday) + " points earned today.";
+    maRenderAccounts();
     maRenderForests();
     maRenderReports();
     maRenderCodes();
@@ -6512,14 +6584,129 @@
   }
   function maView(view) {
     MA.view = view;
+    $("maViewAccounts").hidden = view !== "accounts";
     $("maViewForests").hidden = view !== "forests";
     $("maViewReports").hidden = view !== "reports";
     $("maViewCodes").hidden = view !== "codes";
     $("maViewSeed").hidden = view !== "seed";
+    $("maTabAccounts").setAttribute("aria-selected", view === "accounts" ? "true" : "false");
     $("maTabForests").setAttribute("aria-selected", view === "forests" ? "true" : "false");
     $("maTabReports").setAttribute("aria-selected", view === "reports" ? "true" : "false");
     $("maTabCodes").setAttribute("aria-selected", view === "codes" ? "true" : "false");
     $("maTabSeed").setAttribute("aria-selected", view === "seed" ? "true" : "false");
+  }
+
+  // ---------- 👥 Accounts (MUSHIM 가입자) — 2026-12-21 ----------
+  // `mushim_admin_accounts` 가 auth.users 기준 전 계정을 한 번에 내려줍니다(팀 계정 전용 RPC).
+  // 검색·필터는 받아온 목록을 브라우저에서 골라 보므로 입력할 때마다 서버를 다시 부르지 않습니다.
+  function maStamp(s) {
+    if (!s) return '<span style="color:var(--muted-2)">—</span>';
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return maEsc(s);
+    return maDay(s) + '<small style="display:block;color:var(--muted);font-size:10.5px">' +
+      d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + "</small>";
+  }
+  function maAcctHay(a) {
+    var bits = [a.email || "", a.nickname || "", a.friendCode || ""];
+    (a.forests || []).forEach(function (f) {
+      bits.push(f.name || "", f.code || "", f.role || "");
+    });
+    return bits.join(" ").toLowerCase();
+  }
+  function maRenderAccounts() {
+    var data = MA.accounts || { counts: {}, accounts: [] };
+    var c = data.counts || {};
+    var list = data.accounts || [];
+    var total = c.total != null ? c.total : list.length;
+    var inForest = c.inForest != null ? c.inForest : list.filter(function (a) { return (a.forestCount || 0) > 0; }).length;
+    var noForest = c.noForest != null ? c.noForest : total - inForest;
+    var restricted = c.restricted != null ? c.restricted : list.filter(function (a) { return a.isRestricted; }).length;
+    $("maAcctStatAll").textContent = maNum(total);
+    $("maAcctStatForest").textContent = maNum(inForest);
+    $("maAcctStatNone").textContent = maNum(noForest);
+    $("maAcctStatBanned").textContent = maNum(restricted);
+    $("maAcctCAll").textContent = maNum(total);
+    $("maAcctCForest").textContent = maNum(inForest);
+    $("maAcctCNone").textContent = maNum(noForest);
+
+    var host = $("maAcctList");
+    if (!list.length) {
+      host.innerHTML = '<p class="empty">' + (data.unavailable
+        ? "The accounts RPC could not be read right now — press Refresh to try again."
+        : "No MUSHIM account yet — one appears here the moment someone signs in with Google in the app.") + "</p>";
+      return;
+    }
+    var h = ['<div class="ma-acct-grid">'];
+    list.forEach(function (a) {
+      var fs = a.forests || [];
+      var forestHtml = fs.length
+        ? '<div class="ma-acct-forests">' + fs.map(function (f) {
+            return '<span class="ma-acct-forest' + (f.active === false ? " is-closed" : "") + '">' +
+              '<b>' + maEsc(f.name || "—") + '</b>' +
+              '<i>' + (f.role === "owner" ? "owner" : "member") + (f.active === false ? " · closed" : "") + '</i>' +
+              '<span class="ma-code">' + maEsc(f.code || "") + '</span></span>';
+          }).join("") + "</div>"
+        : '<span class="ma-acct-none">No forest yet</span>';
+      var pills = [];
+      if (a.isRestricted) pills.push('<span class="ma-pill ma-pill--banned">restricted</span>');
+      if (a.isTeam) pills.push('<span class="ma-pill">team</span>');
+      if ((a.forestCount || 0) > 0) pills.push('<span class="ma-pill ma-pill--resolved">forest</span>');
+      h.push('<article class="ma-acct-card" data-in-forest="' + ((a.forestCount || 0) > 0 ? "1" : "0") +
+        '" data-restricted="' + (a.isRestricted ? "1" : "0") + '" data-h="' + maEsc(maAcctHay(a)) + '">');
+      h.push('<div class="ma-acct-top"><span class="ma-acct-mail">' + maEsc(a.email || "(no email)") + '</span>' +
+        '<span class="ma-pills">' + pills.join("") + '</span></div>');
+      h.push('<div class="ma-acct-sub"><span class="nick">' + maEsc(a.nickname || "—") + '</span>' +
+        (a.friendCode ? '<span class="ma-code">' + maEsc(a.friendCode) + '</span>' : "") + '</div>');
+      h.push('<dl class="ma-acct-rows">');
+      h.push('<dt>Forests</dt><dd>' + forestHtml + '</dd>');
+      h.push('<dt>Points</dt><dd class="ma-acct-pts"><b>' + maNum(a.totalPoints) + ' P</b>' +
+        ' <span class="today">+' + maNum(a.todayPoints) + ' today</span>' +
+        '<small>' + maNum(a.sessions) + ' sessions</small></dd>');
+      h.push('<dt>Joined</dt><dd>' + maDate(a.createdAt) + '</dd>');
+      h.push('<dt>Last in</dt><dd>' + maStamp(a.lastSignInAt) + '</dd>');
+      h.push('</dl></article>');
+    });
+    h.push('</div><p class="ma-acct-count" id="maAcctShown"></p>');
+    host.innerHTML = h.join("");
+    maAcctApply();
+  }
+  function maAcctApply() {
+    var q = (MA.acctQ || "").toLowerCase();
+    var f = MA.acctFilter || "all";
+    var cards = document.querySelectorAll("#maAcctList .ma-acct-card");
+    var shown = 0;
+    Array.prototype.forEach.call(cards, function (card) {
+      var inForest = card.getAttribute("data-in-forest") === "1";
+      var okFilter = f === "all" || (f === "forest" && inForest) || (f === "none" && !inForest);
+      var okQuery = !q || (card.getAttribute("data-h") || "").indexOf(q) >= 0;
+      var ok = okFilter && okQuery;
+      card.classList.toggle("is-hidden", !ok);
+      if (ok) shown++;
+    });
+    var el = $("maAcctShown");
+    if (el) {
+      el.textContent = cards.length
+        ? "Showing " + shown + " of " + cards.length + (q || f !== "all" ? " accounts (filtered)" : " accounts")
+        : "";
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#maAcctFilters button"), function (b) {
+      var on = b.getAttribute("data-af") === f;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var empty = $("maAcctEmpty");
+    if (cards.length && !shown) {
+      if (!empty) {
+        empty = document.createElement("p");
+        empty.id = "maAcctEmpty";
+        empty.className = "empty";
+        empty.textContent = "No account matches this search or filter.";
+        var host = $("maAcctList");
+        if (host) host.appendChild(empty);
+      }
+      empty.hidden = false;
+    } else if (empty) {
+      empty.hidden = true;
+    }
   }
 
   // ---------- 🌱 씨앗 문장 DB (v0.7.27) ----------
@@ -6838,6 +7025,7 @@
     var pane = $("paneMushimAdmin");
     if (!pane) return;
 
+    $("maTabAccounts").addEventListener("click", function () { maView("accounts"); });
     $("maTabForests").addEventListener("click", function () { maView("forests"); });
     $("maTabReports").addEventListener("click", function () { maView("reports"); });
     $("maTabCodes").addEventListener("click", function () { maView("codes"); });
@@ -6846,6 +7034,23 @@
       MA.note = null;
       MA.busy = false;
       maLoad();
+    });
+
+    // ── 👥 Accounts — 검색·필터 (브라우저에서 골라 보기) ─────────────
+    $("maAcctForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      MA.acctQ = $("maAcctQ").value.trim();
+      maAcctApply();
+    });
+    $("maAcctQ").addEventListener("input", function () {
+      MA.acctQ = this.value.trim();
+      maAcctApply();
+    });
+    $("maAcctFilters").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-af]") : null;
+      if (!b) return;
+      MA.acctFilter = b.getAttribute("data-af") || "all";
+      maAcctApply();
     });
 
     ["open", "resolved", "dismissed", "all"].forEach(function (k) {

@@ -7,7 +7,8 @@
 --   mushim_forest_reports.status / reviewed_at / reviewed_by   신고 처리 상태 (open|resolved|dismissed)
 --   mushim_bans                                                서비스 이용 정지 명단
 --   mushim_banned_guard()  + triggers                          정지된 계정의 숲 참여·숨점 적립을 서버에서 막음
---   mushim_admin_*()      12 functions                         관리자 탭이 부르는 RPC (전부 is_chomedicine_team() 검사)
+--   mushim_admin_*()      13 functions                         관리자 탭이 부르는 RPC (전부 is_chomedicine_team() 검사)
+--   mushim_admin_accounts()                                     👥 Accounts 탭 — auth.users 전 계정 목록(숲 참여 여부·숨점·최근 로그인)
 --
 -- Security: every admin function is SECURITY DEFINER and starts with
 --   if not public.is_chomedicine_team() then raise exception ... errcode 42501
@@ -682,6 +683,137 @@ begin
 end;
 $$;
 
+-- ------------------------------------------------------- accounts (2026-12-21) --
+create or replace function public.mushim_admin_accounts(
+  p_query  text default null,
+  p_filter text default 'all'   -- all | forest | none
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_q      text := nullif(lower(btrim(coalesce(p_query, ''))), '');
+  v_filter text := lower(btrim(coalesce(p_filter, 'all')));
+  v_counts jsonb;
+  v_accounts jsonb;
+begin
+  if not public.is_chomedicine_team() then
+    raise exception 'mushim admin: not a CHOMEDICINE team account' using errcode = '42501';
+  end if;
+  if v_filter not in ('all', 'forest', 'none') then
+    v_filter := 'all';
+  end if;
+
+  with base as (
+    select
+      u.id                              as user_id,
+      coalesce(u.email, '')             as email,
+      coalesce(
+        nullif(btrim(p.nickname), ''),
+        (select nullif(btrim(fm.name), '')
+           from public.mushim_forest_members fm
+          where fm.user_id = u.id
+          order by fm.joined_at asc
+          limit 1),
+        ''
+      )                                 as nickname,
+      p.friend_code                     as friend_code,
+      u.created_at                      as created_at,
+      u.last_sign_in_at                 as last_sign_in_at,
+      lower(coalesce(u.email, '')) = any (array[
+        'nprc26@gmail.com', 'info@chomedicine.com', 'chomeagent@gmail.com', 'chomedicine@gmail.com'
+      ])                                as is_team,
+      exists (select 1 from public.mushim_bans b where b.user_id = u.id) as restricted,
+      (select b.reason from public.mushim_bans b where b.user_id = u.id) as restricted_reason,
+      coalesce((select sum(bp.points) from public.mushim_breath_points bp
+                 where bp.user_id = u.id), 0) as total_points,
+      coalesce((select sum(bp.points) from public.mushim_breath_points bp
+                 where bp.user_id = u.id and bp.day = current_date), 0) as today_points,
+      (select count(*) from public.mushim_breath_points bp where bp.user_id = u.id) as sessions,
+      coalesce((
+        select jsonb_agg(jsonb_build_object(
+                 'id',       f.id,
+                 'code',     f.code,
+                 'name',     f.name,
+                 'active',   f.active,
+                 'role',     case when f.owner_id = u.id then 'owner' else 'member' end,
+                 'joinedAt', fm.joined_at
+               ) order by fm.joined_at asc)
+          from public.mushim_forest_members fm
+          join public.mushim_forests f on f.id = fm.forest_id
+         where fm.user_id = u.id
+      ), '[]'::jsonb)                   as forests
+    from auth.users u
+    left join public.mushim_profiles p on p.user_id = u.id
+  ),
+  shaped as (
+    select
+      b.*,
+      jsonb_array_length(b.forests)     as forest_count,
+      coalesce((
+        select jsonb_agg(x ->> 'name' order by x ->> 'joinedAt' asc)
+          from jsonb_array_elements(b.forests) x
+         where coalesce(x ->> 'name', '') <> ''
+      ), '[]'::jsonb)                   as forest_names,
+      lower(concat_ws(' ',
+        b.email,
+        b.nickname,
+        coalesce(b.friend_code, ''),
+        coalesce((select string_agg(x ->> 'name', ' ' order by x ->> 'joinedAt' asc)
+                    from jsonb_array_elements(b.forests) x
+                   where coalesce(x ->> 'name', '') <> ''), ''),
+        coalesce((select string_agg(x ->> 'code', ' ' order by x ->> 'joinedAt' asc)
+                    from jsonb_array_elements(b.forests) x
+                   where coalesce(x ->> 'code', '') <> ''), '')
+      ))                                as haystack
+    from base b
+  )
+  select
+    jsonb_build_object(
+      'total',      (select count(*) from shaped),
+      'inForest',   (select count(*) from shaped where forest_count > 0),
+      'noForest',   (select count(*) from shaped where forest_count = 0),
+      'restricted', (select count(*) from shaped where restricted),
+      'team',       (select count(*) from shaped where is_team),
+      'matched',    (select count(*) from shaped s
+                      where (v_q is null or s.haystack like '%' || v_q || '%')
+                        and (v_filter = 'all'
+                             or (v_filter = 'forest' and s.forest_count > 0)
+                             or (v_filter = 'none'   and s.forest_count = 0)))
+    ),
+    coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'userId',           s.user_id,
+               'email',            s.email,
+               'nickname',         s.nickname,
+               'friendCode',       s.friend_code,
+               'createdAt',        s.created_at,
+               'lastSignInAt',     s.last_sign_in_at,
+               'forestCount',      s.forest_count,
+               'forestNames',      s.forest_names,
+               'forests',          s.forests,
+               'totalPoints',      s.total_points,
+               'todayPoints',      s.today_points,
+               'sessions',         s.sessions,
+               'isRestricted',     s.restricted,
+               'restrictedReason', s.restricted_reason,
+               'isTeam',           s.is_team,
+               'isInForest',       s.forest_count > 0
+             ) order by s.created_at desc)
+        from shaped s
+       where (v_q is null or s.haystack like '%' || v_q || '%')
+         and (v_filter = 'all'
+              or (v_filter = 'forest' and s.forest_count > 0)
+              or (v_filter = 'none'   and s.forest_count = 0))
+    ), '[]'::jsonb)
+  into v_counts, v_accounts;
+
+  return jsonb_build_object('counts', v_counts, 'accounts', v_accounts);
+end;
+$$;
+
 -- ------------------------------------------------------------- grants ------
 -- Staff only: the browser key is anon, so nothing here is reachable without a team JWT.
 do $$
@@ -699,7 +831,7 @@ begin
                          'mushim_admin_ban_user', 'mushim_admin_unban_user',
                          'mushim_admin_codes', 'mushim_admin_create_code',
                          'mushim_admin_set_code_active', 'mushim_admin_upsert_code',
-                         'mushim_admin_update_code')
+                         'mushim_admin_update_code', 'mushim_admin_accounts')
   loop
     execute format('revoke all on function public.%s from public, anon', v_fn);
     execute format('grant execute on function public.%s to authenticated', v_fn);
