@@ -76,7 +76,7 @@
 
       <!-- ---------------------------------------------------------------- EN -->
       <article class="legal" data-lang="en">
-        <p class="meta">Effective 15 December 2026 · Version 1.0</p>
+        <p class="meta">Effective 25 December 2026 · Version 1.1</p>
 
         <p>
           This Privacy Policy explains how <strong>Chomedicine Inc.</strong> (주식회사 초메디신, “CHOMEDICINE”, “we”)
@@ -84,8 +84,9 @@
           <a href="https://www.chomedicine.com">www.chomedicine.com</a>, and the sign-in–only Team Portal on it.
         </p>
         <p>
-          We keep the amount of data we hold small on purpose: the app is built to work without an account, raw
-          microphone audio is never stored, and we run no advertising or third-party analytics.
+          We keep the amount of data we hold small on purpose: the Android app signs you in with your Google account,
+          the web preview can be tried as a guest without an account, raw microphone audio is never stored, and we run
+          no advertising or third-party analytics.
         </p>
 
         <h2>1. Who is responsible</h2>
@@ -93,14 +94,14 @@
           <table>
             <tr><th>Data controller</th><td>Chomedicine Inc. (주식회사 초메디신)</td></tr>
             <tr><th>Representative</th><td>Sang Yeon Cho (조상연), CEO</td></tr>
-            <tr><th>Address</th><td>Suite 408, Daejeon TIPS Town, 99 Daehak-ro, Yuseong-gu, Daejeon 34134, Republic of Korea</td></tr>
-            <tr><th>Privacy contact</th><td><a href="mailto:info@chomedicine.com">info@chomedicine.com</a></td></tr>
+            <tr><th>Address</th><td>103-dong, 6F #2, 26-30 Expo-ro 123beon-gil, Yuseong-gu, Daejeon 34125, Republic of Korea</td></tr>
+            <tr><th>Privacy contact</th><td><a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a></td></tr>
           </table>
         </div>
 
         <h2>2. What we collect, and why</h2>
 
-        <h3>2.1 Signing in with Google (only if you choose it)</h3>
+        <h3>2.1 Signing in with Google (required in the Android app)</h3>
         <p>
           When you press “Continue with Google”, Google authenticates you and returns a confirmation to our
           authentication provider. From that we receive and store:
@@ -116,18 +117,18 @@
           your contacts, your Gmail, your calendar, or any other Google service.
         </p>
         <p>
-          <strong>You can use the app without an account.</strong> If you never sign in, no account is created for you,
-          nothing is uploaded, and your records stay on your device.
+          <strong>The Android app requires a Google account.</strong> During early access the Android app is
+          invite-only: after you enter an invitation code you sign in with your Google account, and your records are
+          synced to our database as described below. The web preview at
+          <a href="https://mushim.pages.dev/">mushim.pages.dev</a> can be tried as a guest without an account — no
+          account is created, nothing is uploaded, and your records stay in your browser on your device.
         </p>
 
         <h3>2.2 Breathing sessions and self-report</h3>
-        <p>For each finished session, the app records the following — locally, and also in our database when you are signed in:</p>
+        <p>For each finished session, the app records the following. Everything is kept on your device; only the smaller set marked below is also synced to our database when you are signed in.</p>
         <ul>
-          <li>Session length and type (the 5-minute guided session, or the 1-minute <em>숨 고르기</em> reset).</li>
-          <li>Breath pacing used (inhale–exhale seconds) and whether a transition chime was played.</li>
-          <li>Derived breath metrics: breaths per minute, the fraction of the session with valid breathing signal, and a coarse waveform profile. These are numbers computed from the signal — not audio.</li>
-          <li>Your own 1–5 rating before and after the session, the mental goal you picked, and how you felt afterwards (clear / unchanged / uncomfortable).</li>
-          <li>When available, heart rate before and after the session and heart-rate variability (see 2.4).</li>
+          <li><strong>On your device only — never uploaded:</strong> derived breath metrics (breaths per minute, the fraction of the session with valid breathing signal, and a coarse waveform profile — numbers computed from the signal, not audio), your personal breathing baseline, and, when available, the heart-rate, heart-rate-variability and oxygen-saturation values read from Health Connect (see 2.4). These values are stored in the app's local records on your phone, are not sent to our server database, and are not shared with anyone.</li>
+          <li><strong>Also synced to our database when you are signed in:</strong> the session identifier, its length and type (the guided session, or the 1-minute <em>숨 고르기</em> reset), the breath pace used (inhale–exhale seconds) and whether a transition chime was played, the mental goal you picked, your own 1–5 rating before and after the session, how you felt afterwards (clear / unchanged / uncomfortable), whether the session was completed, the points it earned, and when it was recorded.</li>
         </ul>
         <p>
           We use these only to show your history and scorecard, to adapt the pacing of your next session, and to keep
@@ -146,13 +147,14 @@
           revoke the permission at any time in your phone's settings.
         </p>
 
-        <h3>2.4 Health Connect (heart rate and HRV)</h3>
+        <h3>2.4 Health Connect (heart rate, HRV and oxygen saturation)</h3>
         <p>
           On Android, if you choose to connect Health Connect (for example through Samsung Health and a Galaxy Watch),
-          MUSHIM <strong>reads</strong> heart-rate and heart-rate-variability values for the minutes around a session so they
-          can appear on your scorecard. We request read access only; the app never writes to Health Connect. Only the
-          derived numbers listed in 2.2 are kept with the session; the raw sensor stream is not copied or stored. The
-          permission is voluntary and can be withdrawn in Health Connect or your phone's settings.
+          MUSHIM <strong>reads</strong> heart rate, resting heart rate, heart-rate variability and oxygen saturation (SpO2) for
+          the minutes around a session so they can appear on your scorecard. We request read access only; the app never
+          writes to Health Connect. These values are stored only in the session record on your device — they are not
+          uploaded to our database or shared with anyone (see 2.2) — and the raw sensor stream is not copied or stored.
+          The permission is voluntary and can be withdrawn in Health Connect or your phone's settings.
         </p>
 
         <h3>2.5 Invitation codes and device identifier</h3>
@@ -180,8 +182,9 @@
         <h2>3. Legal basis</h2>
         <p>
           We process the data above to perform the service you asked for (your account, your session history), on the
-          basis of your consent where consent is required — Google sign-in, microphone access, and Health Connect access
-          are each a choice you make and can withdraw — and to comply with legal obligations. Under the Korean Personal
+          basis of your consent where consent is required — microphone access and Health Connect access are each a
+          choice you make and can withdraw, and Google sign-in is how the Android app authenticates you to your
+          account — and to comply with legal obligations. Under the Korean Personal
           Information Protection Act (개인정보 보호법) these correspond to consent of the data subject and performance of a contract.
         </p>
 
@@ -196,7 +199,7 @@
             </tr>
             <tr>
               <td>Google LLC</td>
-              <td>Google Sign-In, only if you choose it. Google processes the sign-in under its own privacy policy.</td>
+              <td>Google Sign-In, which is how the Android app authenticates your account. Google processes the sign-in under its own privacy policy.</td>
               <td>Email, name, profile photo URL, Google account identifier.</td>
             </tr>
             <tr>
@@ -218,8 +221,8 @@
 
         <h2>5. How long we keep it</h2>
         <ul>
-          <li><strong>On your device:</strong> session records stay until you delete them — “Clear data” in the app's account screen removes them, and uninstalling the app removes them too.</li>
-          <li><strong>On our servers:</strong> account and session records are kept while your account exists. Delete them in the app, or write to <a href="mailto:info@chomedicine.com">info@chomedicine.com</a> and we delete your account and its session records, normally within 30 days.</li>
+          <li><strong>On your device:</strong> session records stay until you delete them. In the app, open <em>Account → Data &amp; account → Delete all breath records</em> and type DELETE to confirm; this clears the records stored on this device only and does not delete your account or the copies synced to our servers. Uninstalling the app also removes them.</li>
+          <li><strong>On our servers:</strong> account and synced session records are kept while your account exists. To delete your account and the data linked to it, email <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a> from the Google account you use with MUSHIM (or tell us that address in your message). We complete the deletion and confirm it to you by email within 7 days — the steps are on the <a href="delete-account.html">Account deletion</a> page. You can also ask us to delete some of your data without closing your account.</li>
           <li><strong>Invitation-code redemptions:</strong> kept while the early-access programme runs, then deleted or anonymised.</li>
           <li><strong>Backups:</strong> residual copies in encrypted backups are overwritten on the backup cycle (within 90 days).</li>
           <li><strong>Legal holds:</strong> where the law requires us to keep a record, we keep only that record for the required period.</li>
@@ -235,7 +238,7 @@
           <li>ask for your session history in a portable form.</li>
         </ul>
         <p>
-          Write to <a href="mailto:info@chomedicine.com">info@chomedicine.com</a>; we answer within 30 days. If you are not
+          Write to <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a>; we answer within 30 days. If you are not
           satisfied with our answer you may complain to the Personal Information Protection Commission (개인정보보호위원회,
           <a href="https://www.pipc.go.kr" target="_blank" rel="noopener">www.pipc.go.kr</a>) or the Korea Internet &amp; Security Agency
           (한국인터넷진흥원, 118).
@@ -251,9 +254,9 @@
 
         <h2>8. Children</h2>
         <p>
-          MUSHIM is intended for people aged <strong>14 and over</strong>. It is not directed to children under 14, and we do
-          not knowingly collect their data. If you believe a child under 14 has used the app, write to us and we will
-          delete the account and its records.
+          MUSHIM is intended for people aged <strong>18 and over</strong>. It is not directed to children, and we do not
+          knowingly collect data from anyone under 18. If you believe a person under 18 has used the app, write to us
+          and we will delete the account and its records.
         </p>
 
         <h2>9. Health information notice</h2>
@@ -272,14 +275,14 @@
 
         <h2>11. Contact</h2>
         <p>
-          Chomedicine Inc. · Suite 408, Daejeon TIPS Town, 99 Daehak-ro, Yuseong-gu, Daejeon 34134, Republic of Korea<br>
-          <a href="mailto:info@chomedicine.com">info@chomedicine.com</a> · +82-42-716-0960
+          Chomedicine Inc. · 103-dong, 6F #2, 26-30 Expo-ro 123beon-gil, Yuseong-gu, Daejeon 34125, Republic of Korea<br>
+          <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a> · +82-42-716-0960
         </p>
       </article>
 
       <!-- ---------------------------------------------------------------- KO -->
       <article class="legal" data-lang="ko" hidden>
-        <p class="meta">시행일 2026년 12월 15일 · 버전 1.0</p>
+        <p class="meta">시행일 2026년 12월 25일 · 버전 1.1</p>
 
         <p>
           본 개인정보처리방침은 <strong>주식회사 초메디신</strong>(영문명 Chomedicine Inc., 이하 “회사”)이
@@ -288,8 +291,9 @@
           개인정보를 어떻게 처리하는지 설명합니다.
         </p>
         <p>
-          회사는 보관하는 정보를 의도적으로 최소한으로 유지합니다. 앱은 계정 없이도 동작하도록 설계되었고,
-          마이크 원본 음성은 저장하지 않으며, 광고·외부 분석 도구를 사용하지 않습니다.
+          회사는 보관하는 정보를 의도적으로 최소한으로 유지합니다. Android 앱은 Google 계정으로 로그인해 사용하고
+          웹 미리보기는 계정 없이 게스트로 사용할 수 있으며, 마이크 원본 음성은 저장하지 않고, 광고·외부 분석 도구를
+          사용하지 않습니다.
         </p>
 
         <h2>1. 개인정보 처리자</h2>
@@ -297,14 +301,14 @@
           <table>
             <tr><th>개인정보 처리자</th><td>주식회사 초메디신 (Chomedicine Inc.)</td></tr>
             <tr><th>대표자</th><td>조상연</td></tr>
-            <tr><th>주소</th><td>대전광역시 유성구 대학로 99, 대전팁스타운 408호 (34134)</td></tr>
-            <tr><th>개인정보 문의</th><td><a href="mailto:info@chomedicine.com">info@chomedicine.com</a></td></tr>
+            <tr><th>주소</th><td>대전광역시 유성구 엑스포로123번길 26-30, 103동 6층 2호</td></tr>
+            <tr><th>개인정보 문의</th><td><a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a></td></tr>
           </table>
         </div>
 
         <h2>2. 수집하는 정보와 이용 목적</h2>
 
-        <h3>2.1 Google 로그인 (선택한 경우에만)</h3>
+        <h3>2.1 Google 로그인 (Android 앱에서 필수)</h3>
         <p>“Google 계정으로 계속하기”를 누르면 Google이 본인 확인을 마치고 회사의 인증 서비스로 결과를 전달합니다. 회사가 받아 보관하는 정보는 다음과 같습니다.</p>
         <ul>
           <li><strong>이메일 주소</strong> — 계정 식별, 문의에 대한 회신</li>
@@ -317,18 +321,17 @@
           다른 Google 서비스의 정보는 받지 않습니다.
         </p>
         <p>
-          <strong>계정 없이 앱을 사용할 수 있습니다.</strong> 로그인하지 않으면 계정이 만들어지지 않고, 서버로 전송되는
-          정보가 없으며, 기록은 기기에만 남습니다.
+          <strong>Android 앱은 Google 계정이 필요합니다.</strong> 초기 이용 단계의 Android 앱은 초대코드 전용이며,
+          초대코드를 입력한 뒤 Google 계정으로 로그인하면 기록이 아래와 같이 회사 데이터베이스에 동기화됩니다.
+          <a href="https://mushim.pages.dev/">mushim.pages.dev</a>의 웹 미리보기는 계정 없이 게스트로 사용해 볼 수
+          있으며, 이 경우 계정이 만들어지지 않고 서버로 전송되는 정보가 없으며 기록은 기기의 브라우저에만 남습니다.
         </p>
 
         <h3>2.2 호흡 세션과 자기 기록</h3>
-        <p>세션이 끝날 때마다 다음 정보가 기기에 저장되고, 로그인한 경우 회사 데이터베이스에도 저장됩니다.</p>
+        <p>세션이 끝나면 다음 정보가 기록됩니다. 모든 정보는 기기에 저장되며, 아래에 표시한 것만 로그인한 경우 회사 데이터베이스에도 동기화됩니다.</p>
         <ul>
-          <li>세션 길이와 종류(5분 가이드 세션 또는 1분 <em>숨 고르기</em>)</li>
-          <li>사용한 호흡 주기(들이쉬기–내쉬기 초)와 전환음 재생 여부</li>
-          <li>파생 호흡 지표: 분당 호흡수, 호흡 신호가 유효했던 구간 비율, 요약된 파형 프로파일 — 모두 신호에서 계산한 숫자이며 음성이 아닙니다</li>
-          <li>세션 전후 1~5 자기 평가, 선택한 목표, 세션 후 느낌(맑아짐 / 그대로 / 불편함)</li>
-          <li>가능한 경우 세션 전후 심박수와 심박 변이도(2.4 참조)</li>
+          <li><strong>기기에만 저장(서버에 업로드하지 않음):</strong> 파생 호흡 지표(분당 호흡수, 호흡 신호가 유효했던 구간 비율, 요약된 파형 프로파일 — 모두 신호에서 계산한 숫자이며 음성이 아닙니다), 개인의 호흡 기준선, 가능한 경우 Health Connect에서 읽은 심박수·심박 변이도·산소포화도(2.4 참조). 이 값들은 휴대폰에 있는 앱의 기기 기록에만 저장되며, 회사 데이터베이스로 전송되지 않고 누구와도 공유되지 않습니다.</li>
+          <li><strong>로그인한 경우 회사 데이터베이스에도 동기화:</strong> 세션 식별자, 세션 길이와 종류(가이드 세션 또는 1분 <em>숨 고르기</em>), 사용한 호흡 주기(들이쉬기–내쉬기 초)와 전환음 재생 여부, 선택한 목표, 세션 전후 1~5 자기 평가, 세션 후 느낌(맑아짐 / 그대로 / 불편함), 완주 여부, 적립 숨점, 기록 시각.</li>
         </ul>
         <p>
           이 정보는 기록과 스코어카드를 보여 주고, 다음 세션의 호흡 속도를 조정하고, 서비스를 유지하는 데만 사용합니다.
@@ -346,12 +349,12 @@
           언제든지 철회할 수 있습니다.
         </p>
 
-        <h3>2.4 Health Connect (심박수·심박 변이도)</h3>
+        <h3>2.4 Health Connect (심박수·심박 변이도·산소포화도)</h3>
         <p>
-          Android에서 Health Connect(예: 삼성 헬스와 갤럭시 워치)를 연결하면 무쉼은 세션 전후 시간대의 심박수와 심박
-          변이도를 <strong>읽기만</strong> 하여 스코어카드에 표시합니다. Health Connect에 쓰기는 하지 않습니다. 세션과 함께
-          보관되는 것은 2.2의 파생 수치뿐이고 원본 센서 스트림은 복사·저장하지 않습니다. 권한은 자발적이며 Health
-          Connect 또는 휴대폰 설정에서 철회할 수 있습니다.
+          Android에서 Health Connect(예: 삼성 헬스와 갤럭시 워치)를 연결하면 무쉼은 세션 전후 시간대의 심박수, 안정
+          심박수, 심박 변이도, 산소포화도(SpO2)를 <strong>읽기만</strong> 하여 스코어카드에 표시합니다. Health Connect에 쓰기는
+          하지 않습니다. 이 값들은 기기의 세션 기록에만 저장되며 회사 데이터베이스로 업로드되거나 공유되지 않습니다(2.2 참조).
+          원본 센서 스트림은 복사·저장하지 않습니다. 권한은 자발적이며 Health Connect 또는 휴대폰 설정에서 철회할 수 있습니다.
         </p>
 
         <h3>2.5 초대코드와 기기 식별자</h3>
@@ -378,8 +381,8 @@
         <h2>3. 처리의 법적 근거</h2>
         <p>
           회사는 이용자가 요청한 서비스(계정, 세션 기록)를 제공하기 위해, 그리고 법령상 의무를 이행하기 위해 개인정보를
-          처리합니다. Google 로그인, 마이크, Health Connect 접근은 각각 이용자가 선택하고 철회할 수 있는 동의이며,
-          「개인정보 보호법」상 동의 및 계약의 이행에 해당합니다.
+          처리합니다. 마이크와 Health Connect 접근은 각각 이용자가 선택하고 철회할 수 있는 동의이고, Google 로그인은
+          Android 앱이 계정을 인증하는 방법이며, 「개인정보 보호법」상 동의 및 계약의 이행에 해당합니다.
         </p>
 
         <h2>4. 처리 위탁 및 국외 이전</h2>
@@ -393,7 +396,7 @@
             </tr>
             <tr>
               <td>Google LLC</td>
-              <td>이용자가 선택한 경우의 Google 로그인. 로그인 처리는 Google의 개인정보처리방침을 따릅니다.</td>
+              <td>Android 앱이 계정을 인증하는 Google 로그인. 로그인 처리는 Google의 개인정보처리방침을 따릅니다.</td>
               <td>이메일, 이름, 프로필 사진 URL, Google 계정 식별자</td>
             </tr>
             <tr>
@@ -414,8 +417,8 @@
 
         <h2>5. 보유 기간</h2>
         <ul>
-          <li><strong>기기:</strong> 세션 기록은 이용자가 삭제할 때까지 남습니다. 앱의 계정 화면에서 “데이터 삭제”를 누르거나 앱을 삭제하면 사라집니다.</li>
-          <li><strong>서버:</strong> 계정과 세션 기록은 계정이 존재하는 동안 보관합니다. 앱에서 삭제하거나 <a href="mailto:info@chomedicine.com">info@chomedicine.com</a>으로 요청하면 계정과 세션 기록을 삭제하며, 통상 30일 이내에 처리합니다.</li>
+          <li><strong>기기:</strong> 세션 기록은 이용자가 삭제할 때까지 남습니다. 앱에서 <em>내 정보 → 데이터·계정 관리 → 누적 호흡 기록 전체 삭제</em>를 누르고 “삭제”를 입력해 확인하면 이 기기에 저장된 기록만 지워지며, 계정이나 서버에 동기화된 사본은 지워지지 않습니다. 앱을 삭제해도 기기 기록은 사라집니다.</li>
+          <li><strong>서버:</strong> 계정과 동기화된 세션 기록은 계정이 존재하는 동안 보관합니다. 계정과 연결된 데이터의 삭제는 무쉼에 로그인할 때 쓰는 Google 계정으로 <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a>에 요청해 주십시오(메시지에 그 이메일 주소를 적어 주셔도 됩니다). 삭제는 7일 이내에 완료하고 이메일로 확인해 드립니다. 절차는 <a href="delete-account.html">계정 삭제 안내</a> 페이지에 있습니다. 계정을 유지한 채 일부 데이터만 삭제하는 것도 요청할 수 있습니다.</li>
           <li><strong>초대코드 사용 기록:</strong> 초기 이용 프로그램이 운영되는 동안 보관한 뒤 삭제하거나 익명화합니다.</li>
           <li><strong>백업:</strong> 암호화된 백업에 남은 사본은 백업 주기에 따라 덮어써지며 90일 이내에 사라집니다.</li>
           <li><strong>법령상 보존:</strong> 법령이 보관을 요구하는 기록만 해당 기간 동안 보관합니다.</li>
@@ -431,7 +434,7 @@
           <li>세션 기록의 이동 가능한 형식 제공</li>
         </ul>
         <p>
-          <a href="mailto:info@chomedicine.com">info@chomedicine.com</a>으로 요청하시면 30일 이내에 답변합니다. 답변에
+          <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a>으로 요청하시면 30일 이내에 답변합니다. 답변에
           만족하지 못한 경우 개인정보보호위원회(<a href="https://www.pipc.go.kr" target="_blank" rel="noopener">www.pipc.go.kr</a>)
           또는 한국인터넷진흥원(118)에 상담·구제를 신청할 수 있습니다.
         </p>
@@ -446,8 +449,8 @@
 
         <h2>8. 아동의 개인정보</h2>
         <p>
-          무쉼은 만 <strong>14세 이상</strong>을 대상으로 합니다. 만 14세 미만 아동을 대상으로 하지 않으며, 이들의 정보를
-          알면서 수집하지 않습니다. 만 14세 미만 아동이 앱을 사용한 사실을 알게 되면 문의처로 알려 주시기 바라며, 회사는
+          무쉼은 만 <strong>18세 이상</strong>을 대상으로 합니다. 만 18세 미만 아동을 대상으로 하지 않으며, 이들의 정보를
+          알면서 수집하지 않습니다. 만 18세 미만인 사람이 앱을 사용한 사실을 알게 되면 문의처로 알려 주시기 바라며, 회사는
           해당 계정과 기록을 삭제합니다.
         </p>
 
@@ -467,8 +470,8 @@
 
         <h2>11. 문의처</h2>
         <p>
-          주식회사 초메디신 · 대전광역시 유성구 대학로 99, 대전팁스타운 408호 (34134)<br>
-          <a href="mailto:info@chomedicine.com">info@chomedicine.com</a> · +82-42-716-0960
+          주식회사 초메디신 · 대전광역시 유성구 엑스포로123번길 26-30, 103동 6층 2호<br>
+          <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a> · +82-42-716-0960
         </p>
       </article>
 
@@ -509,9 +512,9 @@
         <h4>Office</h4>
         <address>
           Chomedicine Inc.<br>
-          Suite 408, Daejeon TIPS Town<br>
-          99 Daehak-ro, Yuseong-gu<br>
-          Daejeon 34134, Republic of Korea
+          103-dong, 6F #2, 26-30 Expo-ro 123beon-gil<br>
+          Yuseong-gu, Daejeon 34125<br>
+          Republic of Korea
         </address>
         <ul style="margin-top:12px">
           <li><a href="mailto:info@chomedicine.com">info@chomedicine.com</a></li>
