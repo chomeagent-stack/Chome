@@ -1512,6 +1512,49 @@
   }
 
 </style>
+
+<style id="candCss">
+  /* ================= MUSHIM 신규 풍경 후보 200 (#scenery-candidates) ================= */
+  #paneSceneryCand { --cnd-ink: #163C2B; --cnd-line: #E2DDCF; --cnd-gold: #B8892F; }
+  #paneSceneryCand .cnd-head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:14px; }
+  #paneSceneryCand .cnd-kpis { display:flex; gap:24px; flex-wrap:wrap; }
+  #paneSceneryCand .cnd-kpis b { display:block; font-size:1.5rem; color:#163C2B; line-height:1.1; }
+  #paneSceneryCand .cnd-kpis span { font-family: var(--font-mono, monospace); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#6b6a5f; }
+  #paneSceneryCand .cnd-flag { display:inline-block; margin:2px 0 12px; font-size:12px; color:#5b5a50; }
+  #paneSceneryCand .cnd-toolbar { background:#fff; border:1px solid var(--cnd-line); border-radius:12px; padding:12px 14px; margin-bottom:14px; display:flex; flex-direction:column; gap:10px; }
+  #paneSceneryCand .cnd-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  #paneSceneryCand .cnd-k { font-family: var(--font-mono, monospace); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#7a796c; margin-right:2px; }
+  #paneSceneryCand .cnd-chip { border:1px solid var(--cnd-line); background:#fff; color:#3c3b33; font-size:12.5px; padding:5px 10px; border-radius:999px; cursor:pointer; }
+  #paneSceneryCand .cnd-chip em { font-style:normal; font-size:11px; color:#8d8b7c; margin-left:5px; }
+  #paneSceneryCand .cnd-chip[aria-pressed="true"] { background:#163C2B; border-color:#163C2B; color:#fff; }
+  #paneSceneryCand .cnd-chip[aria-pressed="true"] em { color:#cfe3d8; }
+  #paneSceneryCand .cnd-search { flex:1 1 240px; display:flex; align-items:center; gap:6px; border:1px solid var(--cnd-line); border-radius:8px; padding:0 10px; background:#fff; }
+  #paneSceneryCand .cnd-search input { flex:1; border:0; outline:0; height:36px; font:inherit; font-size:13px; background:transparent; }
+  #paneSceneryCand .cnd-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap:14px; }
+  #paneSceneryCand .cnd-card { background:#fff; border:1px solid var(--cnd-line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  #paneSceneryCand .cnd-card.is-sel { border-color:#163C2B; box-shadow:0 0 0 2px #163C2B inset; }
+  #paneSceneryCand .cnd-card.is-hold { border-color:var(--cnd-gold); box-shadow:0 0 0 2px var(--cnd-gold) inset; }
+  #paneSceneryCand .cnd-art { position:relative; background:#f1efe8; cursor:zoom-in; }
+  #paneSceneryCand .cnd-art img { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; }
+  #paneSceneryCand .cnd-id { position:absolute; top:6px; left:6px; background:#163C2B; color:#fff; font-family:var(--font-mono, monospace); font-size:10px; font-style:normal; padding:2px 6px; border-radius:3px; }
+  #paneSceneryCand .cnd-style { position:absolute; top:6px; right:6px; background:rgba(255,255,255,.88); color:#163C2B; font-size:9.5px; font-style:normal; padding:2px 5px; border-radius:3px; border:1px solid #d9d4c5; }
+  #paneSceneryCand .cnd-body { padding:8px 9px 9px; display:flex; flex-direction:column; gap:2px; flex:1; }
+  #paneSceneryCand .cnd-body b { font-size:13px; color:#1d1c16; line-height:1.3; }
+  #paneSceneryCand .cnd-body em { font-style:normal; font-size:10.5px; color:#7c7a6c; line-height:1.25; }
+  #paneSceneryCand .cnd-place { font-size:10.5px; color:#5c5b4f; margin-top:2px; }
+  #paneSceneryCand .cnd-acts { display:flex; gap:6px; margin-top:6px; }
+  #paneSceneryCand .cnd-act { flex:1; border:1px solid var(--cnd-line); background:#fff; border-radius:6px; font-size:11.5px; padding:5px 0; cursor:pointer; color:#4a493f; }
+  #paneSceneryCand .cnd-act--sel[aria-pressed="true"] { background:#163C2B; border-color:#163C2B; color:#fff; }
+  #paneSceneryCand .cnd-act--hold[aria-pressed="true"] { background:var(--cnd-gold); border-color:var(--cnd-gold); color:#fff; }
+  #paneSceneryCand .cnd-export { background:#163C2B; color:#fff; border:0; border-radius:8px; padding:9px 14px; font-size:13px; cursor:pointer; }
+  #paneSceneryCand .cnd-export--ghost { background:#fff; color:#163C2B; border:1px solid #163C2B; }
+  #paneSceneryCand .cnd-msg { font-size:12px; color:#6d6c5e; }
+  #paneSceneryCand .cnd-empty { color:#6d6c5e; font-size:13px; padding:24px 4px; }
+  #candZoom { position:fixed; inset:0; z-index:9999; background:rgba(15,25,20,.86); display:flex; align-items:center; justify-content:center; }
+  #candZoom img { max-height:94vh; max-width:94vw; border-radius:6px; }
+  #candZoom .cz-cap { position:absolute; left:16px; bottom:16px; color:#fff; font-size:14px; }
+  #candZoom .cz-close { position:absolute; top:12px; right:18px; color:#fff; font-size:30px; background:none; border:0; cursor:pointer; line-height:1; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1660,6 +1703,7 @@
       <button type="button" role="tab" id="tabQuantum" aria-selected="false" aria-controls="paneQuantum">⚛️ Quantum Survey<span class="count" id="tabCountQ">—</span></button>
       <button type="button" role="tab" id="tabCom" aria-selected="false" aria-controls="paneCom">🧘 MUSHIM Communities<span class="count" id="tabCountC">—</span></button>
       <button type="button" role="tab" id="tabScenery" aria-selected="false" aria-controls="paneScenery">🎨 MUSHIM Scenery<span class="count" id="tabCountSc">—</span></button>
+      <button type="button" role="tab" id="tabSceneryCand" aria-selected="false" aria-controls="paneSceneryCand">🌿 신규 풍경 후보 200<span class="count" id="tabCountScCand">—</span></button>
       <button type="button" role="tab" id="tabMushimAdmin" aria-selected="false" aria-controls="paneMushimAdmin" hidden>🛡️ MUSHIM Admin<span class="count" id="tabCountMA">—</span></button>
     </div>
 
@@ -3129,6 +3173,12 @@
         </div>
       </div>
 
+      <div id="paneSceneryCand" role="tabpanel" aria-labelledby="tabSceneryCand" hidden>
+        <div id="candApp">
+          <p class="scs-status" id="candStatus">Loading the 200 candidate landscapes…</p>
+        </div>
+      </div>
+
       <div id="paneMushimAdmin" role="tabpanel" aria-labelledby="tabMushimAdmin" hidden>
         <div class="portal-head">
           <div>
@@ -3441,6 +3491,7 @@
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
+  window.PORTAL_SB = sb;  /* scenery candidates pane (#scenery-candidates) shares this one auth client */
 
   var $ = function (id) { return document.getElementById(id); };
   var rows = [];
@@ -3470,7 +3521,7 @@
     loadRows();
     maCheckTeam();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin" || h === "#scenery-100") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin" || h === "#scenery-100" || h === "#scenery-candidates") showTab(h.slice(1));
     if (h === "#korea") { showTab("omics"); kScope("korea"); }
     if (h === "#genome") { showTab("omics"); kScope("genome"); }
     if (h === "#cam" || h === "#integrative") { showTab("omics"); kScope("cam"); }
@@ -7361,7 +7412,7 @@
   }
 
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin", scn = which === "scenery-100";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin", scn = which === "scenery-100", cnd = which === "scenery-candidates";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
     $("paneSldb").hidden = !sldb;
@@ -7373,8 +7424,9 @@
     $("paneCom").hidden = !com;
     $("paneMushimAdmin").hidden = !madm;
     $("paneScenery").hidden = !scn;
+    $("paneSceneryCand").hidden = !cnd;
     if (window.PT_SHOW) window.PT_SHOW(pats);
-    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
     $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
@@ -7386,7 +7438,8 @@
     $("tabCom").setAttribute("aria-selected", com ? "true" : "false");
     $("tabMushimAdmin").setAttribute("aria-selected", madm ? "true" : "false");
     $("tabScenery").setAttribute("aria-selected", scn ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn) ? "false" : "true");
+    $("tabSceneryCand").setAttribute("aria-selected", cnd ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
     if (sldb) dLoad();
@@ -7397,6 +7450,7 @@
     if (com) cmRender();
     if (madm) maShow();
     if (scn) scShow();
+    if (cnd && window.SC_CAND_SHOW) window.SC_CAND_SHOW();
     if (window.history && window.history.replaceState) {
       var tabHash = window.location.pathname;
       if (slcTab) tabHash = "#slc";
@@ -7411,6 +7465,7 @@
       else if (com) tabHash = "#communities";
       else if (madm) tabHash = "#mushim-admin";
       else if (scn) tabHash = "#scenery-100";
+      else if (cnd) tabHash = "#scenery-candidates";
       window.history.replaceState(null, "", tabHash);
     }
   }
@@ -7427,6 +7482,7 @@
   $("tabCom").addEventListener("click", function () { showTab("communities"); });
   $("tabMushimAdmin").addEventListener("click", function () { showTab("mushim-admin"); });
   $("tabScenery").addEventListener("click", function () { showTab("scenery-100"); });
+  $("tabSceneryCand").addEventListener("click", function () { showTab("scenery-candidates"); });
 
   // deep links: #genome / #korea / #omics also work on a hash change, not only on load
   window.addEventListener("hashchange", function () {
@@ -7442,6 +7498,7 @@
     else if (h === "#communities") { showTab("communities"); }
     else if (h === "#mushim-admin") { showTab("mushim-admin"); }
     else if (h === "#scenery-100") { showTab("scenery-100"); }
+    else if (h === "#scenery-candidates") { showTab("scenery-candidates"); }
   });
 
   $("gCsvBtn").addEventListener("click", function () {
@@ -8831,7 +8888,7 @@
   }
   var SC_VER_LABEL = {
     base: "기본 4무대 · SCN-001~004",
-    v6: "v6 신규 96종 · 여백 6요소 (SCN-005~100)",
+    v6: "v6 · 여백 6요소 (SCN-005~100 · 197~340)",
     v5: "v5 기존 96종 · 보관 에디션 (SCN-101~196)"
   };
   function scVerLabel(r) { return SC_VER_LABEL[scVer(r)] || ""; }
@@ -9164,9 +9221,9 @@
     var tc = $("tabCountSc"); if (tc) tc.textContent = String(sc.rows.length);
     var h = [];
     h.push('<div class="portal-head"><div>');
-    h.push('<p class="eyebrow"><span class="idx">13</span> MUSHIM scenery studio · 196 landscapes</p>');
-    h.push('<h1>무쉼 196종 풍경 스튜디오</h1>');
-    h.push('<p>기본 4무대(001~004) · v6 신규 96종(005~100) · v5 기존 96종(101~196), 총 196종을 불러와 <b>안개 Lv.1→7 · 6결 구역별 안개·색감 · 색감 피어남 · 4계절 · 4시간대</b>를 실시간으로 시뮬레이션하고, 포털에서 큐레이션(유지·제거·재생성 + 코멘트)을 기록합니다.</p>');
+    h.push('<p class="eyebrow"><span class="idx">13</span> MUSHIM scenery studio · 340 landscapes</p>');
+    h.push('<h1>무쉼 340종 풍경 스튜디오</h1>');
+    h.push('<p>기본 4무대(001~004) · v6 240종(005~100·197~340) · v5 기존 96종(101~196), 총 340종을 불러와 <b>안개 Lv.1→7 · 6결 구역별 안개·색감 · 색감 피어남 · 4계절 · 4시간대</b>를 실시간으로 시뮬레이션하고, 포털에서 큐레이션(유지·제거·재생성 + 코멘트)을 기록합니다.</p>');
     h.push('</div><div class="kpis">');
     h.push('<div class="kpi"><b>' + sc.rows.length + '</b><span>Scenery</span></div>');
     h.push('<div class="kpi"><b>' + k.free + '</b><span>Free 기본</span></div>');
@@ -9174,12 +9231,12 @@
     h.push('<div class="kpi"><b>' + k.v5 + '</b><span>v5 기존</span></div>');
     h.push('<div class="kpi"><b id="scKpiCur">' + k.curated + '</b><span>큐레이션됨</span></div>');
     h.push('</div></div>');
-    h.push('<span class="scs-flag"><span aria-hidden="true">🔒</span> Private · login only · 196종 (기본 4 · v6 96 · v5 96) · 먹선 #163C2B ↔ 고유 색감 2겹</span>');
+    h.push('<span class="scs-flag"><span aria-hidden="true">🔒</span> Private · login only · 340종 (기본 4 · v6 240 · v5 96) · 먹선 #163C2B ↔ 고유 색감 2겹</span>');
     h.push('<div class="scs-layout">');
     h.push(scLibraryHtml());
     h.push(scStudioHtml());
     h.push('</div>');
-    h.push('<p class="scs-note">풍경 196종(기본 4무대 SCN-001~004 · v6 신규 96종 SCN-005~100 · v5 기존 96종 SCN-101~196)과 이미지 588장(먹선·색감·썸네일)은 공개 저장소에 없고, 로그인한 CHOMEDICINE 팀 계정의 Supabase 세션에서만 읽습니다(테이블 RLS + 비공개 Storage 서명 URL). 안개 곡선은 앱 v0.9.10~v0.9.14와 같은 값입니다 — Lv.1 짙은 안개 92% → Lv.7 16%, 6결 완료 횟수 0~30회를 앱과 같은 로그 곡선(색 최대 0.88 · 구역 걷힘 0.90)으로 계산합니다. v5 기존 96종은 장면별 6결 좌표가 없어 기본 6결 구역 좌표를 씁니다. 큐레이션 저장은 팀 계정만 UPDATE 할 수 있고 anon 은 0건입니다.</p>');
+    h.push('<p class="scs-note">풍경 340종(기본 4무대 SCN-001~004 · v6 240종 SCN-005~100·197~340 · v5 기존 96종 SCN-101~196)과 이미지(먹선·색감·썸네일)은 공개 저장소에 없고, 로그인한 CHOMEDICINE 팀 계정의 Supabase 세션에서만 읽습니다(테이블 RLS + 비공개 Storage 서명 URL). 안개 곡선은 앱 v0.9.10~v0.9.14와 같은 값입니다 — Lv.1 짙은 안개 92% → Lv.7 16%, 6결 완료 횟수 0~30회를 앱과 같은 로그 곡선(색 최대 0.88 · 구역 걷힘 0.90)으로 계산합니다. v5 기존 96종은 장면별 6결 좌표가 없어 기본 6결 구역 좌표를 씁니다. 큐레이션 저장은 팀 계정만 UPDATE 할 수 있고 anon 은 0건입니다.</p>');
     host.innerHTML = h.join("");
     scBind();
     scLoadThumbs();
@@ -9487,6 +9544,268 @@
     SC_GYEOL.forEach(function (g) { tot += (sim.gyeol[g.key] || 0); });
     if ($("scGyeolVal")) $("scGyeolVal").textContent = tot + " / 180회";
   }
+})();
+</script>
+
+<script id="candScript">
+/* ================= MUSHIM 신규 풍경 후보 200 (#scenery-candidates) ================= */
+/* 200곳 명단은 private_pages(slug mushim-scenery-candidates-200) — 팀 계정 RLS 로그인 세션에서만 읽는다.
+   이미지는 비공개 버킷 mushim-scenery/candidates/{color,thumb}/SCN-xxx.webp 서명 URL 로만 읽는다.
+   선택/보류는 이 브라우저 localStorage 에만 남고, `선택 목록 JSON 내보내기` 로 내려받는다.            */
+(function () {
+  var SLUG = "mushim-scenery-candidates-200";
+  var BUCKET = "mushim-scenery";
+  var LS_KEY = "mushim_scenery_cand_200_decisions_v1";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  var cd = { loaded:false, busy:false, failed:"", items:[], urls:{}, blobs:{}, pending:{}, signedAt:0,
+             filter:{ style:"", cont:"", state:"", q:"" }, dec:{} };
+
+  function loadDec(){ try { cd.dec = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { cd.dec = {}; } }
+  function saveDec(){ try { localStorage.setItem(LS_KEY, JSON.stringify(cd.dec)); } catch (e) {} }
+  function decOf(id){ return cd.dec[id] || ""; }
+  function stats(){ var s=0,h=0; cd.items.forEach(function(r){ var d=decOf(r.id); if (d==="selected") s++; else if (d==="hold") h++; }); return { sel:s, hold:h, none: cd.items.length - s - h }; }
+
+  function candFail(t){ var host = $("candApp"); if (host) host.innerHTML = '<p class="scs-status is-err">' + esc(t) + '</p>'; }
+
+  function candFetch(){
+    if (cd.busy || cd.loaded) return;
+    cd.busy = true;
+    var host = $("candApp");
+    if (host) host.innerHTML = '<p class="scs-status" id="candStatus">Loading the 200 private candidates…</p>';
+    window.PORTAL_SB.from("private_pages").select("content,updated_at").eq("slug", SLUG).then(function (res) {
+      if (res.error) { cd.busy = false; candFail("Could not read the candidate catalog: " + res.error.message); return; }
+      var row = res.data && res.data[0];
+      if (!row || !row.content || !row.content.items || !row.content.items.length) {
+        cd.busy = false;
+        candFail("This account cannot read the 200 candidate landscapes. They open only for the CHOMEDICINE team accounts allowed by the private_pages row-level security.");
+        return;
+      }
+      cd.items = row.content.items;
+      cd.updatedAt = row.updated_at || "";
+      candSign(function (ok) {
+        cd.busy = false;
+        if (!ok) { candFail("The candidate images could not be signed for this session. Check the storage policy for the mushim-scenery bucket."); return; }
+        cd.loaded = true;
+        candRender();
+      });
+    });
+  }
+
+  function candSign(cb){
+    var paths = [];
+    cd.items.forEach(function (r) { paths.push(r.color_path, r.thumb_path); });
+    var chunks = [], i;
+    for (i = 0; i < paths.length; i += 100) chunks.push(paths.slice(i, i + 100));
+    var left = chunks.length, out = {}, bad = 0;
+    chunks.forEach(function (ch) {
+      window.PORTAL_SB.storage.from(BUCKET).createSignedUrls(ch, 21600).then(function (res) {
+        if (res.error) bad++; else (res.data || []).forEach(function (x) { if (x && x.signedUrl) out[x.path] = x.signedUrl; });
+        left--;
+        if (left === 0) { cd.urls = out; cd.signedAt = Date.now(); cb(bad === 0 && Object.keys(out).length > 0); }
+      });
+    });
+  }
+
+  function candBlob(id, kind, cb){
+    var key = kind + ":" + id;
+    if (cd.blobs[key]) { cb(cd.blobs[key]); return; }
+    var url = cd.urls["candidates/" + kind + "/" + id + ".webp"] || "";
+    if (!url) { cb(""); return; }
+    if (cd.pending[key]) { cd.pending[key].push(cb); return; }
+    cd.pending[key] = [cb];
+    fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
+      .then(function (b) { var o = URL.createObjectURL(b); cd.blobs[key] = o; var cbs = cd.pending[key] || []; delete cd.pending[key]; cbs.forEach(function (f) { try { f(o); } catch (e) {} }); })
+      .catch(function () { var cbs = cd.pending[key] || []; delete cd.pending[key]; cbs.forEach(function (f) { try { f(url); } catch (e) {} }); });
+  }
+
+  function candLoadThumbs(){
+    Array.prototype.forEach.call(document.querySelectorAll("#candGrid .cnd-card"), function (c) {
+      var id = c.getAttribute("data-id"), img = c.querySelector("img[data-thumb]");
+      if (!img || img.getAttribute("src")) return;
+      candBlob(id, "thumb", function (u) { if (u) img.src = u; });
+    });
+  }
+
+  function candZoom(id){
+    var r = null; cd.items.forEach(function (x) { if (x.id === id) r = x; });
+    if (!r) return;
+    var old = $("candZoom"); if (old) old.parentNode.removeChild(old);
+    var z = document.createElement("div"); z.id = "candZoom";
+    z.innerHTML = '<button type="button" class="cz-close" aria-label="close">×</button><img alt=""><div class="cz-cap"></div>';
+    z.querySelector(".cz-cap").textContent = r.id + " · " + r.nameKo + " · " + r.nameEn + " · " + r.placeKo + " [" + r.style_group + "]";
+    document.body.appendChild(z);
+    z.addEventListener("click", function (e) { if (e.target && e.target.tagName === "IMG") return; z.parentNode.removeChild(z); });
+    candBlob(id, "color", function (u) { var im = z.querySelector("img"); if (u) im.src = u; });
+  }
+
+  function setDec(id, val){
+    var next = (decOf(id) === val) ? "" : val;
+    if (next) cd.dec[id] = next; else delete cd.dec[id];
+    saveDec();
+    var card = document.querySelector('#candGrid .cnd-card[data-id="' + id + '"]');
+    if (card) {
+      card.setAttribute("data-state", next);
+      card.classList.toggle("is-sel", next === "selected");
+      card.classList.toggle("is-hold", next === "hold");
+      Array.prototype.forEach.call(card.querySelectorAll(".cnd-act"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-dec") === next ? "true" : "false");
+      });
+    }
+    var st = stats();
+    if ($("cndKpiSel")) $("cndKpiSel").textContent = String(st.sel);
+    if ($("cndKpiHold")) $("cndKpiHold").textContent = String(st.hold);
+    if ($("cndNone")) $("cndNone").textContent = String(st.none);
+    candFilter();
+  }
+
+  function candExport(){
+    var sel = [], hold = [];
+    cd.items.forEach(function (r) {
+      var d = decOf(r.id);
+      if (d === "selected") sel.push({ id: r.id, nameKo: r.nameKo, nameEn: r.nameEn, placeKo: r.placeKo, placeEn: r.placeEn, continent_ko: r.continent_ko, style_group: r.style_group, tier: r.tier });
+      else if (d === "hold") hold.push(r.id);
+    });
+    var out = { exported_at: new Date().toISOString(), title: "MUSHIM 신규 풍경 후보 200 — 선택 결과", total: cd.items.length, selected_count: sel.length, hold_count: hold.length, selected: sel, hold: hold };
+    var blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mushim_scenery_candidates_200_selection_" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + ".json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    if ($("cndMsg")) $("cndMsg").textContent = "내보냄 — 선택 " + sel.length + " · 보류 " + hold.length;
+  }
+
+  function candFilter(){
+    var f = cd.filter, shown = 0, total = cd.items.length, st = stats();
+    Array.prototype.forEach.call(document.querySelectorAll("#candGrid .cnd-card"), function (c) {
+      var state = c.getAttribute("data-state") || "";
+      var stateOk = !f.state || (f.state === "none" ? state === "" : state === f.state);
+      var ok = (!f.style || c.getAttribute("data-style") === f.style) &&
+               (!f.cont || c.getAttribute("data-cont") === f.cont) &&
+               stateOk &&
+               (!f.q || (c.getAttribute("data-hay") || "").indexOf(f.q) >= 0);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    if ($("cndEmpty")) $("cndEmpty").hidden = shown !== 0;
+    var counts = { "": total, "none": st.none, "selected": st.sel, "hold": st.hold };
+    Array.prototype.forEach.call(document.querySelectorAll('#candApp .cnd-chip[data-f="state"]'), function (b) {
+      var em = b.querySelector("em"); if (em) em.textContent = String(counts[b.getAttribute("data-v")] || 0);
+    });
+    if ($("cndMsg")) $("cndMsg").textContent = shown + " / " + total + " 표시 · 선택 " + st.sel + " · 보류 " + st.hold;
+  }
+
+  function candRender(){
+    var host = $("candApp"); if (!host) return;
+    var st = stats();
+    var conts = []; cd.items.forEach(function (r) { if (conts.indexOf(r.continent_ko) < 0) conts.push(r.continent_ko); });
+    var h = [];
+    h.push('<div class="portal-head cnd-head"><div>');
+    h.push('<p class="eyebrow"><span class="idx">14</span> MUSHIM scenery candidates · 200 new places</p>');
+    h.push('<h1>신규 풍경 후보 200 — 선택 · 보류</h1>');
+    h.push('<p>기존 풍경 340곳(base 4 · v6 240 · v5 96)과 겹치지 않는 전 세계 인기 명소 200곳입니다. <b>v6_minimal_ink</b>(내 풍경 후보 100)는 극미니멀 담묵 <b>#F7F8F7</b>, <b>v5_classic_sumuk</b>(우리 숲 후보 100)는 완성형 수묵담채 <b>#F5F1E8</b>이며, 200장 모두 <b>해·달 없음</b>입니다. 그림을 눌러 크게 보고 <b>선택 / 보류</b>를 골라 주세요. 선택은 이 브라우저에 저장되고 <b>선택 목록 JSON 내보내기</b>로 내려받습니다.</p>');
+    h.push('</div><div class="cnd-kpis">');
+    h.push('<div class="cnd-kpi"><b>' + cd.items.length + '</b><span>Candidates</span></div>');
+    h.push('<div class="cnd-kpi"><b id="cndKpiSel">' + st.sel + '</b><span>선택</span></div>');
+    h.push('<div class="cnd-kpi"><b id="cndKpiHold">' + st.hold + '</b><span>보류</span></div>');
+    h.push('<div class="cnd-kpi"><b id="cndNone">' + st.none + '</b><span>미결정</span></div>');
+    h.push('</div></div>');
+    h.push('<span class="scs-flag"><span aria-hidden="true">🔒</span> Private · login only · 후보 200종 (v6_minimal_ink 100 · v5_classic_sumuk 100) · 앱·라이브 카탈로그와 무관</span>');
+    h.push('<div class="cnd-toolbar">');
+    h.push('<div class="cnd-row" role="group" aria-label="스타일 그룹"><span class="cnd-k">스타일</span>');
+    [["", "전체", 200], ["v6_minimal_ink", "v6_minimal_ink · 내 풍경 후보", 100], ["v5_classic_sumuk", "v5_classic_sumuk · 우리 숲 후보", 100]].forEach(function (p) {
+      h.push('<button type="button" class="cnd-chip" data-f="style" data-v="' + p[0] + '" aria-pressed="' + (p[0] === "" ? "true" : "false") + '">' + p[1] + '<em>' + p[2] + '</em></button>');
+    });
+    h.push('</div>');
+    h.push('<div class="cnd-row" role="group" aria-label="대륙"><span class="cnd-k">대륙</span>');
+    h.push('<button type="button" class="cnd-chip" data-f="cont" data-v="" aria-pressed="true">전체<em>' + cd.items.length + '</em></button>');
+    conts.forEach(function (c) {
+      var n = 0; cd.items.forEach(function (r) { if (r.continent_ko === c) n++; });
+      h.push('<button type="button" class="cnd-chip" data-f="cont" data-v="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<em>' + n + '</em></button>');
+    });
+    h.push('</div>');
+    h.push('<div class="cnd-row" role="group" aria-label="선택 상태"><span class="cnd-k">상태</span>');
+    [["", "전체"], ["none", "미결정"], ["selected", "선택"], ["hold", "보류"]].forEach(function (p) {
+      h.push('<button type="button" class="cnd-chip" data-f="state" data-v="' + p[0] + '" aria-pressed="' + (p[0] === "" ? "true" : "false") + '">' + p[1] + '<em></em></button>');
+    });
+    h.push('</div>');
+    h.push('<div class="cnd-row">');
+    h.push('<label class="cnd-search"><span aria-hidden="true">⌕</span><input id="cndQ" type="search" placeholder="검색 — 번호(341), 이름, 영문, 장소, 모티브…" aria-label="신규 풍경 후보 검색" autocomplete="off"></label>');
+    h.push('<button type="button" class="cnd-export" id="cndExport">선택 목록 JSON 내보내기</button>');
+    h.push('<button type="button" class="cnd-export cnd-export--ghost" id="cndReset">선택·보류 초기화</button>');
+    h.push('<span class="cnd-msg" id="cndMsg"></span>');
+    h.push('</div></div>');
+    h.push('<div class="cnd-grid" id="candGrid">');
+    cd.items.forEach(function (r) {
+      var hay = [r.id, r.nameKo, r.nameEn, r.placeKo, r.placeEn, r.continent_ko, r.continent_en, r.motif_ko, r.hero_type_ko, r.style_group].join(" ").toLowerCase();
+      h.push('<div class="cnd-card' + (decOf(r.id) === "selected" ? " is-sel" : decOf(r.id) === "hold" ? " is-hold" : "") + '" data-id="' + esc(r.id) + '" data-style="' + esc(r.style_group) + '" data-cont="' + esc(r.continent_ko) + '" data-state="' + esc(decOf(r.id)) + '" data-hay="' + esc(hay) + '">');
+      h.push('<div class="cnd-art" data-zoom="' + esc(r.id) + '" title="눌러서 크게 보기"><img data-thumb="' + esc(r.id) + '" alt="' + esc(r.nameKo) + '" loading="lazy" draggable="false">');
+      h.push('<i class="cnd-id">' + esc(r.id) + '</i><i class="cnd-style">' + esc(r.style_group) + '</i></div>');
+      h.push('<div class="cnd-body"><b>' + esc(r.nameKo) + '</b><em>' + esc(r.nameEn) + '</em><span class="cnd-place">' + esc(r.placeKo) + '</span>');
+      h.push('<div class="cnd-acts"><button type="button" class="cnd-act cnd-act--sel" data-dec="selected" aria-pressed="' + (decOf(r.id) === "selected") + '">선택</button>');
+      h.push('<button type="button" class="cnd-act cnd-act--hold" data-dec="hold" aria-pressed="' + (decOf(r.id) === "hold") + '">보류</button></div></div></div>');
+    });
+    h.push('</div><p class="cnd-empty" id="cndEmpty" hidden>조건에 맞는 후보가 없습니다.</p>');
+    host.innerHTML = h.join("");
+    if ($("tabCountScCand")) $("tabCountScCand").textContent = String(cd.items.length);
+    candBind();
+    candLoadThumbs();
+    candFilter();
+  }
+
+  function candBind(){
+    var host = $("candApp"); if (!host || host.getAttribute("data-bound") === "1") return;
+    host.setAttribute("data-bound", "1");
+    host.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var dec = t.closest(".cnd-act[data-dec]");
+      if (dec) { var card = dec.closest(".cnd-card"); if (card) setDec(card.getAttribute("data-id"), dec.getAttribute("data-dec")); return; }
+      var zoom = t.closest("[data-zoom]");
+      if (zoom) { candZoom(zoom.getAttribute("data-zoom")); return; }
+      var chip = t.closest(".cnd-chip[data-f]");
+      if (chip) {
+        var k = chip.getAttribute("data-f"), v = chip.getAttribute("data-v") || "";
+        cd.filter[k] = v;
+        Array.prototype.forEach.call(host.querySelectorAll('.cnd-chip[data-f="' + k + '"]'), function (x) {
+          x.setAttribute("aria-pressed", (x.getAttribute("data-v") || "") === v ? "true" : "false");
+        });
+        candFilter(); return;
+      }
+      if (t.closest("#cndExport")) { candExport(); return; }
+      if (t.closest("#cndReset")) {
+        cd.dec = {}; saveDec();
+        Array.prototype.forEach.call(document.querySelectorAll("#candGrid .cnd-card"), function (c) {
+          c.setAttribute("data-state", ""); c.classList.remove("is-sel", "is-hold");
+          Array.prototype.forEach.call(c.querySelectorAll(".cnd-act"), function (b) { b.setAttribute("aria-pressed", "false"); });
+        });
+        var st0 = stats();
+        if ($("cndKpiSel")) $("cndKpiSel").textContent = "0";
+        if ($("cndKpiHold")) $("cndKpiHold").textContent = "0";
+        if ($("cndNone")) $("cndNone").textContent = String(st0.none);
+        candFilter();
+        return;
+      }
+    });
+    host.addEventListener("input", function (e) {
+      if (e.target && e.target.id === "cndQ") { cd.filter.q = String(e.target.value || "").trim().toLowerCase(); candFilter(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { var z = $("candZoom"); if (z) z.parentNode.removeChild(z); }
+    });
+  }
+
+  window.SC_CAND_SHOW = function () {
+    loadDec();
+    if (!cd.loaded) { candFetch(); return; }
+    if (Date.now() - cd.signedAt > 5 * 3600 * 1000) {
+      candSign(function (ok) { if (ok) { cd.blobs = {}; cd.pending = {}; candLoadThumbs(); } });
+    } else {
+      candLoadThumbs();
+    }
+    candFilter();
+  };
+  loadDec();
 })();
 </script>
 
