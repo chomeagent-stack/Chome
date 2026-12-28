@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
   /* ---------- Portal: sign-in ---------- */
   .portal-main { min-height: calc(100vh - var(--header-h)); background: var(--bg-2); }
@@ -1555,6 +1556,63 @@
   #candZoom .cz-cap { position:absolute; left:16px; bottom:16px; color:#fff; font-size:14px; }
   #candZoom .cz-close { position:absolute; top:12px; right:18px; color:#fff; font-size:30px; background:none; border:0; cursor:pointer; line-height:1; }
 </style>
+<style id="smCss">
+/* ================= MUSHIM 통합 풍경 DB (#scenery-master) ================= */
+#smApp .sm-sub { font-size: 13px; font-weight: 500; color: #5e6b60; letter-spacing: 0; }
+#smApp .kpis { display: flex; flex-wrap: wrap; gap: 8px; }
+#smApp .kpi { min-width: 96px; }
+#smApp .kpi span { white-space: nowrap; }
+#smApp .sm-btn-alt { border-color: #8a9a8d; color: #4c5a4f; }
+#smApp .sm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+#smApp .sm-lab { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #6b7a6e; margin: 0 2px 0 8px; }
+#smApp .sm-chip { border: 1px solid #cfd8cf; background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: #1e2b21; }
+#smApp .sm-chip em { font-style: normal; color: #6b7a6e; font-size: 11px; margin-left: 2px; }
+#smApp .sm-chip[aria-pressed="true"] { background: #1f6f4a; color: #fff; border-color: #1f6f4a; }
+#smApp .sm-chip[aria-pressed="true"] em { color: #d7ecdf; }
+#smApp .sm-sel, #smApp .sm-q { border: 1px solid #cfd8cf; border-radius: 8px; padding: 5px 8px; font-size: 12px; background: #fff; color: #1e2b21; }
+#smApp .sm-q { min-width: 240px; flex: 1 1 240px; }
+#smApp .sm-btn { border: 1px solid #1f6f4a; background: #fff; color: #1f6f4a; border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+#smApp .sm-btn:hover { background: #1f6f4a; color: #fff; }
+#smApp .sm-btn.sm-reset { border-color: #b9c4ba; color: #5e6b60; }
+#smApp .sm-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: #4c5a4f; margin: 6px 0 4px; align-items: center; }
+#smApp .sm-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+#smApp .sm-msg { margin-left: auto; color: #5e6b60; }
+#smApp .sm-map { height: 58vh; min-height: 360px; border-radius: 12px; border: 1px solid #dfe5df; margin-top: 6px; background: #eef1ee; }
+#smApp .sm-note { font-size: 12px; color: #5e6b60; margin: 6px 0; }
+#smApp .sm-listwrap { border: 1px solid #e2e7e2; border-radius: 10px; margin-top: 8px; overflow: hidden; }
+#smApp .sm-listhead { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #f6f8f6; font-size: 12.5px; border-bottom: 1px solid #e2e7e2; }
+#smApp .sm-mini { font-size: 12px; color: #5e6b60; display: inline-flex; gap: 4px; align-items: center; }
+#smApp .sm-list { max-height: 520px; overflow: auto; }
+#smApp table.sm-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+#smApp .sm-tbl th { position: sticky; top: 0; background: #fbfcfb; text-align: left; font-weight: 600; color: #4c5a4f; padding: 6px; border-bottom: 1px solid #e2e7e2; z-index: 1; }
+#smApp .sm-tbl td { padding: 5px 6px; border-bottom: 1px solid #eef1ee; vertical-align: middle; }
+#smApp .sm-tbl tbody tr { cursor: pointer; }
+#smApp .sm-tbl tbody tr:hover { background: #f4f8f5; }
+#smApp .sm-thumb { width: 34px; height: 60px; object-fit: cover; border-radius: 4px; background: #eef1ee; display: inline-block; }
+#smApp .sm-thumb-empty { border: 1px dashed #cfd8cf; }
+#smApp .sm-en { color: #6b7a6e; font-size: 11px; }
+#smApp .sm-flags { font-family: "IBM Plex Mono", monospace; letter-spacing: 1px; color: #1f6f4a; }
+#smApp .sm-miss { color: #9a4c3e; font-size: 11px; max-width: 220px; }
+#smApp .sm-tier { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: #eef1ee; color: #3b4a3e; }
+#smApp .sm-t-free, #smApp .sm-t-pro { background: #e2f0e8; color: #1f6f4a; }
+#smApp .sm-t-candidate { background: #fbf0d9; color: #8a5d07; }
+#smApp .sm-t-planned { background: #e7edf6; color: #35547f; }
+.sm-pop { font-size: 12px; line-height: 1.45; max-width: 240px; }
+.sm-popimg { width: 100%; max-height: 190px; object-fit: contain; border-radius: 6px; background: #eef1ee; display: block; margin-bottom: 4px; }
+.sm-popid { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #5e6b60; }
+.sm-popname { font-weight: 700; font-size: 14px; color: #1e2b21; }
+.sm-popen { color: #4c5a4f; font-size: 11.5px; margin-bottom: 3px; }
+.sm-popmeta { color: #5e6b60; font-size: 11.5px; }
+.sm-popflags { margin: 4px 0; display: flex; flex-wrap: wrap; gap: 3px; }
+.sm-badge { font-size: 10px; padding: 1px 5px; border-radius: 4px; }
+.sm-ok { background: #e6f2ea; color: #1f6f4a; }
+.sm-no { background: #f6e7e4; color: #9a4c3e; }
+.sm-popmiss { font-size: 11px; color: #8d4a3e; }
+.sm-allok { color: #1f6f4a; }
+#smCard { position: fixed; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, .28); padding: 14px 14px 10px; width: 280px; max-height: 92vh; overflow: auto; }
+#smCard .sm-pop-big { max-width: none; }
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1704,6 +1762,7 @@
       <button type="button" role="tab" id="tabCom" aria-selected="false" aria-controls="paneCom">🧘 MUSHIM Communities<span class="count" id="tabCountC">—</span></button>
       <button type="button" role="tab" id="tabScenery" aria-selected="false" aria-controls="paneScenery">🎨 MUSHIM Scenery<span class="count" id="tabCountSc">—</span></button>
       <button type="button" role="tab" id="tabSceneryCand" aria-selected="false" aria-controls="paneSceneryCand">🌿 신규 풍경 후보 200<span class="count" id="tabCountScCand">—</span></button>
+      <button type="button" role="tab" id="tabSceneryMaster" aria-selected="false" aria-controls="paneSceneryMaster">🗺️ 통합 풍경 DB<span class="count" id="tabCountScMaster">—</span></button>
       <button type="button" role="tab" id="tabMushimAdmin" aria-selected="false" aria-controls="paneMushimAdmin" hidden>🛡️ MUSHIM Admin<span class="count" id="tabCountMA">—</span></button>
     </div>
 
@@ -3179,6 +3238,12 @@
         </div>
       </div>
 
+      <div id="paneSceneryMaster" role="tabpanel" aria-labelledby="tabSceneryMaster" hidden>
+        <div id="smApp">
+          <p class="scs-status" id="smStatus">Loading the unified scenery master DB…</p>
+        </div>
+      </div>
+
       <div id="paneMushimAdmin" role="tabpanel" aria-labelledby="tabMushimAdmin" hidden>
         <div class="portal-head">
           <div>
@@ -3521,7 +3586,7 @@
     loadRows();
     maCheckTeam();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin" || h === "#scenery-100" || h === "#scenery-candidates") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin" || h === "#scenery-100" || h === "#scenery-candidates" || h === "#scenery-master") showTab(h.slice(1));
     if (h === "#korea") { showTab("omics"); kScope("korea"); }
     if (h === "#genome") { showTab("omics"); kScope("genome"); }
     if (h === "#cam" || h === "#integrative") { showTab("omics"); kScope("cam"); }
@@ -7412,7 +7477,7 @@
   }
 
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin", scn = which === "scenery-100", cnd = which === "scenery-candidates";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin", scn = which === "scenery-100", cnd = which === "scenery-candidates", sm = which === "scenery-master";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
     $("paneSldb").hidden = !sldb;
@@ -7425,8 +7490,9 @@
     $("paneMushimAdmin").hidden = !madm;
     $("paneScenery").hidden = !scn;
     $("paneSceneryCand").hidden = !cnd;
+    $("paneSceneryMaster").hidden = !sm;
     if (window.PT_SHOW) window.PT_SHOW(pats);
-    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd || sm;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
     $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
@@ -7439,7 +7505,8 @@
     $("tabMushimAdmin").setAttribute("aria-selected", madm ? "true" : "false");
     $("tabScenery").setAttribute("aria-selected", scn ? "true" : "false");
     $("tabSceneryCand").setAttribute("aria-selected", cnd ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd) ? "false" : "true");
+    $("tabSceneryMaster").setAttribute("aria-selected", sm ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd || sm) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
     if (sldb) dLoad();
@@ -7451,6 +7518,7 @@
     if (madm) maShow();
     if (scn) scShow();
     if (cnd && window.SC_CAND_SHOW) window.SC_CAND_SHOW();
+    if (sm && window.SC_MASTER_SHOW) window.SC_MASTER_SHOW();
     if (window.history && window.history.replaceState) {
       var tabHash = window.location.pathname;
       if (slcTab) tabHash = "#slc";
@@ -7466,6 +7534,7 @@
       else if (madm) tabHash = "#mushim-admin";
       else if (scn) tabHash = "#scenery-100";
       else if (cnd) tabHash = "#scenery-candidates";
+      else if (sm) tabHash = "#scenery-master";
       window.history.replaceState(null, "", tabHash);
     }
   }
@@ -7483,6 +7552,7 @@
   $("tabMushimAdmin").addEventListener("click", function () { showTab("mushim-admin"); });
   $("tabScenery").addEventListener("click", function () { showTab("scenery-100"); });
   $("tabSceneryCand").addEventListener("click", function () { showTab("scenery-candidates"); });
+  $("tabSceneryMaster").addEventListener("click", function () { showTab("scenery-master"); });
 
   // deep links: #genome / #korea / #omics also work on a hash change, not only on load
   window.addEventListener("hashchange", function () {
@@ -7499,6 +7569,7 @@
     else if (h === "#mushim-admin") { showTab("mushim-admin"); }
     else if (h === "#scenery-100") { showTab("scenery-100"); }
     else if (h === "#scenery-candidates") { showTab("scenery-candidates"); }
+    else if (h === "#scenery-master") { showTab("scenery-master"); }
   });
 
   $("gCsvBtn").addEventListener("click", function () {
@@ -10665,6 +10736,342 @@
   })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script id="smModule">
+/* ================= MUSHIM 통합 풍경 DB (#scenery-master) =================
+   버전 표기(v5/v6) 없이 KR-xxxx / GL-xxxx 통일 ID 로 1,140곳을 한눈에 본다.
+   · 데이터: private_pages(slug mushim-scenery-master) — 팀 계정 RLS 로그인 세션에서만 읽는다.
+   · 썸네일: 비공개 버킷 mushim-scenery 의 thumb / candidates/thumb 서명 URL (6h)
+   · 지도: Leaflet + CARTO Positron (무료·키 없음). 핀 색 = 완료(그린) / 후보(앰버) / 예정(슬레이트 블루)
+   · 좌표 없는 레거시 항목은 지도에 찍지 않고 "좌표 미기재 N건" 으로 따로 센다.
+   ========================================================================= */
+(function () {
+  var SLUG = "mushim-scenery-master";
+  var BUCKET = "mushim-scenery";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  var ST = {
+    loaded: false, busy: false, failed: "", rows: [], urls: {}, signedAt: 0,
+    f: { scope: "", tier: "", missing: "", season: "", tod: "", q: "" },
+    map: null, layer: null, didInitMap: false, popupRow: null
+  };
+  var TIER_KO = { free: "무료", pro: "Pro", candidate: "후보", planned: "예정" };
+  var SEASON_KO = { "all-season": "사철", spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
+  var TOD_KO = { day: "낮", dawn: "새벽", dusk: "노을", night: "밤" };
+  var PIN = { free: "#1f7a4d", pro: "#1f7a4d", candidate: "#c98a12", planned: "#4a6fa5" };
+
+  function fail(t) { var h = $("smApp"); if (h) h.innerHTML = '<p class="scs-status is-err">' + esc(t) + '</p>'; }
+
+  function load() {
+    if (ST.busy || ST.loaded) return;
+    ST.busy = true;
+    var h = $("smApp");
+    if (h) h.innerHTML = '<p class="scs-status" id="smStatus">Loading the unified scenery master DB (1,140 places)…</p>';
+    if (!window.PORTAL_SB) { ST.busy = false; fail("Sign-in session not ready. Reload the portal."); return; }
+    window.PORTAL_SB.from("private_pages").select("content,updated_at").eq("slug", SLUG).then(function (res) {
+      if (res.error) { ST.busy = false; fail("Could not read the scenery master DB: " + res.error.message); return; }
+      var row = res.data && res.data[0];
+      if (!row || !row.content || !row.content.rows) {
+        ST.busy = false;
+        fail("This account cannot read the unified scenery master DB. It opens only for the CHOMEDICINE team accounts allowed by the private_pages row-level security.");
+        return;
+      }
+      ST.rows = row.content.rows || [];
+      ST.updatedAt = row.updated_at || "";
+      ST.meta = row.content;
+      ST.busy = false; ST.loaded = true;
+      renderShell();
+      signThumbs();
+    });
+  }
+
+  /* ---------- 서명 URL ---------- */
+  function signThumbs() {
+    var paths = [];
+    ST.rows.forEach(function (r) { if (r.thumb_path) paths.push(r.thumb_path); if (r.color_path) paths.push(r.color_path); });
+    if (!paths.length) return;
+    var chunks = [], i;
+    for (i = 0; i < paths.length; i += 100) chunks.push(paths.slice(i, i + 100));
+    chunks.forEach(function (ch) {
+      window.PORTAL_SB.storage.from(BUCKET).createSignedUrls(ch, 21600).then(function (res) {
+        if (res.error) return;
+        (res.data || []).forEach(function (x) { if (x && x.signedUrl) ST.urls[x.path] = x.signedUrl; });
+        ST.signedAt = Date.now();
+        applyThumbs();
+      });
+    });
+  }
+  function applyThumbs() {
+    Array.prototype.forEach.call(document.querySelectorAll("#smApp img[data-smpath]"), function (im) {
+      var p = im.getAttribute("data-smpath");
+      if (p && ST.urls[p] && !im.getAttribute("src")) im.src = ST.urls[p];
+    });
+  }
+
+  /* ---------- 필터 ---------- */
+  function match(r) {
+    var f = ST.f;
+    if (f.scope && r.scope !== f.scope) return false;
+    if (f.tier && r.access_tier !== f.tier) return false;
+    if (f.season && r.season !== f.season) return false;
+    if (f.tod && r.time_of_day !== f.tod) return false;
+    if (f.missing === "has" && !(r.missing_items && r.missing_items.length)) return false;
+    if (f.missing === "none" && (r.missing_items && r.missing_items.length)) return false;
+    if (f.missing && f.missing.indexOf("m:") === 0) {
+      var k = f.missing.slice(2);
+      if ((r.missing_items || []).indexOf(k) < 0) return false;
+    }
+    if (f.q) {
+      var hay = (String(r.id) + " " + String(r.legacy_id || "") + " " + String(r.name_ko || "") + " " + String(r.name_en || "") + " " + String(r.country || "") + " " + String(r.region || "")).toLowerCase();
+      if (hay.indexOf(f.q.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+
+  function filtered() { return ST.rows.filter(match); }
+
+  /* ---------- shell ---------- */
+  function renderShell() {
+    var host = $("smApp"); if (!host) return;
+    var m = ST.meta || {};
+    var total = ST.rows.length;
+    function cnt(fn) { return ST.rows.filter(fn).length; }
+    var k = {
+      total: total,
+      img: cnt(function (r) { return r.has_image; }),
+      pp: cnt(function (r) { return r.has_postprocess; }),
+      vid: cnt(function (r) { return r.has_video_18s; }),
+      cov: cnt(function (r) { return r.has_cover_v2; }),
+      bak: cnt(function (r) { return r.has_2tb_backup; }),
+      app: cnt(function (r) { return r.in_app; }),
+      noc: cnt(function (r) { return r.lat == null; })
+    };
+    var html = '';
+    html += '<div class="portal-head"><div><p class="eyebrow"><span class="idx">13</span> MUSHIM scenery master</p>' +
+      '<h1>🗺️ 통합 풍경 DB <span class="sm-sub">버전 표기 없음 · KR / GL 통일 ID</span></h1>' +
+      '<p>Every landscape in one place — the live 340, the 200 candidates and the 600 planned. ID is KR-xxxx / GL-xxxx (SCN-* kept as <code>legacy_id</code>). ' +
+      'Pins on the map: <span class="sm-dot" style="background:#1f7a4d"></span> complete (Pro / free) · <span class="sm-dot" style="background:#c98a12"></span> candidate · <span class="sm-dot" style="background:#4a6fa5"></span> planned. ' +
+      'Rows without coordinates are counted separately and never pinned with a made-up position.</p></div>' +
+      '<div class="kpis">' +
+      '<div class="kpi"><b>' + k.total + '</b><span>곳 total</span></div>' +
+      '<div class="kpi"><b>' + k.img + '</b><span>이미지</span></div>' +
+      '<div class="kpi"><b>' + k.pp + '</b><span>후처리 마스터</span></div>' +
+      '<div class="kpi"><b>' + k.vid + '</b><span>18s 영상</span></div>' +
+      '<div class="kpi"><b>' + k.cov + '</b><span>v2 표지</span></div>' +
+      '<div class="kpi"><b>' + k.bak + '</b><span>2TB 백업</span></div>' +
+      '<div class="kpi"><b>' + k.app + '</b><span>앱·업로드</span></div>' +
+      '</div></div>';
+
+    // scope / tier chips
+    function chip(group, val, label, n) {
+      return '<button type="button" class="sm-chip" data-g="' + group + '" data-v="' + val + '" aria-pressed="' + ((ST.f[group] || "") === val ? "true" : "false") + '">' + label + ' <em>' + n + '</em></button>';
+    }
+    html += '<div class="sm-bar"><span class="sm-lab">범위</span>' + chip("scope", "", "전체", total) +
+      chip("scope", "KR", "🇰🇷 KR", cnt(function (r) { return r.scope === "KR"; })) +
+      chip("scope", "GL", "🌍 GL", cnt(function (r) { return r.scope === "GL"; })) +
+      '<span class="sm-lab">등급</span>' + chip("tier", "", "전체", total) +
+      chip("tier", "free", "free", cnt(function (r) { return r.access_tier === "free"; })) +
+      chip("tier", "pro", "pro", cnt(function (r) { return r.access_tier === "pro"; })) +
+      chip("tier", "candidate", "candidate", cnt(function (r) { return r.access_tier === "candidate"; })) +
+      chip("tier", "planned", "planned", cnt(function (r) { return r.access_tier === "planned"; })) + '</div>';
+
+    html += '<div class="sm-bar">' +
+      '<span class="sm-lab">누락</span><select id="smMissing" class="sm-sel">' +
+      '<option value="">전체</option><option value="has">누락 있음</option><option value="none">완비</option>' +
+      '<option value="m:image">이미지 없음</option><option value="m:video_18s">18s 영상 없음</option>' +
+      '<option value="m:cover_v2">v2 표지 없음</option><option value="m:2tb_backup">2TB 백업 없음</option></select>' +
+      '<span class="sm-lab">계절</span><select id="smSeason" class="sm-sel"><option value="">전체</option>' +
+      '<option value="all-season">사철</option><option value="spring">봄</option><option value="summer">여름</option><option value="autumn">가을</option><option value="winter">겨울</option></select>' +
+      '<span class="sm-lab">시간</span><select id="smTod" class="sm-sel"><option value="">전체</option>' +
+      '<option value="dawn">새벽</option><option value="day">낮</option><option value="dusk">노을</option><option value="night">밤</option></select>' +
+      '<input id="smQ" class="sm-q" type="search" placeholder="검색: 이름 · KR-0012 · SCN-341 · 국가 · 지역">' +
+      '<button type="button" class="sm-btn" id="smZoomKR">🇰🇷 한국 확대</button>' +
+      '<button type="button" class="sm-btn" id="smZoomGL">🌍 전세계</button>' +
+      '<button type="button" class="sm-btn sm-btn-alt" id="smBaseToggle">🗺 지도: 회백</button>' +
+      '<button type="button" class="sm-btn sm-reset" id="smReset">필터 초기화</button>' +
+      '</div>';
+
+    html += '<div class="sm-legend"><span><span class="sm-dot" style="background:#1f7a4d"></span> 완료 (free · pro · 영상+표지 OK)</span>' +
+      '<span><span class="sm-dot" style="background:#c98a12"></span> 후보 SCN-341~540 (제작 중/대기)</span>' +
+      '<span><span class="sm-dot" style="background:#4a6fa5"></span> 예정 신규 600 (planned)</span>' +
+      '<span><span class="sm-dot" style="background:#555; box-shadow:0 0 0 2px #fff, 0 0 0 3px #555"></span> 테두리 = 일부 산출물 누락</span>' +
+      '<span id="smMsg" class="sm-msg"></span></div>';
+    html += '<div id="smMap" class="sm-map" role="application" aria-label="통합 풍경 지도"></div>';
+    html += '<p id="smNoCoord" class="sm-note"></p>';
+    html += '<div id="smListWrap" class="sm-listwrap"><div class="sm-listhead"><b>목록</b> <span id="smCount"></span> ' +
+      '<label class="sm-mini"><input type="checkbox" id="smOnlyNoCoord"> 좌표 미기재만 보기</label></div>' +
+      '<div id="smList" class="sm-list"></div></div>';
+    host.innerHTML = html;
+
+    // events
+    Array.prototype.forEach.call(host.querySelectorAll(".sm-chip"), function (b) {
+      b.addEventListener("click", function () {
+        var g = b.getAttribute("data-g"), v = b.getAttribute("data-v");
+        ST.f[g] = (ST.f[g] === v && v !== "") ? "" : v;
+        Array.prototype.forEach.call(host.querySelectorAll('.sm-chip[data-g="' + g + '"]'), function (x) {
+          x.setAttribute("aria-pressed", x.getAttribute("data-v") === (ST.f[g] || "") ? "true" : "false");
+        });
+        refresh();
+      });
+    });
+    $("smMissing").addEventListener("change", function () { ST.f.missing = this.value; refresh(); });
+    $("smSeason").addEventListener("change", function () { ST.f.season = this.value; refresh(); });
+    $("smTod").addEventListener("change", function () { ST.f.tod = this.value; refresh(); });
+    var t = null;
+    $("smQ").addEventListener("input", function () { var vq = this.value; clearTimeout(t); t = setTimeout(function () { ST.f.q = vq.trim(); refresh(); }, 160); });
+    $("smZoomKR").addEventListener("click", function () { zoomTo("KR"); });
+    $("smZoomGL").addEventListener("click", function () { zoomTo("GL"); });
+    $("smBaseToggle").addEventListener("click", function () {
+      if (!ST.map) return;
+      ST.topoOn = !ST.topoOn;
+      if (ST.topoOn) { ST.map.removeLayer(ST.base); ST.map.removeLayer(ST.labels); ST.topo.addTo(ST.map); }
+      else { ST.map.removeLayer(ST.topo); ST.base.addTo(ST.map); ST.labels.addTo(ST.map); }
+      this.textContent = ST.topoOn ? "🗺 지도: 등고" : "🗺 지도: 회백";
+    });
+    $("smReset").addEventListener("click", function () {
+      ST.f = { scope: "", tier: "", missing: "", season: "", tod: "", q: "" };
+      $("smMissing").value = ""; $("smSeason").value = ""; $("smTod").value = ""; $("smQ").value = "";
+      Array.prototype.forEach.call(host.querySelectorAll(".sm-chip"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-v") === "" ? "true" : "false"); });
+      refresh();
+    });
+    $("smOnlyNoCoord").addEventListener("change", function () { renderList(); });
+
+    initMap();
+    refresh();
+  }
+
+  /* ---------- map ---------- */
+  function initMap() {
+    if (ST.didInitMap) { ST.layer && ST.layer.clearLayers(); return; }
+    if (!window.L) { if ($("smMap")) $("smMap").innerHTML = '<p class="sm-note" style="padding:16px">Map library (Leaflet) could not load — the list below still works.</p>'; return; }
+    ST.map = L.map("smMap", { worldCopyJump: true, minZoom: 2, zoomControl: true }).setView([36.2, 127.8], 6);
+    // 무료·키 없음: Esri World Light Gray (Carto Positron 에 가장 가까운 깔끔한 회백 톤) + 지명 라벨 레이어
+    ST.base = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
+    }).addTo(ST.map);
+    ST.labels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16
+    }).addTo(ST.map);
+    ST.topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+      maxZoom: 16, subdomains: "abc", attribution: "&copy; OpenTopoMap (CC-BY-SA) &copy; OpenStreetMap"
+    });
+    ST.layer = L.layerGroup().addTo(ST.map);
+    ST.map.on("popupopen", function (e) {
+      var el = e.popup.getElement();
+      if (!el) return;
+      Array.prototype.forEach.call(el.querySelectorAll("img[data-smpath]"), function (im) {
+        var p = im.getAttribute("data-smpath");
+        if (p && ST.urls[p]) im.src = ST.urls[p];
+      });
+    });
+    ST.didInitMap = true;
+    setTimeout(function () { ST.map.invalidateSize(); }, 250);
+  }
+
+  function zoomTo(scope) {
+    if (!ST.map) return;
+    if (scope === "KR") ST.map.fitBounds([[33.0, 125.8], [38.7, 130.0]], { padding: [10, 10] });
+    else ST.map.setView([22, 15], 2);
+  }
+
+  function pinStyle(r) {
+    var col = PIN[r.access_tier] || "#666";
+    var miss = (r.missing_items || []).length > 0;
+    return { radius: (r.access_tier === "planned" ? 4.5 : 5.5), color: miss ? "#2b2b2b" : "#ffffff", weight: miss ? 2 : 1, opacity: 0.95,
+             fillColor: col, fillOpacity: r.access_tier === "planned" ? 0.68 : 0.88 };
+  }
+
+  function popupHtml(r) {
+    var ok = function (f, label) { return '<span class="sm-badge ' + (r[f] ? 'sm-ok' : 'sm-no') + '">' + (r[f] ? '✓' : '✗') + ' ' + label + '</span>'; };
+    var thumb = r.thumb_path ? '<img class="sm-popimg" data-smpath="' + esc(r.thumb_path) + '" alt="">' : '';
+    var miss = (r.missing_items || []).length ? '<div class="sm-popmiss"><b>누락:</b> ' + esc(r.missing_items.join(', ')) + '</div>' : '<div class="sm-popmiss sm-allok">모든 산출물 완비</div>';
+    var up = [];
+    if (r.yt_queue_no) up.push('유튜브 큐 #' + r.yt_queue_no);
+    if (r.yt_published_url) up.push('<a href="' + esc(r.yt_published_url) + '" target="_blank" rel="noopener">YouTube ↗</a>');
+    if (r.ig_published_url) up.push('<a href="' + esc(r.ig_published_url) + '" target="_blank" rel="noopener">IG ↗</a>');
+    if (r.pin_published_url) up.push('<a href="' + esc(r.pin_published_url) + '" target="_blank" rel="noopener">Pin ↗</a>');
+    return '<div class="sm-pop">' + thumb +
+      '<div class="sm-popid">' + esc(r.id) + (r.legacy_id ? ' · <span>' + esc(r.legacy_id) + '</span>' : '') + ' · <span class="sm-tier sm-t-' + esc(r.access_tier) + '">' + esc(TIER_KO[r.access_tier] || r.access_tier) + '</span></div>' +
+      '<div class="sm-popname">' + esc(r.name_ko) + '</div><div class="sm-popen">' + esc(r.name_en) + '</div>' +
+      '<div class="sm-popmeta">' + esc(r.country || '—') + (r.region ? ' · ' + esc(r.region) : '') + '</div>' +
+      '<div class="sm-popmeta">' + (r.elevation_m != null ? '해발 ' + esc(r.elevation_m) + ' m' : '해발 —') + ' · ' + esc(SEASON_KO[r.season] || r.season || '—') + ' · ' + esc(TOD_KO[r.time_of_day] || r.time_of_day || '—') + '</div>' +
+      '<div class="sm-popflags">' + ok('has_image', '이미지') + ok('has_postprocess', '후처리') + ok('has_video_18s', '18s영상') + ok('has_cover_v2', 'v2표지') + ok('has_2tb_backup', '2TB') + ok('in_app', '앱') + '</div>' +
+      miss +
+      (up.length ? '<div class="sm-popmeta">' + up.join(' · ') + '</div>' : '') +
+      (r.series ? '<div class="sm-popmeta">시리즈 ' + esc(r.series) + (r.style_group ? ' · ' + esc(r.style_group) : '') + '</div>' : '') +
+      '</div>';
+  }
+
+  function refresh() {
+    var rows = filtered();
+    // map
+    if (ST.map && ST.layer) {
+      ST.layer.clearLayers();
+      if (rows.length <= 1600) {
+        rows.forEach(function (r) {
+          if (r.lat == null || r.lon == null) return;
+          var mk = L.circleMarker([r.lat, r.lon], pinStyle(r));
+          mk.bindPopup(popupHtml(r), { maxWidth: 260, minWidth: 190 });
+          mk.addTo(ST.layer);
+        });
+      }
+    }
+    var noc = rows.filter(function (r) { return r.lat == null; }).length;
+    var shownPins = rows.length - noc;
+    if ($("smNoCoord")) $("smNoCoord").textContent = "📍 지도 핀 " + shownPins + "곳 · 좌표 미기재 " + noc + "건 (지도에 찍지 않음)";
+    if ($("smMsg")) $("smMsg").textContent = rows.length + " / " + ST.rows.length + " 곳 표시";
+    renderList();
+  }
+
+  function renderList() {
+    var rows = filtered();
+    if ($("smOnlyNoCoord") && $("smOnlyNoCoord").checked) rows = rows.filter(function (r) { return r.lat == null; });
+    var limit = 300;
+    var shown = rows.slice(0, limit);
+    var h = '<table class="sm-tbl"><thead><tr><th></th><th>ID</th><th>legacy</th><th>이름</th><th>국가 / 지역</th><th>계절·시간</th><th>등급</th><th>산출물</th><th>누락</th></tr></thead><tbody>';
+    shown.forEach(function (r) {
+      var flags = (r.has_image ? 'I' : '·') + (r.has_postprocess ? 'P' : '·') + (r.has_video_18s ? 'V' : '·') + (r.has_cover_v2 ? 'C' : '·') + (r.has_2tb_backup ? 'B' : '·') + (r.in_app ? 'A' : '·');
+      h += '<tr data-id="' + esc(r.id) + '"><td>' + (r.thumb_path ? '<img class="sm-thumb" data-smpath="' + esc(r.thumb_path) + '" alt="">' : '<span class="sm-thumb sm-thumb-empty"></span>') + '</td>' +
+        '<td><b>' + esc(r.id) + '</b></td><td>' + esc(r.legacy_id || '—') + '</td>' +
+        '<td><b>' + esc(r.name_ko) + '</b><br><span class="sm-en">' + esc(r.name_en) + '</span></td>' +
+        '<td>' + esc(r.country || '—') + '<br><span class="sm-en">' + esc(r.region || '') + '</span></td>' +
+        '<td>' + esc(SEASON_KO[r.season] || r.season || '—') + ' · ' + esc(TOD_KO[r.time_of_day] || r.time_of_day || '—') + '</td>' +
+        '<td><span class="sm-tier sm-t-' + esc(r.access_tier) + '">' + esc(TIER_KO[r.access_tier] || r.access_tier) + '</span></td>' +
+        '<td class="sm-flags" title="I 이미지 · P 후처리 · V 18s영상 · C v2표지 · B 2TB · A 앱">' + flags + '</td>' +
+        '<td class="sm-miss">' + esc((r.missing_items || []).join(', ') || '—') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    if (rows.length > limit) h += '<p class="sm-note">… ' + (rows.length - limit) + '곳 더 (검색·필터로 좁히세요)</p>';
+    if (!rows.length) h += '<p class="sm-note">조건에 맞는 곳이 없습니다.</p>';
+    $("smList").innerHTML = h;
+    if ($("smCount")) $("smCount").textContent = '— ' + rows.length + '곳' + (rows.length > limit ? ' (앞 ' + limit + '곳 표시)' : '');
+    applyThumbs();
+    // 행 클릭 → 지도로
+    Array.prototype.forEach.call(document.querySelectorAll("#smList tbody tr"), function (tr) {
+      tr.addEventListener("click", function () {
+        var id = tr.getAttribute("data-id");
+        var r = null; ST.rows.forEach(function (x) { if (x.id === id) r = x; });
+        if (!r) return;
+        if (r.lat != null && ST.map) { ST.map.setView([r.lat, r.lon], Math.max(ST.map.getZoom(), r.scope === "KR" ? 10 : 6)); }
+        openCard(r);
+      });
+    });
+  }
+
+  function openCard(r) {
+    var old = $("smCard"); if (old) old.parentNode.removeChild(old);
+    var d = document.createElement("div"); d.id = "smCard"; d.className = "sm-card";
+    d.innerHTML = '<button type="button" class="cz-close" aria-label="close">×</button>' + popupHtml(r).replace('class="sm-pop"', 'class="sm-pop sm-pop-big"');
+    document.body.appendChild(d);
+    Array.prototype.forEach.call(d.querySelectorAll("img[data-smpath]"), function (im) { var p = im.getAttribute("data-smpath"); if (ST.urls[p]) im.src = ST.urls[p]; });
+    d.addEventListener("click", function (e) { if (e.target && e.target.tagName === "A") return; d.parentNode.removeChild(d); });
+  }
+
+  window.SC_MASTER_SHOW = function () { if (!ST.loaded && !ST.busy) load(); else if (ST.loaded && ST.map) setTimeout(function () { ST.map.invalidateSize(); }, 120); };
+})();
+
+</script>
 <script src="assets/site.js?v=5"></script>
 </body>
 </html>
