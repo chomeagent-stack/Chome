@@ -1608,6 +1608,14 @@
 .sm-ok { background: #e6f2ea; color: #1f6f4a; }
 .sm-no { background: #f6e7e4; color: #9a4c3e; }
 .sm-popmiss { font-size: 11px; color: #8d4a3e; }
+.sm-poptags { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 3px; }
+.sm-tag { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: #eef1ee; color: #3b4a3e; white-space: nowrap; }
+.sm-tag-o { background: #e6efe9; color: #1f5e43; }
+.sm-tag-t { background: #e9eef5; color: #34517a; }
+.sm-tag-m { background: #f3eee2; color: #6b5a2a; }
+.sm-tag-d { background: #f0edf5; color: #54457a; }
+.sm-tag-w { background: #e4f0f2; color: #2a5a66; }
+#smApp .sm-tagcell { font-size: 11px; color: #4c5a4f; max-width: 230px; }
 .sm-allok { color: #1f6f4a; }
 #smCard { position: fixed; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, .28); padding: 14px 14px 10px; width: 280px; max-height: 92vh; overflow: auto; }
 #smCard .sm-pop-big { max-width: none; }
@@ -10753,13 +10761,18 @@
 
   var ST = {
     loaded: false, busy: false, failed: "", rows: [], urls: {}, signedAt: 0,
-    f: { scope: "", tier: "", missing: "", season: "", tod: "", q: "" },
+    f: { scope: "", tier: "", missing: "", season: "", tod: "", q: "", open: "", terr: "", mood: "", depth: "", water: "" },
     map: null, layer: null, didInitMap: false, popupRow: null
   };
   var TIER_KO = { free: "무료", pro: "Pro", candidate: "후보", planned: "예정" };
   var SEASON_KO = { "all-season": "사철", spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
   var TOD_KO = { day: "낮", dawn: "새벽", dusk: "노을", night: "밤" };
   var PIN = { free: "#1f7a4d", pro: "#1f7a4d", candidate: "#c98a12", planned: "#4a6fa5" };
+  // 환경심리학 기반 지형·시야 태그 (2026-12-29 · 전 1,140곳)
+  var OPEN_KO = { open: "탁 트임", balanced: "중간", enclosed: "아늑함/숲속" };
+  var TERR_KO = { ridge: "능선·고원", water: "호수·강·폭포", forest: "숲·대나무·이끼", peak: "바위산·봉우리·절벽", coastal: "해안·섬", plain: "초원·들판·차밭·정원", desert: "사막·협곡·사구" };
+  var DEPTH_KO = { high: "다층 원경", mid: "중경", low: "단일 평면" };
+  var MOOD_KO = { expansive: "숨이 트이는", calm: "고요히 가라앉는", grounded: "아늑히 품어 주는", awe: "기분 전환·경외" };
 
   function fail(t) { var h = $("smApp"); if (h) h.innerHTML = '<p class="scs-status is-err">' + esc(t) + '</p>'; }
 
@@ -10816,6 +10829,11 @@
     if (f.tier && r.access_tier !== f.tier) return false;
     if (f.season && r.season !== f.season) return false;
     if (f.tod && r.time_of_day !== f.tod) return false;
+    if (f.open && r.openness !== f.open) return false;
+    if (f.terr && r.terrain_type !== f.terr) return false;
+    if (f.mood && r.restoration_mood !== f.mood) return false;
+    if (f.depth && r.depth_layers !== f.depth) return false;
+    if (f.water && String(!!r.water_presence) !== f.water) return false;
     if (f.missing === "has" && !(r.missing_items && r.missing_items.length)) return false;
     if (f.missing === "none" && (r.missing_items && r.missing_items.length)) return false;
     if (f.missing && f.missing.indexOf("m:") === 0) {
@@ -10876,6 +10894,20 @@
       chip("tier", "candidate", "candidate", cnt(function (r) { return r.access_tier === "candidate"; })) +
       chip("tier", "planned", "planned", cnt(function (r) { return r.access_tier === "planned"; })) + '</div>';
 
+    // 환경심리 태그 필터 (시야 · 지형 · 회복 무드 · 깊이층 · 물)
+    function chipT(group, val, label) { return chip(group, val, label, cnt(function (r) { return String(r[{open:"openness",terr:"terrain_type",mood:"restoration_mood",depth:"depth_layers"}[group]]) === val; })); }
+    html += '<div class="sm-bar"><span class="sm-lab">시야</span>' + chip("open", "", "전체", total) +
+      Object.keys(OPEN_KO).map(function (k) { return chipT("open", k, OPEN_KO[k]); }).join("") +
+      '<span class="sm-lab">지형</span>' + chip("terr", "", "전체", total) +
+      Object.keys(TERR_KO).map(function (k) { return chipT("terr", k, TERR_KO[k]); }).join("") + '</div>';
+    html += '<div class="sm-bar"><span class="sm-lab">회복 무드</span>' + chip("mood", "", "전체", total) +
+      Object.keys(MOOD_KO).map(function (k) { return chipT("mood", k, MOOD_KO[k]); }).join("") +
+      '<span class="sm-lab">깊이</span>' + chip("depth", "", "전체", total) +
+      Object.keys(DEPTH_KO).map(function (k) { return chipT("depth", k, DEPTH_KO[k]); }).join("") +
+      '<span class="sm-lab">물</span>' + chip("water", "", "전체", total) +
+      chip("water", "true", "물 있음", cnt(function (r) { return !!r.water_presence; })) +
+      chip("water", "false", "물 없음", cnt(function (r) { return !r.water_presence; })) + '</div>';
+
     html += '<div class="sm-bar">' +
       '<span class="sm-lab">누락</span><select id="smMissing" class="sm-sel">' +
       '<option value="">전체</option><option value="has">누락 있음</option><option value="none">완비</option>' +
@@ -10930,7 +10962,7 @@
       this.textContent = ST.topoOn ? "🗺 지도: 등고" : "🗺 지도: 회백";
     });
     $("smReset").addEventListener("click", function () {
-      ST.f = { scope: "", tier: "", missing: "", season: "", tod: "", q: "" };
+      ST.f = { scope: "", tier: "", missing: "", season: "", tod: "", q: "", open: "", terr: "", mood: "", depth: "", water: "" };
       $("smMissing").value = ""; $("smSeason").value = ""; $("smTod").value = ""; $("smQ").value = "";
       Array.prototype.forEach.call(host.querySelectorAll(".sm-chip"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-v") === "" ? "true" : "false"); });
       refresh();
@@ -11000,6 +11032,13 @@
       miss +
       (up.length ? '<div class="sm-popmeta">' + up.join(' · ') + '</div>' : '') +
       (r.series ? '<div class="sm-popmeta">시리즈 ' + esc(r.series) + (r.style_group ? ' · ' + esc(r.style_group) : '') + '</div>' : '') +
+      '<div class="sm-poptags">' +
+        '<span class="sm-tag sm-tag-o">' + esc(OPEN_KO[r.openness] || '—') + '</span>' +
+        '<span class="sm-tag sm-tag-t">' + esc(TERR_KO[r.terrain_type] || '—') + '</span>' +
+        '<span class="sm-tag sm-tag-m">' + esc(MOOD_KO[r.restoration_mood] || '—') + '</span>' +
+        '<span class="sm-tag sm-tag-d">' + esc(DEPTH_KO[r.depth_layers] || '—') + '</span>' +
+        '<span class="sm-tag sm-tag-w">' + (r.water_presence ? '물 있음' : '물 없음') + '</span>' +
+      '</div>' +
       '</div>';
   }
 
@@ -11029,7 +11068,7 @@
     if ($("smOnlyNoCoord") && $("smOnlyNoCoord").checked) rows = rows.filter(function (r) { return r.lat == null; });
     var limit = 300;
     var shown = rows.slice(0, limit);
-    var h = '<table class="sm-tbl"><thead><tr><th></th><th>ID</th><th>legacy</th><th>이름</th><th>국가 / 지역</th><th>계절·시간</th><th>등급</th><th>산출물</th><th>누락</th></tr></thead><tbody>';
+    var h = '<table class="sm-tbl"><thead><tr><th></th><th>ID</th><th>legacy</th><th>이름</th><th>국가 / 지역</th><th>계절·시간</th><th>태그</th><th>등급</th><th>산출물</th><th>누락</th></tr></thead><tbody>';
     shown.forEach(function (r) {
       var flags = (r.has_image ? 'I' : '·') + (r.has_postprocess ? 'P' : '·') + (r.has_video_18s ? 'V' : '·') + (r.has_cover_v2 ? 'C' : '·') + (r.has_2tb_backup ? 'B' : '·') + (r.in_app ? 'A' : '·');
       h += '<tr data-id="' + esc(r.id) + '"><td>' + (r.thumb_path ? '<img class="sm-thumb" data-smpath="' + esc(r.thumb_path) + '" alt="">' : '<span class="sm-thumb sm-thumb-empty"></span>') + '</td>' +
@@ -11037,6 +11076,7 @@
         '<td><b>' + esc(r.name_ko) + '</b><br><span class="sm-en">' + esc(r.name_en) + '</span></td>' +
         '<td>' + esc(r.country || '—') + '<br><span class="sm-en">' + esc(r.region || '') + '</span></td>' +
         '<td>' + esc(SEASON_KO[r.season] || r.season || '—') + ' · ' + esc(TOD_KO[r.time_of_day] || r.time_of_day || '—') + '</td>' +
+        '<td class="sm-tagcell">' + esc(TERR_KO[r.terrain_type] || '—') + ' · ' + esc(OPEN_KO[r.openness] || '—') + ' · ' + esc(MOOD_KO[r.restoration_mood] || '—') + '</td>' +
         '<td><span class="sm-tier sm-t-' + esc(r.access_tier) + '">' + esc(TIER_KO[r.access_tier] || r.access_tier) + '</span></td>' +
         '<td class="sm-flags" title="I 이미지 · P 후처리 · V 18s영상 · C v2표지 · B 2TB · A 앱">' + flags + '</td>' +
         '<td class="sm-miss">' + esc((r.missing_items || []).join(', ') || '—') + '</td></tr>';
