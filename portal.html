@@ -206,6 +206,53 @@
   .ma-seed-edit .ma-seed-form { margin: 0; border: 0; padding: 0; background: transparent; }
   .ma-quote { font-size: 14.5px; line-height: 1.45; color: var(--ink); font-weight: 500; }
   .ma-quote small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 4px; font-weight: 400; }
+  /* 2026-12-30 — 🌾 퍼블릭 도메인 원문 3,300문장 검수 (pending staging · 팀 계정 전용) */
+  .pd-review { border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; padding: 14px 16px 12px; margin: 0 0 16px; }
+  .pd-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 10px; }
+  .pd-title h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .pd-tag { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-deep); border: 1px solid #BFE3DA; background: var(--teal-tint-2); border-radius: 2px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
+  .pd-sub { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; max-width: 72ch; }
+  .pd-prog { min-width: 240px; flex: 0 1 320px; }
+  .pd-prog-top { font-size: 12px; color: var(--muted); }
+  .pd-prog-top b { font-family: var(--font-mono); font-size: 18px; color: var(--ink); font-weight: 500; }
+  .pd-bar { height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 5px 0 6px; }
+  .pd-bar i { display: block; height: 100%; background: var(--teal); transition: width .18s ease; }
+  .pd-counts { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+  .pd-counts b { font-family: var(--font-mono); font-weight: 500; color: var(--ink); }
+  .pd-c--ok b { color: var(--teal-deep); }
+  .pd-c--hold b { color: #8A6D3B; }
+  .pd-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 8px; }
+  .pd-filters { display: flex; gap: 4px; flex-wrap: wrap; }
+  .pd-filters button { font: inherit; font-size: 12px; line-height: 1; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--body); cursor: pointer; }
+  .pd-filters button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-tint); color: var(--teal-deep); }
+  .pd-search { flex: 1 1 220px; min-width: 200px; }
+  .pd-search input { width: 100%; min-width: 0; }
+  .pd-exports { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 10px; }
+  .pd-saved { font-size: 11.5px; color: var(--muted-2); margin-left: auto; }
+  .pd-item { display: flex; gap: 12px; align-items: flex-start; border-top: 1px dashed var(--line); padding: 11px 0 10px; }
+  .pd-item:first-child { border-top: 0; }
+  .pd-item-main { flex: 1 1 auto; min-width: 0; }
+  .pd-q-ko { font-size: 14px; line-height: 1.5; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+  .pd-q-en { font-size: 12.5px; line-height: 1.5; color: var(--body); margin-top: 3px; overflow-wrap: anywhere; }
+  .pd-q-orig { font-size: 11.5px; color: var(--muted-2); margin-top: 2px; overflow-wrap: anywhere; }
+  .pd-meta { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+  .pd-badge { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .05em; border: 1px solid var(--line); background: var(--bg-2); border-radius: 2px; padding: 2px 5px; color: var(--muted); white-space: nowrap; }
+  .pd-badge--goal { border-color: #BFE3DA; background: var(--teal-tint-2); color: var(--teal-deep); }
+  .pd-author { color: var(--ink); font-weight: 500; }
+  .pd-src { color: var(--muted); }
+  .pd-link { color: var(--teal-deep); text-decoration: underline; white-space: nowrap; }
+  .pd-item-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .pd-state { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; padding: 3px 7px; border-radius: 2px; border: 1px solid var(--line); color: var(--muted); background: var(--bg-2); white-space: nowrap; }
+  .pd-state.is-approved { border-color: #BFE3DA; background: var(--teal-tint-2); color: var(--teal-deep); }
+  .pd-state.is-held { border-color: #E7DCC8; background: #FBF7EF; color: #8A6D3B; }
+  .pd-btns { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .pd-btns button { font: inherit; font-size: 11.5px; line-height: 1; padding: 6px 9px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .pd-btns button:hover { border-color: var(--teal); color: var(--teal-deep); }
+  .pd-btns button.is-on[data-pdact="approve"] { border-color: var(--teal); background: var(--teal); color: #fff; }
+  .pd-btns button.is-on[data-pdact="hold"] { border-color: #C9A86A; background: #FBF7EF; color: #8A6D3B; font-weight: 600; }
+  .pd-pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .pd-empty { padding: 18px 0; text-align: center; color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 720px) { .pd-item { flex-direction: column; } .pd-item-side { align-items: flex-start; flex-direction: row; } }
   /* 2026-12-21 — 👥 Accounts (MUSHIM 가입자) 탭 */
   .ma-acct-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .ma-acct-stat { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; min-width: 104px; }
@@ -3347,6 +3394,83 @@
           <div id="maViewSeed" hidden>
             <div class="ma-seed-stats" id="maSeedStats"><div class="ma-seed-stats-row"><div class="ma-seed-stat"><b>—</b><span>Loading</span></div></div></div>
 
+            <!-- 2026-12-30 — 🌾 퍼블릭 도메인 원문 3,300문장 검수 (pending staging · 팀 계정 전용) -->
+            <section class="pd-review" id="maPdReview" hidden aria-label="Public-domain seed review">
+              <div class="pd-head">
+                <div class="pd-title">
+                  <h3>🌾 퍼블릭 도메인 원문 3,300문장 검수 <span class="pd-tag">pending staging</span></h3>
+                  <p class="pd-sub">Wikiquote(EN·KO·JA·ZH) 저작권 만료 원문에서 모은 검수 대기 후보입니다. <b>승인</b>·<b>보류</b> 결정은 이 브라우저에 저장되고, 아래 <b>SQL/JSON 내보내기</b>로 Supabase에 반영합니다. <b>원문 출처 ↗</b>로 원문을 바로 확인하세요.</p>
+                </div>
+                <div class="pd-prog">
+                  <div class="pd-prog-top"><b id="maPdDone">0</b> / <span id="maPdTotal">3,300</span> 검수 완료</div>
+                  <div class="pd-bar"><i id="maPdBar" style="width:0%"></i></div>
+                  <div class="pd-counts">
+                    <span class="pd-c pd-c--ok">승인 <b id="maPdOk">0</b></span>
+                    <span class="pd-c pd-c--hold">보류 <b id="maPdHold">0</b></span>
+                    <span class="pd-c">대기 <b id="maPdPend">0</b></span>
+                  </div>
+                </div>
+              </div>
+              <div class="pd-tools">
+                <div class="pd-filters" id="maPdFilters" role="group" aria-label="검수 상태 필터">
+                  <button type="button" data-pdstatus="all" aria-pressed="true">전체</button>
+                  <button type="button" data-pdstatus="pending" aria-pressed="false">대기</button>
+                  <button type="button" data-pdstatus="approved" aria-pressed="false">승인</button>
+                  <button type="button" data-pdstatus="held" aria-pressed="false">보류</button>
+                </div>
+                <select class="ma-select" id="maPdGoal" aria-label="결 필터">
+                  <option value="">전체 결 · All goals</option>
+                  <option value="focus">집중 Focus</option>
+                  <option value="calm">고요 Calm</option>
+                  <option value="energy">활력 Energy</option>
+                  <option value="action">실행 Action</option>
+                  <option value="bliss">환희 Bliss</option>
+                  <option value="sleep">수면 Sleep</option>
+                </select>
+                <select class="ma-select" id="maPdCat" aria-label="분류 필터">
+                  <option value="">전체 분류 · All</option>
+                  <option value="고전·철학">고전·철학</option>
+                  <option value="현대·문학">현대·문학</option>
+                  <option value="마음챙김·호흡">마음챙김·호흡</option>
+                  <option value="뇌과학·심리">뇌과학·심리</option>
+                  <option value="인물·리더">인물·리더</option>
+                  <option value="자연·산수">자연·산수</option>
+                  <option value="질문·전환">질문·전환</option>
+                  <option value="자기암시">자기암시</option>
+                </select>
+                <select class="ma-select" id="maPdLang" aria-label="원문 언어 필터">
+                  <option value="">원문 언어 전체</option>
+                  <option value="ko">한국어 원문</option>
+                  <option value="en">English 원문</option>
+                  <option value="ja">日本語 원문</option>
+                  <option value="zh">中文 원문</option>
+                </select>
+                <select class="ma-select" id="maPdSite" aria-label="출처 사이트 필터">
+                  <option value="">출처 전체</option>
+                  <option value="en">en.wikiquote</option>
+                  <option value="ko">ko.wikiquote</option>
+                  <option value="ja">ja.wikiquote</option>
+                  <option value="zh">zh.wikiquote</option>
+                </select>
+                <form class="ma-search pd-search" id="maPdSearchForm" autocomplete="off">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="maPdQ" type="search" placeholder="문장 · 저자 · 출처 검색 (Korean or English)…" aria-label="검색">
+                </form>
+              </div>
+              <div class="pd-exports">
+                <button type="button" class="ma-btn" id="maPdExportJson">결정 JSON 내보내기</button>
+                <button type="button" class="ma-btn ma-btn--ok" id="maPdExportSql">승인분 SQL 내보내기</button>
+                <button type="button" class="ma-btn" id="maPdReset">결정 초기화</button>
+                <span class="pd-saved" id="maPdSaved">승인/보류는 이 브라우저에만 저장됩니다.</span>
+              </div>
+              <div id="maPdList"><p class="pd-empty">Loading the public-domain staging…</p></div>
+              <div class="pd-pager">
+                <button type="button" class="ma-btn" id="maPdPrev">← 이전</button>
+                <span id="maPdPageInfo">—</span>
+                <button type="button" class="ma-btn" id="maPdNext">다음 →</button>
+              </div>
+            </section>
+
             <div class="ma-bar">
               <form class="ma-search" id="maSeedForm" autocomplete="off">
                 <span aria-hidden="true">⌕</span>
@@ -3370,6 +3494,8 @@
                   <option value="인물·리더">인물·리더</option>
                   <option value="현대·문학">현대·문학</option>
                   <option value="자기암시">자기암시</option>
+                  <option value="자연·산수">자연·산수</option>
+                  <option value="질문·전환">질문·전환</option>
                 </select>
                 <select class="ma-select" id="maSeedAct" aria-label="Filter by state">
                   <option value="all">전체 상태 · All states</option>
@@ -3399,6 +3525,8 @@
                   <option value="뇌과학·심리">뇌과학·심리</option>
                   <option value="인물·리더">인물·리더</option>
                   <option value="현대·문학">현대·문학</option>
+                  <option value="자연·산수">자연·산수</option>
+                  <option value="질문·전환">질문·전환</option>
                 </select>
               </label>
               <label class="w2"><span class="k">작가 국문 Author (KO)</span>
@@ -6720,6 +6848,7 @@
     $("maTabReports").setAttribute("aria-selected", view === "reports" ? "true" : "false");
     $("maTabCodes").setAttribute("aria-selected", view === "codes" ? "true" : "false");
     $("maTabSeed").setAttribute("aria-selected", view === "seed" ? "true" : "false");
+    if (view === "seed" && MA.team === true) pdEnsure();
   }
 
   // ---------- 👥 Accounts (MUSHIM 가입자) — 2026-12-21 ----------
@@ -6879,7 +7008,7 @@
     var goals = Object.keys(MA_GOAL).map(function (g) {
       return '<option value="' + g + '"' + ((q && q.goal === g) ? " selected" : "") + ">" + MA_GOAL[g] + " " + MA_GOAL_EN[g] + "</option>";
     }).join("");
-    var cats = ["자기암시", "고전·철학", "마음챙김·호흡", "뇌과학·심리", "현대·문학", "인물·리더"].map(function (c) {
+    var cats = ["자기암시", "고전·철학", "마음챙김·호흡", "뇌과학·심리", "현대·문학", "인물·리더", "자연·산수", "질문·전환"].map(function (c) {
       return '<option value="' + c + '"' + ((q && q.category === c) ? " selected" : "") + ">" + c + "</option>";
     }).join("");
     return '<div class="ma-seed-form">' +
@@ -6986,6 +7115,217 @@
       isRecommended: chk("isRecommended"),
       isActive: chk("isActive")
     };
+  }
+
+  // ---------- 🌾 퍼블릭 도메인 원문 3,300문장 검수 (pending staging · 2026-12-30) ----------
+  // portal.html 과 같은 폴더의 `seed_pd_3300_pending.json` 을 읽습니다(로그인한 팀 계정에만 보이는 화면).
+  // 승인/보류 상태는 이 브라우저의 localStorage 에만 저장되고, 내보내기(JSON/SQL)로 Supabase 반영을 실행합니다.
+  var PD_STORE = "mushim_seed_pd_3300_review_v1";
+  var PD = {
+    loaded: false, loading: false, error: null,
+    items: [], total: 0,
+    dec: {},
+    filter: { status: "all", goal: "", cat: "", lang: "", site: "", q: "" },
+    page: 0, pageSize: 40
+  };
+  var PD_GOAL = MA_GOAL;
+  var PD_GOAL_EN = MA_GOAL_EN;
+  var PD_STATE_LABEL = { approved: "승인", held: "보류", pending: "대기" };
+
+  function pdLoadDecisions() {
+    try {
+      var raw = window.localStorage.getItem(PD_STORE);
+      PD.dec = raw ? (JSON.parse(raw) || {}) : {};
+    } catch (e) { PD.dec = {}; }
+  }
+  function pdSaveDecisions() {
+    try { window.localStorage.setItem(PD_STORE, JSON.stringify(PD.dec)); } catch (e) {}
+    var el = $("maPdSaved");
+    if (el) el.textContent = "이 브라우저에 저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function pdEnsure() {
+    if (PD.loaded || PD.loading) return;
+    PD.loading = true;
+    var box = $("maPdReview");
+    if (box) box.hidden = false;
+    var host = $("maPdList");
+    if (host) host.innerHTML = '<p class="pd-empty">퍼블릭 도메인 3,300문장 스테이징을 불러오는 중…</p>';
+    fetch("seed_pd_3300_pending.json?v=2026-12-30", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        PD.items = (d && d.items) || [];
+        PD.total = PD.items.length;
+        PD.loaded = true; PD.loading = false; PD.error = null;
+        pdLoadDecisions();
+        pdRender();
+      })
+      .catch(function (err) {
+        PD.loading = false; PD.error = err && err.message;
+        if (host) host.innerHTML = '<p class="pd-empty">스테이징을 읽지 못했습니다 — ' + maEsc((err && err.message) || "error") + '</p>';
+      });
+  }
+  function pdState(id) { return PD.dec[id] || "pending"; }
+  function pdCounts() {
+    var c = { approved: 0, held: 0, pending: 0 };
+    PD.items.forEach(function (q) { c[pdState(q.id)] += 1; });
+    return c;
+  }
+  function pdHay(q) {
+    return [q.text_ko || "", q.text_en || "", q.orig_text || "", q.author_ko || "", q.author_en || "",
+      q.source_note || "", q.source_url || "", q.era || "", q.category || "", q.goal || ""].join(" ").toLowerCase();
+  }
+  function pdFiltered() {
+    var f = PD.filter;
+    var ql = (f.q || "").trim().toLowerCase();
+    return PD.items.filter(function (q) {
+      if (f.status !== "all" && pdState(q.id) !== f.status) return false;
+      if (f.goal && q.goal !== f.goal) return false;
+      if (f.cat && q.category !== f.cat) return false;
+      if (f.lang && q.orig_lang !== f.lang) return false;
+      if (f.site && q.source_site !== f.site) return false;
+      if (ql && pdHay(q).indexOf(ql) < 0) return false;
+      return true;
+    });
+  }
+  function pdRender() {
+    var box = $("maPdReview");
+    if (box) box.hidden = false;
+    var c = pdCounts();
+    var done = c.approved + c.held;
+    if ($("maPdDone")) $("maPdDone").textContent = maNum(done);
+    if ($("maPdTotal")) $("maPdTotal").textContent = maNum(PD.total);
+    if ($("maPdOk")) $("maPdOk").textContent = maNum(c.approved);
+    if ($("maPdHold")) $("maPdHold").textContent = maNum(c.held);
+    if ($("maPdPend")) $("maPdPend").textContent = maNum(c.pending);
+    if ($("maPdBar")) $("maPdBar").style.width = (PD.total ? Math.round(done / PD.total * 100) : 0) + "%";
+
+    Array.prototype.forEach.call(document.querySelectorAll("#maPdFilters button[data-pdstatus]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-pdstatus") === PD.filter.status ? "true" : "false");
+    });
+    var list = pdFiltered();
+    var pages = Math.max(1, Math.ceil(list.length / PD.pageSize));
+    if (PD.page >= pages) PD.page = pages - 1;
+    if (PD.page < 0) PD.page = 0;
+    var start = PD.page * PD.pageSize;
+    var slice = list.slice(start, start + PD.pageSize);
+    var host = $("maPdList");
+    if (!list.length) {
+      host.innerHTML = '<p class="pd-empty">' + (PD.items.length ? "이 조건에 맞는 문장이 없습니다 — 필터를 바꿔 보세요." : "아직 스테이징 문장이 없습니다.") + "</p>";
+    } else {
+      var h = [];
+      slice.forEach(function (q) {
+        var st = pdState(q.id);
+        h.push('<div class="pd-item" data-pd="' + maEsc(q.id) + '">');
+        h.push('<div class="pd-item-main">');
+        h.push('<div class="pd-q-ko">「' + maEsc(q.text_ko) + "」</div>");
+        h.push('<div class="pd-q-en">' + maEsc(q.text_en) + "</div>");
+        if (q.orig_lang && q.orig_lang !== "ko" && q.orig_text && q.orig_text !== q.text_en) {
+          h.push('<div class="pd-q-orig">원문(' + maEsc(q.orig_lang) + "): " + maEsc(q.orig_text) + "</div>");
+        }
+        h.push('<div class="pd-meta">');
+        h.push('<span class="pd-badge pd-badge--goal">' + maEsc((PD_GOAL[q.goal] || q.goal) + " · " + (PD_GOAL_EN[q.goal] || "")) + "</span>");
+        h.push('<span class="pd-badge">' + maEsc(q.category) + "</span>");
+        h.push('<span class="pd-badge">' + maEsc(q.breathStateTag) + "</span>");
+        h.push('<span class="pd-badge">' + maEsc(q.tone) + "</span>");
+        h.push('<span class="pd-badge">' + maEsc(q.era || "—") + "</span>");
+        if (q.death_year) h.push('<span class="pd-badge">†' + maEsc(q.death_year) + "</span>");
+        h.push('<span class="pd-author">' + maEsc(q.author_ko || q.author_en) + " · " + maEsc(q.author_en) + "</span>");
+        if (q.source_note) h.push('<span class="pd-src">' + maEsc(q.source_note) + "</span>");
+        if (q.source_url) h.push('<a class="pd-link" href="' + maEsc(q.source_url) + '" target="_blank" rel="noopener noreferrer">원문 출처 ↗</a>');
+        h.push("</div></div>");
+        h.push('<div class="pd-item-side">');
+        h.push('<span class="pd-state is-' + st + '">' + PD_STATE_LABEL[st] + "</span>");
+        h.push('<div class="pd-btns">');
+        h.push('<button type="button" data-pdact="approve"' + (st === "approved" ? ' class="is-on"' : "") + ">승인</button>");
+        h.push('<button type="button" data-pdact="hold"' + (st === "held" ? ' class="is-on"' : "") + ">보류</button>");
+        h.push('<button type="button" data-pdact="clear"' + (st === "pending" ? ' class="is-on"' : "") + ">대기</button>");
+        h.push("</div></div></div>");
+      });
+      host.innerHTML = h.join("");
+    }
+    if ($("maPdPageInfo")) $("maPdPageInfo").textContent = list.length ? ((PD.page + 1) + " / " + pages + " · " + maNum(list.length) + "문장") : "0문장";
+    if ($("maPdPrev")) $("maPdPrev").disabled = PD.page <= 0;
+    if ($("maPdNext")) $("maPdNext").disabled = PD.page >= pages - 1;
+  }
+  function pdDownload(name, text, mime) {
+    var blob = new Blob([text], { type: mime || "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+  }
+  function pdExportJson() {
+    var c = pdCounts();
+    var approved = [], held = [];
+    PD.items.forEach(function (q) { var s = pdState(q.id); if (s === "approved") approved.push(q.id); else if (s === "held") held.push(q.id); });
+    var out = {
+      batch: "seed_pd_3300_2026-12-30", generated_at: new Date().toISOString(),
+      total: PD.total, counts: c, approved: approved, held: held, decisions: PD.dec
+    };
+    pdDownload("seed_pd_3300_review_decisions.json", JSON.stringify(out, null, 1));
+  }
+  function pdSqlQuote(s) { return "'" + String(s == null ? "" : s).replace(/'/g, "''") + "'"; }
+  function pdExportSql() {
+    var approved = [], held = [];
+    PD.items.forEach(function (q) { var s = pdState(q.id); if (s === "approved") approved.push(q); else if (s === "held") held.push(q); });
+    var lines = [];
+    lines.push("-- MUSHIM seed PD 3,300 — 포털 검수 승인분 활성화 SQL");
+    lines.push("-- 생성: " + new Date().toISOString() + " · 승인 " + approved.length + " · 보류 " + held.length + " / " + PD.total);
+    lines.push("-- 전제: seed_pd_3300.sql 로 pending 3,300행이 이미 들어가 있어야 합니다.");
+    lines.push("begin;");
+    approved.forEach(function (q) {
+      lines.push("update public.mushim_seed_quotes set is_active = true, review_status = 'approved' where text_ko = " + pdSqlQuote(q.text_ko) + " and review_status = 'pending';");
+    });
+    held.forEach(function (q) {
+      lines.push("update public.mushim_seed_quotes set is_active = false, review_status = 'held' where text_ko = " + pdSqlQuote(q.text_ko) + " and review_status = 'pending';");
+    });
+    lines.push("commit;");
+    pdDownload("seed_pd_3300_approved_" + new Date().toISOString().slice(0, 10) + ".sql", lines.join("\n") + "\n", "text/sql;charset=utf-8");
+  }
+  function pdBind() {
+    var box = $("maPdReview");
+    if (!box) return;
+    var fBox = $("maPdFilters");
+    if (fBox) fBox.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-pdstatus]") : null;
+      if (!b) return;
+      PD.filter.status = b.getAttribute("data-pdstatus") || "all";
+      PD.page = 0;
+      pdRender();
+    });
+    var selGoal = $("maPdGoal"); if (selGoal) selGoal.addEventListener("change", function () { PD.filter.goal = this.value; PD.page = 0; pdRender(); });
+    var selCat = $("maPdCat"); if (selCat) selCat.addEventListener("change", function () { PD.filter.cat = this.value; PD.page = 0; pdRender(); });
+    var selLang = $("maPdLang"); if (selLang) selLang.addEventListener("change", function () { PD.filter.lang = this.value; PD.page = 0; pdRender(); });
+    var selSite = $("maPdSite"); if (selSite) selSite.addEventListener("change", function () { PD.filter.site = this.value; PD.page = 0; pdRender(); });
+    var qInput = $("maPdQ");
+    if (qInput) qInput.addEventListener("input", function () { PD.filter.q = this.value.trim(); PD.page = 0; pdRender(); });
+    var sForm = $("maPdSearchForm");
+    if (sForm) sForm.addEventListener("submit", function (e) { e.preventDefault(); PD.filter.q = qInput ? qInput.value.trim() : ""; PD.page = 0; pdRender(); });
+    var listHost = $("maPdList");
+    if (listHost) listHost.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("button[data-pdact]") : null;
+      if (!btn) return;
+      var row = btn.closest ? btn.closest(".pd-item") : null;
+      if (!row) return;
+      var id = row.getAttribute("data-pd");
+      var act = btn.getAttribute("data-pdact");
+      if (act === "approve") PD.dec[id] = "approved";
+      else if (act === "hold") PD.dec[id] = "held";
+      else delete PD.dec[id];
+      pdSaveDecisions();
+      pdRender();
+    });
+    var prev = $("maPdPrev"); if (prev) prev.addEventListener("click", function () { if (PD.page > 0) { PD.page -= 1; pdRender(); } });
+    var next = $("maPdNext"); if (next) next.addEventListener("click", function () { PD.page += 1; pdRender(); });
+    var e1 = $("maPdExportJson"); if (e1) e1.addEventListener("click", pdExportJson);
+    var e2 = $("maPdExportSql"); if (e2) e2.addEventListener("click", pdExportSql);
+    var rst = $("maPdReset"); if (rst) rst.addEventListener("click", function () {
+      if (!confirm("이 브라우저에 저장된 검수 결정을 모두 지울까요?")) return;
+      try { window.localStorage.removeItem(PD_STORE); } catch (e) {}
+      PD.dec = {};
+      pdRender();
+    });
   }
 
   var MA_REASON = { name: "Nickname", spam: "Spam / ads", other: "Other" };
@@ -7470,6 +7810,7 @@
         return maRun("mushim_admin_seed_quote_delete", { p_id: rid }, "문장을 지웠습니다.", btn);
       }
     });
+    pdBind();
   })();
 
   function maToggleMembers(fid) {
