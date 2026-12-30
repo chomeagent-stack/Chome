@@ -13,6 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
   /* ---------- Portal: sign-in ---------- */
   .portal-main { min-height: calc(100vh - var(--header-h)); background: var(--bg-2); }
@@ -1684,6 +1686,33 @@
 @media (max-width: 560px) {
   #wkApp .wk-grid { grid-template-columns: 1fr; }
 }
+
+</style>
+<style id="smCss10k">
+/* mu·shim 통합 풍경 DB 10,000곳 — 페이지네이션 · 클러스터 · 라이트박스 (2026-12-30) */
+#smApp .sm-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 6px; }
+#smApp .sm-pager .sm-btn { padding: 5px 11px; border: 1px solid #cfd6d1; border-radius: 7px; background: #fff; color: #26302b; font-size: 12.5px; cursor: pointer; }
+#smApp .sm-pager .sm-btn:hover:not([disabled]) { background: #eef4f1; border-color: #9db6ad; }
+#smApp .sm-pager .sm-btn[disabled] { opacity: .38; cursor: default; }
+#smApp .sm-pginfo { font-size: 12.5px; color: #44504a; padding: 0 4px; }
+#smApp .sm-pgjump { width: 56px; padding: 3px 6px; border: 1px solid #cfd6d1; border-radius: 6px; font-size: 12.5px; }
+#smApp .sm-popopen { display: inline-block; margin: 4px 0 6px; padding: 4px 10px; border: 1px solid #b9c9c2; border-radius: 7px; background: #f4f8f6; color: #22403a; font-size: 12px; cursor: pointer; }
+#smApp .sm-popopen:hover { background: #e2efe9; }
+/* 라이트박스 */
+#smLight.sm-light { position: fixed; inset: 0; z-index: 99999; background: rgba(12, 16, 14, .86); display: flex; align-items: center; justify-content: center; padding: 18px; }
+#smLight .sm-light-inner { max-width: 94vw; max-height: 94vh; display: flex; flex-direction: column; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 12px 14px 10px; box-shadow: 0 18px 60px rgba(0,0,0,.5); overflow: auto; }
+#smLight .sm-light-img { max-height: 76vh; max-width: 86vw; border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.22); background: #f5f1e8; }
+#smLight .sm-light-empty { width: min(70vw, 420px); height: min(42vh, 320px); border-radius: 8px; border: 1px dashed #9fb3ab; background: #f3f6f4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #40544d; font-size: 14px; }
+#smLight .sm-light-empty span { font-size: 12px; color: #6a7c75; }
+#smLight .sm-light-cap { text-align: center; max-width: 86vw; }
+#smLight .sm-light-id { font-size: 12px; color: #5a6a63; letter-spacing: .02em; }
+#smLight .sm-light-name { font-size: 20px; font-weight: 700; color: #1e2823; margin-top: 2px; }
+#smLight .sm-light-hint { font-size: 11px; color: #8a9a93; margin-top: 4px; }
+/* 클러스터 마커 — 기존 색과 어울리는 차분한 원 */
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background: rgba(95, 143, 134, .22); }
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background: rgba(95, 143, 134, .78); color: #fff; font-weight: 600; }
+#smLight .sm-poptags { margin-top: 6px; }
+#smLight .sm-tag { display: inline-block; margin: 2px 3px; padding: 2px 8px; border-radius: 6px; background: #eef3f0; font-size: 11.5px; color: #3b4b45; }
 
 </style>
 </head>
@@ -10844,9 +10873,11 @@
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script id="smModule">
 /* ================= MUSHIM 통합 풍경 DB (#scenery-master) =================
-   버전 표기(v5/v6) 없이 KR-xxxx / GL-xxxx 통일 ID 로 1,140곳을 한눈에 본다.
+   10,000곳 = 기존 1,140 완료 + 신규 8,860 수묵담채 예정(v5_classic_sumuk)을 한눈에 본다.
+   · 10,000곳 버전: Leaflet.markercluster 클러스터 · 목록 페이지네이션(100곳/쪽) · planned_sumuk 필터 · 수묵 이미지 라이트박스
    · 데이터: private_pages(slug mushim-scenery-master) — 팀 계정 RLS 로그인 세션에서만 읽는다.
    · 썸네일: 비공개 버킷 mushim-scenery 의 thumb / candidates/thumb 서명 URL (6h)
    · 지도: Leaflet + CARTO Positron (무료·키 없음). 핀 색 = 완료(그린) / 후보(앰버) / 예정(슬레이트 블루)
@@ -10860,13 +10891,16 @@
 
   var ST = {
     loaded: false, busy: false, failed: "", rows: [], urls: {}, signedAt: 0,
-    f: { scope: "", tier: "", missing: "", season: "", tod: "", q: "", open: "", terr: "", mood: "", depth: "", water: "" },
-    map: null, layer: null, didInitMap: false, popupRow: null
+    f: { scope: "", tier: "", missing: "", season: "", tod: "", q: "", open: "", terr: "", mood: "", depth: "", water: "", ftype: "" },
+    map: null, layer: null, cluster: null, didInitMap: false, popupRow: null, page: 0
   };
-  var TIER_KO = { free: "무료", pro: "Pro", candidate: "후보", planned: "예정" };
+  var TIER_KO = { free: "무료", pro: "Pro", candidate: "후보", planned: "예정", planned_sumuk: "수묵예정" };
   var SEASON_KO = { "all-season": "사철", spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
   var TOD_KO = { day: "낮", dawn: "새벽", dusk: "노을", night: "밤" };
-  var PIN = { free: "#1f7a4d", pro: "#1f7a4d", candidate: "#c98a12", planned: "#4a6fa5" };
+  var PIN = { free: "#1f7a4d", pro: "#1f7a4d", candidate: "#c98a12", planned: "#4a6fa5", planned_sumuk: "#5f8f86" };
+  var FTYPE_KO = { mountain: "산", peak: "봉우리", volcano: "화산", pass: "고개", valley: "계곡", waterfall: "폭포", lake: "호수", canyon: "협곡", ridge: "능선", hill: "구릉" };
+  var PAGE_SIZE = 100;
+  var LIGHT_OF = null;
   // 환경심리학 기반 지형·시야 태그 (2026-12-29 · 전 1,140곳)
   var OPEN_KO = { open: "탁 트임", balanced: "중간", enclosed: "아늑함/숲속" };
   var TERR_KO = { ridge: "능선·고원", water: "호수·강·폭포", forest: "숲·대나무·이끼", peak: "바위산·봉우리·절벽", coastal: "해안·섬", plain: "초원·들판·차밭·정원", desert: "사막·협곡·사구" };
@@ -10892,7 +10926,7 @@
     ST.busy = true;
     if (!silent) {
       var h = $("smApp");
-      if (h) h.innerHTML = '<p class="scs-status" id="smStatus">Loading the unified scenery master DB (1,140 places)…</p>';
+      if (h) h.innerHTML = '<p class="scs-status" id="smStatus">Loading the unified scenery master DB (10,000 places)…</p>';
     }
     if (!window.PORTAL_SB) { ST.busy = false; fail("Sign-in session not ready. Reload the portal."); return; }
     window.PORTAL_SB.from("private_pages").select("content,updated_at").eq("slug", SLUG).setHeader("Cache-Control", "no-cache").then(function (res) {
@@ -10975,6 +11009,7 @@
     if (f.mood && r.restoration_mood !== f.mood) return false;
     if (f.depth && r.depth_layers !== f.depth) return false;
     if (f.water && String(!!r.water_presence) !== f.water) return false;
+    if (f.ftype && (r.feature_type || "") !== f.ftype) return false;
     if (f.missing === "has" && !(r.missing_items && r.missing_items.length)) return false;
     if (f.missing === "none" && (r.missing_items && r.missing_items.length)) return false;
     if (f.missing && f.missing.indexOf("m:") === 0) {
@@ -11004,13 +11039,14 @@
       cov: cnt(function (r) { return r.has_cover_v2; }),
       bak: cnt(function (r) { return r.has_2tb_backup; }),
       app: cnt(function (r) { return r.in_app; }),
+      soon: cnt(function (r) { return r.status === "planned_sumuk"; }),
       noc: cnt(function (r) { return r.lat == null; })
     };
     var html = '';
     html += '<div class="portal-head"><div><p class="eyebrow"><span class="idx">13</span> MUSHIM scenery master</p>' +
-      '<h1>🗺️ 통합 풍경 DB <span class="sm-sub">버전 표기 없음 · KR / GL 통일 ID</span></h1>' +
-      '<p>Every landscape in one place — the live 340, the 200 candidates and the 600 planned. ID is KR-xxxx / GL-xxxx (SCN-* kept as <code>legacy_id</code>). ' +
-      'Pins on the map: <span class="sm-dot" style="background:#1f7a4d"></span> complete (Pro / free) · <span class="sm-dot" style="background:#c98a12"></span> candidate · <span class="sm-dot" style="background:#4a6fa5"></span> planned. ' +
+      '<h1>🗺️ 통합 풍경 DB <span class="sm-sub">10,000곳 · KR / GL 통일 ID</span></h1>' +
+      '<p>Every landscape in one place — <b>10,000 places</b>: the 1,140 completed (live 340 · candidate 200 · planned 600) and the <b>8,860 new</b> (KR 1,600 · GL 7,260) queued for sumi-damchae painting. ID is KR-xxxx / GL-xxxx (SCN-* kept as <code>legacy_id</code>). ' +
+      'Pins on the map (clustered): <span class="sm-dot" style="background:#1f7a4d"></span> complete (Pro / free) · <span class="sm-dot" style="background:#c98a12"></span> candidate · <span class="sm-dot" style="background:#4a6fa5"></span> planned · <span class="sm-dot" style="background:#5f8f86"></span> <b>수묵예정</b> (신규 8,860). Click a row or pin → 수묵 이미지 lightbox. ' +
       'Rows without coordinates are counted separately and never pinned with a made-up position.</p></div>' +
       '<div class="kpis">' +
       '<div class="kpi"><b>' + k.total + '</b><span>곳 total</span></div>' +
@@ -11020,6 +11056,7 @@
       '<div class="kpi"><b>' + k.cov + '</b><span>v2 표지</span></div>' +
       '<div class="kpi"><b>' + k.bak + '</b><span>2TB 백업</span></div>' +
       '<div class="kpi"><b>' + k.app + '</b><span>앱·업로드</span></div>' +
+      '<div class="kpi"><b>' + k.soon + '</b><span>수묵예정</span></div>' +
       '</div></div>';
 
     // scope / tier chips
@@ -11033,7 +11070,8 @@
       chip("tier", "free", "free", cnt(function (r) { return r.access_tier === "free"; })) +
       chip("tier", "pro", "pro", cnt(function (r) { return r.access_tier === "pro"; })) +
       chip("tier", "candidate", "candidate", cnt(function (r) { return r.access_tier === "candidate"; })) +
-      chip("tier", "planned", "planned", cnt(function (r) { return r.access_tier === "planned"; })) + '</div>';
+      chip("tier", "planned", "planned", cnt(function (r) { return r.access_tier === "planned"; })) +
+      chip("tier", "planned_sumuk", "수묵예정", cnt(function (r) { return r.access_tier === "planned_sumuk"; })) + '</div>';
 
     // 환경심리 태그 필터 (시야 · 지형 · 회복 무드 · 깊이층 · 물)
     function chipT(group, val, label) { return chip(group, val, label, cnt(function (r) { return String(r[{open:"openness",terr:"terrain_type",mood:"restoration_mood",depth:"depth_layers"}[group]]) === val; })); }
@@ -11058,6 +11096,11 @@
       '<option value="all-season">사철</option><option value="spring">봄</option><option value="summer">여름</option><option value="autumn">가을</option><option value="winter">겨울</option></select>' +
       '<span class="sm-lab">시간</span><select id="smTod" class="sm-sel"><option value="">전체</option>' +
       '<option value="dawn">새벽</option><option value="day">낮</option><option value="dusk">노을</option><option value="night">밤</option></select>' +
+      '<span class="sm-lab">지형종류</span><select id="smFtype" class="sm-sel"><option value="">전체</option>' +
+      '<option value="mountain">산</option><option value="peak">봉우리</option><option value="volcano">화산</option>' +
+      '<option value="pass">고개</option><option value="valley">계곡</option><option value="waterfall">폭포</option>' +
+      '<option value="lake">호수</option><option value="canyon">협곡</option><option value="ridge">능선</option>' +
+      '<option value="hill">구릉</option></select>' +
       '<input id="smQ" class="sm-q" type="search" placeholder="검색: 이름 · KR-0012 · SCN-341 · 국가 · 지역">' +
       '<button type="button" class="sm-btn" id="smZoomKR">🇰🇷 한국 확대</button>' +
       '<button type="button" class="sm-btn" id="smZoomGL">🌍 전세계</button>' +
@@ -11069,6 +11112,7 @@
     html += '<div class="sm-legend"><span><span class="sm-dot" style="background:#1f7a4d"></span> 완료 (free · pro · 영상+표지 OK)</span>' +
       '<span><span class="sm-dot" style="background:#c98a12"></span> 후보 SCN-341~540 (제작 중/대기)</span>' +
       '<span><span class="sm-dot" style="background:#4a6fa5"></span> 예정 신규 600 (planned)</span>' +
+      '<span><span class="sm-dot" style="background:#5f8f86"></span> 수묵예정 신규 8,860 (planned_sumuk · v5_classic_sumuk)</span>' +
       '<span><span class="sm-dot" style="background:#555; box-shadow:0 0 0 2px #fff, 0 0 0 3px #555"></span> 테두리 = 일부 산출물 누락</span>' +
       '<span id="smMsg" class="sm-msg"></span><span id="smSync" class="sm-msg"></span></div>';
     html += '<div id="smMap" class="sm-map" role="application" aria-label="통합 풍경 지도"></div>';
@@ -11082,18 +11126,19 @@
     Array.prototype.forEach.call(host.querySelectorAll(".sm-chip"), function (b) {
       b.addEventListener("click", function () {
         var g = b.getAttribute("data-g"), v = b.getAttribute("data-v");
-        ST.f[g] = (ST.f[g] === v && v !== "") ? "" : v;
+        ST.f[g] = (ST.f[g] === v && v !== "") ? "" : v; ST.page = 0;
         Array.prototype.forEach.call(host.querySelectorAll('.sm-chip[data-g="' + g + '"]'), function (x) {
           x.setAttribute("aria-pressed", x.getAttribute("data-v") === (ST.f[g] || "") ? "true" : "false");
         });
         refresh();
       });
     });
-    $("smMissing").addEventListener("change", function () { ST.f.missing = this.value; refresh(); });
-    $("smSeason").addEventListener("change", function () { ST.f.season = this.value; refresh(); });
-    $("smTod").addEventListener("change", function () { ST.f.tod = this.value; refresh(); });
+    $("smMissing").addEventListener("change", function () { ST.f.missing = this.value; ST.page = 0; refresh(); });
+    $("smSeason").addEventListener("change", function () { ST.f.season = this.value; ST.page = 0; refresh(); });
+    $("smTod").addEventListener("change", function () { ST.f.tod = this.value; ST.page = 0; refresh(); });
+    $("smFtype").addEventListener("change", function () { ST.f.ftype = this.value; ST.page = 0; refresh(); });
     var t = null;
-    $("smQ").addEventListener("input", function () { var vq = this.value; clearTimeout(t); t = setTimeout(function () { ST.f.q = vq.trim(); refresh(); }, 160); });
+    $("smQ").addEventListener("input", function () { var vq = this.value; clearTimeout(t); t = setTimeout(function () { ST.f.q = vq.trim(); ST.page = 0; refresh(); }, 160); });
     $("smZoomKR").addEventListener("click", function () { zoomTo("KR"); });
     $("smZoomGL").addEventListener("click", function () { zoomTo("GL"); });
     $("smBaseToggle").addEventListener("click", function () {
@@ -11104,8 +11149,9 @@
       this.textContent = ST.topoOn ? "🗺 지도: 등고" : "🗺 지도: 회백";
     });
     $("smReset").addEventListener("click", function () {
-      ST.f = { scope: "", tier: "", missing: "", season: "", tod: "", q: "", open: "", terr: "", mood: "", depth: "", water: "" };
-      $("smMissing").value = ""; $("smSeason").value = ""; $("smTod").value = ""; $("smQ").value = "";
+      ST.f = { scope: "", tier: "", missing: "", season: "", tod: "", q: "", open: "", terr: "", mood: "", depth: "", water: "", ftype: "" };
+      ST.page = 0;
+      $("smMissing").value = ""; $("smSeason").value = ""; $("smTod").value = ""; $("smQ").value = ""; $("smFtype").value = "";
       Array.prototype.forEach.call(host.querySelectorAll(".sm-chip"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-v") === "" ? "true" : "false"); });
       refresh();
     });
@@ -11133,6 +11179,10 @@
       maxZoom: 16, subdomains: "abc", attribution: "&copy; OpenTopoMap (CC-BY-SA) &copy; OpenStreetMap"
     });
     ST.layer = L.layerGroup().addTo(ST.map);
+    if (L.markerClusterGroup) {
+      ST.cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 46, chunkedLoading: true, chunkDelay: 40, spiderfyOnMaxZoom: true, disableClusteringAtZoom: 15 });
+      ST.cluster.addTo(ST.map);
+    }
     ST.map.on("popupopen", function (e) {
       var el = e.popup.getElement();
       if (!el) return;
@@ -11176,6 +11226,7 @@
       miss +
       (up.length ? '<div class="sm-popmeta">' + up.join(' · ') + '</div>' : '') +
       (r.series ? '<div class="sm-popmeta">시리즈 ' + esc(r.series) + (r.style_group ? ' · ' + esc(r.style_group) : '') + '</div>' : '') +
+      '<button type="button" class="sm-btn sm-popopen" data-smopen="' + esc(r.id) + '">🖼 수묵 이미지 크게 보기</button>' +
       '<div class="sm-poptags">' +
         '<span class="sm-tag sm-tag-o">' + esc(OPEN_KO[r.openness] || '—') + '</span>' +
         '<span class="sm-tag sm-tag-t">' + esc(TERR_KO[r.terrain_type] || '—') + '</span>' +
@@ -11189,15 +11240,27 @@
   function refresh() {
     var rows = filtered();
     // map
-    if (ST.map && ST.layer) {
-      ST.layer.clearLayers();
-      if (rows.length <= 1600) {
+    if (ST.map) {
+      if (ST.cluster) {
+        ST.cluster.clearLayers();
+        var mkList = [];
         rows.forEach(function (r) {
           if (r.lat == null || r.lon == null) return;
           var mk = L.circleMarker([r.lat, r.lon], pinStyle(r));
-          mk.bindPopup(popupHtml(r), { maxWidth: 260, minWidth: 190 });
-          mk.addTo(ST.layer);
+          mk.bindPopup(popupHtml(r), { maxWidth: 270, minWidth: 200 });
+          mkList.push(mk);
         });
+        ST.cluster.addLayers(mkList);
+      } else if (ST.layer) {
+        ST.layer.clearLayers();
+        if (rows.length <= 2500) {
+          rows.forEach(function (r) {
+            if (r.lat == null || r.lon == null) return;
+            var mk = L.circleMarker([r.lat, r.lon], pinStyle(r));
+            mk.bindPopup(popupHtml(r), { maxWidth: 270, minWidth: 200 });
+            mk.addTo(ST.layer);
+          });
+        }
       }
     }
     var noc = rows.filter(function (r) { return r.lat == null; }).length;
@@ -11210,8 +11273,12 @@
   function renderList() {
     var rows = filtered();
     if ($("smOnlyNoCoord") && $("smOnlyNoCoord").checked) rows = rows.filter(function (r) { return r.lat == null; });
-    var limit = 300;
-    var shown = rows.slice(0, limit);
+    var totalRows = rows.length;
+    var pages = Math.max(1, Math.ceil(totalRows / PAGE_SIZE));
+    if (ST.page >= pages) ST.page = pages - 1;
+    if (ST.page < 0) ST.page = 0;
+    var limit = PAGE_SIZE;
+    var shown = rows.slice(ST.page * PAGE_SIZE, ST.page * PAGE_SIZE + PAGE_SIZE);
     var h = '<table class="sm-tbl"><thead><tr><th></th><th>ID</th><th>legacy</th><th>이름</th><th>국가 / 지역</th><th>계절·시간</th><th>태그</th><th>등급</th><th>산출물</th><th>누락</th></tr></thead><tbody>';
     shown.forEach(function (r) {
       var flags = (r.has_image ? 'I' : '·') + (r.has_postprocess ? 'P' : '·') + (r.has_video_18s ? 'V' : '·') + (r.has_cover_v2 ? 'C' : '·') + (r.has_2tb_backup ? 'B' : '·') + (r.in_app ? 'A' : '·');
@@ -11226,10 +11293,22 @@
         '<td class="sm-miss">' + esc((r.missing_items || []).join(', ') || '—') + '</td></tr>';
     });
     h += '</tbody></table>';
-    if (rows.length > limit) h += '<p class="sm-note">… ' + (rows.length - limit) + '곳 더 (검색·필터로 좁히세요)</p>';
     if (!rows.length) h += '<p class="sm-note">조건에 맞는 곳이 없습니다.</p>';
+    h += '<div class="sm-pager" id="smPager"><button type="button" class="sm-btn" id="smPgFirst"' + (ST.page <= 0 ? ' disabled' : '') + '>⏮ 처음</button>' +
+      '<button type="button" class="sm-btn" id="smPgPrev"' + (ST.page <= 0 ? ' disabled' : '') + '>◀ 이전</button>' +
+      '<span class="sm-pginfo"><b>' + (ST.page + 1) + '</b> / ' + pages + ' 쪽 · ' + totalRows + '곳</span>' +
+      '<button type="button" class="sm-btn" id="smPgNext"' + (ST.page >= pages - 1 ? ' disabled' : '') + '>다음 ▶</button>' +
+      '<button type="button" class="sm-btn" id="smPgLast"' + (ST.page >= pages - 1 ? ' disabled' : '') + '>마지막 ⏭</button>' +
+      '<input type="number" id="smPgJump" class="sm-pgjump" min="1" max="' + pages + '" value="' + (ST.page + 1) + '"> 쪽으로</div>';
     $("smList").innerHTML = h;
-    if ($("smCount")) $("smCount").textContent = '— ' + rows.length + '곳' + (rows.length > limit ? ' (앞 ' + limit + '곳 표시)' : '');
+    if ($("smCount")) $("smCount").textContent = '— ' + totalRows + '곳' + (pages > 1 ? ' (' + (ST.page + 1) + '/' + pages + ' 쪽)' : '');
+    function bindPager(id, fn) { var b = $(id); if (b) b.addEventListener("click", function () { if (b.disabled) return; fn(); }); }
+    bindPager("smPgFirst", function () { ST.page = 0; renderList(); });
+    bindPager("smPgPrev", function () { ST.page = Math.max(0, ST.page - 1); renderList(); });
+    bindPager("smPgNext", function () { ST.page = Math.min(pages - 1, ST.page + 1); renderList(); });
+    bindPager("smPgLast", function () { ST.page = pages - 1; renderList(); });
+    var pj = $("smPgJump");
+    if (pj) pj.addEventListener("change", function () { var v = parseInt(this.value, 10) || 1; ST.page = Math.min(pages - 1, Math.max(0, v - 1)); renderList(); });
     applyThumbs();
     // 행 클릭 → 지도로
     Array.prototype.forEach.call(document.querySelectorAll("#smList tbody tr"), function (tr) {
@@ -11238,7 +11317,7 @@
         var r = null; ST.rows.forEach(function (x) { if (x.id === id) r = x; });
         if (!r) return;
         if (r.lat != null && ST.map) { ST.map.setView([r.lat, r.lon], Math.max(ST.map.getZoom(), r.scope === "KR" ? 10 : 6)); }
-        openCard(r);
+        openLightbox(r);
       });
     });
   }
@@ -11252,13 +11331,59 @@
     d.addEventListener("click", function (e) { if (e.target && e.target.tagName === "A") return; d.parentNode.removeChild(d); });
   }
 
+  function findRow(id) { var out = null; ST.rows.forEach(function (x) { if (x.id === id) out = x; }); return out; }
+
+  function imgSrcFor(r) {
+    if (r.color_path && ST.urls[r.color_path]) return ST.urls[r.color_path];
+    if (r.thumb_path && ST.urls[r.thumb_path]) return ST.urls[r.thumb_path];
+    if (r.image_url && /^https?:/i.test(r.image_url)) return r.image_url;
+    return null;
+  }
+
+  function openLightbox(r) {
+    closeLightbox();
+    LIGHT_OF = r;
+    var d = document.createElement("div"); d.id = "smLight"; d.className = "sm-light";
+    var src = imgSrcFor(r);
+    var tier = TIER_KO[r.access_tier] || r.access_tier || "";
+    var meta = esc(r.country || "—") + (r.region ? " · " + esc(r.region) : "") + (r.elevation_m != null ? " · 해발 " + esc(r.elevation_m) + " m" : "");
+    var tags = [OPEN_KO[r.openness], TERR_KO[r.terrain_type], MOOD_KO[r.restoration_mood], DEPTH_KO[r.depth_layers], r.water_presence ? "물 있음" : "물 없음"].filter(function (x) { return !!x; }).map(function (x) { return '<span class="sm-tag">' + esc(x) + '</span>'; }).join("");
+    d.innerHTML = '<div class="sm-light-inner">' +
+      (src ? '<img class="sm-light-img" src="' + esc(src) + '" alt="">' :
+        '<div class="sm-light-empty"><b>' + (r.status === "planned_sumuk" ? "수묵담채 그림 준비 중" : "미리보기 이미지 없음") + '</b><span>' +
+        (r.status === "planned_sumuk" ? "planned_sumuk · v5_classic_sumuk 대기열" : esc(r.id)) + '</span></div>') +
+      '<div class="sm-light-cap"><div class="sm-light-id">' + esc(r.id) + (r.legacy_id ? " · " + esc(r.legacy_id) : "") + ' · <span class="sm-tier sm-t-' + esc(r.access_tier) + '">' + esc(tier) + '</span></div>' +
+      '<div class="sm-light-name">' + esc(r.name_ko) + '</div><div class="sm-popen">' + esc(r.name_en || "") + '</div>' +
+      '<div class="sm-popmeta">' + meta + '</div><div class="sm-poptags">' + tags + '</div>' +
+      '<div class="sm-light-hint">클릭하면 닫힘 · Esc</div></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) { e.stopPropagation(); closeLightbox(); });
+    document.addEventListener("keydown", lightEsc);
+  }
+  function lightEsc(e) { if (e.key === "Escape") closeLightbox(); }
+  function closeLightbox() {
+    var x = $("smLight"); if (x && x.parentNode) x.parentNode.removeChild(x);
+    document.removeEventListener("keydown", lightEsc);
+    LIGHT_OF = null;
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute("data-smopen")) {
+        var r = findRow(t.getAttribute("data-smopen"));
+        if (r) openLightbox(r);
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
   window.SC_MASTER_SHOW = function () {
     if (!ST.loaded) { if (!ST.busy) load(); return; }
     if (ST.map) setTimeout(function () { ST.map.invalidateSize(); }, 120);
     if (!ST.busy && Date.now() - (ST.loadedAt || 0) > 60000) load(true);
   };
 })();
-
 </script>
 <script id="wkModule">
 /* ================= Research Factory workers (#workers) =================
