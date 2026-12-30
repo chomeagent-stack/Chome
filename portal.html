@@ -11117,28 +11117,70 @@
 
   function fail(t) { var h = $("smApp"); if (h) h.innerHTML = '<p class="scs-status is-err">' + esc(t) + '</p>'; }
 
-  function load() {
-    if (ST.busy || ST.loaded) return;
+  // KPI 서명 — 다시 불러온 내용이 화면과 같은지 싸게 비교한다(행 수 + 6개 산출물 커버리지).
+  function sig(rs) {
+    var k = { img: 0, pp: 0, vid: 0, cov: 0, bak: 0, app: 0 };
+    rs.forEach(function (r) { if (r.has_image) k.img++; if (r.has_postprocess) k.pp++; if (r.has_video_18s) k.vid++; if (r.has_cover_v2) k.cov++; if (r.has_2tb_backup) k.bak++; if (r.in_app) k.app++; });
+    return [rs.length, k.img, k.pp, k.vid, k.cov, k.bak, k.app].join("|");
+  }
+
+  /* force=true: 이미 그려 둔 화면은 그대로 두고 조용히 다시 읽는다.
+     (아이패드처럼 포털 탭을 며칠 열어 두는 경우, 새로고침 없이도 숫자가 최신이 되게)
+     Cache-Control: no-cache — Safari 의 GET 응답 캐시를 거치지 않는다. */
+  function load(force) {
+    if (ST.busy) return;
+    if (ST.loaded && !force) return;
+    var silent = !!(ST.loaded && force);
     ST.busy = true;
-    var h = $("smApp");
-    if (h) h.innerHTML = '<p class="scs-status" id="smStatus">Loading the unified scenery master DB (1,140 places)…</p>';
+    if (!silent) {
+      var h = $("smApp");
+      if (h) h.innerHTML = '<p class="scs-status" id="smStatus">Loading the unified scenery master DB (1,140 places)…</p>';
+    }
     if (!window.PORTAL_SB) { ST.busy = false; fail("Sign-in session not ready. Reload the portal."); return; }
-    window.PORTAL_SB.from("private_pages").select("content,updated_at").eq("slug", SLUG).then(function (res) {
-      if (res.error) { ST.busy = false; fail("Could not read the scenery master DB: " + res.error.message); return; }
+    window.PORTAL_SB.from("private_pages").select("content,updated_at").eq("slug", SLUG).setHeader("Cache-Control", "no-cache").then(function (res) {
+      if (res.error) { ST.busy = false; if (!silent) fail("Could not read the scenery master DB: " + res.error.message); return; }
       var row = res.data && res.data[0];
       if (!row || !row.content || !row.content.rows) {
         ST.busy = false;
-        fail("This account cannot read the unified scenery master DB. It opens only for the CHOMEDICINE team accounts allowed by the private_pages row-level security.");
+        if (!silent) fail("This account cannot read the unified scenery master DB. It opens only for the CHOMEDICINE team accounts allowed by the private_pages row-level security.");
         return;
       }
-      ST.rows = row.content.rows || [];
+      var rows2 = row.content.rows || [];
+      var changed = !ST.loaded || sig(rows2) !== sig(ST.rows);
+      ST.rows = rows2;
       ST.updatedAt = row.updated_at || "";
       ST.meta = row.content;
-      ST.busy = false; ST.loaded = true;
-      renderShell();
-      signThumbs();
+      ST.busy = false; ST.loaded = true; ST.loadedAt = Date.now();
+      if (changed) {
+        // 데이터가 실제로 바뀐 경우에만 다시 그린다(필터 ST.f 는 유지).
+        if (ST.map) { try { ST.map.remove(); } catch (e) {} }
+        ST.map = null; ST.layer = null; ST.didInitMap = false;
+        renderShell();
+        stampSync();
+        signThumbs();
+      } else {
+        stampSync();
+        if (silent) {
+          if (ST.map) setTimeout(function () { ST.map.invalidateSize(); }, 60);
+          var b = $("smReload"); if (b) { b.textContent = "↻ 새로고침 ✓"; setTimeout(function () { var b2 = $("smReload"); if (b2) b2.textContent = "↻ 새로고침"; }, 1400); }
+        }
+      }
     });
   }
+
+  function stampSync() {
+    var e = $("smSync"); if (!e || !ST.loadedAt) return;
+    var d = new Date(ST.loadedAt), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    e.textContent = "· 데이터 확인 " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function autoRefresh() {
+    var pane = $("paneSceneryMaster");
+    if (pane && pane.hidden) return;
+    if (ST.loaded && !ST.busy && Date.now() - (ST.loadedAt || 0) > 60000) load(true);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") autoRefresh(); });
+  window.addEventListener("focus", function () { autoRefresh(); });
 
   /* ---------- 서명 URL ---------- */
   function signThumbs() {
@@ -11262,6 +11304,7 @@
       '<button type="button" class="sm-btn" id="smZoomKR">🇰🇷 한국 확대</button>' +
       '<button type="button" class="sm-btn" id="smZoomGL">🌍 전세계</button>' +
       '<button type="button" class="sm-btn sm-btn-alt" id="smBaseToggle">🗺 지도: 회백</button>' +
+      '<button type="button" class="sm-btn" id="smReload">↻ 새로고침</button>' +
       '<button type="button" class="sm-btn sm-reset" id="smReset">필터 초기화</button>' +
       '</div>';
 
@@ -11269,7 +11312,7 @@
       '<span><span class="sm-dot" style="background:#c98a12"></span> 후보 SCN-341~540 (제작 중/대기)</span>' +
       '<span><span class="sm-dot" style="background:#4a6fa5"></span> 예정 신규 600 (planned)</span>' +
       '<span><span class="sm-dot" style="background:#555; box-shadow:0 0 0 2px #fff, 0 0 0 3px #555"></span> 테두리 = 일부 산출물 누락</span>' +
-      '<span id="smMsg" class="sm-msg"></span></div>';
+      '<span id="smMsg" class="sm-msg"></span><span id="smSync" class="sm-msg"></span></div>';
     html += '<div id="smMap" class="sm-map" role="application" aria-label="통합 풍경 지도"></div>';
     html += '<p id="smNoCoord" class="sm-note"></p>';
     html += '<div id="smListWrap" class="sm-listwrap"><div class="sm-listhead"><b>목록</b> <span id="smCount"></span> ' +
@@ -11309,9 +11352,11 @@
       refresh();
     });
     $("smOnlyNoCoord").addEventListener("change", function () { renderList(); });
+    $("smReload").addEventListener("click", function () { load(true); });
 
     initMap();
     refresh();
+    stampSync();
   }
 
   /* ---------- map ---------- */
@@ -11449,7 +11494,11 @@
     d.addEventListener("click", function (e) { if (e.target && e.target.tagName === "A") return; d.parentNode.removeChild(d); });
   }
 
-  window.SC_MASTER_SHOW = function () { if (!ST.loaded && !ST.busy) load(); else if (ST.loaded && ST.map) setTimeout(function () { ST.map.invalidateSize(); }, 120); };
+  window.SC_MASTER_SHOW = function () {
+    if (!ST.loaded) { if (!ST.busy) load(); return; }
+    if (ST.map) setTimeout(function () { ST.map.invalidateSize(); }, 120);
+    if (!ST.busy && Date.now() - (ST.loadedAt || 0) > 60000) load(true);
+  };
 })();
 
 </script>
