@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="preload" as="image" href="assets/mushim/feature-en.webp" fetchpriority="high">
 <style>
   .ko { color: var(--muted); font-size: .93em; line-height: 1.7; letter-spacing: -0.01em; }
   .hero-ko { font-family: var(--font-display); font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--ink-soft); margin-top: 14px; font-weight: 500; letter-spacing: -0.02em; }
@@ -34,9 +35,93 @@
   .faq-item .answer .ko { display: block; margin-top: 6px; }
   @media (max-width: 760px) { .faq-item { grid-template-columns: 1fr; gap: 8px; } }
   .gift-line { font-family: var(--font-display); font-size: clamp(1.05rem, 1.7vw, 1.35rem); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
-  .avail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 900px) { .avail-grid { grid-template-columns: 1fr; } }
+  .avail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 900px) { .avail-grid { grid-template-columns: minmax(0, 1fr); } }
   .avail-card .card-foot a { color: var(--teal-deep); }
+
+  /* ---------- Hero with the ink-wash mountain window ---------- */
+  .mushim-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    grid-template-areas: "head visual" "copy visual";
+    grid-template-rows: auto auto;
+    align-content: start;
+    column-gap: clamp(26px, 4.4vw, 60px);
+    row-gap: 0;
+  }
+  .mushim-hero-grid > * { min-width: 0; }
+  .mushim-hero-head { grid-area: head; }
+  .mushim-hero-copy { grid-area: copy; }
+  .mushim-hero-copy .lede { margin-top: 26px; }
+  .mushim-hero-visual { grid-area: visual; align-self: center; margin: 0; min-width: 0; }
+  .mushim-hero-visual img {
+    width: 100%; height: auto; display: block;
+    aspect-ratio: 1024 / 500;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #F4F5F0;
+    box-shadow: 0 34px 60px -44px rgba(11,31,51,.55);
+  }
+  .mushim-hero-visual figcaption {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2);
+    line-height: 1.5;
+  }
+  .mushim-hero-visual figcaption span[lang="ko"] {
+    font-family: var(--font-sans); font-size: 11.5px; letter-spacing: -.005em; text-transform: none;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .mushim-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "head" "visual" "copy";
+      grid-template-rows: auto auto auto;
+    }
+    .mushim-hero-visual { margin: 24px 0 2px; }
+    .mushim-hero-copy .lede { margin-top: 20px; }
+  }
+
+  /* ---------- Real app screens gallery ---------- */
+  .shots-block { margin-top: clamp(40px, 5vw, 72px); }
+  .shots-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px;
+    padding-top: 24px; margin-bottom: clamp(18px, 2.4vw, 28px);
+    border-top: 1px solid var(--line);
+  }
+  .shots-head h3 { font-size: clamp(1.05rem, 1.5vw, 1.28rem); line-height: 1.3; letter-spacing: -.018em; }
+  .shots-head .small { max-width: 48ch; }
+  .shots-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 2vw, 22px); }
+  .shot { flex: 1 1 150px; max-width: 206px; min-width: 0; margin: 0; display: flex; flex-direction: column; }
+  .shot-img {
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: #F4F5F0;
+    box-shadow: 0 22px 38px -30px rgba(11,31,51,.42);
+  }
+  .shot-img img { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; }
+  .shot figcaption { margin-top: 12px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .shot .shot-no { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted-2); }
+  .shot b { font-family: var(--font-display); font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; line-height: 1.35; }
+  .shot .shot-ko { font-size: 12.5px; line-height: 1.5; color: var(--muted); letter-spacing: -.01em; }
+
+  /* ---------- Overflow guards: no horizontal scroll or clipped text at any width ---------- */
+  .wrap, .sec-head, .sec-head--row > *, .card, .stat, .faq-item > *, .cta-inner > *, .footer-top > * { min-width: 0; }
+  .lede, .hero-ko, .gift-line { max-width: min(64ch, 100%); }
+  .display, .h2, .h3 { overflow-wrap: break-word; }
+  p, li, h1, h2, h3, h4, dd, dt, address { overflow-wrap: break-word; }
+  .page-hero .lede { max-width: min(64ch, 100%); }
+  .chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .chip .d { flex: none; }
+  .btn { max-width: 100%; white-space: normal; text-align: center; }
+  .card-foot { flex-wrap: wrap; }
+  .card-foot a { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+  .faq-item .answer a { overflow-wrap: anywhere; word-break: break-word; }
+  .stat span { overflow-wrap: anywhere; }
+  .footer-col a, .footer-bottom span { overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    .btn-row .btn { flex: 1 1 100%; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -93,6 +178,13 @@
       "operatingSystem": "Android, Web",
       "inLanguage": ["ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "id"],
       "description": "mu·shim (무쉼) is a breathing app by CHOMEDICINE Inc. — 숨 쉴 틈을 주는 앱. Not meditation. Just stepping outside. A soft breath pace for a quiet minute, Korean ink-wash (수묵담채) landscapes of 1,140 places — Korea 403, world 737 — with a mist-clearing mountain window and real nature sound, an 18-second breath check that opens a three-piece set (숨결 · 오늘의 산 · 씨앗), 1,938 seed sentences, 10 languages, no ads, no tracking.",
+      "screenshot": [
+        "https://www.chomedicine.com/assets/mushim/app-01-today-mountain.webp",
+        "https://www.chomedicine.com/assets/mushim/app-02-breath-set18.webp",
+        "https://www.chomedicine.com/assets/mushim/app-03-breath.webp",
+        "https://www.chomedicine.com/assets/mushim/app-04-seed.webp",
+        "https://www.chomedicine.com/assets/mushim/app-05-forest.webp"
+      ],
       "featureList": [
         "1,140 Korean ink-wash landscapes (수묵담채) — Korea 403 · world 737 — with a mist-clearing mountain window (안개 걷히는 산 창) and real nature sound",
         "18-second breath check opens a three-piece set: 숨결 (breath pace) · 오늘의 산 (today's mountain) · 씨앗 (seed sentence)",
@@ -221,29 +313,41 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>mu·shim</span></nav>
-      <p class="eyebrow">mu·shim · MUSHIM · 무쉼</p>
-      <h1 class="display">Room to breathe.</h1>
-      <p class="hero-ko" lang="ko">숨 쉴 틈을 주는 앱. 명상이 아닌, 잠깐 밖으로 나가는 1분.</p>
-      <p class="lede">
-        mu·shim is a breathing app by CHOMEDICINE Inc. — <strong>Not meditation. Just stepping outside.</strong>
-        A quiet breath pace, a Korean ink-wash mountain window that clears as you breathe, and one seed sentence a day.
-        No ads. No tracking.
-      </p>
-      <div class="btn-row" style="margin-top:30px">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.chomedicine.mushim" target="_blank" rel="noopener">Get it on Google Play
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="https://mushim.pages.dev/" target="_blank" rel="noopener">Open the web app
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+    <div class="wrap mushim-hero-grid">
+      <div class="mushim-hero-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>mu·shim</span></nav>
+        <p class="eyebrow">mu·shim · MUSHIM · 무쉼</p>
+        <h1 class="display">Room to breathe.</h1>
+        <p class="hero-ko" lang="ko">숨 쉴 틈을 주는 앱. 명상이 아닌, 잠깐 밖으로 나가는 1분.</p>
       </div>
-      <div class="meta-row">
-        <span class="chip"><span class="d"></span>Google Play · official release</span>
-        <span class="chip"><span class="d"></span>10 languages</span>
-        <span class="chip"><span class="d"></span>Free until 31 March 2027</span>
-        <span class="chip"><span class="d"></span>No ads · no tracking</span>
+      <figure class="mushim-hero-visual">
+        <img src="assets/mushim/feature-en.webp" width="1024" height="500" fetchpriority="high" decoding="async"
+             alt="mu·shim — Not meditation. Just stepping outside. Ink-wash Manmulsang peaks of Geumgangsan on hanji paper.">
+        <figcaption>
+          <span lang="ko">금강산 만물상 · 안개 걷히는 산 창</span>
+          <span>mu·shim feature graphic · v0.9.90</span>
+        </figcaption>
+      </figure>
+      <div class="mushim-hero-copy">
+        <p class="lede">
+          mu·shim is a breathing app by CHOMEDICINE Inc. — <strong>Not meditation. Just stepping outside.</strong>
+          A quiet breath pace, a Korean ink-wash mountain window that clears as you breathe, and one seed sentence a day.
+          No ads. No tracking.
+        </p>
+        <div class="btn-row" style="margin-top:30px">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.chomedicine.mushim" target="_blank" rel="noopener">Get it on Google Play
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="https://mushim.pages.dev/" target="_blank" rel="noopener">Open the web app
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="meta-row">
+          <span class="chip"><span class="d"></span>Google Play · official release</span>
+          <span class="chip"><span class="d"></span>10 languages</span>
+          <span class="chip"><span class="d"></span>Free until 31 March 2027</span>
+          <span class="chip"><span class="d"></span>No ads · no tracking</span>
+        </div>
       </div>
     </div>
   </section>
@@ -303,6 +407,55 @@
           </p>
           <p class="ko" lang="ko">씨앗 1,938문장 · 10개국어 · 광고 0 · 추적 0.</p>
         </article>
+      </div>
+
+      <div class="shots-block" id="screens">
+        <div class="shots-head">
+          <h3>Five screens, from the real app.</h3>
+          <p class="small">v0.9.90 — the Google Play release. <span lang="ko">실제 앱 화면: 오늘의 산 · 18초 호흡 3종 세트 · 숨결 · 씨앗 · 숲.</span></p>
+        </div>
+        <div class="shots-grid">
+          <figure class="shot reveal" style="--i:0">
+            <div class="shot-img"><img src="assets/mushim/app-01-today-mountain.webp" width="540" height="960" loading="lazy" decoding="async" alt="mu·shim — 오늘의 산: 금강산 만물상 수묵 산 창이 열린 앱 화면."></div>
+            <figcaption>
+              <span class="shot-no">01 · Today's Mountain</span>
+              <b>One quiet minute in an ink-wash window</b>
+              <span class="shot-ko" lang="ko">오늘의 산 — 금강산 만물상, 1분 동안 열리는 산 창</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--i:1">
+            <div class="shot-img"><img src="assets/mushim/app-02-breath-set18.webp" width="540" height="960" loading="lazy" decoding="async" alt="mu·shim — 18초 호흡 읽기 결과: 안정·몰입, 추천 결 활력, 호흡 박자 5-5, 오늘의 산, 오늘의 씨앗."></div>
+            <figcaption>
+              <span class="shot-no">02 · 18 s Breath Check</span>
+              <b>One breath check, a three-piece set</b>
+              <span class="shot-ko" lang="ko">18초 호흡 읽기 → 숨결 · 오늘의 산 · 씨앗</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--i:2">
+            <div class="shot-img"><img src="assets/mushim/app-03-breath.webp" width="540" height="960" loading="lazy" decoding="async" alt="mu·shim — 숨결 세션: 들숨에 커지고 날숨에 작아지는 원, 5-5 호흡 박자."></div>
+            <figcaption>
+              <span class="shot-no">03 · Breath</span>
+              <b>A circle that breathes with you</b>
+              <span class="shot-ko" lang="ko">숨결 — 들숨에 열리고 날숨에 가라앉는 원</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--i:3">
+            <div class="shot-img"><img src="assets/mushim/app-04-seed.webp" width="540" height="960" loading="lazy" decoding="async" alt="mu·shim — 씨앗: 오늘의 씨앗 한 문장, 1,938문장 10개국어."></div>
+            <figcaption>
+              <span class="shot-no">04 · Seed</span>
+              <b>1,938 lines in 10 languages</b>
+              <span class="shot-ko" lang="ko">씨앗 — 오늘의 씨앗 한 문장</span>
+            </figcaption>
+          </figure>
+          <figure class="shot reveal" style="--i:4">
+            <div class="shot-img"><img src="assets/mushim/app-05-forest.webp" width="540" height="960" loading="lazy" decoding="async" alt="mu·shim — 숲: 친구와 함께 가꾸는 수묵의 숲, 계룡산 국사봉."></div>
+            <figcaption>
+              <span class="shot-no">05 · Forest</span>
+              <b>A shared ink-wash forest</b>
+              <span class="shot-ko" lang="ko">숲 — 친구와 함께 가꾸는 수묵의 숲</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
