@@ -5,10 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — CHOMEDICINE</title>
 <link rel="canonical" href="https://www.chomedicine.com/privacy.html">
-<meta name="description" content="How CHOMEDICINE Inc. handles personal data in the MUSHIM app and on chomedicine.com — what we collect, why, where it is stored, and how to have it deleted.">
+<meta name="description" content="How CHOMEDICINE Inc. handles personal data in the mu·shim (MUSHIM) breathing app and on chomedicine.com — what we collect, why, where it is stored, and how to have it deleted.">
 <meta name="theme-color" content="#0B1F33">
 <meta property="og:title" content="Privacy Policy — CHOMEDICINE">
-<meta property="og:description" content="Personal data practices for the MUSHIM app and chomedicine.com.">
+<meta property="og:description" content="Personal data practices for the mu·shim (MUSHIM) app and chomedicine.com.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.chomedicine.com/#organization",
+      "name": "CHOMEDICINE Inc.",
+      "alternateName": ["주식회사 초메디신", "CHOMEDICINE"],
+      "url": "https://www.chomedicine.com/",
+      "logo": { "@type": "ImageObject", "url": "https://www.chomedicine.com/assets/chomedicine-logo.png" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.chomedicine.com/#website",
+      "url": "https://www.chomedicine.com/",
+      "name": "CHOMEDICINE",
+      "publisher": { "@id": "https://www.chomedicine.com/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.chomedicine.com/privacy.html#webpage",
+      "url": "https://www.chomedicine.com/privacy.html",
+      "name": "Privacy Policy — CHOMEDICINE",
+      "description": "How CHOMEDICINE Inc. handles personal data in the mu·shim (MUSHIM) breathing app and on chomedicine.com.",
+      "inLanguage": ["en", "ko"],
+      "isPartOf": { "@id": "https://www.chomedicine.com/#website" },
+      "about": { "@id": "https://www.chomedicine.com/mushim-app.html#app" },
+      "dateModified": "2026-12-30",
+      "publisher": { "@id": "https://www.chomedicine.com/#organization" }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,16 +110,18 @@
 
       <!-- ---------------------------------------------------------------- EN -->
       <article class="legal" data-lang="en">
-        <p class="meta">Effective 25 December 2026 · Version 1.1</p>
+        <p class="meta">Effective 30 December 2026 · Version 1.2</p>
 
         <p>
           This Privacy Policy explains how <strong>Chomedicine Inc.</strong> (주식회사 초메디신, “CHOMEDICINE”, “we”)
-          handles personal data when you use the <strong>MUSHIM</strong> mobile app (무쉼), the website
+          handles personal data when you use the <strong>MUSHIM</strong> mobile app (무쉼), the web app at
+          <a href="https://mushim.pages.dev/">mushim.pages.dev</a> (including the one-minute mountain window at
+          <a href="https://mushim.pages.dev/mountain/">mushim.pages.dev/mountain/</a>), the website
           <a href="https://www.chomedicine.com">www.chomedicine.com</a>, and the sign-in–only Team Portal on it.
         </p>
         <p>
           We keep the amount of data we hold small on purpose: the Android app signs you in with your Google account,
-          the web preview can be tried as a guest without an account, raw microphone audio is never stored, and we run
+          the web app can be tried as a guest without an account, raw microphone audio is never stored, and we run
           no advertising or third-party analytics.
         </p>
 
@@ -117,18 +153,19 @@
           your contacts, your Gmail, your calendar, or any other Google service.
         </p>
         <p>
-          <strong>The Android app requires a Google account.</strong> During early access the Android app is
-          invite-only: after you enter an invitation code you sign in with your Google account, and your records are
-          synced to our database as described below. The web preview at
-          <a href="https://mushim.pages.dev/">mushim.pages.dev</a> can be tried as a guest without an account — no
-          account is created, nothing is uploaded, and your records stay in your browser on your device.
+          <strong>The Android app requires a Google account.</strong> The Android app is available on Google Play:
+          you sign in with your Google account, and your records are synced to our database as described below. The
+          web app at <a href="https://mushim.pages.dev/">mushim.pages.dev</a> and the one-minute mountain window at
+          <a href="https://mushim.pages.dev/mountain/">mushim.pages.dev/mountain/</a> can be tried as a guest without
+          an account — no account is created, nothing is uploaded, and your records stay in your browser on your
+          device.
         </p>
 
         <h3>2.2 Breathing sessions and self-report</h3>
         <p>For each finished session, the app records the following. Everything is kept on your device; only the smaller set marked below is also synced to our database when you are signed in.</p>
         <ul>
           <li><strong>On your device only — never uploaded:</strong> derived breath metrics (breaths per minute, the fraction of the session with valid breathing signal, and a coarse waveform profile — numbers computed from the signal, not audio), your personal breathing baseline, and, when available, the heart-rate, heart-rate-variability and oxygen-saturation values read from Health Connect (see 2.4). These values are stored in the app's local records on your phone, are not sent to our server database, and are not shared with anyone.</li>
-          <li><strong>Also synced to our database when you are signed in:</strong> the session identifier, its length and type (the guided session, or the 1-minute <em>숨 고르기</em> reset), the breath pace used (inhale–exhale seconds) and whether a transition chime was played, the mental goal you picked, your own 1–5 rating before and after the session, how you felt afterwards (clear / unchanged / uncomfortable), whether the session was completed, the points it earned, and when it was recorded.</li>
+          <li><strong>Also synced to our database when you are signed in:</strong> the session identifier, its length and type (a breathing session, or the one-minute mind reset <em>마음 전환 60초</em>), the breath pace used (inhale–exhale seconds) and whether a transition chime was played, the mental goal you picked, your own 1–5 rating before and after the session, how you felt afterwards (clear / unchanged / uncomfortable), whether the session was completed, the points it earned, and when it was recorded.</li>
         </ul>
         <p>
           We use these only to show your history and scorecard, to adapt the pacing of your next session, and to keep
@@ -157,9 +194,10 @@
           The permission is voluntary and can be withdrawn in Health Connect or your phone's settings.
         </p>
 
-        <h3>2.5 Invitation codes and device identifier</h3>
+        <h3>2.5 Friend invitation codes and device identifier</h3>
         <p>
-          During early access the app asks for an invitation code. To check a code and to make sure one code is not
+          The app offers an optional friend invitation code (for a shared forest and the friend-invitation free
+          period); an invitation code is not required to use the app. To check a code and to make sure one code is not
           used up again by the same device, the app sends the code you typed together with a <strong>random identifier
           generated on your device</strong> (not your phone's hardware ID, IMEI or advertising ID). We keep which code was
           redeemed by which random identifier, and when.
@@ -176,7 +214,7 @@
         <ul>
           <li>No advertising identifier, no cross-app tracking, no advertising or analytics SDKs.</li>
           <li>No precise location, contacts, photos, files, SMS, call logs, or calendar.</li>
-          <li>No payment card details: paid plans, when offered, are billed by the app store, not by us (see the Terms).</li>
+          <li>No payment card details: the launch gift period (all features free until 31 March 2027) needs no card, and paid plans, when offered, are billed by the app store, not by us (see the Terms).</li>
         </ul>
 
         <h2>3. Legal basis</h2>
@@ -195,7 +233,7 @@
             <tr>
               <td>Supabase Inc.</td>
               <td>Database, authentication and API hosting. Our project is hosted in the <strong>Seoul region (ap-northeast-2, Republic of Korea)</strong>.</td>
-              <td>Account record, session records, invitation-code redemptions, portal data.</td>
+              <td>Account record, session records, friend-invitation code redemptions, portal data.</td>
             </tr>
             <tr>
               <td>Google LLC</td>
@@ -223,7 +261,7 @@
         <ul>
           <li><strong>On your device:</strong> session records stay until you delete them. In the app, open <em>Account → Data &amp; account → Delete all breath records</em> and type DELETE to confirm; this clears the records stored on this device only and does not delete your account or the copies synced to our servers. Uninstalling the app also removes them.</li>
           <li><strong>On our servers:</strong> account and synced session records are kept while your account exists. To delete your account and the data linked to it, email <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a> from the Google account you use with MUSHIM (or tell us that address in your message). We complete the deletion and confirm it to you by email within 7 days — the steps are on the <a href="delete-account.html">Account deletion</a> page. You can also ask us to delete some of your data without closing your account.</li>
-          <li><strong>Invitation-code redemptions:</strong> kept while the early-access programme runs, then deleted or anonymised.</li>
+          <li><strong>Friend-invitation code redemptions:</strong> kept while the invitation programme runs, then deleted or anonymised.</li>
           <li><strong>Backups:</strong> residual copies in encrypted backups are overwritten on the backup cycle (within 90 days).</li>
           <li><strong>Legal holds:</strong> where the law requires us to keep a record, we keep only that record for the required period.</li>
         </ul>
@@ -282,17 +320,18 @@
 
       <!-- ---------------------------------------------------------------- KO -->
       <article class="legal" data-lang="ko" hidden>
-        <p class="meta">시행일 2026년 12월 25일 · 버전 1.1</p>
+        <p class="meta">시행일 2026년 12월 30일 · 버전 1.2</p>
 
         <p>
           본 개인정보처리방침은 <strong>주식회사 초메디신</strong>(영문명 Chomedicine Inc., 이하 “회사”)이
-          <strong>무쉼(MUSHIM)</strong> 모바일 앱, 웹사이트
+          <strong>무쉼(MUSHIM)</strong> 모바일 앱, <a href="https://mushim.pages.dev/">mushim.pages.dev</a>의 웹 앱(1분 산 창
+          <a href="https://mushim.pages.dev/mountain/">mushim.pages.dev/mountain/</a> 포함), 웹사이트
           <a href="https://www.chomedicine.com">www.chomedicine.com</a> 및 그 안의 로그인 전용 팀 포털을 제공하면서
           개인정보를 어떻게 처리하는지 설명합니다.
         </p>
         <p>
           회사는 보관하는 정보를 의도적으로 최소한으로 유지합니다. Android 앱은 Google 계정으로 로그인해 사용하고
-          웹 미리보기는 계정 없이 게스트로 사용할 수 있으며, 마이크 원본 음성은 저장하지 않고, 광고·외부 분석 도구를
+          웹 앱은 계정 없이 게스트로 사용할 수 있으며, 마이크 원본 음성은 저장하지 않고, 광고·외부 분석 도구를
           사용하지 않습니다.
         </p>
 
@@ -321,17 +360,19 @@
           다른 Google 서비스의 정보는 받지 않습니다.
         </p>
         <p>
-          <strong>Android 앱은 Google 계정이 필요합니다.</strong> 초기 이용 단계의 Android 앱은 초대코드 전용이며,
-          초대코드를 입력한 뒤 Google 계정으로 로그인하면 기록이 아래와 같이 회사 데이터베이스에 동기화됩니다.
-          <a href="https://mushim.pages.dev/">mushim.pages.dev</a>의 웹 미리보기는 계정 없이 게스트로 사용해 볼 수
-          있으며, 이 경우 계정이 만들어지지 않고 서버로 전송되는 정보가 없으며 기록은 기기의 브라우저에만 남습니다.
+          <strong>Android 앱은 Google 계정이 필요합니다.</strong> Android 앱은 Google Play에서 받을 수 있으며,
+          Google 계정으로 로그인하면 기록이 아래와 같이 회사 데이터베이스에 동기화됩니다.
+          <a href="https://mushim.pages.dev/">mushim.pages.dev</a>의 웹 앱과
+          <a href="https://mushim.pages.dev/mountain/">mushim.pages.dev/mountain/</a>의 1분 산 창은 계정 없이 게스트로
+          사용해 볼 수 있으며, 이 경우 계정이 만들어지지 않고 서버로 전송되는 정보가 없으며 기록은 기기의 브라우저에만
+          남습니다.
         </p>
 
         <h3>2.2 호흡 세션과 자기 기록</h3>
         <p>세션이 끝나면 다음 정보가 기록됩니다. 모든 정보는 기기에 저장되며, 아래에 표시한 것만 로그인한 경우 회사 데이터베이스에도 동기화됩니다.</p>
         <ul>
           <li><strong>기기에만 저장(서버에 업로드하지 않음):</strong> 파생 호흡 지표(분당 호흡수, 호흡 신호가 유효했던 구간 비율, 요약된 파형 프로파일 — 모두 신호에서 계산한 숫자이며 음성이 아닙니다), 개인의 호흡 기준선, 가능한 경우 Health Connect에서 읽은 심박수·심박 변이도·산소포화도(2.4 참조). 이 값들은 휴대폰에 있는 앱의 기기 기록에만 저장되며, 회사 데이터베이스로 전송되지 않고 누구와도 공유되지 않습니다.</li>
-          <li><strong>로그인한 경우 회사 데이터베이스에도 동기화:</strong> 세션 식별자, 세션 길이와 종류(가이드 세션 또는 1분 <em>숨 고르기</em>), 사용한 호흡 주기(들이쉬기–내쉬기 초)와 전환음 재생 여부, 선택한 목표, 세션 전후 1~5 자기 평가, 세션 후 느낌(맑아짐 / 그대로 / 불편함), 완주 여부, 적립 숨점, 기록 시각.</li>
+          <li><strong>로그인한 경우 회사 데이터베이스에도 동기화:</strong> 세션 식별자, 세션 길이와 종류(호흡 세션 또는 1분 <em>마음 전환 60초</em>), 사용한 호흡 주기(들이쉬기–내쉬기 초)와 전환음 재생 여부, 선택한 목표, 세션 전후 1~5 자기 평가, 세션 후 느낌(맑아짐 / 그대로 / 불편함), 완주 여부, 적립 숨점, 기록 시각.</li>
         </ul>
         <p>
           이 정보는 기록과 스코어카드를 보여 주고, 다음 세션의 호흡 속도를 조정하고, 서비스를 유지하는 데만 사용합니다.
@@ -357,11 +398,12 @@
           원본 센서 스트림은 복사·저장하지 않습니다. 권한은 자발적이며 Health Connect 또는 휴대폰 설정에서 철회할 수 있습니다.
         </p>
 
-        <h3>2.5 초대코드와 기기 식별자</h3>
+        <h3>2.5 친구 초대코드와 기기 식별자</h3>
         <p>
-          초기 이용 단계에서 초대코드를 입력받습니다. 코드 검증과, 같은 기기가 같은 코드를 다시 소진하지 않도록 하기
-          위해 입력한 코드와 <strong>기기에서 무작위로 생성한 식별자</strong>를 함께 전송합니다(휴대폰 하드웨어 ID, IMEI,
-          광고 ID가 아닙니다). 어떤 코드가 어떤 무작위 식별자로 언제 사용되었는지만 보관합니다.
+          앱은 선택 사항으로 친구 초대코드(함께하는 숲과 친구 초대 무료 기간)를 제공하며, 앱을 이용하는 데 초대코드가
+          필요하지는 않습니다. 코드 검증과, 같은 기기가 같은 코드를 다시 소진하지 않도록 하기 위해 입력한 코드와
+          <strong>기기에서 무작위로 생성한 식별자</strong>를 함께 전송합니다(휴대폰 하드웨어 ID, IMEI, 광고 ID가
+          아닙니다). 어떤 코드가 어떤 무작위 식별자로 언제 사용되었는지만 보관합니다.
         </p>
 
         <h3>2.6 웹사이트와 팀 포털</h3>
@@ -375,7 +417,7 @@
         <ul>
           <li>광고 식별자, 앱 간 추적, 광고·분석 SDK — 사용하지 않습니다.</li>
           <li>정밀 위치, 연락처, 사진, 파일, 문자, 통화 기록, 캘린더 — 수집하지 않습니다.</li>
-          <li>결제 카드 정보 — 유료 요금제가 제공되는 경우 결제는 앱 마켓이 처리하며 회사는 카드 정보를 받지 않습니다(이용약관 참조).</li>
+          <li>결제 카드 정보 — 정식 출시 기념 무료 기간(2027년 3월 31일까지 모든 기능 무료)에는 카드 등록이 필요 없고, 유료 요금제가 제공되는 경우 결제는 앱 마켓이 처리하며 회사는 카드 정보를 받지 않습니다(이용약관 참조).</li>
         </ul>
 
         <h2>3. 처리의 법적 근거</h2>
@@ -392,7 +434,7 @@
             <tr>
               <td>Supabase Inc.</td>
               <td>데이터베이스·인증·API 호스팅. 회사 프로젝트는 <strong>서울 리전(ap-northeast-2, 대한민국)</strong>에 있습니다.</td>
-              <td>계정 정보, 세션 기록, 초대코드 사용 기록, 포털 데이터</td>
+              <td>계정 정보, 세션 기록, 친구 초대코드 사용 기록, 포털 데이터</td>
             </tr>
             <tr>
               <td>Google LLC</td>
@@ -419,7 +461,7 @@
         <ul>
           <li><strong>기기:</strong> 세션 기록은 이용자가 삭제할 때까지 남습니다. 앱에서 <em>내 정보 → 데이터·계정 관리 → 누적 호흡 기록 전체 삭제</em>를 누르고 “삭제”를 입력해 확인하면 이 기기에 저장된 기록만 지워지며, 계정이나 서버에 동기화된 사본은 지워지지 않습니다. 앱을 삭제해도 기기 기록은 사라집니다.</li>
           <li><strong>서버:</strong> 계정과 동기화된 세션 기록은 계정이 존재하는 동안 보관합니다. 계정과 연결된 데이터의 삭제는 무쉼에 로그인할 때 쓰는 Google 계정으로 <a href="mailto:mushimforest@gmail.com">mushimforest@gmail.com</a>에 요청해 주십시오(메시지에 그 이메일 주소를 적어 주셔도 됩니다). 삭제는 7일 이내에 완료하고 이메일로 확인해 드립니다. 절차는 <a href="delete-account.html">계정 삭제 안내</a> 페이지에 있습니다. 계정을 유지한 채 일부 데이터만 삭제하는 것도 요청할 수 있습니다.</li>
-          <li><strong>초대코드 사용 기록:</strong> 초기 이용 프로그램이 운영되는 동안 보관한 뒤 삭제하거나 익명화합니다.</li>
+          <li><strong>친구 초대코드 사용 기록:</strong> 초대 프로그램이 운영되는 동안 보관한 뒤 삭제하거나 익명화합니다.</li>
           <li><strong>백업:</strong> 암호화된 백업에 남은 사본은 백업 주기에 따라 덮어써지며 90일 이내에 사라집니다.</li>
           <li><strong>법령상 보존:</strong> 법령이 보관을 요구하는 기록만 해당 기간 동안 보관합니다.</li>
         </ul>
@@ -502,6 +544,7 @@
           <li><a href="science.html">Our Science</a></li>
           <li><a href="news.html">News &amp; Media</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="mushim-app.html">mu·shim app</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="https://www.youtube.com/@chomedicine" target="_blank" rel="noopener">YouTube ↗</a></li>
