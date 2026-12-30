@@ -1667,6 +1667,66 @@
 #smCard { position: fixed; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, .28); padding: 14px 14px 10px; width: 280px; max-height: 92vh; overflow: auto; }
 #smCard .sm-pop-big { max-width: none; }
 
+/* ================= Research Factory workers (#workers) ================= */
+#wkApp .wk-sub { font-size: 13px; font-weight: 500; color: #5e6b60; letter-spacing: 0; }
+#wkApp .wk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 14px; }
+#wkApp .wk-btn { border: 1px solid #1f6f4a; background: #fff; color: #1f6f4a; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; }
+#wkApp .wk-btn:hover { background: #1f6f4a; color: #fff; }
+#wkApp .wk-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #3b4a3e; border: 1px solid #cfd8cf; border-radius: 999px; padding: 5px 12px 5px 8px; background: #fff; cursor: pointer; user-select: none; }
+#wkApp .wk-toggle input { accent-color: #1f6f4a; margin: 0; }
+#wkApp .wk-sync { margin-left: auto; font-size: 12px; color: #5e6b60; font-family: "IBM Plex Mono", monospace; }
+#wkApp .wk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+#wkApp .wk-card { background: #fff; border: 1px solid #dfe5df; border-radius: 14px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 2px rgba(20, 40, 25, .04); min-width: 0; }
+#wkApp .wk-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#wkApp .wk-name { font-size: 1.15rem; font-weight: 700; color: #14321f; line-height: 1.2; }
+#wkApp .wk-role { font-size: 11.5px; color: #6b7a6e; }
+#wkApp .wk-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+#wkApp .wk-badge.is-run { background: #e2f0e8; color: #14643f; }
+#wkApp .wk-badge.is-idle { background: #fbf0d9; color: #8a5d07; }
+#wkApp .wk-badge.is-off { background: #f6e7e4; color: #9a3f34; }
+#wkApp .wk-meta { font-size: 11.5px; color: #5e6b60; line-height: 1.5; word-break: break-word; }
+#wkApp .wk-meta b { color: #2b3a2f; font-weight: 600; }
+#wkApp .wk-res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#wkApp .wk-res > div { border: 1px solid #e6ebe6; border-radius: 10px; padding: 8px 10px; background: #fbfcfb; min-width: 0; }
+#wkApp .wk-res .k { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #6b7a6e; font-family: "IBM Plex Mono", monospace; }
+#wkApp .wk-res .v { display: block; font-size: 13.5px; font-weight: 600; color: #1e2b21; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wkApp .wk-res .s { display: block; font-size: 11px; color: #6b7a6e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wkApp .wk-meter { height: 5px; border-radius: 999px; background: #e8ece8; margin-top: 5px; overflow: hidden; }
+#wkApp .wk-meter i { display: block; height: 100%; background: #1f6f4a; border-radius: 999px; }
+#wkApp .wk-q { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#wkApp .wk-q > div { text-align: center; border: 1px solid #e6ebe6; border-radius: 10px; padding: 7px 4px; background: #fff; }
+#wkApp .wk-q b { display: block; font-size: 1.25rem; color: #14321f; line-height: 1.15; }
+#wkApp .wk-q span { font-size: 10.5px; color: #6b7a6e; letter-spacing: .03em; }
+#wkApp .wk-q .is-run b { color: #14643f; }
+#wkApp .wk-q .is-fail b { color: #9a3f34; }
+#wkApp .wk-now { border: 1px solid #e6ebe6; border-radius: 10px; padding: 10px 12px; background: #fbfcfb; }
+#wkApp .wk-now.is-run { border-color: #b9d8c5; background: #f3faf5; }
+#wkApp .wk-now .t { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #6b7a6e; font-family: "IBM Plex Mono", monospace; }
+#wkApp .wk-now .j { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #1e2b21; word-break: break-all; margin-top: 2px; }
+#wkApp .wk-now .n { font-size: 12.5px; color: #2b3a2f; margin-top: 2px; word-break: break-word; }
+#wkApp .wk-now .idle { font-size: 12.5px; color: #5e6b60; margin-top: 2px; }
+#wkApp .wk-prog { margin-top: 8px; }
+#wkApp .wk-prog .lbl { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #3b4a3e; }
+#wkApp .wk-prog .lbl span:last-child { font-family: "IBM Plex Mono", monospace; white-space: nowrap; }
+#wkApp .wk-prog .track { height: 8px; border-radius: 999px; background: #e2ebe4; overflow: hidden; margin-top: 5px; position: relative; }
+#wkApp .wk-prog .fill { height: 100%; background: #1f6f4a; border-radius: 999px; transition: width .5s ease; }
+#wkApp .wk-prog .indet { position: absolute; top: 0; left: 0; height: 100%; width: 35%; border-radius: 999px; background: #1f6f4a; opacity: .8; animation: wkSlide 1.4s linear infinite; }
+@keyframes wkSlide { 0% { left: -35%; } 100% { left: 100%; } }
+#wkApp .wk-log { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #5e6b60; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wkApp .wk-recent { width: 100%; border-collapse: collapse; font-size: 12px; }
+#wkApp .wk-recent th { text-align: left; font-weight: 600; color: #4c5a4f; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 0 6px 4px 0; }
+#wkApp .wk-recent td { padding: 4px 6px 4px 0; border-top: 1px solid #eef1ee; vertical-align: top; white-space: nowrap; }
+#wkApp .wk-recent td:first-child { white-space: normal; }
+#wkApp .wk-recent .jid { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #1e2b21; word-break: break-all; }
+#wkApp .wk-recent .note { color: #5e6b60; font-size: 11px; white-space: normal; }
+#wkApp .wk-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+#wkApp .wk-ok { background: #1f7a4d; }
+#wkApp .wk-fail { background: #b5483c; }
+#wkApp .wk-empty { border: 1px dashed #cfd8cf; border-radius: 12px; padding: 22px; text-align: center; color: #5e6b60; font-size: 13px; }
+@media (max-width: 560px) {
+  #wkApp .wk-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1818,6 +1878,7 @@
       <button type="button" role="tab" id="tabScenery" aria-selected="false" aria-controls="paneScenery">🎨 MUSHIM Scenery<span class="count" id="tabCountSc">—</span></button>
       <button type="button" role="tab" id="tabSceneryCand" aria-selected="false" aria-controls="paneSceneryCand">🌿 신규 풍경 후보 200<span class="count" id="tabCountScCand">—</span></button>
       <button type="button" role="tab" id="tabSceneryMaster" aria-selected="false" aria-controls="paneSceneryMaster">🗺️ 통합 풍경 DB<span class="count" id="tabCountScMaster">—</span></button>
+      <button type="button" role="tab" id="tabWorkers" aria-selected="false" aria-controls="paneWorkers">🖥️ Workers<span class="count" id="tabCountW">—</span></button>
       <button type="button" role="tab" id="tabMushimAdmin" aria-selected="false" aria-controls="paneMushimAdmin" hidden>🛡️ MUSHIM Admin<span class="count" id="tabCountMA">—</span></button>
     </div>
 
@@ -3299,6 +3360,12 @@
         </div>
       </div>
 
+      <div id="paneWorkers" role="tabpanel" aria-labelledby="tabWorkers" hidden>
+        <div id="wkApp">
+          <p class="scs-status" id="wkStatus">Loading worker status…</p>
+        </div>
+      </div>
+
       <div id="paneMushimAdmin" role="tabpanel" aria-labelledby="tabMushimAdmin" hidden>
         <div class="portal-head">
           <div>
@@ -3722,7 +3789,7 @@
     loadRows();
     maCheckTeam();
     var h = window.location.hash || "";
-    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin" || h === "#scenery-100" || h === "#scenery-candidates" || h === "#scenery-master") showTab(h.slice(1));
+    if (h === "#slc" || h === "#genes" || h === "#regen" || h === "#slcdb" || h === "#omics" || h === "#assays" || h === "#patents" || h === "#roadmap" || h === "#quantum" || h === "#communities" || h === "#mushim-admin" || h === "#scenery-100" || h === "#scenery-candidates" || h === "#scenery-master" || h === "#workers") showTab(h.slice(1));
     if (h === "#korea") { showTab("omics"); kScope("korea"); }
     if (h === "#genome") { showTab("omics"); kScope("genome"); }
     if (h === "#cam" || h === "#integrative") { showTab("omics"); kScope("cam"); }
@@ -7826,7 +7893,7 @@
   }
 
   function showTab(which) {
-    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin", scn = which === "scenery-100", cnd = which === "scenery-candidates", sm = which === "scenery-master";
+    var genes = which === "genes", slcTab = which === "slc", regen = which === "regen", sldb = which === "slcdb", omics = which === "omics", assays = which === "assays", pats = which === "patents", road = which === "roadmap", qtx = which === "quantum", com = which === "communities", madm = which === "mushim-admin", scn = which === "scenery-100", cnd = which === "scenery-candidates", sm = which === "scenery-master", wrk = which === "workers";
     $("paneGenes").hidden = !genes;
     $("paneSlc").hidden = !slcTab;
     $("paneSldb").hidden = !sldb;
@@ -7840,8 +7907,9 @@
     $("paneScenery").hidden = !scn;
     $("paneSceneryCand").hidden = !cnd;
     $("paneSceneryMaster").hidden = !sm;
+    $("paneWorkers").hidden = !wrk;
     if (window.PT_SHOW) window.PT_SHOW(pats);
-    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd || sm;
+    $("paneJournals").hidden = genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd || sm || wrk;
     $("tabGenes").setAttribute("aria-selected", genes ? "true" : "false");
     $("tabSlc").setAttribute("aria-selected", slcTab ? "true" : "false");
     $("tabSldb").setAttribute("aria-selected", sldb ? "true" : "false");
@@ -7855,7 +7923,8 @@
     $("tabScenery").setAttribute("aria-selected", scn ? "true" : "false");
     $("tabSceneryCand").setAttribute("aria-selected", cnd ? "true" : "false");
     $("tabSceneryMaster").setAttribute("aria-selected", sm ? "true" : "false");
-    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd || sm) ? "false" : "true");
+    $("tabWorkers").setAttribute("aria-selected", wrk ? "true" : "false");
+    $("tabJournals").setAttribute("aria-selected", (genes || slcTab || regen || sldb || omics || assays || pats || road || qtx || com || madm || scn || cnd || sm || wrk) ? "false" : "true");
     if (genes) gtLoad();
     if (slcTab) slcLoad();
     if (sldb) dLoad();
@@ -7868,6 +7937,7 @@
     if (scn) scShow();
     if (cnd && window.SC_CAND_SHOW) window.SC_CAND_SHOW();
     if (sm && window.SC_MASTER_SHOW) window.SC_MASTER_SHOW();
+    if (wrk && window.WK_SHOW) window.WK_SHOW();
     if (window.history && window.history.replaceState) {
       var tabHash = window.location.pathname;
       if (slcTab) tabHash = "#slc";
@@ -7884,6 +7954,7 @@
       else if (scn) tabHash = "#scenery-100";
       else if (cnd) tabHash = "#scenery-candidates";
       else if (sm) tabHash = "#scenery-master";
+      else if (wrk) tabHash = "#workers";
       window.history.replaceState(null, "", tabHash);
     }
   }
@@ -7902,6 +7973,7 @@
   $("tabScenery").addEventListener("click", function () { showTab("scenery-100"); });
   $("tabSceneryCand").addEventListener("click", function () { showTab("scenery-candidates"); });
   $("tabSceneryMaster").addEventListener("click", function () { showTab("scenery-master"); });
+  $("tabWorkers").addEventListener("click", function () { showTab("workers"); });
 
   // deep links: #genome / #korea / #omics also work on a hash change, not only on load
   window.addEventListener("hashchange", function () {
@@ -7919,6 +7991,7 @@
     else if (h === "#scenery-100") { showTab("scenery-100"); }
     else if (h === "#scenery-candidates") { showTab("scenery-candidates"); }
     else if (h === "#scenery-master") { showTab("scenery-master"); }
+    else if (h === "#workers") { showTab("workers"); }
   });
 
   $("gCsvBtn").addEventListener("click", function () {
@@ -11501,6 +11574,193 @@
   };
 })();
 
+</script>
+<script id="wkModule">
+/* ================= Research Factory workers (#workers) =================
+   · 데이터: Supabase private_pages(slug chomedicine-worker-<node>) — 각 PC 의 worker_bridge 가
+     10초마다 업서트한다. RLS 로 팀 계정 로그인 세션에서만 읽으므로 브라우저에는 시크릿이 없다.
+   · 노드 추가 = 그 PC 에 같은 브리지를 설치하면 행이 하나 더 생기고 이 그리드에 자동으로 붙는다.
+   · 🟢 온라인(작업 중) / 🟡 대기(idle) / 🔴 오프라인(heartbeat 150초 초과)
+   ======================================================================== */
+(function () {
+  var PREFIX = "chomedicine-worker-";
+  var OFFLINE_AFTER_S = 150;
+  var AUTO_MS = 30000;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtDur(s) {
+    if (s == null) return "—";
+    s = Math.max(0, Math.floor(s));
+    if (s < 60) return s + "초";
+    var m = Math.floor(s / 60), h = Math.floor(m / 60);
+    if (h > 0) return h + "시간 " + (m % 60) + "분";
+    return m + "분 " + pad(s % 60) + "초";
+  }
+  function fmtAgo(s) {
+    s = Math.max(0, Math.floor(s));
+    if (s < 5) return "방금 전";
+    if (s < 60) return s + "초 전";
+    if (s < 3600) return Math.floor(s / 60) + "분 전";
+    return Math.floor(s / 3600) + "시간 전";
+  }
+  function fmtClock(epoch) {
+    if (!epoch) return "—";
+    var d = new Date(epoch * 1000);
+    return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+  function ageNow(n) { return Math.max(0, Math.floor(Date.now() / 1000) - (n.heartbeat_epoch || 0)); }
+  function stateOf(n) { if (ageNow(n) > OFFLINE_AFTER_S) return "offline"; return n.status === "running" ? "running" : "idle"; }
+  var BADGE = { running: "🟢 온라인", idle: "🟡 대기", offline: "🔴 오프라인" };
+  var BCLS = { running: "is-run", idle: "is-idle", offline: "is-off" };
+
+  var ST = { loaded: false, busy: false, nodes: [], loadedAt: 0, auto: true };
+  try { ST.auto = localStorage.getItem("wk_auto30") !== "0"; } catch (e) { ST.auto = true; }
+
+  function fail(t) { var h = $("wkApp"); if (h) h.innerHTML = '<p class="scs-status is-err">' + esc(t) + '</p>'; }
+  function setTabCount() { var e = $("tabCountW"); if (e) e.textContent = ST.nodes.length ? String(ST.nodes.length) : "—"; }
+
+  function load(force) {
+    if (ST.busy) return;
+    if (ST.loaded && !force) return;
+    var silent = !!(ST.loaded && force);
+    ST.busy = true;
+    if (!silent) { var h = $("wkApp"); if (h) h.innerHTML = '<p class="scs-status" id="wkStatus">Loading worker status…</p>'; }
+    if (!window.PORTAL_SB) { ST.busy = false; fail("Sign-in session not ready. Reload the portal."); return; }
+    window.PORTAL_SB.from("private_pages").select("slug,content,updated_at").like("slug", PREFIX + "%").setHeader("Cache-Control", "no-cache").then(function (res) {
+      if (res.error) { ST.busy = false; if (!silent) fail("Could not read worker status: " + res.error.message); return; }
+      var rows = res.data || [];
+      var nodes = rows.map(function (r) { return r.content || {}; }).filter(function (n) { return n && n.id; });
+      nodes.sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+      ST.nodes = nodes; ST.loadedAt = Date.now(); ST.busy = false; ST.loaded = true;
+      setTabCount();
+      render();
+      if (silent) {
+        var b = $("wkReload");
+        if (b) { b.textContent = "↻ 새로고침 ✓"; setTimeout(function () { var b2 = $("wkReload"); if (b2) b2.textContent = "↻ 새로고침"; }, 1400); }
+      }
+    });
+  }
+
+  function cardHtml(n) {
+    var st = stateOf(n);
+    var q = n.queue || {};
+    var ram = n.ram || {}, cpu = n.cpu || {};
+    var gpu = (n.gpus || [])[0];
+    var gpuTxt = gpu ? esc(gpu.name) : "—";
+    var gpuSub = gpu ? (gpu.memory_mb ? Math.round(gpu.memory_mb / 1024) + " GB" + (gpu.driver ? " · 드라이버 " + esc(gpu.driver) : "") : "") : "";
+    var cur = n.current || null;
+    var id = esc(n.id);
+    var h = '';
+    h += '<article class="wk-card">';
+    h += '<div class="wk-head"><div><div class="wk-name">' + esc(n.label || n.id) + '</div><div class="wk-role">' + esc(n.role || "") + '</div></div>' +
+      '<span class="wk-badge ' + BCLS[st] + '" data-wk-badge="' + id + '" data-wk-st="' + st + '">' + BADGE[st] + '</span></div>';
+    h += '<div class="wk-meta">마지막 heartbeat <b data-wk-age="' + id + '">' + fmtAgo(ageNow(n)) + '</b> (' + fmtClock(n.heartbeat_epoch) + ') · host <b>' + esc(n.hostname || "—") + '</b> · ' + esc(n.os || "—") + ' · worker v' + esc(n.worker_version || "—") + '</div>';
+    h += '<div class="wk-res">' +
+      '<div><span class="k">CPU</span><span class="v">' + esc(cpu.cores != null ? cpu.cores + " cores" : "—") + '</span><span class="s" title="' + esc(cpu.model || "") + '">' + esc(cpu.model || "") + '</span></div>' +
+      '<div><span class="k">RAM</span><span class="v">' + esc(ram.available_gb != null ? ram.available_gb + " / " + ram.total_gb + " GB 여유" : "—") + '</span><span class="s">' + (ram.used_pct != null ? "사용 " + ram.used_pct + "%" : "") + '</span><div class="wk-meter"><i style="width:' + Math.max(0, Math.min(100, ram.used_pct || 0)) + '%"></i></div></div>' +
+      '<div><span class="k">GPU</span><span class="v" title="' + gpuTxt + '">' + gpuTxt + '</span><span class="s">' + gpuSub + '</span></div>' +
+      '<div><span class="k">Disk free</span><span class="v">' + esc(n.disk_free_gb != null ? n.disk_free_gb + " GB" : "—") + '</span><span class="s">uptime ' + fmtDur(n.uptime_s) + '</span></div>' +
+      '</div>';
+    h += '<div class="wk-q">' +
+      '<div><b>' + (q.pending || 0) + '</b><span>대기</span></div>' +
+      '<div class="is-run"><b>' + (q.running || 0) + '</b><span>실행</span></div>' +
+      '<div><b>' + (q.done || 0) + '</b><span>완료</span></div>' +
+      '<div class="is-fail"><b>' + (q.failed || 0) + '</b><span>실패</span></div></div>';
+    if (cur && cur.job_id) {
+      var pr = cur.progress || null;
+      h += '<div class="wk-now is-run"><div class="t">현재 작업 · <span data-wk-elapsed="' + id + '">' + fmtDur(cur.elapsed_s) + '</span> 경과</div>' +
+        '<div class="j">' + esc(cur.job_id) + '</div>' +
+        (cur.note ? '<div class="n">' + esc(cur.note) + '</div>' : '') +
+        '<div class="wk-prog"><div class="lbl"><span>' + esc(pr && pr.label ? pr.label : (pr ? "진행 중" : "진행률 보고 없음 — 경과 시간으로 표시")) + '</span><span>' + (pr && pr.pct != null ? esc(pr.pct) + '%' : '') + '</span></div>' +
+        '<div class="track">' + (pr && pr.pct != null ? '<div class="fill" style="width:' + Math.max(0, Math.min(100, pr.pct)) + '%"></div>' : '<div class="indet"></div>') + '</div></div>' +
+        (cur.last_log ? '<div class="wk-log" title="' + esc(cur.last_log) + '">' + esc(cur.last_log) + '</div>' : '') +
+        '</div>';
+    } else {
+      h += '<div class="wk-now"><div class="t">현재 작업</div><div class="idle">대기 중 — 다음 작업을 기다립니다.</div></div>';
+    }
+    var rec = n.recent || [];
+    if (rec.length) {
+      h += '<table class="wk-recent"><thead><tr><th>최근 작업</th><th>결과</th><th>소요</th><th>완료</th></tr></thead><tbody>';
+      rec.forEach(function (r) {
+        var ok = r.status === "success";
+        h += '<tr><td><div class="jid">' + esc(r.job_id) + '</div>' + (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') + '</td>' +
+          '<td><span class="wk-dot ' + (ok ? "wk-ok" : "wk-fail") + '"></span>' + esc(r.status) + '</td>' +
+          '<td>' + fmtDur(r.duration_s) + '</td><td>' + esc(String(r.finished_at || "").replace("T", " ").slice(5, 16)) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    h += '</article>';
+    return h;
+  }
+
+  function render() {
+    var host = $("wkApp"); if (!host) return;
+    var head = '<div class="portal-head"><div><p class="eyebrow"><span class="idx">15</span> Research Factory · local compute</p>' +
+      '<h1>🖥️ Workers <span class="wk-sub">준실시간 상태판 · 10초 브리지 · 30초 자동 갱신</span></h1>' +
+      '<p>Local worker PCs push their Dropbox heartbeat, queue counts and the running job progress to <code>private_pages</code> every 10 seconds (team accounts only). ' +
+      'A new machine joins this grid by running the same bridge — one more row, no page change.</p></div>';
+    if (!ST.nodes.length) {
+      host.innerHTML = head + '</div><div class="wk-empty">아직 브리지에서 올라온 노드 상태가 없습니다.<br>win-64g 브리지가 10초마다 <code>private_pages(chomedicine-worker-*)</code> 로 상태를 올립니다.</div>';
+      return;
+    }
+    var online = ST.nodes.filter(function (n) { return stateOf(n) !== "offline"; }).length;
+    var running = ST.nodes.filter(function (n) { return stateOf(n) === "running"; }).length;
+    var html = head +
+      '<div class="kpis"><div class="kpi"><b>' + ST.nodes.length + '</b><span>노드</span></div>' +
+      '<div class="kpi"><b>' + online + '</b><span>온라인</span></div>' +
+      '<div class="kpi"><b>' + running + '</b><span>작업 중</span></div></div></div>';
+    html += '<div class="wk-bar">' +
+      '<button type="button" class="wk-btn" id="wkReload">↻ 새로고침</button>' +
+      '<label class="wk-toggle"><input type="checkbox" id="wkAuto"' + (ST.auto ? ' checked' : '') + '> 30초 자동 갱신</label>' +
+      '<span class="wk-sync" id="wkSync"></span></div>';
+    html += '<div class="wk-grid">';
+    ST.nodes.forEach(function (n) { html += cardHtml(n); });
+    html += '</div>';
+    host.innerHTML = html;
+    $("wkReload").addEventListener("click", function () { load(true); });
+    $("wkAuto").addEventListener("change", function (e) {
+      ST.auto = !!e.target.checked;
+      try { localStorage.setItem("wk_auto30", ST.auto ? "1" : "0"); } catch (x) {}
+      if (ST.auto && Date.now() - (ST.loadedAt || 0) > 5000) load(true);
+    });
+    tick();
+  }
+
+  function tick() {
+    var pane = $("paneWorkers");
+    if (!pane || pane.hidden) return;
+    var nowS = Math.floor(Date.now() / 1000);
+    ST.nodes.forEach(function (n) {
+      var a = Math.max(0, nowS - (n.heartbeat_epoch || 0));
+      Array.prototype.forEach.call(document.querySelectorAll('[data-wk-age="' + n.id + '"]'), function (e) { e.textContent = fmtAgo(a); });
+      var st = a > OFFLINE_AFTER_S ? "offline" : (n.status === "running" ? "running" : "idle");
+      Array.prototype.forEach.call(document.querySelectorAll('[data-wk-badge="' + n.id + '"]'), function (b) {
+        if (b.getAttribute("data-wk-st") === st) return;
+        b.setAttribute("data-wk-st", st);
+        b.className = "wk-badge " + BCLS[st];
+        b.textContent = BADGE[st];
+      });
+      if (n.current && n.current.job_id) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-wk-elapsed="' + n.id + '"]'), function (e) {
+          e.textContent = fmtDur(nowS - (n.current.started_epoch || nowS));
+        });
+      }
+    });
+    var sy = $("wkSync");
+    if (sy) {
+      var mx = 0; ST.nodes.forEach(function (n) { if ((n.pushed_epoch || 0) > mx) mx = n.pushed_epoch; });
+      sy.textContent = (ST.loadedAt && mx) ? ("브리지 push " + fmtClock(mx) + " · 화면 확인 " + fmtClock(Math.floor(ST.loadedAt / 1000))) : "";
+    }
+    if (ST.auto && !ST.busy && ST.loaded && Date.now() - (ST.loadedAt || 0) >= AUTO_MS) load(true);
+  }
+  setInterval(tick, 1000);
+
+  window.WK_SHOW = function () {
+    if (!ST.loaded) { if (!ST.busy) load(); return; }
+    if (!ST.busy && Date.now() - (ST.loadedAt || 0) > 5000) load(true); else tick();
+  };
+})();
 </script>
 <script src="assets/site.js?v=5"></script>
 </body>
