@@ -11041,7 +11041,7 @@
       bak: cnt(function (r) { return r.has_2tb_backup; }),
       app: cnt(function (r) { return r.in_app; }),
       soon: cnt(function (r) { return r.status === "planned_sumuk"; }),
-      pct: (100 * cnt(function (r) { return r.has_image; }) / (total || 1)).toFixed(2)
+      pct: (100 * cnt(function (r) { return r.has_image; }) / (total || 1)).toFixed(2),
       noc: cnt(function (r) { return r.lat == null; })
     };
     var html = '';
