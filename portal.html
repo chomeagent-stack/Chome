@@ -11047,8 +11047,8 @@
     var html = '';
     html += '<div class="portal-head"><div><p class="eyebrow"><span class="idx">13</span> MUSHIM scenery master</p>' +
       '<h1>🗺️ 통합 풍경 DB <span class="sm-sub">10,000곳 · KR / GL 통일 ID</span></h1>' +
-      '<p>Every landscape in one place — <b>10,000 places</b>: the 1,140 completed (live 340 · candidate 200 · planned 600) and the <b>8,860 new</b> (KR 1,600 · GL 7,260) queued for sumi-damchae painting. ID is KR-xxxx / GL-xxxx (SCN-* kept as <code>legacy_id</code>). ' +
-      'Pins on the map (clustered): <span class="sm-dot" style="background:#1f7a4d"></span> complete (Pro / free) · <span class="sm-dot" style="background:#c98a12"></span> candidate · <span class="sm-dot" style="background:#4a6fa5"></span> planned · <span class="sm-dot" style="background:#5f8f86"></span> <b>수묵예정</b> (신규 8,860). Click a row or pin → 수묵 이미지 lightbox. ' +
+      '<p>Every landscape in one place — <b>10,000 places</b>: <b>' + k.img + '</b> painted so far (' + k.pct + '%) and <b>' + k.soon + '</b> still queued for sumi-damchae painting. ID is KR-xxxx / GL-xxxx (SCN-* kept as <code>legacy_id</code>). ' +
+      'Pins on the map (clustered): <span class="sm-dot" style="background:#1f7a4d"></span> complete (Pro / free) · <span class="sm-dot" style="background:#c98a12"></span> candidate · <span class="sm-dot" style="background:#4a6fa5"></span> planned · <span class="sm-dot" style="background:#5f8f86"></span> <b>수묵예정</b> (' + k.soon + '). Click a row or pin → 수묵 이미지 lightbox. ' +
       'Rows without coordinates are counted separately and never pinned with a made-up position.</p></div>' +
       '<div class="kpis">' +
       '<div class="kpi"><b>' + k.total + '</b><span>곳 total</span></div>' +
