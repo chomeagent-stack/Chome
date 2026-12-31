@@ -1569,6 +1569,7 @@
 #smApp .kpis { display: flex; flex-wrap: wrap; gap: 8px; }
 #smApp .kpi { min-width: 96px; }
 #smApp .kpi span { white-space: nowrap; }
+#smApp .kpi span em.sm-pct { font-style: normal; color: #1f7a4d; font-weight: 600; }
 #smApp .sm-btn-alt { border-color: #8a9a8d; color: #4c5a4f; }
 #smApp .sm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
 #smApp .sm-lab { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #6b7a6e; margin: 0 2px 0 8px; }
@@ -11040,6 +11041,7 @@
       bak: cnt(function (r) { return r.has_2tb_backup; }),
       app: cnt(function (r) { return r.in_app; }),
       soon: cnt(function (r) { return r.status === "planned_sumuk"; }),
+      pct: (100 * cnt(function (r) { return r.has_image; }) / (total || 1)).toFixed(2)
       noc: cnt(function (r) { return r.lat == null; })
     };
     var html = '';
@@ -11050,7 +11052,7 @@
       'Rows without coordinates are counted separately and never pinned with a made-up position.</p></div>' +
       '<div class="kpis">' +
       '<div class="kpi"><b>' + k.total + '</b><span>곳 total</span></div>' +
-      '<div class="kpi"><b>' + k.img + '</b><span>이미지</span></div>' +
+      '<div class="kpi"><b>' + k.img + '</b><span>이미지 · <em class="sm-pct">' + k.pct + '%</em> 완료</span></div>' +
       '<div class="kpi"><b>' + k.pp + '</b><span>후처리 마스터</span></div>' +
       '<div class="kpi"><b>' + k.vid + '</b><span>18s 영상</span></div>' +
       '<div class="kpi"><b>' + k.cov + '</b><span>v2 표지</span></div>' +
