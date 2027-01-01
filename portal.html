@@ -208,7 +208,7 @@
   .ma-seed-edit .ma-seed-form { margin: 0; border: 0; padding: 0; background: transparent; }
   .ma-quote { font-size: 14.5px; line-height: 1.45; color: var(--ink); font-weight: 500; }
   .ma-quote small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 4px; font-weight: 400; }
-  /* 2026-12-30 — 🌾 퍼블릭 도메인 원문 3,300문장 검수 (pending staging · 팀 계정 전용) */
+  /* 2026-12-30 — 🌾 퍼블릭 도메인 원문 씨앗 문장 (3,300 후보 → 승인 91문장 · 2027-01-02 · 팀 계정 전용) */
   .pd-review { border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; padding: 14px 16px 12px; margin: 0 0 16px; }
   .pd-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 10px; }
   .pd-title h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); }
@@ -3455,15 +3455,15 @@
           <div id="maViewSeed" hidden>
             <div class="ma-seed-stats" id="maSeedStats"><div class="ma-seed-stats-row"><div class="ma-seed-stat"><b>—</b><span>Loading</span></div></div></div>
 
-            <!-- 2026-12-30 — 🌾 퍼블릭 도메인 원문 3,300문장 검수 (pending staging · 팀 계정 전용) -->
+            <!-- 2026-12-30 — 🌾 퍼블릭 도메인 원문 씨앗 문장 — 3,300 후보 중 승인 91문장만 (2027-01-02 · 팀 계정 전용) -->
             <section class="pd-review" id="maPdReview" hidden aria-label="Public-domain seed review">
               <div class="pd-head">
                 <div class="pd-title">
-                  <h3>🌾 퍼블릭 도메인 원문 3,300문장 검수 <span class="pd-tag">pending staging</span></h3>
-                  <p class="pd-sub">Wikiquote(EN·KO·JA·ZH) 저작권 만료 원문에서 모은 검수 대기 후보입니다. <b>승인</b>·<b>보류</b> 결정은 이 브라우저에 저장되고, 아래 <b>SQL/JSON 내보내기</b>로 Supabase에 반영합니다. <b>원문 출처 ↗</b>로 원문을 바로 확인하세요.</p>
+                  <h3>🌾 퍼블릭 도메인 씨앗 문장 91 <span class="pd-tag">승인 완료 · 2027-01-02</span></h3>
+                  <p class="pd-sub">Wikiquote(EN·KO·JA·ZH) 저작권 만료 원문 3,300후보 가운데 <b>승인한 91문장</b>만 남긴 목록입니다. 모두 <b>승인</b> 상태로 들어 있고, 여기서 다시 <b>승인</b>·<b>보류</b>로 바꾼 결정은 이 브라우저에 저장되며 아래 <b>SQL/JSON 내보내기</b>로 Supabase에 반영합니다. <b>원문 출처 ↗</b>로 원문을 바로 확인하세요.</p>
                 </div>
                 <div class="pd-prog">
-                  <div class="pd-prog-top"><b id="maPdDone">0</b> / <span id="maPdTotal">3,300</span> 검수 완료</div>
+                  <div class="pd-prog-top"><b id="maPdDone">0</b> / <span id="maPdTotal">91</span> 승인 문장</div>
                   <div class="pd-bar"><i id="maPdBar" style="width:0%"></i></div>
                   <div class="pd-counts">
                     <span class="pd-c pd-c--ok">승인 <b id="maPdOk">0</b></span>
@@ -3536,7 +3536,7 @@
                 </div>
                 <textarea id="maPdBoardText" readonly spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="승인 문장 텍스트"></textarea>
               </div>
-              <div id="maPdList"><p class="pd-empty">Loading the public-domain staging…</p></div>
+              <div id="maPdList"><p class="pd-empty">Loading the approved public-domain quotes…</p></div>
               <div class="pd-pager">
                 <button type="button" class="ma-btn" id="maPdPrev">← 이전</button>
                 <span id="maPdPageInfo">—</span>
@@ -7190,14 +7190,14 @@
     };
   }
 
-  // ---------- 🌾 퍼블릭 도메인 원문 3,300문장 검수 (pending staging · 2026-12-30) ----------
+  // ---------- 🌾 퍼블릭 도메인 씨앗 문장 91 — 3,300 후보 중 승인 91문장 (2027-01-02) ----------
   // portal.html 과 같은 폴더의 `seed_pd_3300_pending.json` 을 읽습니다(로그인한 팀 계정에만 보이는 화면).
-  // 승인/보류 상태는 이 브라우저의 localStorage 에만 저장되고, 내보내기(JSON/SQL)로 Supabase 반영을 실행합니다.
+  // 파일에는 승인 91문장만 들어 있고 각 항목 review_status 가 기본 상태(approved)입니다. 이 브라우저에서 바꾼 승인/보류 상태는 localStorage 에만 저장되고, 내보내기(JSON/SQL)로 Supabase 반영을 실행합니다.
   var PD_STORE = "mushim_seed_pd_3300_review_v1";
   var PD = {
     loaded: false, loading: false, error: null,
     items: [], total: 0,
-    dec: {},
+    dec: {}, def: {},
     filter: { status: "all", goal: "", cat: "", lang: "", site: "", q: "" },
     page: 0, pageSize: 40
   };
@@ -7222,22 +7222,24 @@
     var box = $("maPdReview");
     if (box) box.hidden = false;
     var host = $("maPdList");
-    if (host) host.innerHTML = '<p class="pd-empty">퍼블릭 도메인 3,300문장 스테이징을 불러오는 중…</p>';
-    fetch("seed_pd_3300_pending.json?v=2026-12-30", { cache: "no-store" })
+    if (host) host.innerHTML = '<p class="pd-empty">승인된 퍼블릭 도메인 문장 91개를 불러오는 중…</p>';
+    fetch("seed_pd_3300_pending.json?v=2027-01-02", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
         PD.items = (d && d.items) || [];
         PD.total = PD.items.length;
+        PD.def = {};
+        PD.items.forEach(function (q) { if (q && q.review_status && PD_STATE_LABEL[q.review_status]) PD.def[q.id] = q.review_status; });
         PD.loaded = true; PD.loading = false; PD.error = null;
         pdLoadDecisions();
         pdRender();
       })
       .catch(function (err) {
         PD.loading = false; PD.error = err && err.message;
-        if (host) host.innerHTML = '<p class="pd-empty">스테이징을 읽지 못했습니다 — ' + maEsc((err && err.message) || "error") + '</p>';
+        if (host) host.innerHTML = '<p class="pd-empty">승인 문장 목록을 읽지 못했습니다 — ' + maEsc((err && err.message) || "error") + '</p>';
       });
   }
-  function pdState(id) { return PD.dec[id] || "pending"; }
+  function pdState(id) { return PD.dec[id] || PD.def[id] || "pending"; }
   function pdCounts() {
     var c = { approved: 0, held: 0, pending: 0 };
     PD.items.forEach(function (q) { c[pdState(q.id)] += 1; });
@@ -7283,7 +7285,7 @@
     var slice = list.slice(start, start + PD.pageSize);
     var host = $("maPdList");
     if (!list.length) {
-      host.innerHTML = '<p class="pd-empty">' + (PD.items.length ? "이 조건에 맞는 문장이 없습니다 — 필터를 바꿔 보세요." : "아직 스테이징 문장이 없습니다.") + "</p>";
+      host.innerHTML = '<p class="pd-empty">' + (PD.items.length ? "이 조건에 맞는 문장이 없습니다 — 필터를 바꿔 보세요." : "아직 문장이 없습니다.") + "</p>";
     } else {
       var h = [];
       slice.forEach(function (q) {
@@ -7352,7 +7354,7 @@
     var approved = [], held = [];
     PD.items.forEach(function (q) { var s = pdState(q.id); if (s === "approved") approved.push(q); else if (s === "held") held.push(q); });
     var lines = [];
-    lines.push("-- MUSHIM seed PD 3,300 — 포털 검수 승인분 활성화 SQL");
+    lines.push("-- MUSHIM seed PD — 포털 승인 문장 활성화 SQL (3,300 후보 중 승인 91)");
     lines.push("-- 생성: " + new Date().toISOString() + " · 승인 " + approved.length + " · 보류 " + held.length + " / " + PD.total);
     lines.push("-- 전제: seed_pd_3300.sql 로 pending 3,300행이 이미 들어가 있어야 합니다.");
     lines.push("begin;");
