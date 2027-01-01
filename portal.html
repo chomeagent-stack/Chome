@@ -255,6 +255,18 @@
   .pd-pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); }
   .pd-empty { padding: 18px 0; text-align: center; color: var(--muted); font-size: 12.5px; }
   @media (max-width: 720px) { .pd-item { flex-direction: column; } .pd-item-side { align-items: flex-start; flex-direction: row; } }
+  /* 2027-01-02 — 승인 문장 복사 버튼·텍스트 보기(아이패드 대응) */
+  .pd-copy-msg { font-size: 11.5px; color: var(--teal-deep); }
+  .pd-copy-msg.is-warn { color: #8A6D3B; }
+  .pd-board { margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); padding: 9px 10px 10px; }
+  .pd-board-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .pd-board-head b { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .pd-board-head span { font-size: 11.5px; color: var(--muted); }
+  .pd-board-close { font: inherit; font-size: 11.5px; line-height: 1; padding: 6px 9px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink); cursor: pointer; margin-left: auto; white-space: nowrap; }
+  .pd-board-close:hover { border-color: var(--teal); color: var(--teal-deep); }
+  .pd-board textarea { display: block; width: 100%; box-sizing: border-box; min-height: 240px; max-height: 60vh; resize: vertical; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-family: var(--font-mono); font-size: 12px; line-height: 1.55; padding: 10px; -webkit-user-select: text; user-select: text; }
+  .pd-board textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px rgba(22,60,43,.1); }
+  @media (pointer: coarse) { .pd-board textarea { font-size: 16px; } }
   /* 2026-12-21 — 👥 Accounts (MUSHIM 가입자) 탭 */
   .ma-acct-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .ma-acct-stat { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; min-width: 104px; }
@@ -3509,8 +3521,20 @@
               <div class="pd-exports">
                 <button type="button" class="ma-btn" id="maPdExportJson">결정 JSON 내보내기</button>
                 <button type="button" class="ma-btn ma-btn--ok" id="maPdExportSql">승인분 SQL 내보내기</button>
+                <button type="button" class="ma-btn" id="maPdCopyJson">승인 JSON 복사</button>
+                <button type="button" class="ma-btn" id="maPdCopySql">승인 SQL 복사</button>
+                <button type="button" class="ma-btn" id="maPdViewText">승인 문장 화면에 보기</button>
                 <button type="button" class="ma-btn" id="maPdReset">결정 초기화</button>
+                <span class="pd-copy-msg" id="maPdCopyMsg" aria-live="polite"></span>
                 <span class="pd-saved" id="maPdSaved">승인/보류는 이 브라우저에만 저장됩니다.</span>
+              </div>
+              <div class="pd-board" id="maPdBoard" hidden>
+                <div class="pd-board-head">
+                  <b id="maPdBoardTitle">승인 문장</b>
+                  <span id="maPdBoardInfo"></span>
+                  <button type="button" class="pd-board-close" id="maPdBoardClose">닫기</button>
+                </div>
+                <textarea id="maPdBoardText" readonly spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="승인 문장 텍스트"></textarea>
               </div>
               <div id="maPdList"><p class="pd-empty">Loading the public-domain staging…</p></div>
               <div class="pd-pager">
@@ -7295,6 +7319,12 @@
     if ($("maPdPageInfo")) $("maPdPageInfo").textContent = list.length ? ((PD.page + 1) + " / " + pages + " · " + maNum(list.length) + "문장") : "0문장";
     if ($("maPdPrev")) $("maPdPrev").disabled = PD.page <= 0;
     if ($("maPdNext")) $("maPdNext").disabled = PD.page >= pages - 1;
+    var board = $("maPdBoard");
+    if (board && !board.hidden && board.getAttribute("data-pd-view") === "text") {
+      var ap = pdApprovedItems();
+      if ($("maPdBoardInfo")) $("maPdBoardInfo").textContent = "승인 " + maNum(ap.length) + "문장";
+      if ($("maPdBoardText")) $("maPdBoardText").value = pdApprovedText();
+    }
   }
   function pdDownload(name, text, mime) {
     var blob = new Blob([text], { type: mime || "application/json;charset=utf-8" });
@@ -7302,20 +7332,23 @@
     var a = document.createElement("a");
     a.href = url; a.download = name;
     document.body.appendChild(a); a.click();
-    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+    // 2027-01-02: iPad Safari는 다운로드 시트가 뜨기 전에 blob URL이 해제되면 저장이 막힘 — 0.4초 → 60초 유지.
+    setTimeout(function () { if (a.parentNode) document.body.removeChild(a); URL.revokeObjectURL(url); }, 60000);
   }
-  function pdExportJson() {
+  function pdDecisionExport() {
     var c = pdCounts();
     var approved = [], held = [];
     PD.items.forEach(function (q) { var s = pdState(q.id); if (s === "approved") approved.push(q.id); else if (s === "held") held.push(q.id); });
-    var out = {
+    return {
       batch: "seed_pd_3300_2026-12-30", generated_at: new Date().toISOString(),
       total: PD.total, counts: c, approved: approved, held: held, decisions: PD.dec
     };
-    pdDownload("seed_pd_3300_review_decisions.json", JSON.stringify(out, null, 1));
+  }
+  function pdExportJson() {
+    pdDownload("seed_pd_3300_review_decisions.json", JSON.stringify(pdDecisionExport(), null, 1));
   }
   function pdSqlQuote(s) { return "'" + String(s == null ? "" : s).replace(/'/g, "''") + "'"; }
-  function pdExportSql() {
+  function pdBuildSql() {
     var approved = [], held = [];
     PD.items.forEach(function (q) { var s = pdState(q.id); if (s === "approved") approved.push(q); else if (s === "held") held.push(q); });
     var lines = [];
@@ -7330,7 +7363,96 @@
       lines.push("update public.mushim_seed_quotes set is_active = false, review_status = 'held' where text_ko = " + pdSqlQuote(q.text_ko) + " and review_status = 'pending';");
     });
     lines.push("commit;");
-    pdDownload("seed_pd_3300_approved_" + new Date().toISOString().slice(0, 10) + ".sql", lines.join("\n") + "\n", "text/sql;charset=utf-8");
+    return lines.join("\n") + "\n";
+  }
+  function pdExportSql() {
+    pdDownload("seed_pd_3300_approved_" + new Date().toISOString().slice(0, 10) + ".sql", pdBuildSql(), "text/sql;charset=utf-8");
+  }
+  function pdApprovedItems() {
+    var out = [];
+    PD.items.forEach(function (q) { if (pdState(q.id) === "approved") out.push(q); });
+    return out;
+  }
+  function pdApprovedText() {
+    var list = pdApprovedItems();
+    var lines = [];
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var today = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    lines.push("승인된 퍼블릭 도메인 씨앗 문장 " + list.length + "개 / " + PD.total + "문장 · " + today);
+    lines.push("");
+    list.forEach(function (q, i) {
+      lines.push((i + 1) + ". 「" + (q.text_ko || "") + "」");
+      if (q.text_en) lines.push("   " + q.text_en);
+      var who = q.author_ko || q.author_en || "";
+      if (q.author_ko && q.author_en && q.author_en !== q.author_ko) who += " (" + q.author_en + ")";
+      var meta = [];
+      if (who) meta.push(who);
+      if (q.source_note) meta.push(q.source_note);
+      if (meta.length) lines.push("   — " + meta.join(" · "));
+      if (q.source_url) lines.push("   " + q.source_url);
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+  function pdBoardOpen(title, info, text, view) {
+    var box = $("maPdBoard"), ta = $("maPdBoardText");
+    if (!box || !ta) return null;
+    if ($("maPdBoardTitle")) $("maPdBoardTitle").textContent = title || "";
+    if ($("maPdBoardInfo")) $("maPdBoardInfo").textContent = info || "";
+    ta.value = text || "";
+    box.setAttribute("data-pd-view", view || "");
+    box.hidden = false;
+    try { box.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    return ta;
+  }
+  function pdBoardClose() {
+    var box = $("maPdBoard");
+    if (box) box.hidden = true;
+  }
+  function pdCopyMsg(text, warn) {
+    var el = $("maPdCopyMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    if (warn) el.classList.add("is-warn"); else el.classList.remove("is-warn");
+  }
+  // 클립보드 API가 막히면(iPad Safari 등) 텍스트 박스를 펼쳐 전체 선택 → 길게 눌러 복사할 수 있게 한다.
+  function pdCopyFallback(text, label, title, info, view) {
+    var ta = pdBoardOpen(title, info, text, view);
+    if (!ta) return false;
+    var ok = false;
+    try {
+      try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    } catch (e) { ok = false; }
+    if (ok) pdCopyMsg(label + " 복사됨 ✓ (텍스트 박스 선택 복사)");
+    else pdCopyMsg(label + "을(를) 자동 복사하지 못했어요 — 아래 텍스트 박스를 길게 눌러 전체 복사하세요.", true);
+    return ok;
+  }
+  function pdCopyText(text, label, title, info, view) {
+    var fallback = function () { pdCopyFallback(text, label, title, info, view); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function () {
+          pdCopyMsg(label + " 복사됨 ✓ (" + maNum(text.length) + "자)");
+        }, fallback);
+        return;
+      } catch (e) {}
+    }
+    fallback();
+  }
+  function pdCopyJson() {
+    pdCopyText(JSON.stringify(pdDecisionExport(), null, 1), "승인 JSON", "승인 JSON", "승인 " + maNum(pdApprovedItems().length) + "문장 · 전체 결정 JSON", "json");
+  }
+  function pdCopySql() {
+    pdCopyText(pdBuildSql(), "승인 SQL", "승인 SQL", "승인 " + maNum(pdApprovedItems().length) + "문장 · 활성화 SQL", "sql");
+  }
+  function pdViewApproved() {
+    var box = $("maPdBoard");
+    if (box && !box.hidden && box.getAttribute("data-pd-view") === "text") { pdBoardClose(); return; }
+    var list = pdApprovedItems();
+    pdBoardOpen("승인 문장", "승인 " + maNum(list.length) + "문장", pdApprovedText(), "text");
   }
   function pdBind() {
     var box = $("maPdReview");
@@ -7369,6 +7491,10 @@
     var next = $("maPdNext"); if (next) next.addEventListener("click", function () { PD.page += 1; pdRender(); });
     var e1 = $("maPdExportJson"); if (e1) e1.addEventListener("click", pdExportJson);
     var e2 = $("maPdExportSql"); if (e2) e2.addEventListener("click", pdExportSql);
+    var c1 = $("maPdCopyJson"); if (c1) c1.addEventListener("click", pdCopyJson);
+    var c2 = $("maPdCopySql"); if (c2) c2.addEventListener("click", pdCopySql);
+    var v1 = $("maPdViewText"); if (v1) v1.addEventListener("click", pdViewApproved);
+    var b1 = $("maPdBoardClose"); if (b1) b1.addEventListener("click", pdBoardClose);
     var rst = $("maPdReset"); if (rst) rst.addEventListener("click", function () {
       if (!confirm("이 브라우저에 저장된 검수 결정을 모두 지울까요?")) return;
       try { window.localStorage.removeItem(PD_STORE); } catch (e) {}
